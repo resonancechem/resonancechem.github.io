@@ -44,6 +44,13 @@ main{padding:26px 30px 80px;min-width:0;max-width:880px}
 .unit:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
 .unit .ico{grid-row:span 3;width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center}
 .unit b{font:500 17px/1.25 var(--serif)}.unit .d{font-size:13.5px;color:var(--mut);line-height:1.45}.unit .lv{font:12px var(--mono);color:var(--mut);margin-top:8px}.unit .bar{margin-top:6px}
+.tl.warn{color:var(--no);font-weight:500}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 30px);margin:1px 0 1px 30px;padding:6px 10px;border:0;background:none;border-radius:9px;font-size:13px;color:var(--mut);text-align:left}
+.sub:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}.sub.on{color:var(--ink);background:var(--soft)}
+.sub i,.pill .pm{display:block;position:relative;height:3px;border-radius:3px;background:color-mix(in srgb,currentColor 16%,transparent);overflow:hidden;flex:none}.sub i{width:32px}
+.sub i:after,.pill .pm:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--acc);border-radius:3px}
+.pill{display:inline-flex;flex-direction:column;align-items:stretch;gap:4px;padding-bottom:6px}.pill:not(:has(.pm)){padding-bottom:5px}
+.rk{display:inline-block;vertical-align:middle}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 14px}
 .pill{border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 13px;font-size:14px;color:var(--ink)}.pill:hover{background:var(--soft)}.pill.on{background:var(--soft);border-color:var(--acc);color:var(--ink);font-weight:500}
 .prog{display:flex;align-items:center;gap:12px;margin-top:10px;max-width:380px}.prog .bar{flex:1}.prog span{font:12px var(--mono);color:var(--mut);white-space:nowrap}
@@ -105,204 +112,586 @@ const M=OCL.Molecule, mol=s=>M.fromSmiles(s), cp=x=>typeof x==='string'?mol(x):x
 const kN=x=>{const m=cp(x);m.stripStereoInformation();return m.getIDCode()}, kF=x=>cp(x).getIDCode();
 const flip=s=>s.replace(/@@?/g,m=>m==='@'?'@@':'@'), chiral=s=>kF(s)!==kF(flip(s)), hasSt=s=>/[\/\\@]/.test(s);
 let uid=0, UNC=false;
-const svg=(s,w=190,h=130)=>mol(s).toSVG(w,h,'m'+uid++,{suppressChiralText:true,suppressCIPParity:true,suppressESR:true,autoCrop:true,autoCropMargin:6});
+const chk=new Map();
+function vet(s){let ok=chk.get(s);if(ok===undefined){ok=true;try{const m=mol(s);m.ensureHelperArrays(M.cHelperNeighbours);for(let i=0;i<m.getAllAtoms();i++)if(m.getFreeValence(i)<0)ok=false;
+  if(ok){const n=m.getAllAtoms(),L=m.getAverageBondLength(false)||1;for(let i=0;i<n&&ok;i++){for(let j=i+1;j<n;j++)if(Math.hypot(m.getAtomX(i)-m.getAtomX(j),m.getAtomY(i)-m.getAtomY(j))<.45*L){ok=false;break}
+   let t=0,d=0;for(let k=0;k<m.getConnAtoms(i);k++){const o=m.getConnBondOrder(i,k);if(o===3)t++;if(o===2)d++}
+   if((t||d>1)&&m.getConnAtoms(i)===2){const [x,y]=[m.getConnAtom(i,0),m.getConnAtom(i,1)],a1=Math.atan2(m.getAtomY(x)-m.getAtomY(i),m.getAtomX(x)-m.getAtomX(i)),a2=Math.atan2(m.getAtomY(y)-m.getAtomY(i),m.getAtomX(y)-m.getAtomX(i));let df=Math.abs(a1-a2)*180/Math.PI;if(df>180)df=360-df;if(df<170)ok=false}}}}catch(e){ok=false}chk.set(s,ok)}
+ if(!ok)throw new Error('invalid structure '+s)}
+const svg=(s,w=190,h=130)=>{vet(s);return mol(s).toSVG(w,h,'m'+uid++,{suppressChiralText:true,suppressCIPParity:true,suppressESR:true,autoCrop:true,autoCropMargin:6})};
 const tile=(s,w,h)=>`<div class="tile">${svg(s,w,h)}</div>`, plus='<span class="op">+</span>', QB='<div class="tile qbox">?</div>';
 const rx=(l,c,r)=>`<div class="rx">${l}<div class="arr"><span>${c}</span><i></i></div>${r}</div>`;
-function formula(s){const m=mol(s),c={};for(let i=0;i<m.getAllAtoms();i++){const e=m.getAtomLabel(i);c[e]=(c[e]||0)+1;const h=m.getImplicitHydrogens(i);if(h)c.H=(c.H||0)+h}
- return ['C','H',...Object.keys(c).filter(k=>k!=='C'&&k!=='H').sort()].filter(k=>c[k]).map(k=>k+(c[k]>1?`<sub>${c[k]}</sub>`:'')).join('')}
-const mc=(q,a,wrong,why,mols)=>({kind:'mc',q,a,opts:S([a,...S([...new Set(wrong)].filter(w=>w!==a)).slice(0,3)]),why,mols});
+function formula(s){return fkey(s)}
+const mc=(q,a,wrong,why,mols)=>{const key=mols?kF:x=>x,seen=new Set([key(a)]),w=[];for(const x of [...new Set(wrong)]){const k=key(x);if(!seen.has(k)){seen.add(k);w.push(x)}if(w.length===3)break}
+ if(!w.length)throw new Error('too few options');if(mols)[a,...w].forEach(vet);return{kind:'mc',q,a,opts:S([a,...w]),why,mols}};
 
 /* ============ reaction bank ============ */
-// group|reactant|reagents|product ; * after group = general course only (not UNC) ; ! = skip in "draw the starting material"
-const BANK=String.raw`alk|C=C{R}|HBr|CC(Br){R}
-alk|C=C{R}|HCl|CC(Cl){R}
-alk|C=C{R}|H2O, H2SO4|CC(O){R}
-alk|C=C{R}|CH3OH, H2SO4|CC(OC){R}
-alk|C=C{R}|1) BH3 2) H2O2, NaOH|OCC{R}
-alk|C=C{R}|1) 9-BBN 2) H2O2, NaOH|OCC{R}
-alk|C=C{R}|Br2|BrCC(Br){R}
-alk|C=C{R}|Cl2|ClCC(Cl){R}
-alk|C=C{R}|Br2, H2O|BrCC(O){R}
-alk|C=C{R}|Br2, CH3OH|BrCC(OC){R}
-alk|C=C{R}|mCPBA|C1OC1{R}
-alk|C=C{R}|1) O3 2) (CH3)2S|O=C{R}.C=O
-alk!|C=C{R}|H2, Pd/C|CC{R}
-alk*|C=C{R}|HBr, ROOR|BrCC{R}
-alk*|C=C{R}|1) Hg(OAc)2, H2O 2) NaBH4|CC(O){R}
-alk|C=C(C){A}|HBr|CC(C)(Br){A}
-alk|C=C(C){A}|H2O, H2SO4|CC(C)(O){A}
-alk|C=C(C){A}|1) BH3 2) H2O2, NaOH|OCC(C){A}
-alk|C=C(C){A}|Br2|BrCC(C)(Br){A}
-alk|C=C(C){A}|1) O3 2) (CH3)2S|C=O.O=C(C){A}
-alk|CC=C(C){A}|HCl|CCC(C)(Cl){A}
-alk|CC=C(C){A}|1) BH3 2) H2O2, NaOH|CC(O)C(C){A}
-alk|CC=C(C){A}|mCPBA|CC1OC1(C){A}
-alk|CC=C(C){A}|1) O3 2) (CH3)2S|CC=O.O=C(C){A}
-alk|CC=CC|HBr|CC(Br)CC
-alk|CC=CC|HCl|CC(Cl)CC
-alk|CC=CC|H2O, H2SO4|CC(O)CC
-alk|CC=CC|1) BH3 2) H2O2, NaOH|CC(O)CC
-alk|CC=CC|Br2|CC(Br)C(Br)C
-alk|CC=CC|1) O3 2) (CH3)2S|CC=O
-alk|C1=CCCCC1|HBr|BrC1CCCCC1
-alk|C1=CCCCC1|H2O, H2SO4|OC1CCCCC1
-alk|C1=CCCCC1|1) BH3 2) H2O2, NaOH|OC1CCCCC1
-alk|C1=CCCCC1|mCPBA|C1CCC2OC2C1
-alk|C1=CCCCC1|1) O3 2) (CH3)2S|O=CCCCCC=O
-alk|CC1=CCCCC1|HBr|CC1(Br)CCCCC1
-alk|CC1=CCCCC1|H2O, H2SO4|CC1(O)CCCCC1
-alk|CC1=CCCCC1|1) BH3 2) H2O2, NaOH|CC1CCCCC1O
-alk|CC1=CCCCC1|Br2|CC1(Br)CCCCC1Br
-alk|CC1=CCCCC1|1) O3 2) (CH3)2S|CC(=O)CCCCC=O
-alk|C=CC(C)C|HBr|CC(C)(Br)CC
-alk|C=CC(C)(C)C|HCl|CC(C)(Cl)C(C)C
-alk|C=CC(C)C|H2O, H2SO4|CCC(C)(C)O
-die|C=CC=C|HBr, low temperature|CC(Br)C=C
-die|C=CC=C|HBr, heat|CC=CCBr
-aln|C#C{R}|HBr (2 equiv)|CC(Br)(Br){R}
-aln|C#C{R}|Br2 (2 equiv)|BrC(Br)C(Br)(Br){R}
-aln|C#C{R}|H2O, H2SO4, HgSO4|CC(=O){R}
-aln|C#C{R}|1) 9-BBN 2) H2O2, NaOH|O=CC{R}
-aln!|C#C{R}|H2, Pd/C|CC{R}
-aln|C#C{R}|1) NaNH2 2) CH3I|CC#C{R}
-aln|CC#C{R}|Na, NH3 (l)|C/C=C/{R}
-aln*|CC#C{R}|H2, Lindlar catalyst|C/C=C\{R}
-aln|CC#CC|H2O, H2SO4, HgSO4|CCC(C)=O
-aln|CC#CC|1) 9-BBN 2) H2O2, NaOH|CCC(C)=O
-sub|BrCC{R}|NaN3, DMSO|[N-]=[N+]=NCC{R}
-sub|BrCC{R}|NaCN, DMSO|N#CCC{R}
-sub|BrCC{R}|NaSH|SCC{R}
-sub|BrCC{R}|NaOCH3|COCC{R}
-sub|BrCC{R}|NaI, acetone|ICC{R}
-sub|BrCC{R}|KOC(CH3)3, heat|C=C{R}
-sub|CC(Br){R}|NaN3, DMSO|CC(N=[N+]=[N-]){R}
-sub|CC(Br){R}|NaCN, DMSO|CC(C#N){R}
-sub|CCC(C)(C)Br|CH3OH|CCC(C)(C)OC
-sub|CCC(C)(C)Br|H2O|CCC(C)(C)O
-sub|CCC(C)(C)Br|NaOCH2CH3, heat|CC=C(C)C
-sub|CCC(C)(C)Br|KOC(CH3)3, heat|C=C(C)CC
-sub|CC(C)(C)Br|CH3OH|CC(C)(C)OC
-sub|CCC(C)(C)I|NaOH, heat|CC=C(C)C
-sub|CC(C)Br|NaOCH2CH3, heat|C=CC
-sub|CBr|NaSH|CS
-oxy|OCC{R}|PBr3, pyridine|BrCC{R}
-oxy|OCC{R}|HBr|BrCC{R}
-oxy|OCC{R}|PCl3, pyridine|ClCC{R}
-oxy*|OCC{R}|SOCl2, pyridine|ClCC{R}
-oxy|OCC{R}|1) NaH 2) CH3I|COCC{R}
-oxy|CC(O){R}|PBr3, pyridine|CC(Br){R}
-oxy|CCC(C)(C)O|H2SO4, heat|CC=C(C)C
-oxy|CC1(O)CCCCC1|H2SO4, heat|CC1=CCCCC1
-oxy|CCC(C)(C)O|HBr|CCC(C)(C)Br
-oxy|C1OC1{R}|NaOCH3, CH3OH|COCC(O){R}
-oxy|C1OC1{R}|CH3OH, H2SO4|OCC(OC){R}
-oxy|C1OC1{R}|1) NaCN 2) H2O|N#CCC(O){R}
+// section|reactant|reagents|product ; * after section = general course only (not UNC) ; ! = skip in "draw the starting material"
+const BANK=String.raw`mk|C=C{R}|HBr|CC(Br){R}
+mk|C=C{R}|HCl|CC(Cl){R}
+mk|C=C{R}|HI|CC(I){R}
+mk|C=C{R}|H2O, H2SO4|CC(O){R}
+mk|C=C{R}|CH3OH, H2SO4|CC(OC){R}
+mk|C=C{R}|CH3CH2OH, H2SO4|CC(OCC){R}
+mk*|C=C{R}|1) Hg(OAc)2, H2O 2) NaBH4|CC(O){R}
+mk*|C=C{R}|1) Hg(OAc)2, CH3OH 2) NaBH4|CC(OC){R}
+mk|C=C(C){A}|HBr|CC(C)(Br){A}
+mk|C=C(C){A}|HCl|CC(C)(Cl){A}
+mk|C=C(C){A}|H2O, H2SO4|CC(C)(O){A}
+mk|C=C(C){A}|CH3OH, H2SO4|CC(C)(OC){A}
+mk|CC=C(C){A}|HBr|CCC(C)(Br){A}
+mk|CC=C(C){A}|HCl|CCC(C)(Cl){A}
+mk|CC=C(C){A}|H2O, H2SO4|CCC(C)(O){A}
+mk|CC=CC|HBr|CC(Br)CC
+mk|CC=CC|HCl|CC(Cl)CC
+mk|CC=CC|H2O, H2SO4|CC(O)CC
+mk|C1=CCCCC1|HBr|BrC1CCCCC1
+mk|C1=CCCCC1|HCl|ClC1CCCCC1
+mk|C1=CCCCC1|H2O, H2SO4|OC1CCCCC1
+mk|C1=CCCC1|HBr|BrC1CCCC1
+mk|C1=CCCC1|H2O, H2SO4|OC1CCCC1
+mk|CC1=CCCCC1|HBr|CC1(Br)CCCCC1
+mk|CC1=CCCCC1|HCl|CC1(Cl)CCCCC1
+mk|CC1=CCCCC1|H2O, H2SO4|CC1(O)CCCCC1
+mk|CC1=CCCC1|HBr|CC1(Br)CCCC1
+mk|C=C1CCCCC1|HBr|CC1(Br)CCCCC1
+mk|C=C1CCCCC1|H2O, H2SO4|CC1(O)CCCCC1
+anti|C=C{R}|1) BH3 2) H2O2, NaOH|OCC{R}
+anti|C=C{R}|1) 9-BBN 2) H2O2, NaOH|OCC{R}
+anti*|C=C{R}|HBr, ROOR|BrCC{R}
+anti|C=C(C){A}|1) BH3 2) H2O2, NaOH|OCC(C){A}
+anti|C=C(C){A}|1) 9-BBN 2) H2O2, NaOH|OCC(C){A}
+anti*|C=C(C){A}|HBr, ROOR|BrCC(C){A}
+anti|CC=C(C){A}|1) BH3 2) H2O2, NaOH|CC(O)C(C){A}
+anti|CC=C(C){A}|1) 9-BBN 2) H2O2, NaOH|CC(O)C(C){A}
+anti*|CC=C(C){A}|HBr, ROOR|CC(Br)C(C){A}
+anti|CC=CC|1) BH3 2) H2O2, NaOH|CC(O)CC
+anti|C1=CCCCC1|1) BH3 2) H2O2, NaOH|OC1CCCCC1
+anti|C1=CCCC1|1) BH3 2) H2O2, NaOH|OC1CCCC1
+anti|CC1=CCCCC1|1) BH3 2) H2O2, NaOH|CC1CCCCC1O
+anti|CC1=CCCC1|1) BH3 2) H2O2, NaOH|CC1CCCC1O
+anti|C=C1CCCCC1|1) BH3 2) H2O2, NaOH|OCC1CCCCC1
+anti|C=C1CCCCC1|1) 9-BBN 2) H2O2, NaOH|OCC1CCCCC1
+hal|C=C{R}|Br2|BrCC(Br){R}
+hal|C=C{R}|Cl2|ClCC(Cl){R}
+hal|C=C{R}|Br2, H2O|BrCC(O){R}
+hal|C=C{R}|Br2, CH3OH|BrCC(OC){R}
+hal|C=C{R}|Cl2, H2O|ClCC(O){R}
+hal|C=C(C){A}|Br2|BrCC(C)(Br){A}
+hal|C=C(C){A}|Br2, H2O|BrCC(C)(O){A}
+hal|C=C(C){A}|Br2, CH3OH|BrCC(C)(OC){A}
+hal|CC=C(C){A}|Br2|CC(Br)C(C)(Br){A}
+hal|CC=CC|Br2|CC(Br)C(Br)C
+hal|CC=CC|Cl2|CC(Cl)C(Cl)C
+hal|C1=CCCCC1|Br2|BrC1CCCCC1Br
+hal|C1=CCCCC1|Cl2|ClC1CCCCC1Cl
+hal|C1=CCCCC1|Br2, H2O|OC1CCCCC1Br
+hal|C1=CCCC1|Br2|BrC1CCCC1Br
+hal|C1=CCCC1|Br2, H2O|OC1CCCC1Br
+hal|CC1=CCCCC1|Br2|CC1(Br)CCCCC1Br
+hal|CC1=CCCCC1|Br2, H2O|CC1(O)CCCCC1Br
+hal|CC1=CCCCC1|Br2, CH3OH|CC1(OC)CCCCC1Br
+ox|C=C{R}|mCPBA|C1OC1{R}
+ox|C=C{R}|1) O3 2) (CH3)2S|O=C{R}.C=O
+ox|C=C{R}|1) OsO4 2) NaHSO3|OCC(O){R}
+ox|C=C{R}|cold, dilute KMnO4, NaOH|OCC(O){R}
+ox|C=C(C){A}|mCPBA|C1OC1(C){A}
+ox|C=C(C){A}|1) O3 2) (CH3)2S|C=O.O=C(C){A}
+ox|C=C(C){A}|1) OsO4 2) NaHSO3|OCC(C)(O){A}
+ox|CC=C(C){A}|mCPBA|CC1OC1(C){A}
+ox|CC=C(C){A}|1) O3 2) (CH3)2S|CC=O.O=C(C){A}
+ox|CC=CC|mCPBA|CC1OC1C
+ox|CC=CCC|1) O3 2) (CH3)2S|CC=O.CCC=O
+ox|C1=CCCCC1|mCPBA|C1CCC2OC2C1
+ox|C1=CCCCC1|1) O3 2) (CH3)2S|O=CCCCCC=O
+ox|C1=CCCCC1|1) OsO4 2) NaHSO3|OC1CCCCC1O
+ox|C1=CCCC1|1) O3 2) (CH3)2S|O=CCCCC=O
+ox|C1=CCCC1|mCPBA|C1CC2OC2C1
+ox|CC1=CCCCC1|mCPBA|CC12CCCCC1O2
+ox|CC1=CCCCC1|1) O3 2) (CH3)2S|CC(=O)CCCCC=O
+ox|C=C1CCCCC1|1) O3 2) (CH3)2S|O=C1CCCCC1.C=O
+ox!|C=C{R}|H2, Pd/C|CC{R}
+ox!|C=C{R}|H2, Pt|CC{R}
+ox!|C=C(C){A}|H2, Pd/C|CC(C){A}
+ox!|CC=C(C){A}|H2, Pd/C|CCC(C){A}
+ox!|C1=CCCCC1|H2, Pd/C|C1CCCCC1
+ox!|CC1=CCCCC1|H2, Pd/C|CC1CCCCC1
+ox!|C1=CCCC1|H2, Pt|C1CCCC1
+ox!|CC=CC|H2, Ni|CCCC
+ox!|C=C1CCCCC1|H2, Pd/C|CC1CCCCC1
+ad|C#C{R}|HBr (2 equiv)|CC(Br)(Br){R}
+ad|C#C{R}|HCl (2 equiv)|CC(Cl)(Cl){R}
+ad|C#C{R}|HBr (1 equiv)|C=C(Br){R}
+ad|C#C{R}|HCl (1 equiv)|C=C(Cl){R}
+ad|C#C{R}|Br2 (2 equiv)|BrC(Br)C(Br)(Br){R}
+ad|C#C{R}|Cl2 (2 equiv)|ClC(Cl)C(Cl)(Cl){R}
+ad|C#C{R}|H2O, H2SO4, HgSO4|CC(=O){R}
+ad|C#C{R}|1) 9-BBN 2) H2O2, NaOH|O=CC{R}
+ad|CC#CC|H2O, H2SO4, HgSO4|CCC(C)=O
+ad|CC#CC|1) 9-BBN 2) H2O2, NaOH|CCC(C)=O
+ad|CC#CC|HBr (2 equiv)|CC(Br)(Br)CC
+ad|CCC#CCC|H2O, H2SO4, HgSO4|CCC(=O)CCC
+ad|CCC#CCC|Br2 (2 equiv)|CCC(Br)(Br)C(Br)(Br)CC
+ar!|C#C{R}|H2, Pd/C|CC{R}
+ar!|CC#C{R}|H2, Pd/C|CCC{R}
+ar!|CCC#CCC|H2, Pt|CCCCCC
+ar*|CC#C{R}|H2, Lindlar catalyst|C/C=C\{R}
+ar|CC#C{R}|Na, NH3 (l)|C/C=C/{R}
+ar|CCC#CCC|Na, NH3 (l)|CC/C=C/CC
+ar*|CCC#CCC|H2, Lindlar catalyst|CC/C=C\CC
+ac|C#C{R}|1) NaNH2 2) CH3I|CC#C{R}
+ac|C#C{R}|1) NaNH2 2) CH3CH2Br|CCC#C{R}
+ac|C#C{R}|1) NaNH2 2) CH3CH2CH2Br|CCCC#C{R}
+ac|C#C{R}|1) NaNH2 2) CH3CH2I|CCC#C{R}
+ac|C#C{R}|1) NaNH2 2) ethylene oxide 3) H3O+|OCCC#C{R}
+di|C=CC=C|HBr, low temperature|CC(Br)C=C
+di|C=CC=C|HBr, heat|CC=CCBr
+di|C=CC=C|HCl, low temperature|CC(Cl)C=C
+di|C=CC=C|HCl, heat|CC=CCCl
+di|C=C(C)C=C|HBr, low temperature|CC(C)(Br)C=C
+di|C=C(C)C=C|HBr, heat|CC(C)=CCBr
+di|C=C(C)C=C|HCl, low temperature|CC(C)(Cl)C=C
+di|C=C(C)C=C|HCl, heat|CC(C)=CCCl
+di|C=CC=C|HI, low temperature|CC(I)C=C
+di|C=CC=C|HI, heat|CC=CCI
+di|C=C(C)C=C|HI, low temperature|CC(C)(I)C=C
+di|C=C(C)C=C|HI, heat|CC(C)=CCI
+di|C=C(C)C(C)=C|HBr, low temperature|CC(C)(Br)C(C)=C
+di|C=C(C)C(C)=C|HBr, heat|CC(C)=C(C)CBr
+di|C=C(C)C(C)=C|HCl, low temperature|CC(C)(Cl)C(C)=C
+di|C=C(C)C(C)=C|HCl, heat|CC(C)=C(C)CCl
+sn2|BrCC{R}|NaN3, DMSO|[N-]=[N+]=NCC{R}
+sn2|BrCC{R}|NaCN, DMSO|N#CCC{R}
+sn2|BrCC{R}|NaSH|SCC{R}
+sn2|BrCC{R}|NaOCH3|COCC{R}
+sn2|BrCC{R}|NaI, acetone|ICC{R}
+sn2|BrCC{R}|NaSCH3|CSCC{R}
+sn2|ICC{R}|NaCN, DMSO|N#CCC{R}
+sn2|ClCC{R}|NaN3, DMSO|[N-]=[N+]=NCC{R}
+sn2|ClCC{R}|NaOCH2CH3|CCOCC{R}
+sn2|CC(Br){R}|NaN3, DMSO|CC(N=[N+]=[N-]){R}
+sn2|CC(Br){R}|NaCN, DMSO|CC(C#N){R}
+sn2|CC(Br){R}|NaSH|CC(S){R}
+sn2|CC(Br){R}|NaI, acetone|CC(I){R}
+sn2|CBr|NaSH|CS
+sn2|CBr|NaCN, DMSO|CC#N
+sn2|CI|NaN3, DMSO|CN=[N+]=[N-]
+sn2|CCBr|NaOH|CCO
+sn1|CCC(C)(C)Br|CH3OH|CCC(C)(C)OC
+sn1|CCC(C)(C)Br|H2O|CCC(C)(C)O
+sn1|CCC(C)(C)Br|CH3CH2OH|CCC(C)(C)OCC
+sn1|CC(C)(C)Br|CH3OH|CC(C)(C)OC
+sn1|CC(C)(C)Br|H2O|CC(C)(C)O
+sn1|CC(C)(C)Cl|CH3CH2OH|CC(C)(C)OCC
+sn1|CC(C)(C)I|CH3OH|CC(C)(C)OC
+sn1|CC1(Br)CCCCC1|CH3OH|CC1(OC)CCCCC1
+sn1|CC1(Br)CCCCC1|H2O|CC1(O)CCCCC1
+sn1|CC1(Br)CCCC1|CH3OH|CC1(OC)CCCC1
+sn1|CCC(C)(C)I|H2O|CCC(C)(C)O
+sn1|CCC(C)(C)Cl|H2O|CCC(C)(C)O
+sn1|CCC(C)(C)Cl|CH3OH|CCC(C)(C)OC
+sn1|CC(C)(C)Br|CH3CH2OH|CC(C)(C)OCC
+sn1|CC(C)(C)Cl|H2O|CC(C)(C)O
+sn1|CC1(Cl)CCCCC1|CH3OH|CC1(OC)CCCCC1
+sn1|CCC(C)(CC)Br|CH3OH|CCC(C)(CC)OC
+sn1|CCC(C)(CC)Br|H2O|CCC(C)(CC)O
+sn1|CCC(C)(CC)Br|CH3CH2OH|CCC(C)(CC)OCC
+sn1|CC1(I)CCCCC1|H2O|CC1(O)CCCCC1
+sn1|CC1(Br)CCCC1|H2O|CC1(O)CCCC1
+e2|BrCC{R}|KOC(CH3)3, heat|C=C{R}
+e2|CCC(C)(C)Br|NaOCH2CH3, heat|CC=C(C)C
+e2|CCC(C)(C)Br|KOC(CH3)3, heat|C=C(C)CC
+e2|CCC(C)(C)I|NaOH, heat|CC=C(C)C
+e2|CC(C)(C)Br|NaOCH2CH3, heat|C=C(C)C
+e2|CC(C)(C)Br|KOC(CH3)3, heat|C=C(C)C
+e2|CC(C)Br|NaOCH2CH3, heat|C=CC
+e2|BrC1CCCCC1|NaOCH3, heat|C1=CCCCC1
+e2|BrC1CCCC1|NaOCH2CH3, heat|C1=CCCC1
+e2|CC1(Br)CCCCC1|NaOCH2CH3, heat|CC1=CCCCC1
+e2|CC1(Br)CCCCC1|KOC(CH3)3, heat|C=C1CCCCC1
+alc|OCC{R}|PBr3, pyridine|BrCC{R}
+alc|OCC{R}|HBr|BrCC{R}
+alc|OCC{R}|PCl3, pyridine|ClCC{R}
+alc*|OCC{R}|SOCl2, pyridine|ClCC{R}
+alc|CC(O){R}|PBr3, pyridine|CC(Br){R}
+alc*|CC(O){R}|SOCl2, pyridine|CC(Cl){R}
+alc|CCC(C)(C)O|HBr|CCC(C)(C)Br
+alc|CC(C)(C)O|HCl|CC(C)(C)Cl
+alc|CCC(C)(C)O|H2SO4, heat|CC=C(C)C
+alc|CC1(O)CCCCC1|H2SO4, heat|CC1=CCCCC1
+alc|OC1CCCCC1|H2SO4, heat|C1=CCCCC1
+alc|CC(C)(C)O|H2SO4, heat|C=C(C)C
+alc|OCC{R}|TsCl, pyridine|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}
+alc|CC(O){R}|TsCl, pyridine|CC1=CC=C(C=C1)S(=O)(=O)OC(C){R}
+alc!|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}|NaCN, DMSO|N#CCC{R}
+alc!|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}|NaN3, DMSO|[N-]=[N+]=NCC{R}
+alc|OCC{R}|NaH|[O-]CC{R}
+eth|OCC{R}|1) NaH 2) CH3I|COCC{R}
+eth|OCC{R}|1) NaH 2) CH3CH2Br|CCOCC{R}
+eth|CC(O){R}|1) NaH 2) CH3I|COC(C){R}
+eth|CC(O){R}|1) NaH 2) CH3CH2Br|CCOC(C){R}
+eth|CC(C)(C)O|1) NaH 2) CH3I|COC(C)(C)C
+eth|OC1CCCCC1|1) NaH 2) CH3CH2Br|CCOC1CCCCC1
+eth|[O-]CC{R}|CH3I|COCC{R}
+eth*|COCC|HBr (excess), heat|CBr.CCBr
+eth*|COCCC|HI (excess), heat|CI.CCCI
+epx|C1OC1{R}|NaOCH3, CH3OH|COCC(O){R}
+epx|C1OC1{R}|CH3OH, H2SO4|OCC(OC){R}
+epx|C1OC1{R}|1) NaCN 2) H2O|N#CCC(O){R}
+epx|C1OC1{R}|H3O+|OCC(O){R}
+epx|C1OC1{R}|HBr|OCC(Br){R}
+epx|CC1(C)CO1|NaOCH3, CH3OH|COCC(C)(C)O
+epx|CC1(C)CO1|CH3OH, H2SO4|OCC(C)(C)OC
+epx|CC1(C)CO1|1) NaCN 2) H2O|N#CCC(C)(C)O
+epx|CC1(C)CO1|HBr|OCC(C)(C)Br
+epx|CC1(C)CO1|H3O+|OCC(C)(C)O
+epx|BrCC(O){R}|NaOH|C1OC1{R}
+epx|C1CCC2OC2C1|NaOCH3, CH3OH|COC1CCCCC1O
+epx|C1CCC2OC2C1|H3O+|OC1CCCCC1O
+epx|C1CCC2OC2C1|1) NaCN 2) H2O|N#CC1CCCCC1O
 org|C1OC1{R}|1) CH3MgBr 2) H3O+|CCC(O){R}
+org|C1OC1{R}|1) CH3CH2MgBr 2) H3O+|CCCC(O){R}
+org|C1CO1|1) CH3MgBr 2) H3O+|CCCO
+org|C1CO1|1) CH3CH2MgBr 2) H3O+|CCCCO
 org!|BrCC{R}|1) Mg, ether 2) H2O|CC{R}
+org!|ICC{R}|1) Mg, ether 2) H2O|CC{R}
+org|BrCC{R}|1) Mg, ether 2) ethylene oxide 3) H3O+|OCCCC{R}
 org*|BrCC{R}|1) Mg, ether 2) CH2O 3) H3O+|OCCC{R}
-rad|CC(C){R}|Br2, light|CC(C)(Br){R}
-rad|C1CCCCC1|Br2, light|BrC1CCCCC1
-rad|C1CCCCC1|Cl2, light|ClC1CCCCC1`.split('\n').map(l=>{let [g,r,c,p]=l.split('|');return{g:g.replace(/[*!]/g,''),gen:g.includes('*'),nr:g.includes('!'),r,c,p}});
-const POOL=['C','CC','CCC','CCCC','CC(C)C','CC9CCCCC9'], RPOOL=['C','CC','CCC','CCCC'], cache={};
+org|C#C{R}|1) NaNH2 2) ethylene oxide 3) H3O+|OCCC#C{R}
+hl|CC(C){R}|Br2, light|CC(C)(Br){R}
+hl|C1CCCCC1|Br2, light|BrC1CCCCC1
+hl|C1CCCCC1|Cl2, light|ClC1CCCCC1
+hl|C1CCCC1|Br2, light|BrC1CCCC1
+hl|C1CCCC1|Cl2, light|ClC1CCCC1
+hl|CC(C)(C)C|Cl2, light|CC(C)(C)CCl
+hl|CC(C)(C)C|Br2, light|CC(C)(C)CBr
+hl|CC1CCCCC1|Br2, light|CC1(Br)CCCCC1
+hl|CC(C)CC|Br2, light|CC(C)(Br)CC
+hl|CCC(C)C|Br2, light|CCC(C)(C)Br
+hl|CC(C)C(C)C|Br2, light|CC(C)C(C)(C)Br
+hl*|C1=CCCCC1|NBS, light|BrC1C=CCCC1
+hl*|C=CC|NBS, light|C=CCBr
+hl*|C1=CCCC1|NBS, light|BrC1C=CCC1`.split('\n').filter(l=>l.trim()).map(l=>{let [g,r,c,p]=l.split('|');return{sec:g.replace(/[*!]/g,''),gen:g.includes('*'),nr:g.includes('!'),r,c,p}});
+const POOL=['C','CC','CCC','CCCC','CC(C)C','CCCCC','CC(C)CC','CC9CCCC9','CC9CCCCC9','C9CCCCC9'], RPOOL=['C','CC','CCC','CCCC'], cache={};
 function all(){const k=UNC?1:0;if(cache[k])return cache[k];const out=[],seen=new Set();
- for(const t of BANK){if(UNC&&t.gen)continue;const vs=/\{[RA]\}/.test(t.r+t.p)?(t.g==='rad'?RPOOL:POOL):[''];
+ for(const t of BANK){if(UNC&&t.gen)continue;const vs=/\{[RA]\}/.test(t.r+t.p)?(t.sec==='hl'?RPOOL:POOL):[''];
   for(const v of vs){const f=s=>s.replace(/\{[RA]\}/g,v),e={...t,r:f(t.r),p:f(t.p)},id=e.r+'|'+e.c+'|'+e.p;
    if(!seen.has(id)){seen.add(id);e.kr=kN(e.r);e.kp=kN(e.p);out.push(e)}}}
  return cache[k]=out}
 const works=(r,c,p)=>{const a=kN(r),b=kN(p);return all().some(e=>e.c===c&&e.kr===a&&e.kp===b)};
+/* ============ helpers ============ */
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h};
+const zswap=s=>s.replace(/[\/\\]/,m=>m==='/'?'\\':'/');
+const rnd=s=>s.replace(/@@?/g,()=>R(['@','@@']));
+const cipOf=s=>{const m=mol(s);m.ensureHelperArrays(M.cHelperCIP);let a='';for(let i=0;i<m.getAllAtoms();i++){const p=m.getAtomCIPParity(i);if(p===1)a='R';else if(p===2)a='S'}return a};
+const ezOf=s=>{const m=mol(s);m.ensureHelperArrays(M.cHelperCIP);let a='';for(let b=0;b<m.getAllBonds();b++)if(m.getBondOrder(b)===2){const p=m.getBondCIPParity(b);a=p===1?'E':p===2?'Z':a}return a};
+const nCenters=s=>{const m=mol(s);m.ensureHelperArrays(M.cHelperParities);return m.getStereoCenterCount()};
+function fcount(s){const m=mol(s),c={};for(let i=0;i<m.getAllAtoms();i++){const e=m.getAtomLabel(i);c[e]=(c[e]||0)+1;const h=m.getImplicitHydrogens(i);if(h)c.H=(c.H||0)+h}return c}
+const fhtml=c=>['C','H',...Object.keys(c).filter(k=>k!=='C'&&k!=='H').sort()].filter(k=>c[k]>0).map(k=>k+(c[k]>1?`<sub>${c[k]}</sub>`:'')).join('');
+const fkey=s=>fhtml(fcount(s));
 const dm=accept=>accept.some(hasSt)?'full':'none';
-const pickRx=(gs,f=()=>true)=>R(all().filter(e=>gs.includes(e.g)&&f(e)));
-function pProduct(gs){const t=pickRx(gs),near=all().filter(e=>e.kr===t.kr&&e.kp!==t.kp).map(e=>e.p),far=all().filter(e=>gs.includes(e.g)&&e.kp!==t.kp).map(e=>e.p);
- const seen=new Set([t.kp]),w=[];for(const p of [...S(near),...S(far)]){const k=kN(p);if(!seen.has(k)){seen.add(k);w.push(p)}}
- return mc('<p>Pick the major organic product.</p>'+rx(tile(t.r),t.c,QB),t.p,w.slice(0,3),rx(tile(t.r),t.c,tile(t.p)),1)}
-function pDraw(gs){const t=pickRx(gs);return{kind:'draw',q:'<p>Draw the major organic product(s).</p>'+rx(tile(t.r),t.c,QB),draw:{accept:[t.p],mode:dm([t.p])},why:rx(tile(t.r),t.c,tile(t.p))}}
-function pReact(gs){const t=pickRx(gs,e=>!e.nr),acc=all().filter(e=>e.c===t.c&&e.kp===t.kp).map(e=>e.r);
- return{kind:'draw',q:`<p>Draw the starting material. Its formula is <b>${formula(t.r)}</b>.</p>`+rx(QB,t.c,tile(t.p)),draw:{accept:acc,mode:'none'},why:rx(tile(t.r),t.c,tile(t.p))}}
-function pReag(gs){const t=pickRx(gs),pool=[...new Set(all().filter(e=>gs.includes(e.g)||e.g===t.g).map(e=>e.c))].filter(c=>!works(t.r,c,t.p));
- const more=[...new Set(all().map(e=>e.c))].filter(c=>!works(t.r,c,t.p)&&!pool.includes(c));
- return mc('<p>Which reagents carry out this reaction?</p>'+rx(tile(t.r),'?',tile(t.p)),t.c,[...S(pool),...S(more)],rx(tile(t.r),t.c,tile(t.p)))}
-function twoStep(){const idx=new Map();all().forEach(e=>(idx.get(e.kr)||idx.set(e.kr,[]).get(e.kr)).push(e));
- for(let i=0;i<200;i++){const a=R(all());if(a.p.includes('.'))continue;const n=(idx.get(a.kp)||[]).filter(b=>b.c!==a.c&&b.kp!==a.kr);if(n.length)return[a,R(n)]}throw new Error('no pair')}
-function pTwo(){const [a,b]=twoStep();return{kind:'draw',q:'<p>Draw the final product of this two-step synthesis.</p>'+`<div class="rx">${tile(a.r)}<div class="arr"><span>1) ${a.c}</span><i></i></div>${QB}<div class="arr"><span>2) ${b.c}</span><i></i></div>${QB}</div>`,
- draw:{accept:[b.p],mode:dm([b.p])},why:`<div class="rx">${tile(a.r)}<div class="arr"><span>${a.c}</span><i></i></div>${tile(a.p)}<div class="arr"><span>${b.c}</span><i></i></div>${tile(b.p)}</div>`}}
-function pTwoReag(){const [a,b]=twoStep(),rs=[...new Set(all().map(e=>e.c))],bad=()=>{const x=R(rs),y=R(rs);return works(a.r,x,a.p)&&works(a.p,y,b.p)?null:`1) ${x}; 2) ${y}`};
- const w=[];for(let i=0;i<60&&w.length<5;i++){const x=bad();if(x)w.push(x)}
- return mc('<p>Choose the reagents for each step.</p>'+`<div class="rx">${tile(a.r)}<div class="arr"><span>1) ?</span><i></i></div>${tile(a.p)}<div class="arr"><span>2) ?</span><i></i></div>${tile(b.p)}</div>`,`1) ${a.c}; 2) ${b.c}`,w,
-  `<div class="rx">${tile(a.r)}<div class="arr"><span>${a.c}</span><i></i></div>${tile(a.p)}<div class="arr"><span>${b.c}</span><i></i></div>${tile(b.p)}</div>`)}
-const rxSkills=(gs,extra=[])=>[{id:'prod',l:'Predict the product',gen:()=>pProduct(gs)},{id:'draw',l:'Draw the product',gen:()=>pDraw(gs)},{id:'reag',l:'Choose the reagents',gen:()=>pReag(gs)},{id:'react',l:'Draw the starting material',gen:()=>pReact(gs)},...extra];
+const pickRx=(ss,f=()=>true)=>{const l=all().filter(e=>ss.includes(e.sec)&&f(e));if(!l.length)throw new Error('no reactions in '+ss);return R(l)};
+const arrows=(e,i)=>`<div class="arr"><span><b>Step ${i+1}</b><br>${e.c}</span><i></i></div>`;
 
-/* stereo-specific reactions (graded on stereochemistry) */
+/* ============ reaction-bank problem types ============ */
+function pProduct(ss){const t=pickRx(ss),near=all().filter(e=>e.kr===t.kr&&e.kp!==t.kp).map(e=>e.p),far=all().filter(e=>ss.includes(e.sec)&&e.kp!==t.kp).map(e=>e.p),st=[];
+ if(/[\/\\]/.test(t.p))st.push(zswap(t.p));if(/@/.test(t.p))st.push(flip(t.p));
+ return mc('<p>Pick the major organic product.</p>'+rx(tile(t.r),t.c,QB),t.p,[...st,...S(near),...S(far)],rx(tile(t.r),t.c,tile(t.p)),1)}
+function pDraw(ss){const t=pickRx(ss);return{kind:'draw',q:'<p>Draw the major organic product(s).</p>'+rx(tile(t.r),t.c,QB),draw:{accept:[t.p],mode:dm([t.p])},why:rx(tile(t.r),t.c,tile(t.p))}}
+function pReact(ss){const t=pickRx(ss,e=>!e.nr),acc=all().filter(e=>e.c===t.c&&e.kp===t.kp).map(e=>e.r);
+ return{kind:'draw',q:`<p>Draw the starting material. Its formula is <b>${fkey(t.r)}</b>.</p>`+rx(QB,t.c,tile(t.p)),draw:{accept:acc,mode:'none'},why:rx(tile(t.r),t.c,tile(t.p))}}
+function pReag(ss,near){let t,tries=0;do{t=pickRx(ss);tries++}while(near&&all().filter(e=>e.kr===t.kr&&e.kp!==t.kp&&!works(t.r,e.c,t.p)).length<3&&tries<80);
+ const alt=[...new Set(all().filter(e=>e.kr===t.kr&&e.kp!==t.kp).map(e=>e.c))].filter(c=>!works(t.r,c,t.p)),
+  pool=[...new Set(all().filter(e=>ss.includes(e.sec)||e.sec===t.sec).map(e=>e.c))].filter(c=>!works(t.r,c,t.p)&&!alt.includes(c)),
+  more=[...new Set(all().map(e=>e.c))].filter(c=>!works(t.r,c,t.p)&&!alt.includes(c)&&!pool.includes(c));
+ return mc('<p>Which reagents carry out this reaction?</p>'+rx(tile(t.r),'?',tile(t.p)),t.c,[...S(alt),...S(pool),...S(more)],rx(tile(t.r),t.c,tile(t.p)))}
+const rs=ss=>[{id:'prod',l:'Predict the product',gen:()=>pProduct(ss)},{id:'draw',l:'Draw the product',gen:()=>pDraw(ss)},{id:'reag',l:'Choose the reagents',gen:()=>pReag(ss)},{id:'react',l:'Draw the starting material',gen:()=>pReact(ss)}];
+let _idx={};const idxOf=()=>{const k=UNC?1:0;if(_idx[k])return _idx[k];const m=new Map();all().forEach(e=>(m.get(e.kr)||m.set(e.kr,[]).get(e.kr)).push(e));return _idx[k]=m};
+function chain(n){const idx=idxOf();for(let t=0;t<600;t++){const a=R(all());if(n>1&&a.p.includes('.'))continue;const st=[a],seen=new Set([a.kr,a.kp]);let ok=true;
+  for(let i=1;i<n;i++){const last=st[i-1],c=(idx.get(last.kp)||[]).filter(b=>!seen.has(b.kp)&&b.c!==last.c&&b.sec!==last.sec&&(i===n-1||!b.p.includes('.')));if(!c.length){ok=false;break}const b=R(c);st.push(b);seen.add(b.kp)}
+  if(ok)return st}throw new Error('no chain')}
+const chainRx=(st,r,c,ps)=>`<div class="rx">${r?tile(st[0].r):QB}`+st.map((e,i)=>(c?arrows(e,i):`<div class="arr"><span><b>Step ${i+1}</b><br>?</span><i></i></div>`)+(ps[i]?tile(e.p):QB)).join('')+'</div>';
+const full=st=>chainRx(st,1,1,st.map(()=>1));
+function pChain(n){const st=chain(n),f=st[n-1];return{kind:'draw',q:`<p>Draw the final product of this ${n}-step synthesis.</p>`+chainRx(st,1,1,st.map(()=>0)),draw:{accept:[f.p],mode:dm([f.p])},why:full(st)}}
+function pChainReag(n){const st=chain(n),rsAll=[...new Set(all().map(e=>e.c))],cs=st.map(e=>e.c),txt=a=>a.map((e,i)=>`Step ${i+1}: ${e}`).join('; '),right=txt(cs),w=[];
+ const ok=a=>{let cur=st[0].r;for(const c of a){const nx=all().find(e=>kN(cur)===e.kr&&e.c===c);if(!nx)return false;cur=nx.p}return kN(cur)===st[n-1].kp};
+ const add=a=>{if(!ok(a)){const t=txt(a);if(t!==right&&!w.includes(t))w.push(t)}};
+ add([...cs].reverse());for(let i=0;i<80&&w.length<6;i++){const a=[...cs];a[Math.random()*n|0]=R(rsAll);add(a)}
+ return mc(`<p>Choose the reagents for each of the ${n} steps.</p>`+chainRx(st,1,0,st.map(()=>1)),right,w,full(st))}
+const pInter=()=>{const st=chain(2),a=st[0],b=st[1],wrong=[...all().filter(e=>e.kr===a.kr&&e.kp!==a.kp).map(e=>e.p),b.p,...all().filter(e=>e.sec===a.sec&&e.kp!==a.kp).map(e=>e.p)];
+ return mc('<p>What is the intermediate (the product of step 1)?</p>'+`<div class="rx">${tile(a.r)}${arrows(a,0)}${QB}${arrows(b,1)}${tile(b.p)}</div>`,a.p,[...S(wrong.slice(0,3)),...S(wrong.slice(3))],full(st),1)};
+function pRetro(){const st=chain(2),a=st[0],acc=all().filter(e=>e.c===a.c&&e.kp===a.kp).map(e=>e.r);
+ return{kind:'draw',q:'<p>Work backward: draw the starting material for this two-step synthesis.</p>'+chainRx(st,0,1,[1,1]),draw:{accept:acc,mode:'none'},why:full(st)}}
+function pSM(){const st=chain(2),a=st[0],wrong=[...all().filter(e=>e.c===a.c&&e.kp!==a.kp).map(e=>e.r),...all().filter(e=>e.sec===a.sec&&e.kp!==a.kp).map(e=>e.r)];
+ return mc('<p>Which starting material gives the final product after these two steps?</p>'+chainRx(st,0,1,[0,1]),a.r,S(wrong),full(st),1)}
+function pOrder(){const st=chain(2),cs=st.map(e=>e.c),t=a=>`Step 1: ${a[0]}; Step 2: ${a[1]}`,ok=t(cs),w=[t([cs[1],cs[0]])];
+ for(const c of S(all().filter(e=>e.kr===st[0].kr&&e.c!==cs[0]).map(e=>e.c)).slice(0,2))w.push(t([c,cs[1]]));w.push(t([cs[0],R(all()).c]));
+ return mc('<p>Pick the correct <b>order</b> of reagents.</p>'+chainRx(st,1,0,[1,1]),ok,w.filter(x=>x!==ok),full(st))}
+
+/* ============ stereo-specific reactions ============ */
 const sp=(a,b)=>chiral(a)?[a,b]:[b,a];
-const [dbCh,dbAc]=sp('C[C@H](Br)[C@@H](Br)C','C[C@H](Br)[C@H](Br)C'), [cyCh]=sp('Br[C@H]1CCCC[C@H]1Br','Br[C@H]1CCCC[C@@H]1Br'), [epCh,epAc]=sp('C[C@H]1O[C@H]1C','C[C@H]1O[C@@H]1C');
-const ST=[['C/C=C\\C','Br2 (anti addition)',dbCh,1],['C/C=C/C','Br2 (anti addition)',dbAc,0],['C1=CCCCC1','Br2 (anti addition)',cyCh,1],['C/C=C\\C','mCPBA (syn addition)',epAc,0],['C/C=C/C','mCPBA (syn addition)',epCh,1]];
+const [dbCh,dbAc]=sp('C[C@H](Br)[C@@H](Br)C','C[C@H](Br)[C@H](Br)C'),[dcCh,dcAc]=sp('C[C@H](Cl)[C@@H](Cl)C','C[C@H](Cl)[C@H](Cl)C'),[cyCh]=sp('Br[C@H]1CCCC[C@H]1Br','Br[C@H]1CCCC[C@@H]1Br'),[cpCh]=sp('Br[C@H]1CCC[C@H]1Br','Br[C@H]1CCC[C@@H]1Br'),
+ [epCh,epAc]=sp('C[C@H]1O[C@H]1C','C[C@H]1O[C@@H]1C'),[dolCh,dolAc]=sp('C[C@H](O)[C@H](O)C','C[C@H](O)[C@@H](O)C'),[cdCh,cdAc]=sp('O[C@H]1CCCC[C@H]1O','O[C@H]1CCCC[C@@H]1O');
+const ST=[['C/C=C\\C','Br2 (anti addition)',dbCh,1],['C/C=C/C','Br2 (anti addition)',dbAc,0],['C/C=C\\C','Cl2 (anti addition)',dcCh,1],['C/C=C/C','Cl2 (anti addition)',dcAc,0],['C1=CCCCC1','Br2 (anti addition)',cyCh,1],['C1=CCCC1','Br2 (anti addition)',cpCh,1],
+ ['C/C=C\\C','mCPBA (syn addition)',epAc,0],['C/C=C/C','mCPBA (syn addition)',epCh,1],['C/C=C\\C','1) OsO4 2) NaHSO3 (syn addition)',dolAc,0],['C/C=C/C','1) OsO4 2) NaHSO3 (syn addition)',dolCh,1],['C1=CCCCC1','1) OsO4 2) NaHSO3 (syn addition)',cdAc,0]];
 function pStereoRx(){const [r,c,p,rac]=R(ST);return{kind:'draw',q:'<p>Draw the product <b>with stereochemistry</b> (wedges and hashes). If the product forms as a racemic mixture, draw either enantiomer.</p>'+rx(tile(r),c,QB),draw:{accept:[p],mode:rac?'rac':'full'},why:rx(tile(r),c,tile(p))}}
+function stOut(){const [r,c,p,rac]=R(ST);return mc('<p>What is the stereochemical outcome of this reaction?</p>'+rx(tile(r),c.replace(/ \(.*\)/,''),QB),rac?'A racemic mixture of enantiomers':'A single meso compound',['A racemic mixture of enantiomers','A single meso compound','A single enantiomer','A mixture of all four stereoisomers'],rx(tile(r),c,tile(p))+(rac?'Anti (or syn) addition to this alkene gives both enantiomers equally.':'The two new groups add so that the product has an internal mirror plane.'))}
+const SYN=[['Br2','Anti addition'],['Br2, H2O','Anti addition'],['mCPBA','Syn addition'],['1) OsO4 2) NaHSO3','Syn addition'],['H2, Pd/C','Syn addition'],['1) BH3 2) H2O2, NaOH','Syn addition'],['HBr','Both faces (no stereocontrol)'],['H2O, H2SO4','Both faces (no stereocontrol)']];
+function synAnti(){const [c,a]=R(SYN),s=R(['C1=CCCCC1','CC1=CCCCC1','C1=CCCC1','CC1=CCCC1']);
+ return mc('<p>How do the new groups add across this alkene?</p>'+rx(tile(s),c,QB),a,['Anti addition','Syn addition','Both faces (no stereocontrol)'],{ 'Anti addition':'A cyclic bromonium ion is opened from the back side.','Syn addition':'Both groups are delivered to the same face of the alkene.','Both faces (no stereocontrol)':'A planar carbocation intermediate is attacked from either face.'}[a])}
 
-/* ============ concept generators ============ */
-const RR=[['C=CC(C)C','HBr','CC(C)(Br)CC',['CC(Br)C(C)C','BrCCC(C)C','BrCC(C)CC'],'A hydride shift converts the secondary carbocation into a tertiary one.'],['C=CC(C)(C)C','HCl','CC(C)(Cl)C(C)C',['CC(Cl)C(C)(C)C','ClCCC(C)(C)C','ClCC(C)(C)CC'],'A methyl shift gives a tertiary carbocation.'],['C=CC(C)C','H2O, H2SO4','CCC(C)(C)O',['CC(O)C(C)C','OCCC(C)C','OCC(C)CC'],'Hydride shift first, then water attacks the tertiary carbocation.']];
+/* ============ alkene extras ============ */
+const RR=[['C=CC(C)C','HBr','CC(C)(Br)CC',['CC(Br)C(C)C','BrCCC(C)C','BrCC(C)CC'],'A hydride shift converts the secondary carbocation into a tertiary one.'],
+ ['C=CC(C)(C)C','HCl','CC(C)(Cl)C(C)C',['CC(Cl)C(C)(C)C','ClCCC(C)(C)C','ClCC(C)(C)CC'],'A methyl shift gives a tertiary carbocation.'],
+ ['C=CC(C)C','H2O, H2SO4','CCC(C)(C)O',['CC(O)C(C)C','OCCC(C)C','OCC(C)CC'],'Hydride shift first, then water attacks the tertiary carbocation.'],
+ ['CC=CC(C)C','HBr','CCCC(C)(C)Br',['CC(Br)CC(C)C','CCC(Br)C(C)C','CCCC(C)CBr'],'The secondary carbocation next to a tertiary C-H undergoes a hydride shift.'],
+ ['C=CC(C)(C)C','HBr','CC(C)(Br)C(C)C',['CC(Br)C(C)(C)C','BrCCC(C)(C)C','CC(C)C(C)CBr'],'A methyl shift gives the tertiary cation.'],
+ ['C=CC(C)C','HI','CCC(C)(C)I',['CC(I)C(C)C','ICCC(C)C','ICC(C)CC'],'A hydride shift gives the tertiary carbocation before iodide attacks.'],
+ ['C=CC(C)(C)C','H2O, H2SO4','CC(C)(O)C(C)C',['CC(O)C(C)(C)C','OCCC(C)(C)C','OCC(C)(C)CC'],'Methyl shift, then water attacks the tertiary carbocation.']];
 const rearr=()=>{const [r,c,p,w,y]=R(RR);return mc('<p>Pick the major product. Watch for rearrangements.</p>'+rx(tile(r),c,QB),p,w,rx(tile(r),c,tile(p))+y,1)};
-const cation=()=>{const L=[['[CH3+]','methyl'],['C[CH2+]','primary'],['C[CH+]C','secondary'],['C[C+](C)C','tertiary']],s=S(L).slice(0,4);s.sort((a,b)=>L.indexOf(a)-L.indexOf(b));const best=s[s.length-1];
- return mc('<p>Which carbocation is the <b>most stable</b>?</p>',best[0],s.map(x=>x[0]),`The ${best[1]} cation is stabilised by the most alkyl groups (hyperconjugation and induction).`,1)};
-function cip(){const s=R(['C[C@H](O)CC','C[C@H](Br)CC','C[C@H](N)C(=O)O','O=C[C@H](O)CO','C[C@H](Cl)C=C','CC[C@H](C)C#N','C[C@H](O)C(C)C','CC[C@H](S)CCC','C[C@H](F)CO','C[C@H](Br)C(C)C']).replace(/@/g,()=>R(['@','@@'])),m=mol(s);m.ensureHelperArrays(M.cHelperCIP);let a;
- for(let i=0;i<m.getAllAtoms();i++){const p=m.getAtomCIPParity(i);if(p===1)a='R';if(p===2)a='S'}
- return mc(`<p>Assign R or S to the stereocenter.</p>${tile(s,260,170)}`,a,['R','S'],'Rank the four groups by atomic number, point the lowest priority group away from you, then trace 1 to 2 to 3.')}
-function ez(){const s=R(['C/C=C/CC','C/C=C\\CC','Br/C=C/C','Br/C=C\\C','C/C=C(/Cl)C','C/C=C(\\Cl)C','O/C=C/CC','OC/C=C\\C(C)C','F/C=C/CC','CC/C=C(/Br)C']),m=mol(s);m.ensureHelperArrays(M.cHelperCIP);let a;
- for(let b=0;b<m.getAllBonds();b++)if(m.getBondOrder(b)===2){const p=m.getBondCIPParity(b);a=p===1?'E':p===2?'Z':a}
- return a?mc(`<p>Assign E or Z to the double bond.</p>${tile(s,260,150)}`,a,['E','Z'],'Rank the two groups on each alkene carbon (CIP rules). Same side = Z, opposite sides = E.'):ez()}
-function rel(){const t=R(['C[C@H](Br)[C@H](Cl)C','C[C@H](Cl)[C@H](O)C','C[C@H](Br)[C@H](F)CC']),r=()=>t.replace(/@/g,()=>R(['@','@@'])),a=r(),b=r();
- const x=kF(a)===kF(b)?'Identical':kF(flip(a))===kF(b)?'Enantiomers':'Diastereomers';
- return mc(`<p>How are these two molecules related?</p><div class="rx">${tile(a,230,150)}${tile(b,230,150)}</div>`,x,['Identical','Enantiomers','Diastereomers','Constitutional isomers'],'Compare each stereocenter: all inverted means enantiomers, some inverted means diastereomers, none means identical.')}
-function meso(){const [a,w]=R([['C[C@H](Br)[C@H](Br)C',['C[C@H](Br)[C@@H](Br)C']],['C[C@H](O)[C@H](O)C',['C[C@H](O)[C@@H](O)C']],['C[C@H]1CCCC[C@H]1C',['C[C@H]1CCCC[C@@H]1C']]]);
- return mc('<p>Which compound is <b>meso</b>?</p>',a,[...w,'C[C@H](Br)[C@@H](Cl)C','C[C@H](O)CC'],'Meso compounds have two or more stereocenters and an internal mirror plane, so they are achiral.',1)}
-function chair(){const n=R([2,3,4]),c=R(['cis','trans']),ee=(n===3)===(c==='cis'),s={2:['C[C@H]1CCCC[C@H]1C','C[C@H]1CCCC[C@@H]1C'],3:['C[C@H]1CCC[C@@H](C)C1','C[C@H]1CCC[C@H](C)C1'],4:['C[C@H]1CC[C@@H](C)CC1','C[C@H]1CC[C@H](C)CC1']}[n][c==='cis'?0:1];
- return mc(`<p>This is the ${c} isomer. In its most stable chair, the two methyl groups are:</p>${tile(s,240,160)}`,ee?'both equatorial':'one axial, one equatorial',['both equatorial','one axial, one equatorial','both axial'],`${c}-1,${n}-dimethylcyclohexane can ${ee?'place both groups equatorial':'only have one group equatorial, the other axial'}.`)}
-function nStereo(){const [s,n]=R([['CC(O)CC',2],['CC(Br)C(Cl)C',4],['CC(Br)C(Br)C',3],['CC(O)C(O)CC',4],['CC=CC(C)Br',4],['CC1CCCC(C)C1',3],['CC1CCC(C)CC1',2],['CC1CCCCC1C',3],['C=CC(C)Br',2]]);
- return mc(`<p>How many stereoisomers does this compound have in total?</p>${tile(s,230,150)}`,''+n,['2','3','4','6','1'],'Count stereocenters and stereogenic double bonds (up to 2^n), then subtract for meso compounds.')}
-function enantio(){const s=R(['C[C@H](O)CC','C[C@H](Br)CC','C[C@H](N)C(=O)O','C[C@H](Cl)C(C)C','CC[C@H](O)C=C','O[C@H](C)CCC']).replace(/@/g,()=>R(['@','@@']));
- return{kind:'draw',q:`<p>Draw the <b>enantiomer</b> of this molecule using wedges and hashes.</p>${tile(s,260,170)}`,draw:{accept:[flip(s)],mode:'full'},why:`<div class="rx">${tile(s)}<span class="op">↔</span>${tile(flip(s))}</div>`}}
+const CATC=[['methyl',['[CH3+]']],['primary',['C[CH2+]','CC[CH2+]','CC(C)[CH2+]']],['secondary',['C[CH+]C','CC[CH+]C','C[CH+]C(C)C','[CH+]1CCCCC1']],['tertiary',['C[C+](C)C','CC[C+](C)C','C[C+]1CCCCC1','CCC[C+](C)C']]];
+const cation=()=>{const s=CATC.map(([n,l])=>[R(l),n]),lo=Math.random()<.4,best=lo?s[0]:s[3];
+ return mc(`<p>Which carbocation is the <b>${lo?'least':'most'} stable</b>?</p>`,best[0],s.map(x=>x[0]),`The ${best[1]} cation is ${lo?'stabilised by the fewest':'stabilised by the most'} alkyl groups (hyperconjugation and induction).`,1)};
+const CATS=[['C=C(C)C','C[C+](C)C'],['CC=C(C)C','CC[C+](C)C'],['C=CC','C[CH+]C'],['C1=CCCCC1','[CH+]1CCCCC1'],['CC1=CCCCC1','C[C+]1CCCCC1'],['C=C1CCCC1','C[C+]1CCCC1'],['C=CC(C)C','C[CH+]C(C)C'],['CC=CC','CC[CH+]C']];
+const drawCat=()=>{const [a,c]=R(CATS);return{kind:'draw',q:`<p>HBr adds to this alkene. Draw the <b>more stable carbocation</b> that forms first (use the ± tool to place the charge).</p>${tile(a,230,150)}`,draw:{accept:[c],mode:'none'},why:`<div class="rx">${tile(a)}<span class="op">+ H<sup>+</sup></span>${tile(c)}</div>The proton adds to the carbon that gives the more substituted cation.`}};
+function shiftQ(){const [s,a]=R([['C[CH+]C(C)C','Yes, by a hydride shift'],['C[CH+]C(C)(C)C','Yes, by a methyl shift'],['C[C+](C)C','No, it is already tertiary'],['C[CH+]CC','No, a shift would only give another secondary cation'],['C[CH+]C1CCCC1','Yes, by a hydride shift'],['CC[CH+]C(C)C','Yes, by a hydride shift'],['C[CH+]C(C)(C)CC','Yes, by a methyl shift'],['C[C+]1CCCCC1','No, it is already tertiary'],['C[CH+]CCC','No, a shift would only give another secondary cation'],['CC[C+](C)C','No, it is already tertiary']]);
+ return mc(`<p>Will this carbocation rearrange?</p>${tile(s,230,150)}`,a,['Yes, by a hydride shift','Yes, by a methyl shift','No, it is already tertiary','No, a shift would only give another secondary cation'],'Carbocations rearrange only when a hydride or methyl shift gives a more stable cation.')}
+
+/* ============ alkyne / diene extras ============ */
+function pBase(){const s=R(['C#CC','C#CCC','C#CCCC','C#CC(C)C']);return mc(`<p>Which base can <b>fully deprotonate</b> this terminal alkyne (pKa about 25)?</p>${tile(s,230,140)}`,R(['NaNH2','NaH']),S(['NaOH','NaOCH3','NaOCH2CH3','KOC(CH3)3']),'The conjugate acid of the base must be much weaker than the alkyne. NH3 (pKa 38) and H2 (pKa 35) qualify; water and alcohols (pKa 16-18) do not.')}
+function conjQ(){const yes=R(['C=CC=C','CC=CC=C','C=C(C)C=C','C1=CC=CCC1','C=CC=CC=C']),no=['C=CCC=C','C=CCCC=C','C=C=C','CC=C=CC','C1=CCC=CC1'];
+ return mc('<p>Which molecule contains a <b>conjugated</b> diene?</p>',yes,S(no),'Conjugated dienes have double bonds separated by exactly one single bond, allowing overlap of the p orbitals.',1)}
+function dstab(){const fam=R([['C=CC=CC',['C=CCC=C'],['C=C=CCC','CC=C=CC']],['C=CC=CCC',['C=CCC=CC','C=CCCC=C'],['C=C=CCCC','CC=C=CCC']],['CC=CC=CC',['C=CCC=CC','C=CCCC=C'],['C=C=CCCC','CC=C=CCC']]]),least=Math.random()<.35,[c,iso,cum]=fam;
+ return mc(`<p>Which diene isomer is the <b>${least?'least':'most'} stable</b>?</p>`,least?R(cum):c,least?[c,...iso,...cum.slice(1)]:[...iso,...cum],least?'Cumulated dienes (allenes) are the least stable of the three types.':'Conjugation delocalizes the pi electrons and lowers the energy; cumulated and isolated dienes are less stable.',1)}
+/* ============ substitution / elimination extras ============ */
+const INV=[['C[C@H]({X})CC'],['C[C@H]({X})CCC'],['C[C@H]({X})CC(C)C'],['CC[C@H]({X})CCC'],['C[C@@H]({X})CCCC'],['CC[C@@H]({X})C(C)C']],NU=[['NaCN, DMSO','C#N'],['NaN3, DMSO','N=[N+]=[N-]'],['NaSH','S'],['NaOH','O'],['NaOCH3','OC'],['NaI, acetone','I'],['NaSCH3','SC']];
+function inversion(){const [t]=R(INV),[c,n]=R(NU),lg=R(['Br','I','Cl']);const s=rnd(t).replace('{X}',lg),p=flip(s.replace(lg,n));
+ return{kind:'draw',q:'<p>This SN2 reaction proceeds with <b>inversion</b>. Draw the product with the correct stereochemistry.</p>'+rx(tile(s),c,QB),draw:{accept:[p],mode:'full'},why:rx(tile(s),c,tile(p))+'The nucleophile attacks from the side opposite the leaving group, inverting the stereocenter.'}}
+const OUT=[['C[C@H](Br)CC','NaCN, DMSO',0],['C[C@H](Br)CCC','NaN3, DMSO',0],['C[C@H](I)CC','NaSH',0],['CC[C@](C)(Br)CCC','CH3OH, 25 °C',1],['CC[C@](C)(Br)CCC','H2O, 25 °C',1],['CC[C@](C)(Cl)C(C)C','CH3CH2OH, 25 °C',1],['C[C@H](Br)CC','NaOCH2CH3, heat',2],['CC[C@](C)(Br)CCC','KOC(CH3)3, heat',2]];
+function sOut(){const [s,c,k]=R(OUT);const A=['Inversion of configuration','A racemic mixture (retention and inversion)','The stereocenter is lost (an alkene forms)','Retention of configuration'];
+ return mc('<p>What is the stereochemical result at this carbon?</p>'+rx(tile(s,200,140),c,QB),A[k===0?0:k===1?1:2],[A[0],A[1],A[2],A[3]],['SN2 inverts the stereocenter.','SN1 passes through a planar carbocation that is attacked from either face.','E2 removes the proton and the leaving group, so the stereocenter becomes an sp2 carbon.'][k])}
+const ZA=[['CCC(C)(C)Br','NaOCH2CH3, heat','CC=C(C)C','C=C(C)CC','Zaitsev: small bases give the more substituted alkene.'],['CCC(C)(C)Br','KOC(CH3)3, heat','C=C(C)CC','CC=C(C)C','Hofmann: the bulky base removes the more accessible proton.'],['CC1(Br)CCCCC1','NaOCH2CH3, heat','CC1=CCCCC1','C=C1CCCCC1','Zaitsev: the more substituted ring alkene.'],['CC1(Br)CCCCC1','KOC(CH3)3, heat','C=C1CCCCC1','CC1=CCCCC1','Hofmann: the bulky base takes the methyl hydrogen.'],['CCC(C)(C)I','NaOCH3, heat','CC=C(C)C','C=C(C)CC','Zaitsev product predominates with a small base.'],['CCCC(C)(C)Br','NaOCH2CH3, heat','CCC=C(C)C','C=C(C)CCC','Zaitsev: the more substituted alkene.'],['CCCC(C)(C)Br','KOC(CH3)3, heat','C=C(C)CCC','CCC=C(C)C','Hofmann: the bulky base removes the less hindered proton.'],['CC(C)C(C)(C)Br','NaOCH2CH3, heat','CC(C)=C(C)C','C=C(C)C(C)C','Zaitsev: the tetrasubstituted alkene is most stable.'],['CC(C)C(C)(C)Br','KOC(CH3)3, heat','C=C(C)C(C)C','CC(C)=C(C)C','Hofmann: the bulky base takes the more accessible methyl hydrogen.'],['CC1(Br)CCCC1','NaOCH2CH3, heat','CC1=CCCC1','C=C1CCCC1','Zaitsev: the endocyclic alkene is more substituted.'],['CC1(Br)CCCC1','KOC(CH3)3, heat','C=C1CCCC1','CC1=CCCC1','Hofmann: the bulky base removes a methyl hydrogen.']];
+function zait(){const [s,c,a,b,y]=R(ZA);return mc('<p>Which alkene is the <b>major</b> elimination product?</p>'+rx(tile(s),c,QB),a,[b,'CC(C)(C)C','CCC(C)(C)OC'],rx(tile(s),c,tile(a))+y,1)}
+const MECH=[['CCCCBr','NaN3, DMSO','SN2'],['CCCCCCBr','KOC(CH3)3, heat','E2'],['CC(C)(C)Br','NaOCH2CH3, heat','E2'],['CC(C)(C)Br','CH3OH, 25 °C','SN1'],['CCC(C)Br','NaCN, DMSO','SN2'],['CCC(C)Br','NaOCH2CH3, heat','E2'],['CBr','NaSH','SN2'],['CCC(C)(C)I','NaOH, heat','E2'],['CCCCI','NaCN, DMSO','SN2'],['CC(C)(C)I','CH3CH2OH, 25 °C','SN1'],['BrC1CCCCC1','NaOCH3, heat','E2'],['CC1(Br)CCCCC1','H2O, 25 °C','SN1'],['CCBr','NaOCH3','SN2'],['CCC(C)(C)O','H2SO4, heat','E1'],['CC(C)Br','NaI, acetone','SN2'],['CC1(Br)CCCC1','CH3OH, 25 °C','SN1'],['ClCC','NaSCH3','SN2'],['CC(C)(C)Cl','KOC(CH3)3, heat','E2'],['OC1CCCCC1','H2SO4, heat','E1']];
+const mech=()=>{const [s,c,a]=R(MECH);return mc('<p>Which mechanism predominates?</p>'+rx(tile(s),c,QB),a,['SN1','SN2','E1','E2'],'Weigh substrate, nucleophile or base strength, leaving group, solvent and temperature.')};
+const LG=[['[I-]',-10],['[Br-]',-9],['[Cl-]',-7],['[F-]',3],['[OH-]',15.7],['C[O-]',15.5],['[NH2-]',38],['CC(=O)[O-]',4.8],['[C-]#N',9.2]];
+function leaving(){const s=S(LG).slice(0,4).sort((a,b)=>a[1]-b[1]),worst=Math.random()<.35,x=worst?s[3]:s[0];return mc(`<p>Which is the <b>${worst?'worst':'best'} leaving group</b>?</p>`,x[0],s.map(y=>y[0]),worst?'The strongest bases are the poorest leaving groups.':'The best leaving groups are the weakest bases, which are the conjugate bases of strong acids.',1)}
+function rate(){const k=R([0,1,2]);if(k===0){const P=[['CBr',0],['CCBr',1],['CC(C)Br',2],['CC(C)(C)Br',3],['CC(C)CBr',1.5],['CC(C)(C)CBr',5]],s=S(P).slice(0,4).sort((a,b)=>a[1]-b[1]),slow=Math.random()<.4;return mc(`<p>Which alkyl bromide reacts <b>${slow?'slowest':'fastest'} by SN2</b> with the same nucleophile?</p>`,slow?s[3][0]:s[0][0],s.map(x=>x[0]),'SN2 needs backside access: methyl and primary react fastest; tertiary and neopentyl-type centers are blocked.',1)}
+ if(k===1){const s=S(['CC(C)(C)Br','CC(C)Br','CCBr','CC=CCBr','C=CCBr','CCC(C)(C)Br']).slice(0,4),rank={'CC(C)(C)Br':3,'CCC(C)(C)Br':3,'CC(C)Br':2,'CCBr':1,'CC=CCBr':3,'C=CCBr':3};const hi=Math.max(...s.map(x=>rank[x]));const best=s.filter(x=>rank[x]===hi);if(best.length!==1)return rate();return mc('<p>Which alkyl bromide reacts <b>fastest by SN1</b>?</p>',best[0],s,'SN1 rate follows carbocation stability: tertiary and allylic cations form fastest.',1)}
+ const s=S([['CCI',0],['CCBr',1],['CCCl',2],['CCF',3]]).sort((a,b)=>a[1]-b[1]);return mc('<p>Which substrate reacts <b>fastest</b> with the same nucleophile?</p>',s[0][0],s.map(x=>x[0]),'Iodide is the best leaving group of the four (weakest base).',1)}
+function nuc(){const k=R([0,1,2,3]);
+ if(k===0)return mc('<p>In a <b>polar protic</b> solvent (such as CH<sub>3</sub>OH), which is the best nucleophile?</p>','[I-]',['[I-]','[Br-]','[Cl-]','[F-]'],'Protic solvents hydrogen-bond to small anions and blunt them, so larger, more polarizable halides are better nucleophiles.',1);
+ if(k===1)return mc('<p>In a <b>polar aprotic</b> solvent (such as DMSO), which halide is the best nucleophile?</p>','[F-]',['[I-]','[Br-]','[Cl-]','[F-]'],'Without hydrogen bonding the anions are bare, so nucleophilicity follows basicity.',1);
+ if(k===2){const [a,b,y]=R([['C[O-]','CC(=O)[O-]','The alkoxide is a stronger base and a stronger nucleophile than the resonance-stabilized carboxylate.'],['C[S-]','C[O-]','Sulfur is larger and more polarizable, so the thiolate is the better nucleophile.'],['[NH2-]','N','A negative charge makes the nucleophile stronger than its neutral conjugate acid.'],['[OH-]','O','Hydroxide is far more nucleophilic than water.'],['[I-]','[Cl-]','In protic solvents the larger, more polarizable iodide is the better nucleophile.'],['[F-]','[Cl-]','In a polar aprotic solvent the smaller anion is less stable and so more nucleophilic.'],['[C-]#N','[Cl-]','Cyanide is a much stronger base and nucleophile than chloride.'],['N','O','Nitrogen is less electronegative, so its lone pair is more available.'],['C[S-]','CS','The anion is far more nucleophilic than its neutral conjugate acid.'],['C[O-]','CO','The alkoxide is a much better nucleophile than the neutral alcohol.']]);return mc('<p>Which is the <b>stronger nucleophile</b>?</p>',a,[a,b],y,1)}
+ return mc('<p>Which is the stronger nucleophile in a polar protic solvent?</p>','C[S-]',['C[S-]','C[O-]'],'Thiolates are larger and more polarizable than alkoxides, so they are better nucleophiles in protic solvents.',1)}
+const SOLV=[['O','Polar protic'],['CO','Polar protic'],['CCO','Polar protic'],['CC(=O)O','Polar protic'],['CS(C)=O','Polar aprotic'],['CC(C)=O','Polar aprotic'],['CN(C)C=O','Polar aprotic'],['CC#N','Polar aprotic'],['CCCCCC','Nonpolar'],['C1CCCCC1','Nonpolar']];
+const solvent=()=>{const [s,a]=R(SOLV);return mc(`<p>Classify this solvent.</p>${tile(s,200,130)}`,a,['Polar protic','Polar aprotic','Nonpolar'],'Protic solvents have an O-H or N-H bond that can hydrogen-bond; aprotic polar solvents have a large dipole but no such bond.')};
+const bestSolv=()=>{const sub=R(['CCBr','CCCBr','CCCCBr','CBr','CCI','CC(C)CBr']),nu=R(['NaCN','NaN3','NaSH','NaOCH3','NaI']);return mc(`<p>Which solvent is best for this <b>SN2</b> reaction?</p>${rx(tile(sub,170,100),nu,QB)}`,R(['CS(C)=O','CN(C)C=O','CC#N','CC(C)=O']),S(['O','CO','CCO','CC(=O)O']),'Polar aprotic solvents dissolve the salt but leave the nucleophile unsolvated and highly reactive.',1)};
+
+/* ============ foundations ============ */
+const FG=[['{R}O','Alcohol'],['{R}OC','Ether'],['{R}C(=O)C','Ketone'],['{R}C=O','Aldehyde'],['{R}C(=O)O','Carboxylic acid'],['{R}N','Amine'],['{R}C#C','Alkyne'],['{R}C#N','Nitrile'],['{R}C1CO1','Epoxide'],['{R}S','Thiol'],['{R}Br','Alkyl halide'],['{R}C=C','Alkene'],['{R}C(=O)OC','Ester'],['{R}C(=O)N','Amide']];
+const fgSmi=(t,r)=>t.replace('{R}',r||R(['C','CC','CCC','CC(C)C']));
+function fgroup(){const [t,n]=R(FG);return mc(`<p>What is the principal functional group?</p>${tile(fgSmi(t),230,150)}`,n,S(FG.map(f=>f[1])),'Look for the characteristic atoms and bonds: O-H, C=O, C≡C, C≡N, a three-membered C-O-C ring, and so on.')}
+function fgFind(){const L=S(FG),[t,n]=L[0],o=L.slice(1,4);return mc(`<p>Which molecule is a(n) <b>${n.toLowerCase()}</b>?</p>`,fgSmi(t),o.map(x=>fgSmi(x[0])),`The ${n.toLowerCase()} is identified by its characteristic group; the other structures contain different principal groups.`,1)}
+const POLY=[['OCC(=O)C','alcohol and ketone'],['C=CCO','alkene and alcohol'],['NCCC(=O)O','amine and carboxylic acid'],['C#CCBr','alkyne and alkyl halide'],['O=CC=CC','aldehyde and alkene'],['COCC=C','ether and alkene'],['N#CCCO','nitrile and alcohol'],['BrCC(=O)C','alkyl halide and ketone'],['OCC1CO1','alcohol and epoxide'],['SCCO','thiol and alcohol'],['CC(=O)OCC=C','ester and alkene'],['CC(=O)NCC#C','amide and alkyne'],['OC(=O)CCBr','carboxylic acid and alkyl halide'],['CC(=O)CCN','ketone and amine'],['C=CC#N','alkene and nitrile']];
+function polyFG(){const [s,a]=R(POLY);return mc(`<p>Which pair of functional groups is present?</p>${tile(s,240,150)}`,a,POLY.map(x=>x[1]),'Scan the structure for each distinct group: heteroatoms, pi bonds and rings.')}
+function hybQ(){const s=R(['C=CC#N','CC(=O)C=C','CC#CC=C','O=CC=CC','CC(=O)O','C=CC=C','CC(C)=O','C1=CCCC1','CC=CC(=O)C','C=CCC=C','CC#N','C=C=C','CC(=O)N','C#CC=O','CC=CC#C','C=CC(C)C','CC1=CCCCC1','CCC#CC']),m=mol(s),h={sp:0,sp2:0,sp3:0};
+ for(let i=0;i<m.getAllAtoms();i++){if(m.getAtomicNo(i)!==6)continue;let d=0,t=0;for(let j=0;j<m.getConnAtoms(i);j++){const o=m.getConnBondOrder(i,j);if(o===2)d++;if(o===3)t++}if(t||d>=2)h.sp++;else if(d===1)h.sp2++;else h.sp3++}
+ const k=R(['sp','sp2','sp3']),ks={sp:'sp',sp2:'sp<sup>2</sup>',sp3:'sp<sup>3</sup>'};
+ return mc(`<p>How many <b>${ks[k]} hybridized carbons</b> are in this molecule?</p>${tile(s,240,150)}`,''+h[k],['0','1','2','3','4','5','6'],'A carbon with a triple bond or two double bonds is sp; one double bond is sp² (trigonal planar); only single bonds is sp³ (tetrahedral).')}
+const ANG=[['CCC','Each C-C-C angle in this chain is about','109.5°','Carbons with four single bonds are sp<sup>3</sup> and tetrahedral. Skeletal drawings flatten the angle.'],['C=CC','The C=C-C angle is about','120°','sp<sup>2</sup> carbons are trigonal planar.'],['CC#CC','The C-C≡C angle is about','180°','sp carbons are linear.'],['CC(=O)C','The C-C(=O)-C angle is about','120°','The carbonyl carbon is sp<sup>2</sup>.'],['CC#N','The C-C≡N angle is about','180°','Both atoms of a triple bond are sp, so the arrangement is linear.'],['C=C=C','The C=C=C angle is about','180°','The central carbon of an allene is sp.'],['COC','The C-O-C angle is about','109.5°','The oxygen is sp<sup>3</sup>, so the molecule is bent (about 105-110°).'],['CC=O','The C-C=O angle is about','120°','The carbonyl carbon is sp<sup>2</sup>.'],['CCN','The C-C-N angle is about','109.5°','sp<sup>3</sup> carbon, tetrahedral.'],['C#CC=C','The angle between the triple bond carbons and the next carbon (C≡C-C) is about','180°','Each carbon of a triple bond is linear.'],['C=CC=C','The C=C-C angle is about','120°','All four carbons are sp<sup>2</sup>.'],['CC(=O)O','The O=C-O angle is about','120°','The carbonyl carbon is sp<sup>2</sup> and trigonal planar.'],['C#CC','The C≡C-C angle is about','180°','The triple-bond carbons are sp and linear.'],['CCO','The C-C-O angle is about','109.5°','Both atoms are sp<sup>3</sup>.'],['CC=CC','The C-C=C angle is about','120°','The alkene carbons are trigonal planar.'],['C=O','The H-C-H angle in this molecule is about','120°','Formaldehyde is trigonal planar.']];
+function angleQ(){const [s,t,a,y]=R(ANG);return mc(`<p>${t}</p>${tile(s,240,150)}`,a,['90°','109.5°','120°','180°'],y)}
+const VE={N:5,O:6,S:6,F:7,Cl:7,Br:7,I:7};
+function lonePairs(){const s=R(['COC','CCN','CC(=O)O','CBr','CC#N','CO','CS','CC(=O)C','OCCO','CC(=O)N','COCCl','CC(=O)OC','CCI','ClCC(Cl)Cl','NCCO','C1CO1','CSC','CC(=O)Cl']),m=mol(s);let n=0;
+ for(let i=0;i<m.getAllAtoms();i++){const e=m.getAtomLabel(i);if(!VE[e])continue;let b=m.getImplicitHydrogens(i);for(let j=0;j<m.getConnAtoms(i);j++)b+=m.getConnBondOrder(i,j);n+=(VE[e]-m.getAtomCharge(i)-b)/2}
+ return mc(`<p>How many <b>lone pairs</b> are on the heteroatoms (non-carbon atoms) in total?</p>${tile(s,240,150)}`,''+n,['1','2','3','4','5','6','7','8'],'Lone pairs = (valence electrons − bonds) ÷ 2: oxygen has 2 in an ether or alcohol, nitrogen has 1, and each halogen has 3.')}
+const FP=['CCC(C)CC','CC(C)C=C','C1CCCCC1','OC1CCCCC1','CC(=O)CC','CCC(C)Br','CC(=O)O','CC#CC','C=CC=C','BrC1CCCC1','CC(C)(C)O','OCCO','CC(C)CN','CCOCC','CCC#N','CC(=O)OC','O=C1CCCCC1','CC1=CCCCC1','CC(O)CC(C)C','ClCC(Cl)C','C=CCBr','CC(C)=O','CCCCS','C1CC1C'];
+function formulaQ(){const s=R(FP),c=fcount(s),w=[{...c,H:c.H+2},{...c,H:c.H-2},{...c,C:c.C+1},{...c,C:c.C-1,H:c.H-2},{...c,H:c.H+1}].filter(x=>x.C>0&&x.H>0).map(fhtml);
+ return mc(`<p>What is the <b>molecular formula</b> of this compound?</p>${tile(s,240,150)}`,fhtml(c),w,'Count every carbon, then add the hydrogens that complete each carbon to four bonds (and each heteroatom to its usual valence).')}
+const NAMES=[['CC(C)CC','2-methylbutane'],['CCC(C)CC','3-methylpentane'],['CC(C)C(C)C','2,3-dimethylbutane'],['CC(C)(C)CC','2,2-dimethylbutane'],['CCC(CC)CC','3-ethylpentane'],['CC(C)CCC','2-methylpentane'],['CC(C)CC(C)C','2,4-dimethylpentane'],['CC(C)(C)C','2,2-dimethylpropane'],['CCC(C)C(C)C','2,3-dimethylpentane'],['CC(C)CCC(C)C','2,5-dimethylhexane'],['CCCC(C)CC','3-methylhexane'],
+ ['CC1CCCCC1','methylcyclohexane'],['CCC1CCCC1','ethylcyclopentane'],['CC1CCCC1C','1,2-dimethylcyclopentane'],['CC1CCCC(C)C1','1,3-dimethylcyclohexane'],['CC1CCC(C)CC1','1,4-dimethylcyclohexane'],['CC(C)C1CCCCC1','isopropylcyclohexane'],
+ ['CC=CC','but-2-ene'],['C=CCC','but-1-ene'],['CC#CC','but-2-yne'],['CC(C)C=C','3-methylbut-1-ene'],['C=C(C)CC','2-methylbut-1-ene'],['CC=C(C)C','2-methylbut-2-ene'],['CC=CCC','pent-2-ene'],['C=CCCC','pent-1-ene'],['CC#CCC','pent-2-yne'],['C#CCCC','pent-1-yne'],['CC(C)C#C','3-methylbut-1-yne'],['C1=CCCCC1','cyclohexene'],['CC1=CCCCC1','1-methylcyclohexene'],['CC1CCCC=C1','3-methylcyclohexene'],
+ ['CC(Br)CC','2-bromobutane'],['CC(C)(C)Br','2-bromo-2-methylpropane'],['CCCCl','1-chloropropane'],['CC(Cl)CC(C)C','2-chloro-4-methylpentane'],['CC(Br)C(C)C','2-bromo-3-methylbutane'],['CCC(Br)CC','3-bromopentane'],['CC(C)CCBr','1-bromo-3-methylbutane'],['BrC1CCCCC1','bromocyclohexane'],
+ ['CC(O)CC(C)C','4-methylpentan-2-ol'],['CCC(C)O','butan-2-ol'],['CC(C)CO','2-methylpropan-1-ol'],['CC(C)(C)O','2-methylpropan-2-ol'],['OC1CCCCC1','cyclohexanol'],['CC1CCCCC1O','2-methylcyclohexanol'],['CC(=O)CC','butan-2-one'],['CCC=O','propanal']];
+const nameIt=()=>{const [s,n]=R(NAMES),k=n.replace(/[^a-z]/g,'');const w=S(NAMES.filter(x=>x[1]!==n)).sort((a,b)=>Math.abs(a[1].length-n.length)-Math.abs(b[1].length-n.length)+(Math.random()-.5)*6).slice(0,8).map(x=>x[1]);return mc(`<p>What is the IUPAC name?</p>${tile(s,230,150)}`,n,w,'Find the longest chain or ring containing the key group, number to give the lowest locants, then list substituents alphabetically.')};
+const drawName=()=>{const [s,n]=R(NAMES);return{kind:'draw',q:`<p>Draw the structure of <b>${n}</b>.</p>`,draw:{accept:[s],mode:'none'},why:`<div class="rx">${tile(s,230,150)}</div>`}};
+const ALK=[['CC(C)Br','isopropyl'],['CCC(C)Br','sec-butyl'],['CC(C)CBr','isobutyl'],['CC(C)(C)Br','tert-butyl'],['CCCBr','propyl'],['CCCCBr','butyl'],['C=CBr','vinyl'],['C=CCBr','allyl'],['BrC1CCCCC1','cyclohexyl'],['BrC1CCCC1','cyclopentyl'],['CCBr','ethyl'],['CBr','methyl']];
+const alkylName=()=>{const [s,n]=R(ALK);return mc(`<p>What is the name of the <b>alkyl group</b> attached to bromine?</p>${tile(s,200,130)}`,n,S(ALK.map(x=>x[1])),'Count the carbons in the group and note how it attaches: iso, sec and tert describe the branching at the point of attachment.')};
+const IH=['C1CCCCC1','C=CC=C','C#CC','C1=CCCCC1','O=C1CCCC1','CC(=O)C=C','BrC1CCC=CC1','C#CC1CC1','C=CC#C','CC1CC1','C1=CC=CCC1','CC#CCC','CC1CCCCC1','C=CC(=O)O','C1CCC2CCCCC2C1','CC=CC=CC','OC1CCC=CC1','C#CC#C','C1CCC=CC1','C=C1CCCC1'];
+function ihd(){const s=R(IH),m=mol(s);let u=m.getAllBonds()-m.getAllAtoms()+1;for(let b=0;b<m.getAllBonds();b++)u+=m.getBondOrder(b)-1;
+ return mc(`<p>How many <b>degrees of unsaturation</b> does this molecule have?</p>${tile(s,240,150)}`,''+u,['0','1','2','3','4','5'],`Each ring and each pi bond counts as one: the formula ${fkey(s)} has ${u}.`)}
+const ISO=[['CCCCO','CC(O)CC','CC(C)CO','CC(C)(C)O','CCOCC','COCCC','COC(C)C'],['CCCC','CC(C)C'],['CCCCC','CC(C)CC','CC(C)(C)C'],['C=CCC','CC=CC','C=C(C)C','C1CCC1','CC1CC1'],['CCCBr','CC(C)Br'],['CCCCBr','CC(Br)CC','CC(C)CBr','CC(C)(C)Br'],['CC(=O)C','CCC=O','C=CCO','C1CCO1'.replace('C1CCO1','C1COC1')],['CCCCCC','CC(C)CCC','CCC(C)CC','CC(C)C(C)C','CC(C)(C)CC'],['CCCN','CC(C)N','CNCC','CN(C)C']];
+const SAME=[['CC(O)CC','CCC(C)O'],['CC(C)CC','CCC(C)C'],['CC(C)Br','BrC(C)C'],['CCCCO','OCCCC'],['CC(C)(C)O','OC(C)(C)C'],['CCOCC','C(C)OCC']];
+function isoPair(){const k=R([0,1,2]);let a,b,ans,y;
+ if(k===0){const g=R(ISO.filter(x=>x.length>1));[a,b]=S(g).slice(0,2);ans='Constitutional isomers';y='Same molecular formula but different connectivity.'}
+ else if(k===1){[a,b]=S(R(SAME));ans='The same compound';y='Same connectivity drawn in a different orientation.'}
+ else{const [g,h]=S(ISO).slice(0,2);a=R(g);b=R(h);ans='Different molecular formulas';y=`${fkey(a)} versus ${fkey(b)}.`;if(fkey(a)===fkey(b))return isoPair()}
+ return mc(`<p>How are these two molecules related?</p><div class="rx">${tile(a,200,130)}${tile(b,200,130)}</div>`,ans,['Constitutional isomers','The same compound','Different molecular formulas'],y)}
+function fitFormula(){const g=R(ISO.filter(x=>x.length>2)),s=R(g),f=fkey(s),w=S(ISO.filter(x=>x!==g)).map(x=>R(x)).filter(x=>fkey(x)!==f);
+ return mc(`<p>Which structure has the molecular formula <b>${f}</b>?</p>`,s,w,'Count carbons and hydrogens in each option and compare it with the formula.',1)}
+
+/* ============ acids & bases ============ */
 const ACID={u:[['Cl','[Cl-]',-7],['[OH3+]','O',0],['CC(=O)O','CC(=O)[O-]',5],['C#N','[C-]#N',9],['OC1=CC=CC=C1','[O-]C1=CC=CC=C1',10],['CS','C[S-]',11],['C[NH3+]','CN',11],['O','[OH-]',14],['CO','C[O-]',16],['CC#C','CC#[C-]',26],['N','[NH2-]',36],['CC','C[CH2-]',60]],
- g:[['Cl','[Cl-]',-7],['CC(=O)O','CC(=O)[O-]',4.8],['C#N','[C-]#N',9.2],['OC1=CC=CC=C1','[O-]C1=CC=CC=C1',10],['CS','C[S-]',10.5],['C[NH3+]','CN',10.6],['O','[OH-]',15.7],['CO','C[O-]',15.5],['CC(C)(C)O','CC(C)(C)[O-]',18],['CC#C','CC#[C-]',25],['N','[NH2-]',38],['CC','C[CH2-]',50]]};
+ g:[['Cl','[Cl-]',-7],['Br','[Br-]',-9],['CC(=O)O','CC(=O)[O-]',4.8],['C#N','[C-]#N',9.2],['OC1=CC=CC=C1','[O-]C1=CC=CC=C1',10],['CS','C[S-]',10.5],['C[NH3+]','CN',10.6],['O','[OH-]',15.7],['CO','C[O-]',15.5],['CC(C)(C)O','CC(C)(C)[O-]',18],['CC#C','CC#[C-]',25],['N','[NH2-]',38],['CC','C[CH2-]',50]]};
 const AL=()=>UNC?ACID.u:ACID.g;
-function strong(){const s=S(AL()).slice(0,4).sort((a,b)=>a[2]-b[2]),weak=Math.random()<.5,x=s[weak?3:0];
+function strong(){const s=S(AL()).slice(0,4).sort((a,b)=>a[2]-b[2]);if(s.some((x,i)=>i&&Math.abs(x[2]-s[i-1][2])<1.5))return strong();const weak=Math.random()<.5,x=s[weak?3:0];
  return mc(`<p>Which is the <b>${weak?'weakest':'strongest'}</b> acid?</p>`,x[0],s.map(y=>y[0]),`<div class="rx">${s.map(y=>`<div>${tile(y[0],130,90)}<br>pKa ${y[2]}</div>`).join('')}</div>Lower pKa means stronger acid.`,1)}
-function keq(){const [a,b]=S(AL()),d=+(b[2]-a[2]).toFixed(1),f=x=>`10^${+x.toFixed(1)}`;
+function rankPka(){const s=S(AL()).slice(0,3);if(s.some((x,i)=>s.some((y,j)=>i<j&&Math.abs(x[2]-y[2])<1.5)))return rankPka();const o=[...s].sort((a,b)=>a[2]-b[2]),t=l=>l.map(x=>x[0]);
+ const A=[o,[o[1],o[0],o[2]],[o[2],o[1],o[0]],[o[0],o[2],o[1]]],f=l=>l.map(x=>`<span class="rk">${svg(x[0],90,64)}</span>`).join('<span class="op">&gt;</span>');
+ return mc(`<p>Which order ranks these acids from <b>strongest to weakest</b>?</p><div class="rx">${s.map(y=>tile(y[0],140,90)).join('')}</div>`,f(A[0]),[f(A[1]),f(A[2]),f(A[3])],`<div class="rx">${o.map(y=>`<div>${tile(y[0],110,76)}<br>pKa ${y[2]}</div>`).join('')}</div>`)}
+function keq(){const [a,b]=S(AL()),d=+(b[2]-a[2]).toFixed(1),f=x=>`10^${+x.toFixed(1)}`;if(!d)return keq();
  return mc(`<p>Estimate K<sub>eq</sub> for this proton transfer.</p>${rx(tile(a[0],150,100)+plus+tile(b[1],150,100),'',tile(a[1],150,100)+plus+tile(b[0],150,100))}`,f(d),[f(-d),f(d+2),f(d-2),f(-d-2)],`K<sub>eq</sub> = 10^(pKa of acid formed − pKa of acid used) = 10^(${b[2]} − ${a[2]}).`)}
 function eqdir(){let a,b;do{[a,b]=S(AL())}while(Math.abs(a[2]-b[2])<3);const prod=b[2]>a[2];
  return mc(`<p>Which side does this equilibrium favor?</p>${rx(tile(a[0],150,100)+plus+tile(b[1],150,100),'⇌',tile(a[1],150,100)+plus+tile(b[0],150,100))}`,prod?'Products':'Reactants',['Products','Reactants','Neither side'],`Equilibrium favors the weaker acid. pKa ${a[2]} (left acid) vs ${b[2]} (right acid).`)}
+const BASES=[['NaNH2',38],['NaH',35],['KOC(CH3)3',18],['NaOCH2CH3',16],['NaOH',15.7],['NaOCH3',15.5],['NaCN',9.2],['NaHCO3',6.4],['NaOAc',4.8]];
+function canDep(){let a,b;do{a=R(AL().filter(x=>x[2]>0&&x[2]<30));b=R(BASES)}while(Math.abs(a[2]-b[1])<3);const y=b[1]>a[2];
+ return mc(`<p>Will <b>${b[0]}</b> deprotonate this acid essentially completely?</p>${tile(a[0],220,140)}`,y?'Yes, the equilibrium lies far to the right':'No, the equilibrium favors the starting acid',['Yes, the equilibrium lies far to the right','No, the equilibrium favors the starting acid'],`The conjugate acid of the base has pKa about ${b[1]}; the acid shown has pKa about ${a[2]}. Equilibrium favors the weaker acid.`)}
 function conjBase(){const [a,b]=R(AL());return{kind:'draw',q:`<p>Draw the <b>conjugate base</b> of this acid. Include any charge (use the ± tool).</p>${tile(a,230,140)}`,draw:{accept:[b],mode:'none'},why:`<div class="rx">${tile(a)}<span class="op">→</span>${tile(b)}</div>`}}
-const FG=[['{R}O','Alcohol'],['{R}OC','Ether'],['{R}C(=O)C','Ketone'],['{R}C=O','Aldehyde'],['{R}C(=O)O','Carboxylic acid'],['{R}N','Amine'],['{R}C#C','Alkyne'],['{R}C#N','Nitrile'],['{R}C1CO1','Epoxide'],['{R}S','Thiol'],['{R}Br','Alkyl halide'],['{R}C=C','Alkene']];
-function fgroup(){const [t,n]=R(FG),s=t.replace('{R}',R(['C','CC','CCC','CC(C)C']));return mc(`<p>What is the principal functional group?</p>${tile(s,230,150)}`,n,FG.map(f=>f[1]),'Look for the characteristic atoms and bonds: O–H, C=O, C≡C, C≡N, a three-membered C–O–C ring, and so on.')}
-const NAMES=[['CC(C)CC','2-methylbutane'],['CCC(C)CC','3-methylpentane'],['CC(C)C(C)C','2,3-dimethylbutane'],['CC(C)(C)CC','2,2-dimethylbutane'],['CCC(CC)CC','3-ethylpentane'],['CC(C)CCC','2-methylpentane'],['CC1CCCCC1','methylcyclohexane'],['CCC1CCCC1','ethylcyclopentane'],['CC=CC','but-2-ene'],['C=CCC','but-1-ene'],['CC#CC','but-2-yne'],['CC(Br)CC','2-bromobutane'],['CC(C)(C)Br','2-bromo-2-methylpropane'],['CC(O)CC(C)C','4-methylpentan-2-ol'],['C=C(C)CC','2-methylbut-1-ene'],['CC1CCCC1C','1,2-dimethylcyclopentane'],['CC=C(C)C','2-methylbut-2-ene'],['CC1CCCC(C)C1','1,3-dimethylcyclohexane'],['CCC(C)O','butan-2-ol'],['CC(C)C=C','3-methylbut-1-ene']];
-const nameIt=()=>{const [s,n]=R(NAMES);return mc(`<p>What is the IUPAC name?</p>${tile(s,230,150)}`,n,NAMES.map(x=>x[1]),'Find the longest chain or ring containing the key group, number to give the lowest locants, then list substituents alphabetically.')};
-function sp2(){const s=R(['C=CC#N','CC(=O)C=C','CC#CC=C','O=CC=CC','CC(=O)O','C=CC=C','CC(C)=O','C1=CCCC1','CC=CC(=O)C','C=CCC=C']),m=mol(s);let n=0;
- for(let i=0;i<m.getAllAtoms();i++){if(m.getAtomicNo(i)!==6)continue;let d=0,t=0;for(let j=0;j<m.getConnAtoms(i);j++){const o=m.getConnBondOrder(i,j);if(o===2)d++;if(o===3)t++}if(d===1&&!t)n++}
- return mc(`<p>How many <b>sp² hybridized carbons</b> are in this molecule?</p>${tile(s,240,150)}`,''+n,['0','1','2','3','4','5'],'A carbon with exactly one double bond is sp² (trigonal planar); a triple bond or two double bonds gives sp; four single bonds gives sp³.')}
-function ihd(){const s=R(['C1CCCCC1','C=CC=C','C#CC','C1=CCCCC1','O=C1CCCC1','CC(=O)C=C','BrC1CCC=CC1','C#CC1CC1','C=CC#C','CC1CC1']),m=mol(s);let u=m.getAllBonds()-m.getAllAtoms()+1;for(let b=0;b<m.getAllBonds();b++)u+=m.getBondOrder(b)-1;
- return mc(`<p>How many <b>degrees of unsaturation</b> does this molecule have?</p>${tile(s,240,150)}`,''+u,['0','1','2','3','4','5'],'Each ring and each pi bond counts as one degree of unsaturation.')}
-const LG=[['[I-]',-10],['[Br-]',-9],['[Cl-]',-7],['[F-]',3],['[OH-]',15.7],['C[O-]',15.5],['[NH2-]',38]];
-function leaving(){const s=S(LG).slice(0,4).sort((a,b)=>a[1]-b[1]);return mc('<p>Which is the <b>best leaving group</b>?</p>',s[0][0],s.map(x=>x[0]),'The best leaving groups are the weakest bases, which are the conjugate bases of strong acids.',1)}
-function rate(){if(Math.random()<.5){const s=S(['CBr','CCBr','CC(C)Br','CC(C)(C)Br']),sn1=Math.random()<.5;return mc(`<p>Which alkyl bromide reacts <b>fastest by ${sn1?'SN1':'SN2'}</b>?</p>`,sn1?'CC(C)(C)Br':'CBr',s,sn1?'SN1 rate follows carbocation stability: tertiary is fastest.':'SN2 rate follows steric access: methyl is fastest.',1)}
- return mc('<p>Which substrate reacts <b>fastest by SN2</b> with the same nucleophile?</p>','CCI',['CCI','CCBr','CCCl','CCF'],'Iodide is the best leaving group of the four.',1)}
-const MECH=[['CCCCBr','NaN3, DMSO','SN2'],['CCCCCCBr','KOC(CH3)3, heat','E2'],['CC(C)(C)Br','NaOCH2CH3, heat','E2'],['CC(C)(C)Br','CH3OH, 25 °C','SN1'],['CCC(C)Br','NaCN, DMSO','SN2'],['CCC(C)Br','NaOCH2CH3, heat','E2'],['CBr','NaSH','SN2'],['CCC(C)(C)I','NaOH, heat','E2'],['CCCCI','NaCN, DMSO','SN2'],['CC(C)(C)I','CH3CH2OH, 25 °C','SN1'],['BrC1CCCCC1','NaOCH3, heat','E2']];
-const mech=()=>{const [s,c,a]=R(MECH);return mc('<p>Which mechanism predominates?</p>'+rx(tile(s),c,QB),a,['SN1','SN2','E1','E2'],'Weigh substrate, nucleophile or base strength, leaving group, solvent and temperature.',0)};
-const radSel=()=>mc('<p>Which conditions convert this alkane selectively into the tertiary bromide?</p>'+rx(tile('CCC(C)C'),'?',tile('CCC(C)(C)Br')),'Br2, light',['Br2, light','Cl2, light','HBr','NaBr'],'Bromine radicals are far more selective than chlorine radicals, so Br2 and light favors the most stable (tertiary) radical.');
+const CA=[['[OH-]','O'],['C[O-]','CO'],['N','[NH4+]'],['CN','C[NH3+]'],['[NH2-]','N'],['CC(=O)[O-]','CC(=O)O'],['CC#[C-]','CC#C'],['[Cl-]','Cl'],['O','[OH3+]'],['CO','C[OH2+]'],['CC(C)(C)[O-]','CC(C)(C)O'],['C[S-]','CS']];
+function conjAcid(){const [b,a]=R(CA);return{kind:'draw',q:`<p>Draw the <b>conjugate acid</b> of this base. Include any charge.</p>${tile(b,230,140)}`,draw:{accept:[a],mode:'none'},why:`<div class="rx">${tile(b)}<span class="op">→</span>${tile(a)}</div>`}}
+function conjId(){const [b,a]=R(CA);return mc(`<p>What is the conjugate acid of this base?</p>${tile(b,200,130)}`,a,CA.map(x=>x[1]),'Add one proton (H<sup>+</sup>): the charge increases by one.',1)}
+const FACT=['Atom (size and electronegativity)','Resonance','Induction','Hybridization (orbital)'];
+const ARIO=[['OC1=CC=CC=C1','CCO',1,'The phenoxide anion delocalizes its charge into the ring.'],['CC(=O)O','CCO',1,'The carboxylate delocalizes its charge over two oxygens.'],['ClCC(=O)O','CC(=O)O',2,'The electronegative chlorine pulls electron density and stabilizes the anion.'],['FCC(=O)O','ClCC(=O)O',2,'Fluorine is more electronegative than chlorine, so its inductive effect is stronger.'],['OC(=O)C(F)(F)F','CC(=O)O',2,'Three fluorines stabilize the conjugate base by induction.'],['CS','CO',0,'Sulfur is larger than oxygen, so the S-H bond is weaker and the anion is more stable.'],['Br','Cl',0,'Bromide is larger, so HBr is the stronger acid.'],['CC#C','C=C',3,'The sp carbon (50% s character) holds the lone pair closer to the nucleus.'],['C=C','CC',3,'The sp<sup>2</sup> carbanion is more stable than the sp<sup>3</sup> carbanion.'],['O','N',0,'Oxygen is more electronegative than nitrogen, so water is more acidic than ammonia.'],['CC(=O)O','O',1,'The carboxylate is resonance stabilized; hydroxide is not.'],['OC1=CC=CC=C1','O',1,'Phenoxide delocalizes its charge into the ring.'],['ClCC(=O)O','ClCCC(=O)O',2,'The inductive effect weakens with distance, so the closer chlorine acidifies more.'],['ClC(Cl)C(=O)O','ClCC(=O)O',2,'Two chlorines withdraw more electron density than one.'],['CS','CCO',0,'Sulfur is larger than oxygen, so the thiolate is more stable.'],['Cl','F',0,'Chloride is larger than fluoride, and the H-Cl bond is weaker.'],['I','Br',0,'Iodide is the largest halide and the best at spreading its charge.'],['C#C','C=C',3,'The sp carbon holds the lone pair closest to the nucleus.'],['FC(F)C(=O)O','CC(=O)O',2,'Two fluorines pull electron density away from the carboxylate.']];
+function arioWhich(){const [a,b,f,y]=R(ARIO);return mc('<p>Which is the <b>stronger acid</b>?</p>',a,[a,b],y,1)}
+function arioWhy(){const [a,b,f,y]=R(ARIO);return mc(`<p>Which factor best explains why the first compound is the stronger acid?</p><div class="rx">${tile(a,170,110)}<span class="op">&gt;</span>${tile(b,170,110)}</div>`,FACT[f],FACT,y)}
+const LEW=[['FB(F)F','Lewis acid','Boron has an empty p orbital and accepts an electron pair.'],['Cl[Al](Cl)Cl','Lewis acid','Aluminum has an empty orbital.'],['C[C+](C)C','Lewis acid','A carbocation has an empty p orbital.'],['N','Lewis base','Nitrogen has a lone pair to donate.'],['[OH-]','Lewis base','Hydroxide has lone pairs and a negative charge.'],['CCOCC','Lewis base','The ether oxygen has two lone pairs.'],['C[O-]','Lewis base','Methoxide donates a lone pair.'],['[Br-]','Lewis base','Bromide has lone pairs.'],['C[NH2]','Lewis base','The amine nitrogen has a lone pair.'],['[H+]','Lewis acid','A proton has an empty 1s orbital.'],['Cl[Fe](Cl)Cl','Lewis acid','Iron(III) has empty d orbitals that accept electron pairs.'],['[Mg+2]','Lewis acid','The magnesium ion accepts electron pairs.'],['O','Lewis base','Water has two lone pairs on oxygen.'],['CO','Lewis base','The oxygen of an alcohol has lone pairs.'],['CN(C)C','Lewis base','The amine nitrogen has a lone pair.'],['[I-]','Lewis base','Iodide has four lone pairs.'],['[CH3+]','Lewis acid','The methyl cation has an empty p orbital.']];
+function lewis(){const [s,a,y]=R(LEW);return mc(`<p>Is this species a Lewis acid or a Lewis base?</p>${tile(s,200,130)}`,a,['Lewis acid','Lewis base'],y)}
+const RES=[['CC(=O)[O-]',2,'Acetate has two equivalent contributors that move the negative charge between the oxygens.'],['O=C([O-])[O-]',3,'Carbonate has three equivalent contributors.'],['C=C[CH2+]',2,'The allyl cation shares its positive charge between the two end carbons.'],['C=C[CH2-]',2,'The allyl anion shares its negative charge between the two end carbons.'],['C=C([O-])C',2,'An enolate has the charge on carbon or on oxygen.'],['C1=CC=CC=C1',2,'Benzene has two Kekulé contributors.'],['[O-][N+](=O)[O-]',3,'Nitrate has three equivalent contributors.'],['CC(=O)N',2,'The nitrogen lone pair delocalizes into the carbonyl.']];
+function resCount(){const [s,n,y]=R(RES);return mc(`<p>How many <b>significant resonance contributors</b> does this species have?</p>${tile(s,220,140)}`,''+n,['1','2','3','4'],y)}
+function resYes(){const [s,a,y]=R([['CC(=O)[O-]','Yes','The charge is delocalized over both oxygens.'],['C[O-]','No','The charge is localized on a single oxygen with no adjacent pi bond.'],['C=C[CH2+]','Yes','The cation is adjacent to a pi bond.'],['C[CH2+]','No','There is no pi bond to delocalize into.'],['C=C([O-])C','Yes','The oxygen anion is conjugated with the C=C bond.'],['CC[O-]','No','The charge is localized on one oxygen.'],['C=CC=C','Yes','The two double bonds are conjugated.'],['CCC=CC','No','No lone pair, charge or second pi bond is adjacent to the alkene.'],['C[NH3+]','No','Nitrogen has no lone pair or pi bond to share.'],['CC(=O)N','Yes','The nitrogen lone pair is conjugated with the C=O.']]);return mc(`<p>Does this species have a meaningful <b>resonance structure</b>?</p>${tile(s,200,130)}`,a,['Yes','No'],y)}
+const RDRAW=[['C=C([O-])C','[CH2-]C(=O)C'],['[CH2-]C(=O)C','C=C([O-])C'],['CC(=O)N','CC([O-])=[NH+]'],['C=CC=O','[CH2+]C=C[O-]'],['C=C[CH2+]','[CH2+]C=C'],['CC=CC=O','CC=C[CH+][O-]']].filter(x=>x[0]!==x[1]);
+function resDraw(){const [a,b]=R([['C=C([O-])C','[CH2-]C(=O)C'],['[CH2-]C(=O)C','C=C([O-])C'],['CC(=O)N','CC([O-])=[NH+]'],['C=CC=O','[CH2+]C=C[O-]'],['C=CN','[CH2-]C=[NH2+]'],['CC=CC=O','C[CH+]C=C[O-]'],['C=C[CH+]C','[CH2+]C=CC'],['[CH2+]C=CC','C=C[CH+]C'],['CC(=O)O','CC([O-])=[OH+]']]);return{kind:'draw',q:`<p>Draw <b>another resonance structure</b> of this species (use the ± tool for charges).</p>${tile(a,230,150)}`,draw:{accept:[b],mode:'none'},why:`<div class="rx">${tile(a)}<span class="op">↔</span>${tile(b)}</div>Move a lone pair or pi bond; atoms do not move.`}}
+/* ============ stereochemistry ============ */
+const CHP=['C[C@H](O)CC','C[C@H](Br)[C@H](Cl)C','C[C@H](Br)[C@@H](Br)C','C[C@H](O)[C@H](O)C','C[C@H]1CCCC[C@H]1C','C[C@H]1CCCC[C@@H]1C','CC(C)CC','CCC(O)CC','O[C@H]1CCCC[C@@H]1O','C[C@H]1CCC[C@@H](C)C1','C[C@H](N)C(=O)O','OC[C@H](O)[C@H](O)C=O','C[C@H](O)C[C@H](C)O','CC(C)C','C[C@H](Cl)CCC','CC1CCCCC1'];
+function isChiral(){const s=rnd(R(CHP)),c=chiral(s),n=nCenters(s);
+ return mc(`<p>Is this molecule <b>chiral</b>?</p>${tile(s,240,160)}`,c?'Chiral':'Achiral',['Chiral','Achiral'],c?`It has ${n} stereocenter${n>1?'s':''} and no internal mirror plane, so it is not superimposable on its mirror image.`:n?`It has ${n} stereocenters but an internal mirror plane (a meso compound), so it is achiral.`:'It has no stereocenters, so it is superimposable on its mirror image.')}
+const SCP=['C[C@H](O)CC','C[C@H](Br)[C@H](Cl)C','C[C@H](O)[C@H](O)C','C[C@H]1CCCC[C@H]1C','C[C@H](N)C(=O)O','OC[C@H](O)[C@H](O)C=O','CC(C)CC','CCC(O)CC','CC1CCCCC1','C[C@H](O)C[C@H](C)O','CC[C@H](C)[C@H](O)C','O[C@H]1CCCC[C@@H]1O','C[C@H](Br)C(C)C','CC(Br)(Cl)CC','C[C@H](O)C[C@@H](Cl)C','OC[C@@H](O)CO'];
+function nStereocenters(){const s=rnd(R(SCP)),n=nCenters(s);return mc(`<p>How many <b>stereocenters</b> does this molecule have?</p>${tile(s,240,160)}`,''+n,['0','1','2','3','4'],'A stereocenter is an sp<sup>3</sup> atom with four different groups.')}
+const CIPS=['C[C@H](O)CC','C[C@H](Br)CC','C[C@H](N)C(=O)O','O=C[C@H](O)CO','C[C@H](Cl)C=C','CC[C@H](C)C#N','C[C@H](O)C(C)C','CC[C@H](S)CCC','C[C@H](F)CO','C[C@H](Br)C(C)C','C[C@H](O)CCl','CC[C@H](Br)CCC','OC[C@H](Cl)C','C[C@H](O)C#C','C[C@H](O)C1=CC=CC=C1','C[C@H](N)CC','C[C@H](Br)C1CC1','CC(C)C[C@H](C)O','C[C@H](O)CC(C)C','CC[C@H](O)C=C'];
+function cip(){const s=rnd(R(CIPS));return mc(`<p>Assign R or S to the stereocenter.</p>${tile(s,260,170)}`,cipOf(s),['R','S'],'Rank the four groups by atomic number at the first point of difference, point the lowest priority group away from you, then trace 1 to 2 to 3: clockwise is R.')}
+const RSN=[['C[C@H](O)CC','butan-2-ol'],['C[C@H](Br)CC','2-bromobutane'],['C[C@H](Cl)CCC','2-chloropentane'],['C[C@H](N)CC','butan-2-amine'],['C[C@H](O)CCC','pentan-2-ol'],['C[C@H](F)CC','2-fluorobutane'],['C[C@H](O)C(C)C','3-methylbutan-2-ol'],['C[C@H](Br)CCC','2-bromopentane'],['C[C@H](O)CC(C)C','4-methylpentan-2-ol']];
+function drawRS(){const [b,n]=R(RSN),t=R(['R','S']),s=cipOf(b)===t?b:flip(b);return{kind:'draw',q:`<p>Draw <b>(${t})-${n}</b> using wedges and hashes.</p>`,draw:{accept:[s],mode:'full'},why:`<div class="rx">${tile(s,230,150)}</div>`}}
+const EZS=['C/C=C/CC','C/C=C\\CC','Br/C=C/C','Br/C=C\\C','C/C=C(/Cl)C','C/C=C(\\Cl)C','O/C=C/CC','OC/C=C\\C(C)C','F/C=C/CC','CC/C=C(/Br)C','C/C=C/C(C)C','C/C=C(/C)CC','C/C=C/C=O','CC/C=C/CC','ClC/C=C\\C','BrC/C=C/CBr'];
+function ez(){const s=R(EZS),a=ezOf(s);if(!a)return ez();return mc(`<p>Assign E or Z to the double bond.</p>${tile(s,260,150)}`,a,['E','Z'],'Rank the two groups on each alkene carbon (CIP rules). Same side = Z, opposite sides = E.')}
+const EZN=[['C/C=C/CC','pent-2-ene'],['CC/C=C/CC','hex-3-ene'],['C/C=C/Br','1-bromoprop-1-ene'],['C/C=C(/Cl)C','2-chlorobut-2-ene'],['C/C=C/C(C)C','4-methylpent-2-ene'],['C/C=C(/C)CC','3-methylpent-2-ene'],['C/C=C/CCC','hex-2-ene'],['C/C=C/C=O','but-2-enal']];
+function drawEZ(){const [b,n]=R(EZN),t=R(['E','Z']),a=ezOf(b),s=a===t?b:zswap(b);return{kind:'draw',q:`<p>Draw <b>(${t})-${n}</b>.</p>`,draw:{accept:[s],mode:'full'},why:`<div class="rx">${tile(s,230,150)}</div>`}}
+const RL=['C[C@H](Br)[C@H](Cl)C','C[C@H](Cl)[C@H](O)C','C[C@H](Br)[C@H](F)CC','C[C@H](O)[C@H](N)C','CC[C@H](Br)[C@H](Cl)C','C[C@H]1CCCC[C@H]1Br','C[C@H]1CCC[C@H]1Cl','C[C@H](Br)[C@H](Br)C','C[C@H](O)[C@H](O)C'];
+function rel(){const t=R(RL),a=rnd(t),b=rnd(t);const x=kF(a)===kF(b)?'Identical':kF(flip(a))===kF(b)?'Enantiomers':'Diastereomers';
+ return mc(`<p>How are these two molecules related?</p><div class="rx">${tile(a,230,150)}${tile(b,230,150)}</div>`,x,['Identical','Enantiomers','Diastereomers','Constitutional isomers'],'Compare each stereocenter: all inverted means enantiomers, some inverted means diastereomers, none means identical.')}
+const MT=['C[C@H](Br)[C@H](Br)C','C[C@H](O)[C@H](O)C','C[C@H]1CCCC[C@H]1C','C[C@H](Cl)[C@H](Cl)C','O[C@H]1CCCC[C@H]1O','OC[C@H](O)[C@H](O)CO','CC[C@H](O)[C@H](O)CC','C[C@H]1CCC[C@H]1C','C[C@H](F)[C@H](F)C'];
+function meso(){const t=R(MT),vs=[];for(const a of ['@','@@'])for(const b of ['@','@@']){let i=0;vs.push(t.replace(/@@?/g,()=>(i++?b:a)))}const ach=vs.filter(x=>!chiral(x)),ch=vs.filter(x=>chiral(x));
+ return mc('<p>Which compound is <b>meso</b>?</p>',R(ach),[...ch,'C[C@H](Br)[C@@H](Cl)C','C[C@H](O)CC'],'Meso compounds have two or more stereocenters and an internal mirror plane, so they are achiral.',1)}
+function isMeso(){const s=rnd(R(MT)),m=!chiral(s);
+ return mc(`<p>Is this compound <b>meso</b>?</p>${tile(s,240,160)}`,m?'Yes, meso':'No, it is chiral',['Yes, meso','No, it is chiral'],m?'It has an internal mirror plane, so it is achiral despite its stereocenters.':'Its mirror image is a different compound, so it is chiral.')}
+function nStereo(){const [s,n]=R([['CC(O)CC',2],['CC(Br)C(Cl)C',4],['CC(Br)C(Br)C',3],['CC(O)C(O)CC',4],['CC=CC(C)Br',4],['CC1CCCC(C)C1',3],['CC1CCC(C)CC1',2],['CC1CCCCC1C',3],['C=CC(C)Br',2],['CC(O)C(O)C',3],['OCC(O)C(O)C=O',4],['CC(Cl)CC(Cl)C',3]]);
+ return mc(`<p>How many stereoisomers does this compound have in total?</p>${tile(s,230,150)}`,''+n,['2','3','4','6','1'],'Count stereocenters and stereogenic double bonds (up to 2^n), then subtract for meso compounds.')}
+function enantio(){const s=rnd(R(['C[C@H](O)CC','C[C@H](Br)CC','C[C@H](N)C(=O)O','C[C@H](Cl)C(C)C','CC[C@H](O)C=C','O[C@H](C)CCC','C[C@H](F)CCC','C[C@H](O)C(C)C','C[C@H](Br)C1CCCC1']));
+ return{kind:'draw',q:`<p>Draw the <b>enantiomer</b> of this molecule using wedges and hashes.</p>${tile(s,260,170)}`,draw:{accept:[flip(s)],mode:'full'},why:`<div class="rx">${tile(s)}<span class="op">↔</span>${tile(flip(s))}</div>`}}
+function chair(){const n=R([2,3,4]),c=R(['cis','trans']),X=R([['C','methyl'],['CC','ethyl'],['Br','bromine'],['Cl','chlorine'],['O','hydroxyl']]),ee=(n===3)===(c==='cis'),s={2:['X[C@H]1CCCC[C@H]1X','X[C@H]1CCCC[C@@H]1X'],3:['X[C@H]1CCC[C@@H](X)C1','X[C@H]1CCC[C@H](X)C1'],4:['X[C@H]1CC[C@@H](X)CC1','X[C@H]1CC[C@H](X)CC1']}[n][c==='cis'?0:1].replace(/X/g,X[0]);
+ return mc(`<p>This is the ${c} isomer. In its most stable chair, the two ${X[1]} groups are:</p>${tile(s,240,160)}`,ee?'both equatorial':'one axial, one equatorial',['both equatorial','one axial, one equatorial','both axial'],`${c}-1,${n}-disubstituted cyclohexanes can ${ee?'place both groups equatorial':'only have one group equatorial, the other axial'}.`)}
+function newman(fa,ba,off=0){const c=80,r=30,L=56,col='#2b2a2f',X=(a,q)=>(c+q*Math.cos(a*Math.PI/180)).toFixed(1),Y=(a,q)=>(c-q*Math.sin(a*Math.PI/180)).toFixed(1);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Newman projection"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="2"/>`;
+ const lab=(a,t)=>`<text x="${X(a,L+13)}" y="${+Y(a,L+13)+4}" text-anchor="middle" font-size="13" fill="${col}" font-family="DM Sans,system-ui,sans-serif">${t}</text>`;
+ [0,1,2].forEach(k=>{const a=ba+off+120*k;s+=`<line x1="${X(a,r)}" y1="${Y(a,r)}" x2="${X(a,L)}" y2="${Y(a,L)}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`+lab(a,k?'H':'CH₃')});
+ [0,1,2].forEach(k=>{const a=fa+120*k;s+=`<line x1="${c}" y1="${c}" x2="${X(a,L)}" y2="${Y(a,L)}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`+lab(a,k?'H':'CH₃')});
+ return s+'</svg>'}
+const NM={0:['Fully eclipsed',3],60:['Gauche',1],120:['Eclipsed',2],180:['Anti',0],240:['Eclipsed',2],300:['Gauche',1]};
+const nmDraw=d=>{const fa=R([90,210,330]);return{d,svg:newman(fa,fa+d,d%120===0?12:0)}};
+function newmanName(){const d=R([0,60,120,180,240,300]),n=nmDraw(d),a=NM[d][0];
+ return mc(`<p>Looking down the C2-C3 bond of butane, what is this conformation called?</p><div class="tile">${n.svg}</div>`,a,['Anti','Gauche','Eclipsed','Fully eclipsed'],{Anti:'The two methyl groups are 180° apart: the lowest-energy conformation.',Gauche:'The methyl groups are 60° apart, which costs about 0.9 kcal/mol of steric strain.','Eclipsed':'A methyl group eclipses a hydrogen (dihedral 120° between the methyls).','Fully eclipsed':'The two methyl groups eclipse each other: the highest-energy conformation.'}[a])}
+function newmanEnergy(){let a,b;do{a=R([0,60,120,180,240,300]);b=R([0,60,120,180,240,300])}while(NM[a][1]===NM[b][1]);const A=nmDraw(a),B=nmDraw(b),hi=Math.random()<.5,lowA=NM[a][1]<NM[b][1];
+ return mc(`<p>Which butane conformation has the <b>${hi?'higher':'lower'} energy</b>?</p><div class="rx"><div class="tile">${A.svg}</div><span class="op">or</span><div class="tile">${B.svg}</div></div>`,(hi?!lowA:lowA)?'Left':'Right',['Left','Right'],`Energy order: anti < gauche < eclipsed < fully eclipsed. Left is ${NM[a][0].toLowerCase()}, right is ${NM[b][0].toLowerCase()}.`)}
+const RINGS=[['C1CC1','Cyclopropane'],['C1CCC1','Cyclobutane'],['C1CCCC1','Cyclopentane'],['C1CCCCC1','Cyclohexane']];
+function ringStrain(){const R5=['C1CC1','C1CCC1','C1CCCC1','C1CCCCC1','C1CCCCCC1'],k=R([0,1,2]);
+ if(k===0)return mc('<p>Which cycloalkane has the <b>most angle strain</b>?</p>','C1CC1',S(R5.slice(1)),'Cyclopropane has 60° bond angles, far from the ideal 109.5°, so it is the most strained.',1);
+ if(k===1)return mc('<p>Which cycloalkane is essentially <b>strain-free</b>?</p>','C1CCCCC1',S([R5[0],R5[1],R5[2],R5[4]]),'Cyclohexane adopts a chair with near-ideal 109.5° angles and staggered bonds.',1);
+ const [a,b]=S([R5[0],R5[1],R5[2]]).slice(0,2),order=R5.indexOf(a)<R5.indexOf(b)?a:b;return mc(`<p>Which of these two rings is <b>more strained</b>?</p><div class="rx">${tile(a,150,100)}<span class="op">or</span>${tile(b,150,100)}</div>`,order,[a,b],'Smaller rings have smaller angles and more eclipsing, so the smaller ring is more strained.',1)}
+const AV=[['CC(C)(C)C1CCCCC1','tert-butyl',4.9],['CC(C)C1CCCCC1','isopropyl',2.2],['CC1CCCCC1','methyl',1.7],['OC1CCCCC1','hydroxyl',0.9],['BrC1CCCCC1','bromine',0.5],['FC1CCCCC1','fluorine',0.25],['CCC1CCCCC1','ethyl',1.8]];
+function axial(){let s;do{s=S(AV).slice(0,4)}while(s.some((x,i)=>s.some((y,j)=>i<j&&Math.abs(x[2]-y[2])<.3)));const big=Math.random()<.6,o=[...s].sort((a,b)=>b[2]-a[2]),x=big?o[0]:o[3];
+ return mc(`<p>Which monosubstituted cyclohexane has the ${big?'<b>strongest</b>':'<b>weakest</b>'} preference for the equatorial position?</p>`,x[0],s.map(y=>y[0]),`<div class="rx">${o.map(y=>`<div>${tile(y[0],110,76)}<br>A-value ${y[2]}</div>`).join('')}</div>A larger group suffers more 1,3-diaxial strain when axial.`,1)}
+/* ============ alcohols / ethers / organometallics ============ */
+const BULKY=[['C(C)C','isopropanol','2-bromopropane'],['C(C)(C)C','tert-butanol','tert-butyl bromide'],['C1CCCCC1','cyclohexanol','bromocyclohexane'],['C1CCCC1','cyclopentanol','bromocyclopentane'],['C(C)CC','butan-2-ol','2-bromobutane'],['C(CC)CC','pentan-3-ol','3-bromopentane']],SIMPLE=[['C','methanol','CH3I'],['CC','ethanol','CH3CH2Br'],['CCC','propan-1-ol','CH3CH2CH2Br']];
+function williamson(){const [b,ba,bh]=R(BULKY),[s,sa,sh]=R(SIMPLE),p=s+'O'+b;return mc(`<p>Which route is the best way to make this ether?</p>${tile(p,220,140)}`,`${ba[0].toUpperCase()+ba.slice(1)} + NaH, then ${sh}`,[`${sa[0].toUpperCase()+sa.slice(1)} + NaH, then ${bh}`,`${sa[0].toUpperCase()+sa.slice(1)} + H2SO4, heat`,`${ba[0].toUpperCase()+ba.slice(1)} + NaOH, then ${sh}`],'Use the alkoxide of the more hindered alcohol and a methyl or primary alkyl halide, so SN2 wins over E2.')}
+function grigBad(){const BAD=['BrCCO','BrCC(=O)O','BrCCN','BrCC#C','BrCCS','BrCCCO','BrCCC(=O)O','BrCCCN'],GOOD=['BrCCC','BrCCOC','BrC1CCCCC1','BrCC=C','BrCCCC','BrCC(C)C','BrC1CCCC1','ClCCCC','BrCCCOC'];
+ return mc('<p>Which alkyl halide <b>cannot</b> be converted into a Grignard reagent (it contains an acidic proton)?</p>',R(BAD),S(GOOD),'A Grignard reagent is a strong base: an O-H, N-H, S-H or terminal alkyne C-H in the same molecule would protonate it immediately.',1)}
 
-/* ============ units ============ */
+/* ============ radicals ============ */
+const RSTAB=[['methyl',['[CH3]']],['primary',['C[CH2]','CC[CH2]','CC(C)[CH2]']],['secondary',['C[CH]C','CC[CH]C','[CH]1CCCCC1']],['tertiary',['C[C](C)C','CC[C](C)C','C[C]1CCCCC1']]];
+function radStab(){const s=RSTAB.map(([n,l])=>[R(l),n]),lo=Math.random()<.35,x=lo?s[0]:s[3];return mc(`<p>Which radical is the <b>${lo?'least':'most'} stable</b>?</p>`,x[0],s.map(y=>y[0]),`The ${x[1]} radical is ${lo?'stabilised by the fewest':'stabilised by the most'} alkyl groups (hyperconjugation).`,1)}
+const STEPS=[['Initiation',['BrBr'],'light',['[Br]','[Br]'],'The weak Br-Br bond breaks homolytically.'],['Initiation',['ClCl'],'light',['[Cl]','[Cl]'],'Light splits the halogen into two radicals.'],['Propagation',['[Br]','CCC'],'',['Br','C[CH]C'],'A radical reacts with a molecule to give a new radical and a stable molecule.'],['Propagation',['C[CH]C','BrBr'],'',['CC(Br)C','[Br]'],'The carbon radical abstracts a bromine atom and regenerates the bromine radical.'],['Propagation',['[Cl]','CC(C)C'],'',['Cl','C[C](C)C'],'Chlorine abstracts a hydrogen to give a tertiary radical.'],['Propagation',['C[C](C)C','ClCl'],'',['CC(C)(C)Cl','[Cl]'],'The chain continues because a chlorine radical is regenerated.'],['Termination',['[Br]','[Br]'],'',['BrBr'],'Two radicals combine and the chain stops.'],['Termination',['C[CH]C','[Br]'],'',['CC(Br)C'],'Radical plus radical gives a closed-shell molecule.'],['Termination',['C[CH]C','C[CH]C'],'',['CC(C)C(C)C'],'Two carbon radicals couple.']];
+function radStep(){const [t,l,c,r,y]=R(STEPS),side=a=>a.map(x=>tile(x,130,90)).join(plus);return mc(`<p>Classify this step of a radical chain reaction.</p>${rx(side(l),c,side(r))}`,t,['Initiation','Propagation','Termination'],y)}
+function monoCount(){const [s]=R([['CCC'],['CC(C)C'],['CCCC'],['CC(C)CC'],['CC(C)(C)C'],['C1CCCCC1'],['CC1CCCCC1'],['CCCCC'],['CC(C)C(C)C'],['CC(C)(C)CC'],['CCC(C)CC'],['C1CCCC1']]),m=mol(s),set=new Set();
+ for(let i=0;i<m.getAllAtoms();i++){if(m.getImplicitHydrogens(i)<1)continue;const c=m.getCompactCopy(),cl=c.addAtom(17);c.addBond(i,cl);c.ensureHelperArrays(M.cHelperNeighbours);c.stripStereoInformation();set.add(c.getIDCode())}
+ return mc(`<p>How many different <b>constitutional isomers</b> can form on monochlorination (ignore stereoisomers)?</p>${tile(s,230,150)}`,''+set.size,['1','2','3','4','5','6'],'Count the sets of equivalent hydrogens: each set gives one monochloride.')}
+function halSel(){const a=R(['CCC(C)C','CC(C)C','CC(C)CC','CC(C)CCC','CC1CCCCC1','CC(C)C(C)C','CCC(C)CC','CC(C)CC(C)C']),sel=Math.random()<.5;
+ return mc(`<p>This alkane is halogenated by a radical chain reaction. Which halogen gives ${sel?'a <b>higher proportion of the tertiary halide</b>':'the <b>more evenly mixed</b> set of products'}?</p>${tile(a,230,150)}`,sel?'Bromine (Br2, light)':'Chlorine (Cl2, light)',['Bromine (Br2, light)','Chlorine (Cl2, light)'],"Bromine's hydrogen abstraction is endothermic with a late transition state, so it strongly favors the most stable radical. Chlorine's is fast and early, so it is much less selective.")}
+function radSel(){const [a,p]=R([['CCC(C)C','CCC(C)(C)Br'],['CC(C)C','CC(C)(C)Br'],['CC(C)CC','CC(C)(Br)CC'],['CC1CCCCC1','CC1(Br)CCCCC1'],['CC(C)CCC','CC(C)(Br)CCC'],['CC(C)C(C)C','CC(C)C(C)(C)Br'],['CC(C)CC(C)C','CC(C)CC(C)(C)Br'],['CCC(C)CC','CCC(C)(Br)CC']]);
+ return mc('<p>Which conditions convert this alkane selectively into the tertiary bromide?</p>'+rx(tile(a),'?',tile(p)),'Br2, light',['Br2, light','Cl2, light','HBr','NaBr'],'Bromine radicals are far more selective than chlorine radicals, so Br2 and light favors the most stable (tertiary) radical.')}
+/* ============ units and sections ============ */
+const rsec=(id,l,d,ex=[],ss=[id])=>({id,l,d,sk:[...rs(ss),...ex],ok:()=>all().some(e=>ss.includes(e.sec))});
+const gsec=(id,l,d,sk)=>({id,l,d,sk});
+const ALLSEC=()=>[...new Set(all().map(e=>e.sec))];
 const UNITS=[
- {id:'found',t:'Foundations',l:'Lessons 1-4',d:'Functional groups, hybridization, unsaturation, naming',sk:[{id:'fg',l:'Functional groups',gen:fgroup},{id:'name',l:'Name the compound',gen:nameIt},{id:'sp2',l:'Hybridization',gen:sp2},{id:'ihd',l:'Degrees of unsaturation',gen:ihd}]},
- {id:'acid',t:'Acids & Bases',l:'Lessons 8-10',d:'pKa, equilibrium position and conjugate bases',sk:[{id:'str',l:'Rank acid strength',gen:strong},{id:'keq',l:'Estimate Keq',gen:keq},{id:'dir',l:'Equilibrium direction',gen:eqdir},{id:'cb',l:'Draw the conjugate base',gen:conjBase}]},
- {id:'stereo',t:'Stereochemistry & Conformations',l:'Lessons 5-7',d:'R/S, E/Z, enantiomers, meso, chair flips',sk:[{id:'rs',l:'Assign R / S',gen:cip},{id:'ez',l:'Assign E / Z',gen:ez},{id:'rel',l:'Stereoisomer relationships',gen:rel},{id:'meso',l:'Meso compounds',gen:meso},{id:'cnt',l:'Count stereoisomers',gen:nStereo},{id:'enan',l:'Draw the enantiomer',gen:enantio},{id:'chair',l:'Chair conformations',gen:chair}]},
- {id:'alkene',t:'Alkene Reactions',l:'Lessons 11-15',d:'Electrophilic addition, rearrangements, stereochemistry',gs:['alk'],ex:[{id:'cat',l:'Carbocation stability',gen:cation},{id:'rr',l:'Rearrangements',gen:rearr},{id:'st',l:'Draw with stereochemistry',gen:pStereoRx}]},
- {id:'alkyne',t:'Alkynes & Dienes',l:'Lessons 16-17',d:'Alkyne additions, reductions, acetylide chemistry, 1,2 vs 1,4',gs:['aln','die'],ex:[]},
- {id:'subst',t:'Substitution & Elimination',l:'Lessons 18-22',d:'SN1, SN2, E1, E2: predicting and drawing',gs:['sub'],ex:[{id:'mech',l:'Which mechanism?',gen:mech},{id:'lg',l:'Leaving groups',gen:leaving},{id:'rate',l:'Reaction rates',gen:rate}]},
- {id:'oxy',t:'Alcohols, Ethers, Epoxides, Organometallics',l:'Lessons 23-25',d:'Converting alcohols, opening epoxides, Grignards',gs:['oxy','org'],ex:[]},
- {id:'rad',t:'Radical Reactions',l:'Lesson 26',d:'Radical halogenation and selectivity',gs:['rad'],ex:[{id:'sel',l:'Selectivity',gen:radSel}]},
- {id:'synth',t:'Synthesis Roadmaps',l:'Capstone',d:'Multi-step problems that combine every unit',sk:[{id:'two',l:'Draw the final product',gen:pTwo},{id:'tworeag',l:'Choose reagents for two steps',gen:pTwoReag}]}];
-for(const u of UNITS)if(!u.sk)u.sk=[...rxSkills(u.gs),...u.ex];
+ {id:'found',t:'Foundations',l:'Lessons 1-4',d:'Hybridization, functional groups, naming, isomers and unsaturation',secs:[
+  gsec('bond','Bonding & hybridization','Hybridization, bond angles, lone pairs and molecular formulas.',[{id:'hyb',l:'Count hybridized carbons',gen:hybQ},{id:'ang',l:'Bond angles',gen:angleQ},{id:'lp',l:'Lone pairs',gen:lonePairs},{id:'fml',l:'Molecular formula',gen:formulaQ}]),
+  gsec('fg','Functional groups','Recognize every major group in isolation and in polyfunctional molecules.',[{id:'fg1',l:'Identify the group',gen:fgroup},{id:'fg2',l:'Find the group',gen:fgFind},{id:'fg3',l:'Polyfunctional molecules',gen:polyFG}]),
+  gsec('name','Nomenclature','Name alkanes, alkenes, alkynes, halides and alcohols, and draw from a name.',[{id:'nm1',l:'Name the compound',gen:nameIt},{id:'nm2',l:'Draw from the name',gen:drawName},{id:'nm3',l:'Alkyl groups',gen:alkylName}]),
+  gsec('iso','Isomers & unsaturation','Constitutional isomers, formulas and degrees of unsaturation.',[{id:'ihd',l:'Degrees of unsaturation',gen:ihd},{id:'iso1',l:'Isomer or not?',gen:isoPair},{id:'iso2',l:'Fit the formula',gen:fitFormula}])]},
+ {id:'acid',t:'Acids & Bases',l:'Lessons 8-10',d:'pKa, equilibrium, conjugate pairs, structure effects and resonance',secs:[
+  gsec('pka','Acid strength & pKa','Rank acids and recognize strong versus weak.',[{id:'str',l:'Strongest or weakest',gen:strong},{id:'rank',l:'Rank the acids',gen:rankPka}]),
+  gsec('eq','Equilibrium','Predict which side an acid-base reaction favors and by how much.',[{id:'keq',l:'Estimate Keq',gen:keq},{id:'dir',l:'Equilibrium direction',gen:eqdir},{id:'dep',l:'Will the base work?',gen:canDep}]),
+  gsec('conj','Conjugate pairs','Draw and identify conjugate acids and bases.',[{id:'cb',l:'Draw the conjugate base',gen:conjBase},{id:'ca',l:'Draw the conjugate acid',gen:conjAcid},{id:'cid',l:'Identify the conjugate acid',gen:conjId}]),
+  gsec('ario','Structure & acidity','Atom, resonance, induction and orbital effects (ARIO).',[{id:'aw',l:'Which is stronger?',gen:arioWhich},{id:'ay',l:'Which factor?',gen:arioWhy}]),
+  gsec('lewis','Lewis acids & bases','Electron-pair acceptors and donors.',[{id:'lw',l:'Acid or base?',gen:lewis}]),
+  gsec('res','Resonance','Count contributors, spot delocalization and draw other contributors.',[{id:'rc',l:'Count contributors',gen:resCount},{id:'ry',l:'Does it have resonance?',gen:resYes},{id:'rd',l:'Draw a contributor',gen:resDraw}])]},
+ {id:'stereo',t:'Stereochemistry & Conformations',l:'Lessons 5-7',d:'Chirality, R/S, E/Z, isomer relationships and conformations',secs:[
+  gsec('chir','Chirality','Stereocenters, chiral versus achiral, and mirror images.',[{id:'ch1',l:'Chiral or achiral?',gen:isChiral},{id:'ch2',l:'Count stereocenters',gen:nStereocenters},{id:'enan',l:'Draw the enantiomer',gen:enantio}]),
+  gsec('cip','R and S','Assign and draw R/S configurations.',[{id:'rs',l:'Assign R / S',gen:cip},{id:'rsd',l:'Draw from the name',gen:drawRS}]),
+  gsec('ezs','E and Z','Assign and draw alkene geometry.',[{id:'ez',l:'Assign E / Z',gen:ez},{id:'ezd',l:'Draw from the name',gen:drawEZ}]),
+  gsec('rel','Relationships','Enantiomers, diastereomers, meso compounds and counting.',[{id:'rel',l:'How are they related?',gen:rel},{id:'meso',l:'Find the meso compound',gen:meso},{id:'ms',l:'Is it meso?',gen:isMeso},{id:'cnt',l:'Count stereoisomers',gen:nStereo}]),
+  gsec('conf','Conformations','Newman projections, ring strain and chair conformations.',[{id:'nm',l:'Name the conformation',gen:newmanName},{id:'ne',l:'Compare energies',gen:newmanEnergy},{id:'rg',l:'Ring strain',gen:ringStrain},{id:'chair',l:'Chair conformations',gen:chair},{id:'ax',l:'Axial or equatorial',gen:axial}])]},
+ {id:'alkene',t:'Alkene Reactions',l:'Lessons 11-15',d:'Additions, oxidations, carbocations and stereochemistry',secs:[
+  rsec('mk','Markovnikov additions','HX, hydration, ether formation: the more substituted carbon gets the nucleophile.'),
+  rsec('anti','Anti-Markovnikov additions','Hydroboration-oxidation and radical HBr addition.'),
+  rsec('hal','Halogenation & halohydrins','Br2, Cl2 and halonium ions trapped by water or alcohol.'),
+  rsec('ox','Oxidation & hydrogenation','Epoxides, diols, ozonolysis and catalytic hydrogenation.'),
+  gsec('cat','Carbocations & rearrangements','Stability, hydride and methyl shifts.',[{id:'cat',l:'Carbocation stability',gen:cation},{id:'cd',l:'Draw the carbocation',gen:drawCat},{id:'sh',l:'Will it rearrange?',gen:shiftQ},{id:'rr',l:'Rearrangement products',gen:rearr}]),
+  gsec('st','Stereochemistry of additions','Syn versus anti, meso versus racemic outcomes.',[{id:'sd',l:'Draw with stereochemistry',gen:pStereoRx},{id:'so',l:'Stereochemical outcome',gen:stOut},{id:'sa',l:'Syn or anti?',gen:synAnti}])]},
+ {id:'alkyne',t:'Alkynes & Dienes',l:'Lessons 16-17',d:'Alkyne additions, reductions, acetylides and conjugated dienes',secs:[
+  rsec('ad','Additions to alkynes','HX, X2, hydration and hydroboration.'),
+  rsec('ar','Reductions of alkynes','Lindlar, dissolving metal and full hydrogenation.'),
+  rsec('ac','Acetylide chemistry','Deprotonate terminal alkynes and build carbon chains.',[{id:'bs',l:'Choose the base',gen:pBase}]),
+  rsec('di','Conjugated dienes','Kinetic versus thermodynamic 1,2 and 1,4 addition.',[{id:'cj',l:'Spot the conjugated diene',gen:conjQ},{id:'ds',l:'Diene stability',gen:dstab}])]},
+ {id:'subst',t:'Substitution & Elimination',l:'Lessons 18-22',d:'SN2, SN1, E2 and the factors that choose between them',secs:[
+  rsec('sn2','SN2','Backside attack, strong nucleophiles, inversion.',[{id:'inv',l:'Draw the inverted product',gen:inversion}]),
+  rsec('sn1','SN1','Tertiary substrates and weak nucleophiles.',[{id:'so1',l:'Stereochemical result',gen:sOut}]),
+  rsec('e2','E2 elimination','Strong bases, Zaitsev and Hofmann products.',[{id:'za',l:'Zaitsev or Hofmann',gen:zait}]),
+  gsec('mech','Which mechanism?','Weigh substrate, reagent, solvent and temperature.',[{id:'mech',l:'Pick the mechanism',gen:mech},{id:'so2',l:'Stereochemical result',gen:sOut}]),
+  gsec('ln','Nucleophiles, leaving groups & solvents','The factors that set reaction rates.',[{id:'lg',l:'Leaving groups',gen:leaving},{id:'nu',l:'Nucleophilicity',gen:nuc},{id:'sv',l:'Classify the solvent',gen:solvent},{id:'bs',l:'Best solvent',gen:bestSolv},{id:'rate',l:'Reaction rates',gen:rate}])]},
+ {id:'oxy',t:'Alcohols, Ethers, Epoxides, Organometallics',l:'Lessons 23-25',d:'Converting alcohols, ether synthesis, epoxide opening and Grignards',secs:[
+  rsec('alc','Reactions of alcohols','Halides, tosylates, dehydration and alkoxides.'),
+  rsec('eth','Ethers','Williamson synthesis and ether cleavage.',[{id:'wl',l:'Plan the ether synthesis',gen:williamson}]),
+  rsec('epx','Epoxides','Ring opening under basic and acidic conditions.'),
+  rsec('org','Organometallics','Grignard reagents and acetylides as carbon nucleophiles.',[{id:'gb',l:'Grignard compatibility',gen:grigBad}])]},
+ {id:'rad',t:'Radical Reactions',l:'Lesson 26',d:'Radical halogenation, selectivity and mechanism',secs:[
+  rsec('hl','Radical halogenation','Predict products of radical bromination and chlorination.'),
+  gsec('sel','Selectivity','Bromine versus chlorine and counting products.',[{id:'sel',l:'Choose the conditions',gen:radSel},{id:'hs',l:'Which halogen?',gen:halSel},{id:'mc',l:'Count products',gen:monoCount}]),
+  gsec('rmech','Mechanism & stability','Initiation, propagation, termination and radical stability.',[{id:'stp',l:'Classify the step',gen:radStep},{id:'rst',l:'Radical stability',gen:radStab}])]},
+ {id:'synth',t:'Synthesis Roadmaps',l:'Capstone',d:'Multi-step problems that combine every unit',secs:[
+  {id:'one',l:'One-step conversions',d:'Any reaction from the course.',sk:rs(null),ok:()=>true},
+  gsec('two','Two-step syntheses','Chain two reactions together.',[{id:'t1',l:'Draw the final product',gen:()=>pChain(2)},{id:'t2',l:'Choose the reagents',gen:()=>pChainReag(2)},{id:'t3',l:'Find the intermediate',gen:pInter}]),
+  gsec('three','Three-step syntheses','Longer roadmaps with three transformations.',[{id:'r1',l:'Draw the final product',gen:()=>pChain(3)},{id:'r2',l:'Choose the reagents',gen:()=>pChainReag(3)}]),
+  gsec('back','Work backward','Retrosynthesis: find the starting material.',[{id:'b1',l:'Draw the starting material',gen:pRetro},{id:'b2',l:'Pick the starting material',gen:pSM}]),
+  gsec('plan','Plan the route','Order of steps and choosing between regiochemical outcomes.',[{id:'p1',l:'Order of reagents',gen:pOrder},{id:'p2',l:'Pick the right reagents',gen:()=>pReag(ALLSEC(),true)}])]}];
+// the "one-step" section draws from every reaction section
+UNITS.find(u=>u.id==='synth').secs[0].sk=[{id:'o1',l:'Predict the product',gen:()=>pProduct(ALLSEC())},{id:'o2',l:'Draw the product',gen:()=>pDraw(ALLSEC())},{id:'o3',l:'Choose the reagents',gen:()=>pReag(ALLSEC())},{id:'o4',l:'Draw the starting material',gen:()=>pReact(ALLSEC())}];
+for(const u of UNITS){u.sk=[];for(const s of u.secs){s.u=u.id;if(!s.ok)s.ok=()=>true;for(const k of s.sk)u.sk.push(k)}}
+
 
 /* ============ icons ============ */
 const IC={home:'<path d="M4 11l8-6.5L20 11v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>',leaf:'<path d="M6 18C6 10.5 11 5.5 19 5c0 8-4.5 13-13 13z"/><path d="M6 18l7-7"/>',spark:'<path d="M12 3.5l1.9 5.4 5.4 1.9-5.4 1.9L12 18.1l-1.9-5.4-5.4-1.9 5.4-1.9z"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.9-3.8 3.7-5.8 7-5.8s6.1 2 7 5.8"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.3-5.6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
  flask:'<path d="M9.5 3.5h5M10.5 3.5v5.8L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3l-5.3-8.7V3.5"/><path d="M8 15h8"/>',drop:'<path d="M12 3.5s6 6.2 6 10.7a6 6 0 0 1-12 0c0-4.5 6-10.7 6-10.7z"/>',mirror:'<path d="M9.5 6L4 12l5.5 6zM14.5 6L20 12l-5.5 6z"/><path d="M12 3v18" stroke-dasharray="2 2.5"/>',alkene:'<circle cx="5.5" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/><path d="M7.5 10.6h9M7.5 13.4h9"/>',alkyne:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 9.8h10M7 12h10M7 14.2h10"/>',swap:'<path d="M4 8h13l-3-3.2M20 16H7l3 3.2"/>',epoxide:'<path d="M12 5l8 13.5H4z"/><circle cx="12" cy="14" r="1.2"/>',radical:'<circle cx="12" cy="12" r="2.4"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18M18 6l-2.1 2.1M8.1 15.9L6 18"/>',route:'<path d="M4 18l5-6 4 3.5L20 7"/><path d="M15 7h5v5"/>',
- bond:'<path d="M5 19L19 5"/>',wedge:'<path d="M5 19L18.5 7.5L20 15z" fill="currentColor"/>',hash:'<path d="M6.6 16.7L7.6 18M8.85 13.8L10.95 16.5M11.1 10.9L14.3 15M13.3 8L17.7 13.5M15.6 5.1L21 12"/>',erase:'<path d="M4.5 15l9-9.2a2 2 0 0 1 2.8 0l2.9 2.9a2 2 0 0 1 0 2.8L11.5 19H7.5z"/><path d="M11.5 19H20"/>',hex:'<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/>',pent:'<path d="M12 3.5l8 5.8-3 9.4H7l-3-9.4z"/>',sq:'<rect x="5" y="5" width="14" height="14" rx="1.2"/>',tri:'<path d="M12 5l8 14H4z"/>',undo:'<path d="M9 6L4 11l5 5"/><path d="M4 11h9a5.5 5.5 0 0 1 0 11h-3"/>',trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7"/>'};
+ bond:'<path d="M5 19L19 5"/>',wedge:'<path d="M5 19L18.5 7.5L20 15z" fill="currentColor"/>',hash:'<path d="M6.6 16.7L7.6 18M8.85 13.8L10.95 16.5M11.1 10.9L14.3 15M13.3 8L17.7 13.5M15.6 5.1L21 12"/>',erase:'<path d="M4.5 15l9-9.2a2 2 0 0 1 2.8 0l2.9 2.9a2 2 0 0 1 0 2.8L11.5 19H7.5z"/><path d="M11.5 19H20"/>',hex:'<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/>',pent:'<path d="M12 3.5l8 5.8-3 9.4H7l-3-9.4z"/>',sq:'<rect x="5" y="5" width="14" height="14" rx="1.2"/>',tri:'<path d="M12 5l8 14H4z"/>',tidy:'<path d="M4 20L14 10M14 5.5l1.2-2.5M18.5 9l2.5-1.2M19 4.5l-1.2 1.2M10 4v2.2M21 13.5h-2.2"/>',undo:'<path d="M9 6L4 11l5 5"/><path d="M4 11h9a5.5 5.5 0 0 1 0 11h-3"/>',trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7"/>'};
 const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const RING='<svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const UICON={found:'flask',acid:'drop',stereo:'mirror',alkene:'alkene',alkyne:'alkyne',subst:'swap',oxy:'epoxide',rad:'radical',synth:'route'};
@@ -317,7 +706,7 @@ class Editor{
   [['bond',ic('bond',18),'Bond'],['wedge',ic('wedge',18),'Wedge bond'],['hash',ic('hash',18),'Hashed bond'],['charge','±','Charge'],['erase',ic('erase',18),'Erase']].forEach(([t,h,n])=>{this.names[t]=n;mk(t,h,n+(t==='bond'?': drag to draw, click a bond to change its order':t==='wedge'||t==='hash'?': click a bond near its stereocenter':t==='charge'?': click an atom to cycle +, -, neutral':''),()=>{this.tool=t;this.ui()})});sep();
   ['C','N','O','S','F','Cl','Br','I'].forEach(e=>{this.names['e'+e]=e;mk('e'+e,e,'Element '+e,()=>{this.el=e;this.tool='bond';this.ui()})});sep();
   [['r6','hex','Six-membered ring'],['r5','pent','Five-membered ring'],['r4','sq','Four-membered ring'],['r3','tri','Three-membered ring']].forEach(([t,i,n])=>{this.names[t]=n;mk(t,ic(i,18),n+' (click empty space)',()=>{this.tool=t;this.ui()})});sep();
-  mk('u',ic('undo',18),'Undo',()=>this.undo());mk('c',ic('trash',18),'Clear everything',()=>{this.save();this.s={a:[],b:[]};this.draw()});
+  mk('t',ic('tidy',18),'Tidy: snap bonds to standard angles (linear alkynes, 120° alkenes)',()=>this.tidy());mk('u',ic('undo',18),'Undo',()=>this.undo());mk('c',ic('trash',18),'Clear everything',()=>{this.save();this.s={a:[],b:[]};this.draw()});
   this.tl=document.createElement('span');this.tl.className='tl';this.tb.append(this.tl);
   this.cv.addEventListener('pointerdown',e=>this.down(e));this.cv.addEventListener('pointermove',e=>this.move(e));this.cv.addEventListener('pointerup',e=>this.up(e));
   this.ui();this.fit();new ResizeObserver(()=>this.fit()).observe(host)}
@@ -329,19 +718,34 @@ class Editor{
  atomAt(p,r=14,skip=-1){let best=null,bd=r;this.s.a.forEach((a,i)=>{const d=Math.hypot(a.x-p.x,a.y-p.y);if(i!==skip&&d<bd){bd=d;best=i}});return best}
  bondAt(p){let best=null,bd=9;this.s.b.forEach((b,i)=>{const A=this.s.a[b.a],B=this.s.a[b.b],dx=B.x-A.x,dy=B.y-A.y,t=Math.max(0,Math.min(1,((p.x-A.x)*dx+(p.y-A.y)*dy)/(dx*dx+dy*dy))),d=Math.hypot(A.x+t*dx-p.x,A.y+t*dy-p.y);if(d<bd){bd=d;best=i}});return best}
  add(p,el){this.s.a.push({x:p.x,y:p.y,el,ch:0});return this.s.a.length-1}
- link(a,b){if(a===b)return;const x=this.s.b.find(q=>(q.a===a&&q.b===b)||(q.a===b&&q.b===a));if(x){x.o=x.o%3+1;x.st=0}else this.s.b.push({a,b,o:1,st:0})}
- end(a,p){const t=this.atomAt(p,16,this.s.a.indexOf(a));if(t!=null)return{atom:t};const g=Math.PI/6,an=Math.round(Math.atan2(p.y-a.y,p.x-a.x)/g)*g;return{x:a.x+BL*Math.cos(an),y:a.y+BL*Math.sin(an)}}
+ room(i){return this.hs(i)}
+ bump(x){if(x.o<3&&(this.room(x.a)<1||this.room(x.b)<1)){this.flash(this.full(this.room(x.a)<1?x.a:x.b));return false}x.o=x.o%3+1;x.st=0;return true}
+ full(i){const a=this.s.a[i];return (a.el==='C'?'Carbon':a.el==='N'?'Nitrogen':a.el==='O'?'Oxygen':a.el)+' already has all the bonds it can take'}
+ flash(t){this.tl.textContent=t;this.tl.classList.add('warn');clearTimeout(this._t);this._t=setTimeout(()=>{this.tl.classList.remove('warn');this.ui()},2400)}
+ link(a,b){if(a===b)return;const x=this.s.b.find(q=>(q.a===a&&q.b===b)||(q.a===b&&q.b===a));if(x)this.bump(x);else this.s.b.push({a,b,o:1,st:0})}
+ linear(i){let t=0,d=0;for(const b of this.s.b)if(b.a===i||b.b===i){if(b.o===3)t++;if(b.o===2)d++}return t>0||d>1}
+ bonded(a,b){return a!=null&&b!=null&&this.s.b.some(q=>(q.a===a&&q.b===b)||(q.a===b&&q.b===a))}
+ end(a,p){const si=this.s.a.indexOf(a),t=this.atomAt(p,16,si);if(t!=null)return{atom:t};const raw=Math.atan2(p.y-a.y,p.x-a.x),g=Math.PI/6;let an=Math.round(raw/g)*g;
+  const nb=si>=0?this.s.b.filter(b=>b.a===si||b.b===si).map(b=>{const o=this.s.a[b.a===si?b.b:b.a];return Math.atan2(o.y-a.y,o.x-a.x)}):[],dd=(x,y)=>{let d=Math.abs(x-y)%(2*Math.PI);return d>Math.PI?2*Math.PI-d:d};
+  if(nb.length){if(this.linear(si)&&nb.length===1)an=nb[0]+Math.PI;else{const sep=x=>Math.min(...nb.map(n=>dd(x,n))),min=nb.length>=3?1.4:1.8;if(sep(an)<min){let best=null,bd=9;for(let k=0;k<12;k++){const c=k*g-Math.PI;if(sep(c)>=min&&dd(c,raw)<bd){bd=dd(c,raw);best=c}}if(best!=null)an=best}}}
+  return{x:a.x+BL*Math.cos(an),y:a.y+BL*Math.sin(an)}}
  down(e){this.cv.setPointerCapture(e.pointerId);const p=this.pt(e),a=this.atomAt(p);
   if(this.tool==='bond')this.drag={a,p,moved:false,cur:p};else this.click(p,a)}
  move(e){const p=this.pt(e);if(this.drag){this.drag.cur=p;if(Math.hypot(p.x-this.drag.p.x,p.y-this.drag.p.y)>8)this.drag.moved=true}this.hover=this.atomAt(p);this.draw()}
  up(e){const d=this.drag;if(!d)return;this.drag=null;const p=this.pt(e);this.save();
   if(!d.moved){const b=d.a==null?this.bondAt(p):null;
-   if(d.a!=null)this.s.a[d.a].el=this.el;else if(b!=null){const q=this.s.b[b];q.o=q.o%3+1;q.st=0}else this.add(p,this.el)}
-  else{const s=d.a!=null?d.a:this.add(d.p,'C'),A=this.s.a[s],t=this.end(A,p),ti=t.atom!=null?t.atom:this.add(t,this.el);this.link(s,ti)}
+   if(d.a!=null){const x=this.s.a[d.a],old=x.el;x.el=this.el;let bs=0;for(const q of this.s.b)if(q.a===d.a||q.b===d.a)bs+=q.o;if(bs>this.cap(x)){x.el=old;this.hist.pop();this.flash(this.el+' cannot hold that many bonds')}}
+   else if(b!=null){if(!this.bump(this.s.b[b]))this.hist.pop()}else this.add(p,this.el)}
+  else{const si=d.a,A=si!=null?this.s.a[si]:{x:d.p.x,y:d.p.y},t=this.end(A,p),already=this.bonded(si,t.atom);
+   if(si!=null&&this.room(si)<1&&!already){this.hist.pop();this.flash(this.full(si));this.draw();return}
+   if(t.atom!=null&&this.room(t.atom)<1&&!already){this.hist.pop();this.flash(this.full(t.atom));this.draw();return}
+   const s=si!=null?si:this.add(d.p,'C'),ti=t.atom!=null?t.atom:this.add(t,this.el);this.link(s,ti)}
   this.draw()}
+ cap(a){const V=VAL[a.el],c=a.ch||0;return c>0?(a.el==='C'?V-c:V+c):V+c}
+ tidy(){if(!this.s.a.length)return;if(this.s.b.some(b=>b.st)){this.flash('Remove wedges first, tidy, then add them back');return}this.save();const m=this.toMol();m.inventCoordinates();const n=this.s.a.length;let cx=0,cy=0;for(let i=0;i<n;i++){cx+=m.getAtomX(i);cy+=m.getAtomY(i)}cx/=n;cy/=n;const k=BL/(m.getAverageBondLength(false)||1);this.s.a.forEach((a,i)=>{a.x=this.w/2+(m.getAtomX(i)-cx)*k;a.y=this.h/2-(m.getAtomY(i)-cy)*k});this.draw()}
  click(p,a){const T=this.tool;this.save();
   if(T==='erase'){const b=a==null?this.bondAt(p):null;if(a!=null){this.s.b=this.s.b.filter(q=>q.a!==a&&q.b!==a).map(q=>({...q,a:q.a>a?q.a-1:q.a,b:q.b>a?q.b-1:q.b}));this.s.a.splice(a,1)}else if(b!=null)this.s.b.splice(b,1)}
-  else if(T==='charge'&&a!=null){const x=this.s.a[a];x.ch=x.ch===0?1:x.ch===1?-1:0}
+  else if(T==='charge'&&a!=null){const x=this.s.a[a],old=x.ch;x.ch=x.ch===0?1:x.ch===1?-1:0;let bs=0;for(const q of this.s.b)if(q.a===a||q.b===a)bs+=q.o;if(bs>this.cap(x)){x.ch=old;this.hist.pop();this.flash('That charge would exceed the valence of '+x.el)}}
   else if(T==='wedge'||T==='hash'){const b=a==null?this.bondAt(p):null;if(b!=null){const q=this.s.b[b],A=this.s.a[q.a],B=this.s.a[q.b];if(Math.hypot(B.x-p.x,B.y-p.y)<Math.hypot(A.x-p.x,A.y-p.y))[q.a,q.b]=[q.b,q.a];const v=T==='wedge'?1:2;q.st=q.st===v?0:v;q.o=1}}
   else if(T[0]==='r'&&a==null){const n=+T[1],r=BL/(2*Math.sin(Math.PI/n)),ids=[];for(let k=0;k<n;k++){const an=-Math.PI/2+2*Math.PI*k/n;ids.push(this.add({x:p.x+r*Math.cos(an),y:p.y+r*Math.sin(an)},'C'))}ids.forEach((x,k)=>this.link(x,ids[(k+1)%n]))}
   this.draw()}
@@ -359,7 +763,7 @@ class Editor{
    if(!sh[i])return;const h=this.hs(i),t=a.el+(h?'H'+(h>1?h:''):'')+(a.ch?(a.ch>0?'⁺':'⁻'):''),w=x.measureText(t).width+6;x.fillStyle=PAPER;x.fillRect(a.x-w/2,a.y-10,w,20);
    x.fillStyle={O:'#c0392b',N:'#2f56c9',S:'#a87a0c',Br:'#8b3a1f',Cl:'#2c8a4a',F:'#2c8a4a',I:'#7a3aa6'}[a.el]||DINK;x.fillText(t,a.x,a.y+1)});
   x.strokeStyle=DINK;x.fillStyle=DINK;
-  if(this.drag&&this.drag.moved){const d=this.drag,s=d.a!=null?A[d.a]:d.p,t=this.end({x:s.x,y:s.y},d.cur);x.strokeStyle=acc;x.globalAlpha=.8;x.setLineDash([5,4]);x.beginPath();x.moveTo(s.x,s.y);x.lineTo(t.atom!=null?A[t.atom].x:t.x,t.atom!=null?A[t.atom].y:t.y);x.stroke();x.setLineDash([]);x.globalAlpha=1}
+  if(this.drag&&this.drag.moved){const d=this.drag,s=d.a!=null?A[d.a]:d.p,t=this.end(d.a!=null?A[d.a]:{x:s.x,y:s.y},d.cur);x.strokeStyle=acc;x.globalAlpha=.8;x.setLineDash([5,4]);x.beginPath();x.moveTo(s.x,s.y);x.lineTo(t.atom!=null?A[t.atom].x:t.x,t.atom!=null?A[t.atom].y:t.y);x.stroke();x.setLineDash([]);x.globalAlpha=1}
   if(!A.length){x.fillStyle='#a39a8a';x.font='15px "DM Sans",system-ui,sans-serif';x.fillText('Drag anywhere to start drawing',this.w/2,this.h/2)}}
  empty(){return!this.s.a.length}
  toMol(){const m=new M(0,0),id=this.s.a.map(a=>{const i=m.addAtom(ANO[a.el]);m.setAtomX(i,a.x/BL);m.setAtomY(i,-a.y/BL);if(a.ch)m.setAtomCharge(i,a.ch);return i});
@@ -371,14 +775,15 @@ function grade(m,d){const kn=kN(m),accN=d.accept.map(kN);if(d.mode==='none')retu
 
 /* ============ accounts & progress (device-local; swap for a server later) ============ */
 const mem={},LS={get:k=>{try{return localStorage.getItem(k)}catch{return mem[k]??null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{mem[k]=v}}};
-const users=()=>JSON.parse(LS.get('eo_users')||'{}'), blank=()=>({u:{},s:{},xp:0,st:{d:'',n:0},day:{d:'',n:0}});
+const users=()=>JSON.parse(LS.get('eo_users')||'{}'), blank=()=>({u:{},s:{},q:{},xp:0,st:{d:'',n:0},day:{d:'',n:0}});
 async function hash(pw,salt){if(crypto?.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=2166136261;for(const c of salt+pw){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return'f'+(h>>>0)}
 let ME=LS.get('eo_session')||'', P=blank(), cfg={unc:false,pal:'auto',custom:null,quiet:false,...JSON.parse(LS.get('eo_cfg')||'{}')};
 const dkey=()=>'eo_data_'+(ME||'guest'), loadP=()=>{try{P={...blank(),...JSON.parse(LS.get(dkey())||'{}')}}catch{P=blank()}}, saveP=()=>LS.set(dkey(),JSON.stringify(P));
 const today=()=>new Date().toLocaleDateString('en-CA'), yest=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
-function rec(unit,skill,ok){const u=P.u[unit]||(P.u[unit]={n:0,c:0,r:[]}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0});u.n++;s.n++;if(ok){u.c++;s.c++;P.xp+=10}u.r.push(ok?1:0);u.r=u.r.slice(-20);
+function rec(unit,sec,skill,ok){const u=P.u[unit]||(P.u[unit]={n:0,c:0}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0}),q=P.q[unit+'.'+sec]||(P.q[unit+'.'+sec]={n:0,c:0,r:[]});u.n++;s.n++;q.n++;if(ok){u.c++;s.c++;q.c++;P.xp+=10}q.r.push(ok?1:0);q.r=q.r.slice(-10);
  if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};saveP()}
-const mastery=id=>((P.u[id]?.r)||[]).reduce((a,b)=>a+b,0)/20;
+const secsOf=u=>u.secs.filter(s=>s.ok()),secM=(u,s)=>{const r=P.q?.[u.id+'.'+s.id]?.r||[];return Math.min(1,r.reduce((a,b)=>a+b,0)/10)};
+const mastery=id=>{const u=UNITS.find(x=>x.id===id),l=secsOf(u);return l.reduce((a,s)=>a+secM(u,s),0)/l.length};
 const level=m=>m<.25?'Getting started':m<.5?'Learning':m<.75?'Proficient':m<.9?'Strong':'Mastered';
 
 /* ============ palettes ============ */
@@ -408,37 +813,40 @@ function chrome(){const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
  $('stats').innerHTML=cfg.quiet?'':`<span>${ic('leaf',17)}${streak} day streak</span><span>${ic('spark',17)}${P.xp} XP</span>`;
  $('user').innerHTML=ME?`${ic('user',16)}${ME}`:'Log in';
  $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review</div></button><h4>Units</h4>`+
-  UNITS.map(u=>`<button class="ni ${view==='unit'&&skill!=='smart'&&unit.id===u.id?'on':''}" data-go="${u.id}">${ic(UICON[u.id],19)}<div>${u.t}<div class="bar"><i style="width:${mastery(u.id)*100}%"></i></div></div></button>`).join('');
+  UNITS.map(u=>{const on=view==='unit'&&skill!=='smart'&&unit.id===u.id;return`<button class="ni ${on?'on':''}" data-go="${u.id}">${ic(UICON[u.id],19)}<div>${u.t}<div class="bar"><i style="width:${mastery(u.id)*100}%"></i></div></div></button>`+(on?secsOf(u).map(s=>`<button class="sub ${skill===s.id?'on':''}" data-go="${u.id}" data-skill="${s.id}"><span>${s.l}</span><i style="--p:${secM(u,s)*100}%"></i></button>`).join(''):'')}).join('');
  $('nav').classList.remove('open')}
 function home(){view='home';chrome();const dn=P.day.d===today()?P.day.n:0,h=new Date().getHours(),gr=h<12?'Good morning':h<18?'Good afternoon':'Good evening',lu=P.last&&UNITS.find(u=>u.id===P.last.u);
  $('main').innerHTML=`<section class="welcome"><div class="eyebrow">${cfg.unc?'UNC CHEM 261 mode':'General organic chemistry I'}</div><h1>${gr}${ME?', '+ME:''}.</h1><p class="lede">Pick a unit and work at your own pace, or let Smart review choose what needs the most attention.</p>
  <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',17)}Smart review</button></div>
  ${cfg.quiet?'':`<div class="goal"><span class="mono">Today: ${Math.min(dn,10)} of 10</span><div class="bar"><i style="width:${Math.min(dn,10)*10}%"></i></div></div>`}</section>
  ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name.</p>'}
- <h2 class="sec">Units</h2><div class="shelf">${UNITS.map(u=>{const m=mastery(u.id),n=P.u[u.id]?.n||0;return`<button class="unit" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],22)}</span><b>${u.t}</b><span class="d">${u.d}</span><div><div class="bar"><i style="width:${m*100}%"></i></div><div class="lv">${level(m)} · ${Math.round(m*100)}% · ${n} solved</div></div></button>`}).join('')}</div>`;
+ <h2 class="sec">Units</h2><div class="shelf">${UNITS.map(u=>{const m=mastery(u.id),n=P.u[u.id]?.n||0,l=secsOf(u),st=l.filter(s=>(P.q?.[u.id+'.'+s.id]?.n||0)>0).length;return`<button class="unit" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],22)}</span><b>${u.t}</b><span class="d">${u.d}</span><div><div class="bar"><i style="width:${m*100}%"></i></div><div class="lv">${level(m)} · ${Math.round(m*100)}% · ${st} of ${l.length} sections · ${n} solved</div></div></button>`}).join('')}</div>`;
  $('lg')?.addEventListener('click',e=>{e.preventDefault();openAuth()})}
-function weakSkill(){const c=[];for(const u of UNITS)for(const s of u.sk){const x=P.s[u.id+'.'+s.id],acc=x?x.c/x.n:.3;c.push([u,s,1.3-acc+(x?0:.3)])}let r=Math.random()*c.reduce((a,b)=>a+b[2],0);for(const q of c){r-=q[2];if(r<=0)return q}return c[0]}
-function openUnit(id,sk='mixed'){view='unit';unit=UNITS.find(u=>u.id===id);skill=sk;P.last={u:id,s:sk};saveP();chrome();problem()}
-function problem(){let u=unit,s;
- if(skill==='smart'){const q=weakSkill();u=q[0];s=q[1]}else s=skill==='mixed'?R(u.sk):u.sk.find(x=>x.id===skill);
- for(let i=0;i<8;i++){try{cur={u,s,...s.gen()};break}catch(e){console.error(e);if(i===7)throw e}}
+function weakSec(){const c=[];for(const u of UNITS)for(const sc of secsOf(u)){const x=P.q?.[u.id+'.'+sc.id],acc=x&&x.r.length?x.r.reduce((a,b)=>a+b,0)/x.r.length:.2;c.push([u,sc,1.3-acc+(x&&x.r.length?0:.4)])}let r=Math.random()*c.reduce((a,b)=>a+b[2],0);for(const q of c){r-=q[2];if(r<=0)return q}return c[0]}
+function openUnit(id,sk='mixed'){view='unit';unit=UNITS.find(u=>u.id===id);if(sk!=='mixed'&&!unit.secs.some(x=>x.id===sk))sk='mixed';skill=sk;P.last={u:id,s:sk};saveP();chrome();problem()}
+const HIST=[],BAG={};
+const pull=(key,items)=>{let b=BAG[key];if(!b||!b.length)b=BAG[key]=S(items.map((_,i)=>i));return items[b.pop()]};
+function problem(){let u=unit,sec;
+ if(skill==='smart'){[u,sec]=weakSec()}else{const ss=secsOf(u);sec=skill==='mixed'?pull('S'+u.id+(UNC?1:0),ss):ss.find(x=>x.id===skill)||ss[0]}
+ const key='K'+u.id+sec.id+(UNC?1:0);
+ for(let i=0;i<40;i++){const k=pull(key,sec.sk);try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/m\d+/g,''))+'|'+(g.a||g.draw.accept.join())+(g.opts?[...g.opts].sort().join():'');if(HIST.includes(sg)&&i<39)continue;cur={u,s:k,sec,...g};HIST.push(sg);if(HIST.length>200)HIST.shift();break}catch(e){if(i===39){console.error(e);throw e}}}
  answered=false;paint();window.scrollTo({top:0})}
 function paint(){const u=unit,m=mastery(cur.u.id);
- const pills=skill==='smart'?'':`<div class="pills"><button class="pill ${skill==='mixed'?'on':''}" data-sk="mixed">Mixed</button>${u.sk.map(s=>`<button class="pill ${skill===s.id?'on':''}" data-sk="${s.id}">${s.l}</button>`).join('')}</div>`;
+ const pills=skill==='smart'?'':`<div class="pills"><button class="pill ${skill==='mixed'?'on':''}" data-sk="mixed">All sections</button>${secsOf(u).map(x=>`<button class="pill ${skill===x.id?'on':''}" data-sk="${x.id}">${x.l}<i class="pm" style="--p:${secM(u,x)*100}%"></i></button>`).join('')}</div>`;
  $('main').innerHTML=`<div class="eyebrow">${skill==='smart'?'Smart review · '+cur.u.t:u.l}</div><h1 class="ph">${skill==='smart'?'Smart review':u.t}</h1>
  <div class="prog"><div class="bar"><i style="width:${m*100}%"></i></div><span>${level(m)} · ${Math.round(m*100)}%</span></div>${pills}
- <div class="card"><div class="qh">${cur.s.l}</div>${cur.q}<div id="ans"></div><div id="fb"></div></div>`;
+ <div class="card"><div class="qh">${cur.sec.l} · ${cur.s.l}</div>${cur.q}<div id="ans"></div><div id="fb"></div></div>`;
  const A=$('ans');
  if(cur.kind==='mc'){A.className='opts';cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=cur.mols?tile(o,200,140):o;b.onclick=()=>pick(b,o);b.dataset.o=o;A.append(b)})}
  else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Drag to draw. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
-function finish(ok,msg){if(!answered){answered=true;rec(cur.u.id,cur.s.id,ok);chrome();solved++;if(solved%8===0)setTimeout(()=>$('dAd').showModal(),800)}
+function finish(ok,msg){if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,ok);chrome();solved++;if(solved%8===0)setTimeout(()=>$('dAd').showModal(),800)}
  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Next problem${ic('arrow',17)}</button></div>`;$('nx').onclick=problem;$('nx').focus({preventScroll:true})}
 function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'Correct.':'Not quite.')}
 function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Draw a structure first.</b></div></div>`;return}
  let g;try{g=grade(ed.toMol(),cur.draw)}catch(e){console.error(e);g=0}
  if(g===1)finish(true,answered?'Correct, after a retry.':'Correct.');
  else{const msg=g===2?'Right connectivity, but the stereochemistry is off. Check wedges and alkene geometry, then try again.':'Not quite. Edit your drawing and check again, or show the answer.';
-  if(!answered){answered=true;rec(cur.u.id,cur.s.id,false);chrome();solved++}$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>${msg}</b></div></div>`}}
+  if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,false);chrome();solved++}$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>${msg}</b></div></div>`}}
 
 /* dialogs & events */
 let authMode='in';
@@ -463,9 +871,9 @@ $('sUnc').onchange=()=>{cfg.unc=$('sUnc').checked;saveCfg()};$('sQ').onchange=()
 $('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
 $('adX').onclick=()=>$('dAd').close();$('logo').onclick=home;$('menu').onclick=()=>$('nav').classList.toggle('open');$('gear').onclick=settings;
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.target.closest('[data-sk]')?.dataset.sk;
- if(g){const id=g.dataset.go;id==='home'?home():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){skill=k;P.last={u:unit.id,s:k};saveP();problem()}});
+ if(g){const id=g.dataset.go;id==='home'?home():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
 $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);$('logo').innerHTML='Res'+RING+'nance';
 sync();loadP();home();
-window.__orgo={UNITS,all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},applyPal};
+window.__orgo={UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
 </script></body></html>
