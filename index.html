@@ -227,6 +227,14 @@ body.po .sc{border-radius:6px;box-shadow:7px 7px 0 var(--acc2)}
 .a-ff{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 8px 3px #ffd36b99;animation:aFf var(--d,6s) ease-in-out var(--l,0s) infinite}
 @media (prefers-reduced-motion:reduce){.a-track,.a-bird,.a-s img,.a-ff{animation:none!important}.a-w2{display:none}.tk-walk,.tk-swim{opacity:1}.tk-fly{transform:translateX(60%)}}
 
+.a-bis{position:relative;width:100%;aspect-ratio:600/272}
+.a-bis img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+@keyframes aB1{0%,100%{opacity:1}45%,55%{opacity:0}}@keyframes aB2{0%,100%{opacity:0}45%,55%{opacity:1}}
+.a-bison .a-b1{animation:aB1 1.6s ease-in-out infinite}.a-bison .a-b2{animation:aB2 1.6s ease-in-out infinite}
+@keyframes aGlide{0%,100%{transform:translate3d(0,0,0) rotate(0)}30%{transform:translate3d(0,-5%,0) rotate(-.8deg)}70%{transform:translate3d(0,4%,0) rotate(.8deg)}}
+.a-bison .a-bis{animation:aGlide 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.a-bison .a-bis,.a-bison img{animation:none!important}.a-bison .a-b2{display:none}}
+
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
@@ -1487,19 +1495,21 @@ function paintingScene(){const{h,sv}=sceneInfo();
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
  const has=id=>sv>=ARV.find(a=>a.id===id).at,fl=`filter:brightness(${f1(1-.45*night)}) saturate(${f1(1-.25*night)})`;
  const S=(c,id,w,st,inner)=>`<div class="a-s ${c}" style="width:${w}%;${st}"><img src="art/s_${id}.png" alt="" style="${id==='lantern'?`filter:drop-shadow(0 0 ${f1(10*night)}px #ffb347)`:fl}">${inner||''}</div>`;
- const T=(k,x0,dx,top,w,d,l,inner,cls)=>`<div class="a-track tk-${k}" style="--dx:${dx}%;--d:${d}s;--l:${l||0}s"><div class="a-s ${cls||''}" style="left:${x0}%;top:${top}%;width:${w}%">${inner}</div></div>`;
+ const T=(k,x0,dx,top,w,d,l,inner,cls)=>`<div class="a-track tk-${k}" style="--dx:${dx}%;--d:${d}s;--l:${l||0}s"><div class="a-s ${cls||''}" style="left:${x0}%;top:${top}%;width:${w}%${cls==='a-bison'?';transform:translate(-50%,-50%)':''}">${inner}</div></div>`;
  const I=(id)=>`<img src="art/s_${id}.png" alt="" style="${fl}">`;
- let o=`<div class="artwrap"><img class="artimg" src="art/day.jpg" alt="A painted mountain valley with a river, pavilions, floating islands and a drifting sky bison"><img class="artimg" src="art/night.jpg" alt="" style="opacity:${f1(night)}">`;
- if(twi>0)o+=`<div class="arttint" style="background:linear-gradient(0deg,#ff9a52,#ffcf8a00);mix-blend-mode:soft-light;opacity:${f1(.8*twi)}"></div>`;
+ const sm=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
+ const dusk=up?sm(0,.12,e):0,day=up?sm(.15,.45,e):0;
+ let o=`<div class="artwrap"><img class="artimg" src="art/night.jpg" alt="A painted mountain valley with a river, pavilions and floating islands"><img class="artimg" src="art/dusk.jpg" alt="" style="opacity:${f1(dusk)}"><img class="artimg" src="art/day.jpg" alt="" style="opacity:${f1(day)}">`;
  o+=`<div class="a-layer">`;
- if(has('bird'))o+=T('fly',-6,114,16,5,46,-8,`<img class="a-w1" src="art/s_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.png" alt="" style="${fl}">`,'a-bird');
- if(has('flock'))o+=T('fly',-8,116,30,6.5,70,-40,I('flock'),'a-bird');
- if(has('frog'))o+=S('a-hop','frog',4.3,'left:18%;top:87%');
- if(has('lotus'))o+=S('a-sway','lotus',4.8,'left:59%;top:93%');
- if(has('fox'))o+=T('walk',37,13,82.5,8.5,34,0,I('fox'),'a-step');
- if(has('deer'))o+=S('a-breathe','deer',4.2,'left:78%;top:84%');
- if(has('koi'))o+=T('swim',24,24,92,5,42,0,I('koi'),'a-fishw');
- if(has('person'))o+=T('walk',67,13,73.5,3.9,30,0,I('person'),'a-step');
+ o+=T('fly',-14,128,24,19,95,-30,`<div class="a-bis"><img class="a-b1" src="art/s_bison1.png" alt="" style="${fl}"><img class="a-b2" src="art/s_bison2.png" alt="" style="${fl}"></div>`,'a-bison');
+ if(has('bird'))o+=T('fly',-6,114,12,4.6,46,-8,`<img class="a-w1" src="art/s_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.png" alt="" style="${fl}">`,'a-bird');
+ if(has('flock'))o+=T('fly',-8,116,40,6,70,-40,I('flock'),'a-bird');
+ if(has('frog'))o+=S('a-hop','frog',4.3,'left:12%;top:79%');
+ if(has('lotus'))o+=S('a-sway','lotus',4.8,'left:40%;top:94%');
+ if(has('fox'))o+=T('walk',22,12,93,7.5,34,0,I('fox'),'a-step');
+ if(has('deer'))o+=S('a-breathe','deer',4.2,'left:76%;top:84%');
+ if(has('koi'))o+=T('swim',40,20,95,5,42,0,I('koi'),'a-fishw');
+ if(has('person'))o+=T('walk',60,7,72.5,3.6,24,0,I('person'),'a-step');
  if(has('lant'))o+=[22,40,56,71].map((x,i)=>S('a-rise','lantern',1.9,`left:${x}%;--d:${34+i*7}s;--l:${-i*9}s`)).join('');
  if(night>.35)o+=Array.from({length:12},(_,i)=>`<i class="a-ff" style="left:${8+i*7.6}%;top:${58+((i*37)%30)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
  o+=`</div><div class="artframe"></div></div>`;
