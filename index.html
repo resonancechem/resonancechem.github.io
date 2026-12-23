@@ -3276,7 +3276,7 @@ function dailyNext(){if(DAILY.i>=DAILY.qs.length){P.dl=P.dl||{};P.dl[dlKey()]={r
 
 /* ===== Chapel Hill: screenprint landscape from generated plates and sprite sheets ===== */
 const CPM=[{at:5,n:'a cardinal'},{at:15,n:'the lamps light'},{at:30,n:'a squirrel on the lawn'},{at:50,n:'the bell tower rings'},{at:80,n:'the bunting goes up'},{at:120,n:'the fireflies come out'},{at:170,n:'a second dogwood and a flock of swallows'},{at:230,n:'the fireworks'}];
-const CPD={tree:[63,88,15.5],bunt:[36,64,19],lamps:[[35.2,80,16],[54.6,77.5,11]]};
+const CPD={tree:[63,88,15.5],bunt:[28,15.5,20],lamps:[[35.2,80,16],[54.6,77.5,11]]};
 function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
  const nm=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
