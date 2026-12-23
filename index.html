@@ -616,6 +616,7 @@ dialog{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contai
 .cp-ring{animation:cpRg 1.6s steps(1) infinite}@keyframes cpRg{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%{opacity:1}}
 .cp-sway{animation:cpSw 1.4s steps(1) infinite alternate;transform-origin:50% 0}@keyframes cpSw{0%{transform:rotate(-1.5deg)}100%{transform:rotate(1.5deg)}}
 @media(prefers-reduced-motion:reduce){.cp-ff,.cp-lamp,.cp-ring,.cp-sway,.artwrap.cp .f-sp{animation:none!important}}
+@keyframes cpRun{0%{transform:translate3d(-14%,0,0)}44%{transform:translate3d(114%,0,0)}100%{transform:translate3d(114%,0,0)}}
 
 </style></head><body><a class="skip" href="#main">Skip to main content</a>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="ptb" aria-label="Periodic table" title="Periodic table"></button><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
@@ -3275,7 +3276,8 @@ function dailyNext(){if(DAILY.i>=DAILY.qs.length){P.dl=P.dl||{};P.dl[dlKey()]={r
 
 /* ===== Chapel Hill: screenprint landscape from generated plates and sprite sheets ===== */
 const CPM=[{at:5,n:'a cardinal'},{at:15,n:'the lamps light'},{at:30,n:'a squirrel on the lawn'},{at:50,n:'the bell tower rings'},{at:80,n:'the bunting goes up'},{at:120,n:'the fireflies come out'},{at:170,n:'a second dogwood and a flock of swallows'},{at:230,n:'the fireworks'}];
-function chapelScene(){const{h,sv}=sceneInfo();
+const CPD={tree:[63,88,15.5],bunt:[36,64,19],lamps:[[35.2,80,16],[54.6,77.5,11]]};
+function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
  const nm=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
  const sm=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
@@ -3290,15 +3292,15 @@ function chapelScene(){const{h,sv}=sceneInfo();
  /* tower bell arcs */
  if(has(50))o+=`<div class="f-s cp-ring" style="left:85.7%;top:26%;width:10.5%;transform:translate(-50%,-50%)"><div class="f-sp" style="aspect-ratio:312/211;background-image:url(art/cp_arcs.webp);background-size:100% 100%;${fl}"></div></div>`;
  /* lamps */
- if(has(15))[[35.2,80,16],[54.6,77.5,11]].forEach(([x,y,hh],i)=>{const w=hh*941/1672*192/449;o+=`<div class="f-s cp-lamp" style="left:${x}%;top:${y}%;width:${f1(w)}%;transform:translate(-50%,-100%);animation-delay:${-i*.9}s;opacity:${f1(day)}"><div class="f-sp" style="aspect-ratio:192/449;background-image:url(art/cp_lamp.webp);background-size:100% 100%;${fl}"></div></div>`});
+ if(has(15))PS.lamps.forEach(([x,y,hh],i)=>{const w=hh*941/1672*192/449;o+=`<div class="f-s cp-lamp" style="left:${x}%;top:${y}%;width:${f1(w)}%;transform:translate(-50%,-100%);animation-delay:${-i*.9}s;opacity:${f1(day*.85)}"><div class="f-sp" style="aspect-ratio:192/449;background-image:url(art/cp_lamp.webp);background-size:100% 100%;${fl}"></div></div>`});
  /* second dogwood on the lawn */
- if(has(170))o+=`<div class="f-s" style="left:62%;top:86%;width:9.5%;transform:translate(-50%,-100%)"><div class="f-y" style="animation-name:fYs"><div class="f-sp" style="aspect-ratio:343/330;background-image:url(art/cp_tree.webp);background-size:100% 100%;${fl}"></div></div></div>`;
+ if(has(170))o+=`<div class="f-s" style="left:${PS.tree[0]}%;top:${PS.tree[1]}%;width:${PS.tree[2]}%;transform:translate(-50%,-100%)"><div class="f-y" style="animation-name:fYs"><div class="f-sp" style="aspect-ratio:343/330;background-image:url(art/cp_tree.webp);background-size:100% 100%;${fl}"></div></div></div>`;
  /* bunting */
- if(has(80))o+=`<div class="f-s cp-sway" style="left:25%;top:52%;width:20%"><div class="f-sp" style="aspect-ratio:356/157;background-image:url(art/cp_bunting.webp);background-size:100% 100%;${fl}"></div></div>`;
+ if(has(80))o+=`<div class="f-s cp-sway" style="left:${PS.bunt[0]}%;top:${PS.bunt[1]}%;width:${PS.bunt[2]}%"><div class="f-sp" style="aspect-ratio:356/157;background-image:url(art/cp_bunting.webp);background-size:100% 100%;${fl}"></div></div>`;
  /* cardinal crossing the sky, always left to right */
  if(has(5))o+=X(52,-14,'fXa',`<div class="f-s" style="left:0;top:22%;width:6.5%"><div class="f-y" style="animation-name:fYm">${S('235/280','cp_cardinal',8,.8,fl)}</div></div>`);
  /* squirrel running along the lawn */
- if(has(30))o+=X(70,-22,'fXb',`<div class="f-s" style="left:0;top:93%;width:8%"><div class="f-y" style="animation-name:fYs">${S('274/171','cp_squirrel',8,.7,fl)}</div></div>`);
+ if(has(30))o+=X(38,-5,'cpRun',`<div class="f-s" style="left:0;top:93%;width:8%"><div class="f-y" style="animation-name:fYs">${S('274/171','cp_squirrel',8,1.2,fl)}</div></div>`);
  /* swallows */
  if(has(170))[[18,-8,56],[24,-20,64],[13,-32,72]].forEach(([y,l,d],i)=>{o+=X(d,l,i%2?'fXa':'fXb',`<div class="f-s" style="left:0;top:${y}%;width:4%"><div class="f-y" style="animation-name:fYs">${S('212/153','cp_birds',3,.6+i*.07,fl)}</div></div>`)});
  /* fireflies, only when it is not day */
