@@ -471,6 +471,8 @@ dialog .dx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pfcu{background:conic-gradient(#f6a,#fd6,#7d9,#6bf,#c8f,#f6a)}.pfcu input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 @media(max-width:600px){.pfus{min-width:90px}.pfcard{padding:16px}}
 
+#sX{display:none!important}
+
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
@@ -2247,12 +2249,12 @@ function profile(){document.body.classList.remove('exm');view='profile';chrome()
 const pfD=document.createElement('dialog');pfD.id='dAv';document.body.append(pfD);
 let pfS=null;
 function pfPaint(){const sv=pfSv(),us=ME?users()[ME]||{}:{},cat=pfCat(),grp=g=>cat.filter(x=>x.g===g).map(x=>{const ok=sv>=x.at;return`<button type="button" class="pfpick ${pfS.k===x.k?'on':''}" data-pk="${x.k}" ${ok?'':'disabled'} title="${ok?x.l:'Arrives at '+x.at+' correct answers'}" aria-label="${x.l}${ok?'':', locked'}" aria-pressed="${pfS.k===x.k}">${pfAv(54,{k:x.k,bg:pfS.bg})}${ok?'':'<em>'+x.at+'</em>'}</button>`}).join('');
- pfD.innerHTML=`<button type="button" class="dx" id="avX" aria-label="Close without saving"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Edit profile</h2><div class="pfprev">${pfAv(120,pfS)}</div>
+ pfD.innerHTML=`<button type="button" class="dx" id="avX" aria-label="Close and save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Edit profile</h2><div class="pfprev">${pfAv(120,pfS)}</div>
  ${ME?`<label class="pflab">Display name<input type="text" id="avN" maxlength="24" value="${esc(pfS.nm)}"></label>`:''}
  <h3>Picture</h3><div class="pfpicks"><button type="button" class="pfpick ${pfS.k==='ini'?'on':''}" data-pk="ini" aria-label="Your initial" aria-pressed="${pfS.k==='ini'}">${pfAv(54,{k:'ini',bg:pfS.bg,nm:pfS.nm||pfName()})}</button>${us.pic?`<button type="button" class="pfpick ${pfS.k==='g'?'on':''}" data-pk="g" aria-label="Your Google photo" aria-pressed="${pfS.k==='g'}">${pfAv(54,{k:'g',bg:pfS.bg})}</button>`:''}<label class="pfpick pfup ${pfS.k==='img'?'on':''}" title="Upload a photo"><input type="file" id="avF" accept="image/*" hidden>${pfS.k==='img'&&pfS.img?pfAv(54,{k:'img',img:pfS.img,bg:pfS.bg}):'<span>Upload</span>'}</label></div>
  <h3>Fairies</h3><div class="pfpicks">${grp('Fairies')}</div><h3>Animals</h3><div class="pfpicks">${grp('Animals')}</div>
  <h3>Background</h3><div class="pfpicks">${PFC.map(c=>`<button type="button" class="pfsw ${pfS.bg===c?'on':''}" data-bg="${c}" style="background:${c}" aria-label="Background ${c}" aria-pressed="${pfS.bg===c}"></button>`).join('')}<label class="pfsw pfcu" title="Custom color"><input type="color" id="avC" value="${/^#[0-9a-f]{6}$/i.test(pfS.bg)?pfS.bg:'#e8d5a8'}"></label></div>
- <div class="actions"><button type="button" class="btn pri" id="avOk">Done</button></div>`}
+ `}
 function pfOpen(){const a=P.av||{};pfS={k:a.k||'ini',bg:a.bg||PFC[0],img:a.img||'',nm:ME?(users()[ME]?.name||ME):''};pfPaint();pfD.showModal()}
 function pfSave(){const a=pfS;if(a.k==='img'&&!a.img)a.k='ini';P.av={k:a.k,bg:a.bg,img:a.k==='img'?a.img:''};
  if(ME){const nm=(document.getElementById('avN')?.value||'').trim().slice(0,24);if(nm){const us=users();us[ME]={...us[ME],name:nm};LS.set('eo_users',JSON.stringify(us))}}
@@ -2261,7 +2263,8 @@ pfD.addEventListener('click',e=>{const t=e.target;
  if(t===pfD){const r=pfD.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pfSave();return}
  const pk=t.closest('[data-pk]');if(pk&&!pk.disabled){pfS.k=pk.dataset.pk;pfKeep();pfPaint();return}
  const bg=t.closest('[data-bg]');if(bg){pfS.bg=bg.dataset.bg;pfKeep();pfPaint();return}
- if(t.closest('#avX')){pfD.close();return}if(t.closest('#avOk'))pfSave()});
+ if(t.closest('#avX'))pfSave()});
+pfD.addEventListener('cancel',e=>{e.preventDefault();pfSave()});
 function pfKeep(){const n=document.getElementById('avN');if(n)pfS.nm=n.value}
 pfD.addEventListener('input',e=>{if(e.target.id==='avC'){pfS.bg=e.target.value;pfKeep();const p=pfD.querySelector('.pfprev');if(p)p.innerHTML=pfAv(120,pfS)}});
 pfD.addEventListener('change',e=>{if(e.target.id!=='avF')return;const f=e.target.files[0];if(!f)return;pfKeep();const im=new Image(),u=URL.createObjectURL(f);
@@ -2390,11 +2393,11 @@ $('styl').onclick=e=>{const b=e.target.closest('[data-style]');if(!b)return;cfg.
 $('els').onclick=e=>{const b=e.target.closest('[data-art]');if(!b)return;cfg.art=b.dataset.art;saveCfg();styles();rescene()};
 $('sUnc').onchange=()=>{cfg.unc=$('sUnc').checked;saveCfg()};$('sQ').onchange=()=>{cfg.quiet=$('sQ').checked;saveCfg();chrome()};
 (()=>{const XS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- const addX=(d,fn)=>{const b=document.createElement('button');b.type='button';b.className='dx';b.setAttribute('aria-label','Close without saving');b.innerHTML=XS;b.onclick=fn;d.prepend(b)};
+ const addX=(d,fn)=>{const b=document.createElement('button');b.type='button';b.className='dx';b.setAttribute('aria-label','Close');b.innerHTML=XS;b.onclick=fn;d.prepend(b)};
  const outside=(d,e)=>{if(e.target!==d)return false;const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
  const redo=()=>{view==='unit'?openUnit(unit.id,skill):home()};
  const discard=()=>{try{const o=JSON.parse(window.__snap||'null');if(o){Object.keys(cfg).forEach(k=>delete cfg[k]);Object.assign(cfg,o);saveCfg()}}catch(_){}$('dSet').close();rescene();redo()};
- addX($('dSet'),discard);$('dSet').addEventListener('click',e=>{if(outside($('dSet'),e))$('sX').click()});$('dSet').addEventListener('cancel',e=>{e.preventDefault();discard()});
+ addX($('dSet'),()=>$('sX').click());$('dSet').addEventListener('click',e=>{if(outside($('dSet'),e))$('sX').click()});$('dSet').addEventListener('cancel',e=>{e.preventDefault();$('sX').click()});
  addX($('dAuth'),()=>{$('aU').value='';$('aP').value='';$('aE').textContent='';$('dAuth').close()});
  $('dAuth').addEventListener('click',e=>{if(outside($('dAuth'),e))$('dAuth').close()})})();
 $('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
