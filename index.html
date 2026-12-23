@@ -619,6 +619,7 @@ dialog{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contai
 @keyframes cpRun{0%{transform:translate3d(-14%,0,0)}44%{transform:translate3d(114%,0,0)}100%{transform:translate3d(114%,0,0)}}
 .cp-brn{transform-origin:0 100%;animation:cpBr 2.6s steps(1) infinite alternate}@keyframes cpBr{0%{transform:rotate(-1.2deg)}100%{transform:rotate(1.2deg)}}
 @media(prefers-reduced-motion:reduce){.cp-brn{animation:none!important}}
+@keyframes cpS2{from{background-position:0 0}to{background-position:200% 0}}
 
 </style></head><body><a class="skip" href="#main">Skip to main content</a>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="ptb" aria-label="Periodic table" title="Periodic table"></button><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
@@ -3277,7 +3278,7 @@ function dailyNext(){if(DAILY.i>=DAILY.qs.length){P.dl=P.dl||{};P.dl[dlKey()]={r
  cur=DAILY.qs[DAILY.i];unit=cur.u;answered=false;paint();hintInit();if(LMon())learnWire();window.scrollTo({top:0})}
 
 /* ===== Chapel Hill: screenprint landscape from generated plates and sprite sheets ===== */
-const CPM=[{at:5,n:'a cardinal'},{at:30,n:'a squirrel on the lawn'},{at:50,n:'the bell tower rings'},{at:80,n:'the bunting goes up'},{at:120,n:'the fireflies come out'},{at:170,n:'a flock of swallows'},{at:230,n:'the fireworks'}];
+const CPM=[{at:5,n:'a cardinal'},{at:15,n:'a picnic on the lawn'},{at:30,n:'a squirrel on the lawn'},{at:50,n:'the bell tower rings'},{at:80,n:'the bunting goes up'},{at:120,n:'the fireflies come out'},{at:170,n:'a rabbit and a flock of swallows'},{at:230,n:'the fireworks'}];
 const CPD={tree:[-1,74,17],bunt:[28,15.5,20],lamps:[[35.2,80,16],[54.6,77.5,11]]};
 function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
@@ -3293,6 +3294,10 @@ function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv
  let o=`<div class="artwrap cp">${wt.map((p,i)=>`<img class="artimg" decoding="sync" src="art/cp_${p[0]}.jpg" alt="${i?'':'A flat screenprint landscape of Chapel Hill with the Old Well, the Bell Tower and a flowering dogwood'}" style="opacity:${f1(ops[i])}">`).join('')}<div class="a-layer">`;
  /* tower bell arcs */
  if(has(50))o+=`<div class="f-s cp-ring" style="left:85.7%;top:26%;width:10.5%;transform:translate(-50%,-50%)"><div class="f-sp" style="aspect-ratio:312/211;background-image:url(art/cp_arcs.webp);background-size:100% 100%;${fl}"></div></div>`;
+ /* picnic blanket: two-frame page turn */
+ if(has(15))o+=`<div class="f-s" style="left:43.5%;top:82%;width:11%;transform:translate(-50%,-100%)"><div class="f-sp" style="aspect-ratio:829/550;background-image:url(art/cp_blanket.webp);background-size:200% 100%;animation:cpS2 1.8s steps(2) infinite;${fl}"></div></div>`;
+ /* rabbit hopping across the lawn, left to right */
+ if(has(170))o+=X(34,-3,'cpRun',`<div class="f-s" style="left:0;top:84%;width:5.5%">${S('250/176','cp_rabbit',8,1.1,fl)}</div>`);
  /* bunting */
  if(has(80))o+=`<div class="f-s cp-sway" style="left:${PS.bunt[0]}%;top:${PS.bunt[1]}%;width:${PS.bunt[2]}%"><div class="f-sp" style="aspect-ratio:356/157;background-image:url(art/cp_bunting.webp);background-size:100% 100%;${fl}"></div></div>`;
  /* cardinal crossing the sky, always left to right */
