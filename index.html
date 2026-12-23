@@ -488,6 +488,16 @@ dialog .dx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .mark .rs:last-of-type{animation-delay:1.3s}
 @media(prefers-reduced-motion:reduce){.mark .rs,.rt.nw{animation:none}}
 
+.hbox{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.hbox[hidden]{display:none}
+.hnote{font-size:15.5px;color:var(--mut)}
+#hl{flex-basis:100%;list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+#hl li{position:relative;padding:10px 14px;background:var(--soft);border-radius:var(--r1);font-size:17.5px;line-height:1.4;border-left:4px solid var(--acc2)}
+#hl li b{font:600 13px var(--sans,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--tacc2,var(--acc2));margin-right:8px}
+@keyframes hNew{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+#hl li.new{animation:hNew .35s steps(5) both}
+.opt.gone{opacity:.35;text-decoration:line-through;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#hl li.new{animation:none}}
+
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
@@ -924,7 +934,12 @@ function hybQ(){const s=R(['C=CC#N','CC(=O)C=C','CC#CC=C','O=CC=CC','CC(=O)O','C
  const k=R(['sp','sp2','sp3']),ks={sp:'sp',sp2:'sp<sup>2</sup>',sp3:'sp<sup>3</sup>'};
  return mc(`<p>How many <b>${ks[k]} hybridized carbons</b> are in this molecule?</p>${tile(s,240,150)}`,''+h[k],['0','1','2','3','4','5','6'],'A carbon with a triple bond or two double bonds is sp; one double bond is sp² (trigonal planar); only single bonds is sp³ (tetrahedral).')}
 const ANG=[['CCC','Each C-C-C angle in this chain is about','109.5°','Carbons with four single bonds are sp<sup>3</sup> and tetrahedral. Skeletal drawings flatten the angle.'],['C=CC','The C=C-C angle is about','120°','sp<sup>2</sup> carbons are trigonal planar.'],['CC#CC','The C-C≡C angle is about','180°','sp carbons are linear.'],['CC(=O)C','The C-C(=O)-C angle is about','120°','The carbonyl carbon is sp<sup>2</sup>.'],['CC#N','The C-C≡N angle is about','180°','Both atoms of a triple bond are sp, so the arrangement is linear.'],['C=C=C','The C=C=C angle is about','180°','The central carbon of an allene is sp.'],['COC','The C-O-C angle is about','109.5°','The oxygen is sp<sup>3</sup>, so the molecule is bent (about 105-110°).'],['CC=O','The C-C=O angle is about','120°','The carbonyl carbon is sp<sup>2</sup>.'],['CCN','The C-C-N angle is about','109.5°','sp<sup>3</sup> carbon, tetrahedral.'],['C#CC=C','The angle between the triple bond carbons and the next carbon (C≡C-C) is about','180°','Each carbon of a triple bond is linear.'],['C=CC=C','The C=C-C angle is about','120°','All four carbons are sp<sup>2</sup>.'],['CC(=O)O','The O=C-O angle is about','120°','The carbonyl carbon is sp<sup>2</sup> and trigonal planar.'],['C#CC','The C≡C-C angle is about','180°','The triple-bond carbons are sp and linear.'],['CCO','The C-C-O angle is about','109.5°','Both atoms are sp<sup>3</sup>.'],['CC=CC','The C-C=C angle is about','120°','The alkene carbons are trigonal planar.'],['C=O','The H-C-H angle in this molecule is about','120°','Formaldehyde is trigonal planar.']];
-function angleQ(){const [s,t,a,y]=R(ANG);return mc(`<p>${t}</p>${tile(s,240,150)}`,a,['90°','109.5°','120°','180°'],y)}
+
+const ANGN={'CCC':'The C1-C2-C3 angle','C=CC':'The C1=C2-C3 angle','CC#CC':'The C1-C2≡C3 angle','CC(=O)C':'The C1-C2-C4 angle','CC#N':'The C1-C2≡N3 angle','C=C=C':'The C1=C2=C3 angle','COC':'The C1-O2-C3 angle','CC=O':'The C1-C2=O3 angle','CCN':'The C1-C2-N3 angle','C#CC=C':'The C1≡C2-C3 angle','C=CC=C':'The C1=C2-C3 angle','CC(=O)O':'The O3=C2-O4 angle','C#CC':'The C1≡C2-C3 angle','CCO':'The C1-C2-O3 angle','CC=CC':'The C1-C2=C3 angle','C=O':'The H-C1-H angle'};
+function svgN(s,w,h){vet(s);let x=mol(s).toSVG(w,h,'m'+uid++,{suppressChiralText:true,suppressCIPParity:true,suppressESR:true,autoCrop:true,autoCropMargin:12,showAtomNumber:true});
+ return x.replace(/<text([^>]*?)font-size="9"([^>]*?)>(\d+)<\/text>/g,(m,a,b,n)=>`<text${a}font-size="15" font-weight="700"${b.replace(/fill="[^"]*"/,'')} fill="#b5532f">${+n+1}</text>`)}
+function angleQ(){const [s,t,a,y]=R(ANG);const nt=ANGN[s];return mc(`<p>${nt?nt+' (atoms are numbered in the drawing) is about':t}</p><div class="tile">${nt?svgN(s,300,180):svg(s,240,150)}</div>`,a,['90°','109.5°','120°','180°'],y)}
+
 const VE={N:5,O:6,S:6,F:7,Cl:7,Br:7,I:7};
 function lonePairs(){const s=R(['COC','CCN','CC(=O)O','CBr','CC#N','CO','CS','CC(=O)C','OCCO','CC(=O)N','COCCl','CC(=O)OC','CCI','ClCC(Cl)Cl','NCCO','C1CO1','CSC','CC(=O)Cl']),m=mol(s);let n=0;
  for(let i=0;i<m.getAllAtoms();i++){const e=m.getAtomLabel(i);if(!VE[e])continue;let b=m.getImplicitHydrogens(i);for(let j=0;j<m.getConnAtoms(i);j++)b+=m.getConnBondOrder(i,j);n+=(VE[e]-m.getAtomCharge(i)-b)/2}
@@ -1478,7 +1493,7 @@ async function hash(pw,salt){if(crypto?.subtle){const b=await crypto.subtle.dige
 let ME=LS.get('eo_session')||'', P=blank(), cfg={unc:false,pal:'auto',custom:null,quiet:false,style:'carved',el:'air',cb:false,logo:'moon',...JSON.parse(LS.get('eo_cfg')||'{}')};
 const dkey=()=>'eo_data_'+(ME||'guest'), loadP=()=>{try{P={...blank(),...JSON.parse(LS.get(dkey())||'{}')}}catch{P=blank()}}, saveP=()=>LS.set(dkey(),JSON.stringify(P));
 const today=()=>new Date().toLocaleDateString('en-CA'), yest=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
-function rec(unit,sec,skill,ok){const u=P.u[unit]||(P.u[unit]={n:0,c:0}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0}),q=P.q[unit+'.'+sec]||(P.q[unit+'.'+sec]={n:0,c:0,r:[]});u.n++;s.n++;q.n++;if(ok){u.c++;s.c++;q.c++;P.xp+=10}q.r.push(ok?1:0);q.r=q.r.slice(-10);
+function rec(unit,sec,skill,ok,w){w=ok?(w==null?1:w):0;const u=P.u[unit]||(P.u[unit]={n:0,c:0}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0}),q=P.q[unit+'.'+sec]||(P.q[unit+'.'+sec]={n:0,c:0,r:[]});u.n++;s.n++;q.n++;if(ok){u.c+=w;s.c+=w;q.c+=w;P.xp+=Math.round(10*w)}q.r.push(w);q.r=q.r.slice(-10);
  if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};profRec(ok);saveP()}
 const secsOf=u=>u.secs.filter(s=>s.ok()),secM=(u,s)=>{const r=P.q?.[u.id+'.'+s.id]?.r||[];return Math.min(1,r.reduce((a,b)=>a+b,0)/10)};
 const mastery=id=>{const u=UNITS.find(x=>x.id===id),l=secsOf(u);return l.reduce((a,s)=>a+secM(u,s),0)/l.length};
@@ -2312,6 +2327,44 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!
  if(a==='edit')pfOpen();else if(a==='in')openAuth();else if(a==='out'){if(confirm('Log out of '+pfName()+'?')){ME='';LS.set('eo_session','');loadP();home()}}
  else if(a==='rng'){LS.set('pf_rng',b.dataset.n);profile()}});
 
+/* I'm stuck: up to 7 hints per practice question; using any hint makes the question worth 1/3 */
+let HN=0,HP=[];
+const HMAX=7;
+function hSents(html){const d=document.createElement('div');d.innerHTML=html||'';const t=(d.textContent||'').replace(/\s+/g,' ').trim();return t?(t.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(x=>x.length>12):[]}
+function hFormula(smi){try{const m=M.fromSmiles(smi),f=m.getMolecularFormula().formula;let c=0,dbl=0,trp=0,rings=m.getRingSet?m.getRingSet().getSize():0;for(let a=0;a<m.getAllAtoms();a++)if(m.getAtomicNo(a)===6)c++;for(let b=0;b<m.getAllBonds();b++){const o=m.getBondOrder(b);if(o===2)dbl++;if(o===3)trp++}return{f,c,dbl,trp,rings}}catch(e){return null}}
+function hintPool(){
+ const q=cur,pool=[],sec=q.sec||{},sk=q.s||{};
+ pool.push(`This is a "${sk.l||'practice'}" question in ${sec.l||'this section'}. ${sec.d||''}`.trim());
+ const ws=hSents(q.why);
+ if(q.kind==='mc'){
+  ws.slice(0,2).forEach(s=>pool.push('Think it through: '+s));
+  const wrong=q.opts.filter(o=>o!==q.a);for(let i=wrong.length-1;i>0;i--){const j=(hsh(String(q.a)+i)%(i+1));[wrong[i],wrong[j]]=[wrong[j],wrong[i]]}
+  wrong.slice(0,2).forEach(o=>pool.push({t:'One choice can be ruled out. It has been crossed off.',gone:o}));
+  ws.slice(2,4).forEach(s=>pool.push('More detail: '+s));
+  pool.push({t:'Last hint: only the correct choice is left.',gone:wrong[2]});
+ }else if(q.kind==='type'){
+  ws.slice(0,3).forEach(s=>pool.push('Think it through: '+s));
+  pool.push('Format check: '+q.parts.map(p=>p.l+(p.ph?' (like '+p.ph+')':'')).join('; ')+'.');
+  const ans=q.parts.map(p=>String(p.a||'').replace(/<[^>]*>/g,'').trim());
+  if(ans.every(a=>a)){pool.push('The answer starts with: '+ans.map(a=>a[0]).join(' , ')+'.');pool.push('Most of the answer: '+ans.map(a=>a.slice(0,Math.ceil(a.length/2))+'...').join(' , '))}
+ }else{
+  ws.slice(0,2).forEach(s=>pool.push('Think it through: '+s));
+  const f=q.draw&&q.draw.accept&&q.draw.accept[0]?hFormula(q.draw.accept[0]):null;
+  if(f){pool.push(`The product has ${f.c} carbon${f.c===1?'':'s'}.`);pool.push(`Its molecular formula is ${f.f.replace(/\s/g,'')}.`);pool.push(`It has ${f.dbl} double bond${f.dbl===1?'':'s'}, ${f.trp} triple bond${f.trp===1?'':'s'} and ${f.rings} ring${f.rings===1?'':'s'}.`)}
+  ws.slice(2,4).forEach(s=>pool.push('More detail: '+s));
+ }
+ return pool.slice(0,HMAX)}
+function hintPaint(){const L=$('hl');if(!L)return;
+ L.innerHTML=HP.slice(0,HN).map((h,i)=>`<li><b>Hint ${i+1}</b> ${esc(typeof h==='string'?h:h.t)}</li>`).join('');
+ const b=$('stuck');if(!b)return;
+ if(answered||HN>=HP.length){b.disabled=true;b.hidden=answered&&!HN}
+ b.textContent=HN?`Another hint (${HN} of ${HP.length} used)`:"I'm stuck";
+ $('hnote').textContent=HN?'Hints used: this question is now worth one third of the points.':`Up to ${HP.length} hints. Using any hint makes this question worth one third of the points.`;
+ document.querySelectorAll('#ans .opt').forEach(o=>{const g=HP.slice(0,HN).some(h=>typeof h==='object'&&h.gone===o.dataset.o);o.classList.toggle('gone',g);o.disabled=g||answered})}
+function hintInit(){HN=0;HP=[];try{HP=hintPool()}catch(e){console.error(e);HP=[]}
+ const s=$('stuck');if(!s)return;if(!HP.length){$('hbox').hidden=true;return}
+ s.onclick=()=>{if(answered||HN>=HP.length)return;HN++;hintPaint();const li=$('hl').lastElementChild;li&&li.classList.add('new')};hintPaint()}
+
 const LOGOS=[{id: 'arrow', n: 'Resonance Arrow', d: 'A ring with a double-headed arrow and echoing waves.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon class="s1" points="24.0,7.0 8.4,16.0 8.4,34.0 24.0,43.0 39.6,34.0 39.6,16.0"/><path class="a1" d="M17.5 17.4q6.5-3.8 13 0M17.5 32.6q6.5 3.8 13 0"/><path class="a2" style="stroke-width:2.4" d="M12.5 25H35.5M12.5 25l5.2-4.6M12.5 25l5.2 4.6M35.5 25l-5.2-4.6M35.5 25l-5.2 4.6"/><path class="fs" d="M41 3.8l1.2 3.0 3.0 1.2-3.0 1.2-1.2 3.0-1.2-3.0-3.0-1.2 3.0-1.2z" stroke="none"/></svg>'}, {id: 'moon', n: 'Moon Ring', d: 'A benzene ring cradling a crescent moon.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon class="s1" points="24.0,9.0 10.1,17.0 10.1,33.0 24.0,41.0 37.9,33.0 37.9,17.0"/><path class="fb" stroke="none" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="a2" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="fs" d="M39 4.6l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z" stroke="none"/><path class="fs" d="M8 7.2l0.8 2.0 2.0 0.8-2.0 0.8-0.8 2.0-0.8-2.0-2.0-0.8 2.0-0.8z" stroke="none"/></svg>'}, {id: 'wreath', n: 'Leaf Wreath', d: 'Six leaves in a ring, a star at its heart.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(0 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(60 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(120 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(180 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(240 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(300 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><path class="fs" d="M24 17.8l1.7 4.5 4.5 1.7-4.5 1.7-1.7 4.5-1.7-4.5-4.5-1.7 4.5-1.7z" stroke="none"/></svg>'}, {id: 'book', n: 'Spellbook', d: 'An open grimoire with a ring and a spark.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1 fa" d="M5 13c6-2.6 13-1.6 19 2.6 6-4.2 13-5.2 19-2.6v24c-6-2.6-13-1.6-19 2.6-6-4.2-13-5.2-19-2.6z"/><path class="s1" d="M24 15.6v24"/><polygon class="a2" points="14.5,20.4 9.7,23.2 9.7,28.8 14.5,31.6 19.3,28.8 19.3,23.2"/><path class="fs" d="M34 19.4l1.3 3.3 3.3 1.3-3.3 1.3-1.3 3.3-1.3-3.3-3.3-1.3 3.3-1.3z" stroke="none"/><path class="fs" d="M24 3.6l1.0 2.4 2.4 1.0-2.4 1.0-1.0 2.4-1.0-2.4-2.4-1.0 2.4-1.0z" stroke="none"/></svg>'}, {id: 'flask', n: 'Toadstool Flask', d: 'A potion flask stoppered with a toadstool.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1" d="M20.5 15v6L9.8 37a4 4 0 0 0 3.4 6h21.6a4 4 0 0 0 3.4-6L27.5 21v-6"/><path class="fa" stroke="none" d="M13 33.5h22l3 4.2a3 3 0 0 1-2.5 4.8H12.5A3 3 0 0 1 10 37.7z"/><path class="fb a2" d="M14.5 15c-.5-6 4-10 9.5-10s10 4 9.5 10z"/><circle class="fs" stroke="none" cx="20" cy="10.6" r="1.6"/><circle class="fs" stroke="none" cx="27" cy="9" r="1.2"/><circle class="s1" cx="22.5" cy="31" r="1.2"/><circle class="s1" cx="27.5" cy="26" r="1"/></svg>'}, {id: 'sigil', n: 'Sigil', d: 'A magic circle with a hexagon and runes.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="s1" cx="24" cy="24" r="19"/><circle class="a1" cx="24" cy="24" r="16" stroke-dasharray="1.5 3.2"/><polygon class="a2 fb" points="24.0,13.5 14.9,18.8 14.9,29.2 24.0,34.5 33.1,29.3 33.1,18.8"/><circle class="s1" cx="24" cy="24" r="4.2"/><g transform="rotate(0 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(60 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(120 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(180 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(240 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(300 24 24)"><path class="s1" d="M24 1.6v2.6"/></g></svg>'}];
 const logoSvg=(id,pal)=>LOGOS.find(l=>l.id===id)||LOGOS[0];
 function applyLogo(){return applyLogo2();const l=LOGOS.find(x=>x.id===cfg.logo)||LOGOS[0],c=effPal(),css=`.s1{stroke:${c.ink}}.a1{stroke:${c.acc}}.a2{stroke:${c.acc2}}.fa{fill:${c.acc};fill-opacity:.3}.fb{fill:${c.acc2};fill-opacity:.42}.fs{fill:${c.acc2}}`;
@@ -2389,17 +2442,17 @@ function problem(){let u=unit,sec;
  if(skill==='smart'){[u,sec]=weakSec()}else{const ss=secsOf(u);sec=skill==='mixed'?pull('S'+u.id+(UNC?1:0),ss):ss.find(x=>x.id===skill)||ss[0]}
  const key='K'+u.id+sec.id+(UNC?1:0);
  for(let i=0;i<40;i++){const k=pull(key,sec.sk.filter(z=>!(UNC&&z.g)));try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/m\d+/g,''))+'|'+(g.a||(g.draw?g.draw.accept.join():g.parts.map(p=>p.a).join()))+(g.opts?[...g.opts].sort().join():'');if(HIST.includes(sg)&&i<39)continue;cur={u,s:k,sec,...g};HIST.push(sg);if(HIST.length>200)HIST.shift();break}catch(e){if(i===39){console.error(e);throw e}}}
- answered=false;paint();window.scrollTo({top:0})}
+ answered=false;paint();hintInit();window.scrollTo({top:0})}
 function paint(){const u=unit,m=mastery(cur.u.id);
  const pills=skill==='smart'?'':`<div class="pills"><button class="pill ${skill==='mixed'?'on':''}" data-sk="mixed">All sections</button>${secsOf(u).map(x=>`<button class="pill ${skill===x.id?'on':''}" data-sk="${x.id}">${x.l}<i class="pm" style="--p:${secM(u,x)*100}%"></i></button>`).join('')}</div>`;
  $('main').innerHTML=`<div class="eyebrow">${skill==='smart'?'Smart review · '+cur.u.t:u.l}</div><h1 class="ph">${skill==='smart'?'Smart review':u.t}</h1>
  <div class="prog"><div class="bar"><i style="width:${m*100}%"></i></div><span>${level(m)} · ${Math.round(m*100)}%</span></div>${pills}
- <div class="card"><span class="ccorner">${ic('cloud',26)}</span><div class="qh">${ic(UICON[cur.u.id],24)}${cur.sec.l} · ${cur.s.l}</div>${cur.q}<div id="ans"></div><div id="fb"></div></div>`;
+ <div class="card"><span class="ccorner">${ic('cloud',26)}</span><div class="qh">${ic(UICON[cur.u.id],24)}${cur.sec.l} · ${cur.s.l}</div>${cur.q}<div id="ans"></div><div class="hbox" id="hbox"><button class="btn" id="stuck" type="button">I'm stuck</button><span class="hnote" id="hnote"></span><ol id="hl"></ol></div><div id="fb"></div></div>`;
  const A=$('ans');
  if(cur.kind==='mc'){A.className='opts';cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=cur.mols?tile(o,200,140):o;b.onclick=()=>pick(b,o);b.dataset.o=o;A.append(b)})}
  else if(cur.kind==='type')typedPaint(A);else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Drag to draw. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
-function finish(ok,msg){if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,ok);chrome();solved++;if(solved%8===0)setTimeout(()=>$('dAd').showModal(),800)}
- $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}$('nx').onclick=problem;$('nx').focus({preventScroll:true})}
+function finish(ok,msg){if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,ok,ok&&HN>0?1/3:1);if(ok&&HN>0)msg=msg+' Hint credit: one third of the points.';chrome();solved++;if(solved%8===0)setTimeout(()=>$('dAd').showModal(),800)}
+ $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}hintPaint();$('nx').onclick=problem;$('nx').focus({preventScroll:true})}
 function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'Correct.':'Not quite.')}
 function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Draw a structure first.</b></div></div>`;return}
  let g;try{g=grade(ed.toMol(),cur.draw)}catch(e){console.error(e);g=0}
