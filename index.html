@@ -3277,7 +3277,7 @@ function dailyNext(){if(DAILY.i>=DAILY.qs.length){P.dl=P.dl||{};P.dl[dlKey()]={r
  cur=DAILY.qs[DAILY.i];unit=cur.u;answered=false;paint();hintInit();if(LMon())learnWire();window.scrollTo({top:0})}
 
 /* ===== Chapel Hill: screenprint landscape from generated plates and sprite sheets ===== */
-const CPM=[{at:5,n:'a cardinal'},{at:15,n:'the lamps light'},{at:30,n:'a squirrel on the lawn'},{at:50,n:'the bell tower rings'},{at:80,n:'the bunting goes up'},{at:120,n:'the fireflies come out'},{at:170,n:'a dogwood branch and a flock of swallows'},{at:230,n:'the fireworks'}];
+const CPM=[{at:5,n:'a cardinal'},{at:30,n:'a squirrel on the lawn'},{at:50,n:'the bell tower rings'},{at:80,n:'the bunting goes up'},{at:120,n:'the fireflies come out'},{at:170,n:'a flock of swallows'},{at:230,n:'the fireworks'}];
 const CPD={tree:[-1,74,17],bunt:[28,15.5,20],lamps:[[35.2,80,16],[54.6,77.5,11]]};
 function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
@@ -3293,10 +3293,6 @@ function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv
  let o=`<div class="artwrap cp">${wt.map((p,i)=>`<img class="artimg" decoding="sync" src="art/cp_${p[0]}.jpg" alt="${i?'':'A flat screenprint landscape of Chapel Hill with the Old Well, the Bell Tower and a flowering dogwood'}" style="opacity:${f1(ops[i])}">`).join('')}<div class="a-layer">`;
  /* tower bell arcs */
  if(has(50))o+=`<div class="f-s cp-ring" style="left:85.7%;top:26%;width:10.5%;transform:translate(-50%,-50%)"><div class="f-sp" style="aspect-ratio:312/211;background-image:url(art/cp_arcs.webp);background-size:100% 100%;${fl}"></div></div>`;
- /* lamps */
- if(has(15))PS.lamps.forEach(([x,y,hh],i)=>{const w=hh*941/1672*192/449;o+=`<div class="f-s cp-lamp" style="left:${x}%;top:${y}%;width:${f1(w)}%;transform:translate(-50%,-100%);animation-delay:${-i*.9}s;opacity:${f1(day*.85)}"><div class="f-sp" style="aspect-ratio:192/449;background-image:url(art/cp_lamp.webp);background-size:100% 100%;${fl}"></div></div>`});
- /* flowering dogwood branch growing out of the foreground shrubs */
- if(has(170))o+=`<div class="f-s cp-brn" style="left:${PS.tree[0]}%;top:${PS.tree[1]}%;width:${PS.tree[2]}%;transform:none"><div class="f-sp" style="aspect-ratio:420/374;background-image:url(art/cp_branch.webp);background-size:100% 100%;${fl}"></div></div>`;
  /* bunting */
  if(has(80))o+=`<div class="f-s cp-sway" style="left:${PS.bunt[0]}%;top:${PS.bunt[1]}%;width:${PS.bunt[2]}%"><div class="f-sp" style="aspect-ratio:356/157;background-image:url(art/cp_bunting.webp);background-size:100% 100%;${fl}"></div></div>`;
  /* cardinal crossing the sky, always left to right */
