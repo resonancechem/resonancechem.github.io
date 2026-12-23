@@ -125,7 +125,7 @@ a{color:var(--acc)}
 .hero .life{margin:10px 4px 22px;font:500 15px var(--sc);letter-spacing:.05em;color:var(--mut)}
 .sc .twinkle{animation:tw 3.4s ease-in-out infinite}
 .sc .fly{animation:fly var(--d) linear var(--l) infinite}@keyframes fly{from{transform:translateX(-70px)}to{transform:translateX(900px)}}
-.sc .flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .6s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(-.55)}}
+.sc .flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .6s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.3)}}
 .sc .flit{animation:flit 9s ease-in-out var(--l) infinite}@keyframes flit{0%,100%{transform:translate(0,0)}25%{transform:translate(26px,-14px)}50%{transform:translate(52px,4px)}75%{transform:translate(20px,16px)}}
 .sc .wing{transform-box:fill-box;transform-origin:50% 50%;animation:wing .28s ease-in-out infinite alternate}@keyframes wing{to{transform:scaleX(.25)}}
 .sc .hop{animation:hop 5s ease-in-out var(--l) infinite}@keyframes hop{0%,15%,70%,100%{transform:translate(0,0)}22%{transform:translate(8px,-17px)}30%,55%{transform:translate(16px,0)}62%{transform:translate(8px,-17px)}}
@@ -141,6 +141,8 @@ a{color:var(--acc)}
 .sc .smoke{stroke-dasharray:3 7;animation:sm 7s linear infinite}
 .sc .carve{filter:url(#chisel)}
 @media(max-width:860px){.hero .life{font-size:14px}}
+.sc .walk{animation:walk var(--d) linear var(--l) infinite}@keyframes walk{0%{opacity:0;transform:translateX(var(--x0))}6%,94%{opacity:1}100%{opacity:0;transform:translateX(var(--x1))}}
+.sc .sail{animation:sail 40s ease-in-out infinite alternate}@keyframes sail{from{transform:translateX(-170px)}to{transform:translateX(220px)}}
 
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
@@ -1139,31 +1141,31 @@ const NAME=()=>esc(users()[ME]?.name||ME);
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const f1=n=>Math.round(n*10)/10;
 const CRE=[
- {at:3,k:'bird',n:'a bird',y:66,d:34,l:-6},
- {at:8,k:'frog',n:'a frog',x:322,y:229},
- {at:14,k:'fly',n:'a butterfly',x:214,y:204},
- {at:20,k:'bird',n:'a second bird',y:104,d:40,l:-22},
- {at:28,k:'fish',n:'a leaping fish',x:436,y:209,d:7,l:-2},
- {at:36,k:'person',n:'a traveller',y:188,x0:96,x1:640,d:80,l:-18,c:'--acc'},
- {at:46,k:'fly',n:'another butterfly',x:520,y:196},
- {at:56,k:'bird',n:'a third bird',y:84,d:30,l:-13},
- {at:68,k:'frog',n:'a second frog',x:586,y:231},
+ {at:3,k:'bird',n:'a bird',y:76,d:34,l:-6},
+ {at:8,k:'frog',n:'a frog',x:150,y:300},
+ {at:14,k:'fly',n:'a butterfly',x:210,y:262},
+ {at:20,k:'bird',n:'a second bird',y:122,d:40,l:-22},
+ {at:28,k:'fish',n:'a leaping fish',x:300,y:284,d:7,l:-2},
+ {at:36,k:'person',n:'a traveller',y:296,x0:100,x1:650,d:70,l:-18,c:'--acc'},
+ {at:46,k:'fly',n:'another butterfly',x:430,y:244},
+ {at:56,k:'bird',n:'a third bird',y:96,d:30,l:-13},
+ {at:68,k:'frog',n:'a second frog',x:640,y:300},
  {at:80,k:'boat',n:'a little boat'},
- {at:95,k:'person',n:'a lantern walker',y:239,x0:690,x1:70,d:64,l:-30,c:'--acc2',rev:1},
+ {at:95,k:'person',n:'a lantern walker',y:296,x0:680,x1:90,d:60,l:-30,c:'--acc2',rev:1},
  {at:110,k:'kite',n:'a kite'},
  {at:125,k:'fireflies',n:'fireflies'},
  {at:140,k:'village',n:'a village'},
- {at:160,k:'flock',n:'a flock of birds',y:56,d:46,l:-9,m:3},
- {at:185,k:'fish',n:'a second fish',x:244,y:207,d:8.5,l:-5},
- {at:210,k:'person',n:'a friend on the path',y:186,x0:60,x1:600,d:96,l:-70,c:'--no'},
- {at:240,k:'fly',n:'a third butterfly',x:372,y:190},
- {at:275,k:'flock',n:'a big flock',y:118,d:52,l:-31,m:5},
+ {at:160,k:'flock',n:'a flock of birds',y:64,d:46,l:-9,m:3},
+ {at:185,k:'fish',n:'a second fish',x:560,y:280,d:8.5,l:-5},
+ {at:210,k:'person',n:'a friend on the path',y:248,x0:90,x1:250,d:30,l:-8,c:'--no'},
+ {at:240,k:'fly',n:'a third butterfly',x:330,y:240},
+ {at:275,k:'flock',n:'a big flock',y:132,d:52,l:-31,m:5},
  {at:320,k:'smoke',n:'chimney smoke'}
 ];
 const CHAR={star4:'M0 -6L1.6 -1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6 -1.6Z'};
 function blockPath(){const r=mul(7),p=[],j=()=>(r()-.5)*8;
- for(let x=14;x<=786;x+=32)p.push([x+j(),12+j()*.6]);for(let y=14;y<=248;y+=30)p.push([788+j(),y]);
- for(let x=786;x>=14;x-=32)p.push([x+j(),250+j()*.6]);for(let y=248;y>=14;y-=30)p.push([12+j(),y]);
+ for(let x=14;x<=786;x+=32)p.push([x+j(),10+j()*.6]);for(let y=14;y<=328;y+=30)p.push([788+j(),y]);
+ for(let x=786;x>=14;x-=32)p.push([x+j(),330+j()*.6]);for(let y=328;y>=14;y-=30)p.push([12+j(),y]);
  return'M'+p.map(q=>f1(q[0])+' '+f1(q[1])).join('L')+'Z'}
 function fern(x,y,h,lean,w=1){const P=(t)=>[(1-t)*(1-t)*x+2*(1-t)*t*(x+lean*.2)+t*t*(x+lean),(1-t)*(1-t)*y+2*(1-t)*t*(y-h*.55)+t*t*(y-h)];
  let s=`<path d="M${x} ${y}Q${f1(x+lean*.2)} ${f1(y-h*.55)} ${f1(x+lean)} ${f1(y-h)}" stroke-width="${2.4*w}"/>`;
@@ -1176,65 +1178,86 @@ function sunflower(x,y,h){const hx=x+10,hy=y-h;let s=`<path d="M${x} ${y}Q${x-6}
  return s}
 function rainbow(cx,cy){return[24,17,10].map(r=>`<path d="M${cx-r} ${cy}a${r} ${r} 0 0 1 ${2*r} 0"/>`).join('')}
 function eyeAt(x,y,s=1){return`<path d="M${x-9*s} ${y}Q${x} ${y-7*s} ${x+9*s} ${y}Q${x} ${y+7*s} ${x-9*s} ${y}Z" fill="var(--blk)" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${2.8*s}" fill="var(--cut)" stroke="none"/>`}
-const bird=()=>`<path class="flap" transform="scale(1.35)" d="M-11 0q5.5-7 11 0q5.5-7 11 0" fill="none" stroke="var(--cut)" stroke-width="2.4" stroke-linecap="round"/>`;
-function makeCre(c,i,night){const r=mul(i*97+3),sty=(o)=>Object.entries(o).map(([k,v])=>`${k}:${v}`).join(';');
+
+function ornament(kind,x,y){const c='var(--cut)';switch(kind){
+ case 0:return eyeAt(x,y,1.5);
+ case 1:{let t='';for(let i=0;i<8;i++){const a=i/8*6.2832;t+=`M${f1(x+Math.cos(a)*6)} ${f1(y+Math.sin(a)*6)}L${f1(x+Math.cos(a)*(i%2?12:16))} ${f1(y+Math.sin(a)*(i%2?12:16))}`}return`<path d="${t}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="3" fill="${c}" stroke="none"/>`}
+ case 2:return`<g transform="translate(${x} ${y})"><path d="M5-14A15 15 0 1 0 5 14A11 11 0 0 1 5-14Z" fill="${c}" stroke="none"/><circle cx="-14" cy="-10" r="1.6" fill="${c}" stroke="none"/><circle cx="-18" cy="0" r="1.6" fill="${c}" stroke="none"/><circle cx="-14" cy="10" r="1.6" fill="${c}" stroke="none"/></g>`;
+ case 3:{let t='';for(let i=0;i<6;i++){const a=i/6*6.2832;t+=`<ellipse cx="${f1(x+Math.cos(a)*9)}" cy="${f1(y+Math.sin(a)*9)}" rx="5" ry="2.6" transform="rotate(${f1(a*57.3)} ${f1(x+Math.cos(a)*9)} ${f1(y+Math.sin(a)*9)})" stroke-width="2"/>`}return t+`<circle cx="${x}" cy="${y}" r="3.2" fill="${c}" stroke="none"/>`}
+ default:return`<g transform="translate(${x} ${y+10})">${[14,10,6].map(r=>`<path d="M${-r} 0a${r} ${r} 0 0 1 ${2*r} 0" stroke-width="2.4"/>`).join('')}</g>`}}
+const bird=(ink)=>`<path class="flap" transform="scale(1.7)" d="M-11 0q5.5-7 11 0q5.5-7 11 0" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
+function hut(x,lit,night){const glow=night>.3?'var(--acc2)':'var(--blk)';return`<path d="M-8 20L22 -2L52 20Z" fill="var(--blk)" stroke="var(--cut)" stroke-width="3" stroke-linejoin="round"/><path d="M-1 17L22 1L45 17" stroke-width="1.6"/><rect x="2" y="20" width="40" height="28" fill="var(--blk)" stroke="var(--cut)" stroke-width="3"/><path d="M8 34q6.5-8 13 0q-6.5 8-13 0z" fill="${glow}" stroke="var(--cut)" stroke-width="2"/><path d="M29 48v-9a4.5 4.5 0 0 1 9 0v9" fill="none" stroke="var(--cut)" stroke-width="2.2"/><rect x="33" y="3" width="7" height="12" fill="var(--blk)" stroke="var(--cut)" stroke-width="2.2"/>`}
+function makeCre(c,i,night,si){const r=mul(i*97+3),RI='var(--blk)';
  switch(c.k){
- case'bird':return`<g transform="translate(0 ${c.y})"><g class="fly" style="--d:${c.d}s;--l:${c.l}s">${bird()}</g></g>`;
- case'flock':{let s='';for(let m=0;m<c.m;m++)s+=`<g transform="translate(${-m*22} ${(m%2?1:-1)*Math.ceil(m/2)*9}) scale(.85)">${bird()}</g>`;return`<g transform="translate(0 ${c.y})"><g class="fly" style="--d:${c.d}s;--l:${c.l}s">${s}</g></g>`}
- case'frog':return`<g transform="translate(${c.x} ${c.y}) scale(1.6)"><g class="hop" style="--l:${-r()*3}s"><ellipse cx="0" cy="-5" rx="7.5" ry="5" fill="var(--acc)" stroke="var(--cut)" stroke-width="1.6"/><circle cx="-3.6" cy="-10.5" r="2.7" fill="var(--cut)" stroke="none"/><circle cx="3.6" cy="-10.5" r="2.7" fill="var(--cut)" stroke="none"/><circle cx="-3.6" cy="-10.5" r="1" fill="var(--blk)" stroke="none"/><circle cx="3.6" cy="-10.5" r="1" fill="var(--blk)" stroke="none"/><path d="M-6.5 -3q-6 1-8 5M6.5 -3q6 1 8 5M-3 -4q3 2.4 6 0" fill="none" stroke="var(--cut)" stroke-width="1.5" stroke-linecap="round"/></g></g>`;
- case'fly':return`<g transform="translate(${c.x} ${c.y}) scale(1.5)"><g class="flit" style="--l:${-r()*6}s"><g class="wing"><path d="M0 0q-9-10-10-2q-1 7 10 2zM0 0q9-10 10-2q1 7-10 2z" fill="var(--acc2)" stroke="var(--cut)" stroke-width="1.3"/></g><path d="M0-3v7" stroke="var(--cut)" stroke-width="1.6" stroke-linecap="round"/></g></g>`;
- case'fish':return`<g transform="translate(${c.x} ${c.y})"><ellipse class="rip" cx="30" cy="3" rx="9" ry="2.6" fill="none" stroke="var(--cut)" stroke-width="1.4" style="--d:${c.d}s;--l:${c.l}s"/><g class="leap" style="--d:${c.d}s;--l:${c.l}s"><path d="M-9 0q9-9 18 0q-9 9-18 0zM9 0l7-5v10z" fill="var(--acc2)" stroke="var(--cut)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="-4" cy="-1" r="1.2" fill="var(--blk)" stroke="none"/></g></g>`;
- case'person':{const x0=c.x0,x1=c.x1;return`<g transform="translate(0 ${c.y})"><g class="walk" style="--x0:${x0}px;--x1:${x1}px;--d:${c.d}s;--l:${c.l}s"><g transform="scale(${c.rev?-1:1} 1) scale(1.5)"><g class="bob"><circle cx="0" cy="-21" r="3.4" fill="var(--cut)" stroke="none"/><path d="M-7-23.5L0-30L7-23.5Z" fill="var(--cut)" stroke="none"/><path d="M-5-16h10l3 14h-16z" fill="var(${c.c})" stroke="var(--cut)" stroke-width="1.4" stroke-linejoin="round"/><path d="M8-15v17" stroke="var(--cut)" stroke-width="1.4"/><circle cx="8" cy="-17.5" r="2.8" fill="var(--acc2)" stroke="var(--cut)" stroke-width="1" class="lan"/></g><path class="leg1" d="M-2.2-2v7" stroke="var(--cut)" stroke-width="2" stroke-linecap="round"/><path class="leg2" d="M2.2-2v7" stroke="var(--cut)" stroke-width="2" stroke-linecap="round"/></g></g></g>`}
- case'boat':return`<g transform="translate(250 216) scale(1.35)"><g class="sail"><g class="rock"><path d="M-17 0q17 11 34 0z" fill="var(--acc2)" stroke="var(--cut)" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0V-24M0-24L12-4H0z" fill="var(--cut)" stroke="var(--cut)" stroke-width="1.6" stroke-linejoin="round"/></g></g></g>`;
- case'kite':return`<g transform="translate(612 84)"><g class="kite"><path d="M0 14Q-22 60-52 116" fill="none" stroke="var(--cut)" stroke-width="1.2"/><path d="M0-13L9 0L0 15L-9 0Z" fill="var(--acc2)" stroke="var(--cut)" stroke-width="1.6" stroke-linejoin="round"/><path d="M0-13V15M-9 0H9" stroke="var(--cut)" stroke-width="1"/><circle cx="-3" cy="22" r="1.7" fill="var(--cut)" stroke="none"/><circle cx="-6" cy="29" r="1.7" fill="var(--cut)" stroke="none"/><circle cx="-10" cy="35" r="1.7" fill="var(--cut)" stroke="none"/></g></g>`;
- case'fireflies':{if(night<.25)return'';let s='';for(let m=0;m<9;m++)s+=`<circle class="ff" cx="${f1(40+r()*720)}" cy="${f1(172+r()*62)}" r="2.2" fill="var(--acc2)" stroke="none" style="--d:${f1(2.2+r()*3)}s;--l:${f1(-r()*5)}s"/>`;return`<g style="opacity:${Math.min(1,night*1.2)}">${s}</g>`}
- case'village':return`<g class="carve"><g transform="translate(128 150)">${hut(0,1,night)}</g><g transform="translate(176 146) scale(.8)">${hut(0,1,night)}</g><g transform="translate(300 156) scale(.7)">${hut(0,1,night)}</g></g>`;
- case'smoke':return`<path class="smoke" d="M722 140c-6-8 6-14 0-22s6-14 0-22" fill="none" stroke="var(--cut)" stroke-width="2.2" stroke-linecap="round"/>`;
+ case'bird':return`<g transform="translate(0 ${c.y})"><g class="fly" style="--d:${c.d}s;--l:${c.l}s">${bird(si)}</g></g>`;
+ case'flock':{let s='';for(let m=0;m<c.m;m++)s+=`<g transform="translate(${-m*30} ${(m%2?1:-1)*Math.ceil(m/2)*13}) scale(.8)">${bird(si)}</g>`;return`<g transform="translate(0 ${c.y})"><g class="fly" style="--d:${c.d}s;--l:${c.l}s">${s}</g></g>`}
+ case'frog':return`<g transform="translate(${c.x} ${c.y}) scale(2)"><g class="hop" style="--l:${-r()*3}s"><ellipse cx="0" cy="-5" rx="7.5" ry="5" fill="var(--acc)" stroke="var(--cut)" stroke-width="1.5"/><circle cx="-3.6" cy="-10.5" r="2.7" fill="var(--cut)" stroke="none"/><circle cx="3.6" cy="-10.5" r="2.7" fill="var(--cut)" stroke="none"/><circle cx="-3.6" cy="-10.5" r="1" fill="var(--blk)" stroke="none"/><circle cx="3.6" cy="-10.5" r="1" fill="var(--blk)" stroke="none"/><path d="M-6.5 -3q-6 1-8 5M6.5 -3q6 1 8 5M-3 -4q3 2.4 6 0" fill="none" stroke="var(--cut)" stroke-width="1.4" stroke-linecap="round"/></g></g>`;
+ case'fly':return`<g transform="translate(${c.x} ${c.y}) scale(2)"><g class="flit" style="--l:${-r()*6}s"><g class="wing"><path d="M0 0q-9-10-10-2q-1 7 10 2zM0 0q9-10 10-2q1 7-10 2z" fill="var(--acc2)" stroke="var(--cut)" stroke-width="1.2"/></g><path d="M0-3v7" stroke="var(--cut)" stroke-width="1.5" stroke-linecap="round"/></g></g>`;
+ case'fish':return`<g transform="translate(${c.x} ${c.y}) scale(1.5)"><ellipse class="rip" cx="30" cy="3" rx="9" ry="2.6" fill="none" stroke="${RI}" stroke-width="1.4" style="--d:${c.d}s;--l:${c.l}s"/><g class="leap" style="--d:${c.d}s;--l:${c.l}s"><path d="M-9 0q9-9 18 0q-9 9-18 0zM9 0l7-5v10z" fill="var(--acc2)" stroke="${RI}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-4" cy="-1" r="1.2" fill="${RI}" stroke="none"/></g></g>`;
+ case'person':{return`<g transform="translate(0 ${c.y})"><g class="walk" style="--x0:${c.x0}px;--x1:${c.x1}px;--d:${c.d}s;--l:${c.l}s"><g transform="scale(${c.rev?-1:1} 1) scale(1.9)"><g class="bob"><circle cx="0" cy="-21" r="3.4" fill="var(--cut)" stroke="none"/><path d="M-7-23.5L0-30L7-23.5Z" fill="var(--cut)" stroke="none"/><path d="M-5-16h10l3 14h-16z" fill="var(${c.c})" stroke="var(--cut)" stroke-width="1.4" stroke-linejoin="round"/><path d="M8-15v17" stroke="var(--cut)" stroke-width="1.4"/><circle cx="8" cy="-17.5" r="2.8" fill="var(--acc2)" stroke="var(--cut)" stroke-width="1" class="lan"/></g><path class="leg1" d="M-2.2-2v7" stroke="var(--cut)" stroke-width="2" stroke-linecap="round"/><path class="leg2" d="M2.2-2v7" stroke="var(--cut)" stroke-width="2" stroke-linecap="round"/></g></g></g>`}
+ case'boat':return`<g transform="translate(380 272) scale(1.5)"><g class="sail"><g class="rock"><path d="M-17 0q17 11 34 0z" fill="var(--acc2)" stroke="${RI}" stroke-width="1.7" stroke-linejoin="round"/><path d="M0 0V-24M0-24L12-4H0z" fill="${RI}" stroke="${RI}" stroke-width="1.7" stroke-linejoin="round"/></g></g></g>`;
+ case'kite':return`<g transform="translate(560 96)"><g class="kite"><path d="M0 14Q-22 60-52 116" fill="none" stroke="${si}" stroke-width="1.5"/><path d="M0-17L12 0L0 19L-12 0Z" fill="var(--acc2)" stroke="${si}" stroke-width="2.2" stroke-linejoin="round"/><path d="M0-17V19M-12 0H12" stroke="${si}" stroke-width="1.2"/><circle cx="-4" cy="28" r="2.2" fill="${si}" stroke="none"/><circle cx="-8" cy="36" r="2.2" fill="${si}" stroke="none"/><circle cx="-13" cy="43" r="2.2" fill="${si}" stroke="none"/></g></g>`;
+ case'fireflies':{if(night<.25)return'';let s='';for(let m=0;m<10;m++)s+=`<circle class="ff" cx="${f1(90+r()*620)}" cy="${f1(200+r()*90)}" r="2.8" fill="var(--acc2)" stroke="none" style="--d:${f1(2.2+r()*3)}s;--l:${f1(-r()*5)}s"/>`;return`<g style="opacity:${Math.min(1,night*1.2)}">${s}</g>`}
+ case'village':return`<g class="carve"><g transform="translate(96 170) scale(.8)">${hut(0,1,night)}</g><g transform="translate(150 164) scale(.65)">${hut(0,1,night)}</g><g transform="translate(206 182) scale(.55)">${hut(0,1,night)}</g></g>`;
+ case'smoke':return`<path class="smoke" d="M626 160c-7-9 7-16 0-25s7-16 0-25" fill="none" stroke="${si}" stroke-width="2.6" stroke-linecap="round"/>`;
  }return''}
-function hut(x,lit,night){const glow=night>.3?'var(--acc2)':'var(--blk)';return`<path d="M-6 18L22 0L50 18Z" fill="var(--blk)" stroke="var(--cut)" stroke-width="2.2" stroke-linejoin="round"/><rect x="2" y="18" width="40" height="26" fill="var(--blk)" stroke="var(--cut)" stroke-width="2.2"/><path d="M8 31q6-7 13 0q-7 7-13 0z" fill="${glow}" stroke="var(--cut)" stroke-width="1.6"/><path d="M29 44v-8a4.5 4.5 0 0 1 9 0v8" fill="none" stroke="var(--cut)" stroke-width="1.8"/><rect x="33" y="4" width="6" height="11" fill="var(--blk)" stroke="var(--cut)" stroke-width="1.8"/>`}
+function riverPath(){const C=[[452,204],[436,226],[462,248],[430,270],[408,288],[398,306]],W=[7,13,22,34,50,64],pts=[];
+ const N=36;for(let i=0;i<=N;i++){const u=i/N*(C.length-1),k=Math.min(C.length-2,Math.floor(u)),f=u-k,sm=f*f*(3-2*f);
+  const P=(a)=>[C[k][a]+(C[k+1][a]-C[k][a])*sm,0];const x=C[k][0]+(C[k+1][0]-C[k][0])*sm,y=C[k][1]+(C[k+1][1]-C[k][1])*f,w=W[k]+(W[k+1]-W[k])*f;pts.push([x,y,w])}
+ const L=[],R=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;L.push([pts[i][0]+nx*pts[i][2],pts[i][1]+ny*pts[i][2]]);R.push([pts[i][0]-nx*pts[i][2],pts[i][1]-ny*pts[i][2]])}
+ return'M'+L.map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'L'+R.reverse().map(p=>f1(p[0])+' '+f1(p[1])).join('L')+'Z'}
 function sceneInfo(){const q=new URLSearchParams(location.search);let h=q.has('hour')?+q.get('hour'):(()=>{const d=new Date();return d.getHours()+Math.floor(d.getMinutes()/10)/6})();
  let sv=q.has('solved')?+q.get('solved'):Object.values(P.u||{}).reduce((a,u)=>a+(u.c||0),0);return{h,sv}}
 function sceneHtml(){const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
- const cx=f1(110+580*t),cy=f1(178-128*Math.sin(Math.PI*t));
+ const cx=f1(150+500*t),cy=f1(214-124*Math.sin(Math.PI*t)),HZ=214;
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night',dayfolk=night<.6;
- const sky=`color-mix(in srgb,var(--blk) ${Math.round(100-e*46)}%,var(--acc))`;
- let o=`<svg class="sc" viewBox="0 0 800 262" role="img" aria-label="A carved-print landscape. It is ${phase.toLowerCase()} and the valley grows livelier as you learn." fill="none" stroke="var(--cut)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">`;
- o+=`<defs><clipPath id="blk"><path d="${blockPath()}"/></clipPath><filter id="chisel" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
- <pattern id="hA" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(58)"><path d="M0 0V9" stroke="var(--cut)" stroke-width="1.3" opacity=".5"/></pattern>
- <pattern id="hB" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0V7" stroke="var(--cut)" stroke-width="1.3" opacity=".6"/></pattern>
- <linearGradient id="hz" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--acc2)" stop-opacity=".8"/><stop offset="1" stop-color="var(--acc2)" stop-opacity="0"/></linearGradient></defs>`;
- o+=`<path d="${blockPath()}" fill="var(--blk)" stroke="none"/><g clip-path="url(#blk)"><rect x="0" y="0" width="800" height="262" fill="${sky}" stroke="none"/>`;
- const hzA=up?Math.pow(1-e,3)*.85:0;o+=`<rect x="0" y="95" width="800" height="100" fill="url(#hz)" stroke="none" opacity="${f1(hzA)}"/>`;
- // carved frieze
- let zz='M24 30';for(let x=24;x<776;x+=16)zz+=`l8 -8 l8 8`;o+=`<g class="carve" opacity=".85"><path d="${zz}" stroke-width="1.8"/><path d="M24 40H776" stroke-width="1.2" stroke-dasharray="1 6"/></g>`;
- // stars
- const ST=[[70,70],[140,104],[200,64],[262,118],[330,60],[392,96],[470,70],[540,112],[612,66],[700,104],[752,70],[440,140],[100,140],[660,138]];
- o+=`<g style="opacity:${f1(Math.min(1,night))}">`+ST.map(([x,y],i)=>i%3===0?`<path class="twinkle" d="${CHAR.star4}" transform="translate(${x} ${y})" fill="var(--cut)" stroke="none"/>`:i%3===1?`<path class="twinkle" d="M${x-5} ${y}h10M${x} ${y-5}v10M${x-3.5} ${y-3.5}l7 7M${x+3.5} ${y-3.5}l-7 7" stroke-width="1.3"/>`:`<circle class="twinkle" cx="${x}" cy="${y}" r="2" fill="var(--cut)" stroke="none"/>`).join('')+`</g>`;
- // celestial
- if(up){let rays='';for(let i=0;i<16;i++){const a=i/16*6.2832,r1=31,r2=i%2?40:47;rays+=`<path d="M${f1(Math.cos(a)*r1)} ${f1(Math.sin(a)*r1)}L${f1(Math.cos(a)*r2)} ${f1(Math.sin(a)*r2)}" stroke-width="2.6"/>`}
-  o+=`<g transform="translate(${cx} ${cy})"><g class="rays">${rays}</g><circle r="25" fill="var(--acc2)" stroke-width="2.6"/><circle r="29" stroke-width="1.2" stroke-dasharray="1 5"/>${eyeAt(0,0,1.15)}</g>`;
-  if(e>.2)o+=`<g class="carve" opacity="${f1(e)}"><path d="M470 62h40M478 55a9 9 0 0 1 16-3a8 8 0 0 1 14 5M110 96h34M118 90a8 8 0 0 1 14-2a7 7 0 0 1 12 4" stroke-width="2"/></g>`}
- else{o+=`<g transform="translate(${cx} ${cy})"><circle r="34" stroke-width="1.4" stroke-dasharray="1 6"/><path d="M7-20A21 21 0 1 0 7 20A16 16 0 0 1 7-20Z" fill="var(--cut)" stroke="none"/><path d="M-26-10l.1 0M-30 4l.1 0" /></g>`}
- // far mountains
- o+=`<g class="carve"><path d="M12 190L74 140L116 164L186 104L246 152L318 118L380 168L452 126L520 162L600 108L668 152L736 122L788 150V262H12Z" fill="color-mix(in srgb,var(--blk) 88%,var(--cut))"/><path d="M12 190L74 140L116 164L186 104L246 152L318 118L380 168L452 126L520 162L600 108L668 152L736 122L788 150V262H12Z" fill="url(#hA)"/>
- <path d="M186 104l-12 22M186 104l14 26M600 108l-14 20M600 108l16 24" stroke-width="1.6" opacity=".8"/></g>`;
- // village (far)
- o+=CRE.filter(c=>c.k==='village'&&sv>=c.at).map((c,i)=>makeCre(c,i,night)).join('');
- // mid hills
- o+=`<g class="carve"><path d="M12 214Q90 168 190 186T370 178T560 186T788 170V262H12Z" fill="color-mix(in srgb,var(--blk) 92%,var(--cut))"/><path d="M12 214Q90 168 190 186T370 178T560 186T788 170V262H12Z" fill="url(#hB)"/>
- <g transform="translate(694 128)">${hut(0,1,night)}</g></g>`;
+ const dayS=e>=.3,twi=up&&e>.03&&e<.3;
+ const sky=dayS?'color-mix(in srgb,var(--cut) 90%,var(--acc2))':twi?'color-mix(in srgb,var(--blk) 80%,var(--acc2))':'color-mix(in srgb,var(--blk) 72%,#000)';
+ const si=dayS?'var(--blk)':'var(--cut)';
+ const WIN='M72 304V122Q72 42 152 42H648Q728 42 728 122V304Z';
+ let o=`<svg class="sc" viewBox="0 0 800 340" role="img" aria-label="A carved-print landscape. It is ${phase.toLowerCase()} and the valley grows livelier as you learn." fill="none" stroke="var(--cut)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">`;
+ o+=`<defs><clipPath id="blk"><path d="${blockPath()}"/></clipPath><clipPath id="win"><path d="${WIN}"/></clipPath><filter id="chisel" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8"/></filter>
+ <pattern id="pTri" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M2 12L9 3L16 12" stroke="var(--cut)" stroke-width="1.8" opacity=".6"/></pattern>
+ <pattern id="pArc" width="20" height="11" patternUnits="userSpaceOnUse"><path d="M1 11a9 9 0 0 1 18 0" stroke="var(--cut)" stroke-width="1.8" opacity=".6"/></pattern>
+ <pattern id="pDot" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.5" fill="var(--cut)" stroke="none" opacity=".55"/></pattern></defs>`;
+ o+=`<path d="${blockPath()}" fill="var(--blk)" stroke="none"/><g clip-path="url(#blk)">`;
+ // frame ornaments
+ let zz='M26 28';for(let x=26;x<774;x+=20)zz+=`l10-12 l10 12`;
+ o+=`<g class="carve"><path d="${zz}" stroke-width="2.6"/><path d="M26 36H774" stroke-width="2.4" stroke-dasharray=".1 8"/>`;
+ let sc='M26 322';for(let x=26;x<774;x+=22)sc+=`a11 11 0 0 1 22 0`;o+=`<path d="${sc}" stroke-width="2.6"/><path d="M26 326H774" stroke-width="2.4" stroke-dasharray=".1 8"/>`;
+ [0,1,2,3,4].forEach((k,i)=>{const y=82+i*47;o+=ornament((k+0)%5,41,y)+ornament((k+2)%5,759,y)});o+=`</g>`;
+ // window
+ o+=`<g clip-path="url(#win)"><rect x="60" y="30" width="680" height="290" fill="${sky}" stroke="none"/>`;
+ if(twi){const k=1-(e-.03)/.27;for(let i=0;i<5;i++)o+=`<rect x="60" y="${HZ-10-i*17}" width="680" height="9" fill="var(--acc2)" stroke="none" opacity="${f1(Math.max(0,(.95-i*.16)*k))}"/>`}
+ const ST=[[120,90],[170,140],[230,74],[290,128],[340,70],[400,110],[470,80],[560,126],[640,78],[690,126],[610,160],[110,170],[690,170],[250,170]];
+ o+=`<g style="opacity:${f1(Math.min(1,Math.max(0,(night-.3)/.5)))}">`+ST.map(([x,y],i)=>i%3===0?`<path class="twinkle" d="${CHAR.star4}" transform="translate(${x} ${y}) scale(1.5)" fill="var(--cut)" stroke="none"/>`:i%3===1?`<path class="twinkle" d="M${x-6} ${y}h12M${x} ${y-6}v12M${x-4.5} ${y-4.5}l9 9M${x+4.5} ${y-4.5}l-9 9" stroke-width="1.8"/>`:`<circle class="twinkle" cx="${x}" cy="${y}" r="2.6" fill="var(--cut)" stroke="none"/>`).join('')+`</g>`;
+ if(up){let rays='';for(let i=0;i<18;i++){const a=i/18*6.2832,r1=40,r2=i%2?52:62;rays+=`<path d="M${f1(Math.cos(a)*r1)} ${f1(Math.sin(a)*r1)}L${f1(Math.cos(a)*r2)} ${f1(Math.sin(a)*r2)}" stroke="${si}" stroke-width="3.6"/>`}
+  o+=`<g transform="translate(${cx} ${cy})"><g class="rays">${rays}</g><circle r="33" fill="var(--acc2)" stroke="${si}" stroke-width="3.4"/><circle r="38" stroke="${si}" stroke-width="1.6" stroke-dasharray=".1 6"/>${eyeAt(0,0,1.6).replace(/var\(--cut\)/g,'var(--cut)')}</g>`;
+  if(dayS){o+=`<g class="carve" stroke="${si}" stroke-width="3"><path d="M110 112q6-14 20-8q8-12 22-4q14-4 16 10z" fill="color-mix(in srgb,var(--cut) 70%,var(--acc2))"/><path d="M520 70q6-14 20-8q8-12 22-4q14-4 16 10z" fill="color-mix(in srgb,var(--cut) 70%,var(--acc2))"/><path d="M330 150q5-11 16-6q7-9 18-3q11-3 13 9z" fill="color-mix(in srgb,var(--cut) 70%,var(--acc2))"/></g>`}}
+ else{o+=`<g transform="translate(${cx} ${cy})"><circle r="46" stroke="var(--cut)" stroke-width="1.8" stroke-dasharray=".1 7"/><path d="M9-28A29 29 0 1 0 9 28A22 22 0 0 1 9-28Z" fill="var(--cut)" stroke="none"/><circle cx="-34" cy="-18" r="2.2" fill="var(--cut)" stroke="none"/><circle cx="-40" cy="2" r="2.2" fill="var(--cut)" stroke="none"/></g>`}
+ // creatures that live in the sky
+ o+=`<g>`+CRE.filter(c=>sv>=c.at&&['bird','flock','kite','smoke'].includes(c.k)&&(c.k==='kite'||c.k==='smoke'||dayfolk)).map((c,i)=>makeCre(c,i+1,night,si)).join('')+`</g>`;
+ // mountains
+ const FM='M72 216L120 162L160 192L236 114L300 188L368 142L432 198L520 104L590 178L640 148L728 198V304H72Z';
+ o+=`<g class="carve"><path d="${FM}" fill="var(--blk)" stroke-width="3.4"/><path d="${FM}" fill="url(#pTri)" stroke="none"/><path d="M236 114l-16 34l16-8l12 24M520 104l-18 38l18-9l16 28" stroke-width="2.4"/>
+ <path d="M72 226L120 174L160 204L236 128L300 200L368 156L432 210L520 120L590 190L640 160L728 210" stroke-width="1.6" opacity=".7"/></g>`;
+ o+=CRE.filter(c=>c.k==='village'&&sv>=c.at).map((c,i)=>makeCre(c,i,night,si)).join('');
+ // hills
+ const ML='M72 262Q140 218 230 238T330 262V304H72Z',MR='M728 240Q660 204 560 228T440 264V304H728Z';
+ o+=`<g class="carve"><path d="${ML}" fill="var(--blk)" stroke-width="3.4"/><path d="${ML}" fill="url(#pArc)" stroke="none"/><path d="${MR}" fill="var(--blk)" stroke-width="3.4"/><path d="${MR}" fill="url(#pArc)" stroke="none"/><g transform="translate(588 172)">${hut(0,1,night)}</g></g>`;
  // river
- o+=`<g class="carve"><path d="M12 208C150 196 260 222 400 210S660 198 788 212V234C640 222 520 242 400 230S150 218 12 232Z" fill="var(--blk)" stroke-width="2.4"/><path d="M40 216q16-5 32 0t32 0M180 222q16-5 32 0t32 0M330 218q16-5 32 0t32 0M520 216q16-5 32 0t32 0M650 214q16-5 32 0t32 0" stroke-width="1.5" opacity=".8"/>${up&&e>.05?`<path d="M${cx-22} 212h44M${cx-14} 219h28M${cx-8} 226h16" stroke="var(--acc2)" stroke-width="2.2"/>`:''}</g>`;
+ const RV='M72 268C170 256 250 284 360 270S560 256 728 272V292C560 276 470 302 360 290S170 276 72 290Z';
+ o+=`<g class="carve"><path d="${RV}" fill="color-mix(in srgb,var(--cut) 88%,var(--acc))" stroke="var(--cut)" stroke-width="3"/><g stroke="var(--blk)" stroke-width="2.4" opacity=".75"><path d="M96 276q10-5 20 0t20 0M210 284q10-5 20 0t20 0M330 278q10-5 20 0t20 0M470 270q10-5 20 0t20 0M600 276q10-5 20 0t20 0M150 270q8-4 16 0t16 0"/></g>${up&&e>.04?`<path d="M${cx-22} 272h44M${cx-14} 281h28" stroke="var(--acc2)" stroke-width="3.4"/>`:''}</g>`;
  // foreground
- o+=`<g class="carve"><path d="M12 238Q200 226 400 238T788 236V262H12Z" fill="var(--blk)"/>${rainbow(120,254)}${rainbow(640,254)}${rainbow(430,254)}
- <path d="M60 250l12-10l12 10M690 250l12-10l12 10" stroke-width="1.6"/>
- ${fern(200,250,96,-14)}${fern(255,250,66,12,.8)}${fern(742,250,92,16)}${fern(700,250,60,-10,.8)}${sunflower(520,250,84)}
- ${sv>=1?`<path d="M300 250q-4-14-12-18M306 250q2-16 10-22M312 250q6-12 16-14" stroke-width="2"/>`:''}${sv>=6?`<path d="M560 250q-3-12-10-16M566 250q3-14 11-18" stroke-width="2"/>${eyeAt(410,244,.9)}`:''}</g>`;
- // creatures
- o+=`<g stroke-linecap="round">`+CRE.filter(c=>sv>=c.at&&c.k!=='village'&&c.k!=='smoke'&&(dayfolk||!['bird','flock','fly'].includes(c.k))).map((c,i)=>makeCre(c,i+1,night)).join('')+`</g>`;
- if(sv>=320)o+=makeCre(CRE[CRE.length-1],0,night);
- o+=`</g><path d="${blockPath()}" fill="none" stroke="var(--cut)" stroke-opacity=".0"/></svg>`;
+ o+=`<g class="carve"><path d="M72 296Q300 284 500 296T728 292V304H72Z" fill="var(--blk)" stroke-width="2.6"/>${rainbow(126,306)}${rainbow(640,306)}
+ ${fern(128,304,150,-20,1.25)}${fern(190,304,96,16,1)}${fern(690,304,130,18,1.15)}${fern(736,304,80,-8,.85)}${sunflower(596,304,118)}
+ ${sv>=1?`<path d="M250 304q-4-16-14-22M258 304q2-18 12-26M266 304q7-14 18-18" stroke-width="2.6"/>`:''}${sv>=6?`<path d="M300 304q-3-13-11-17M307 304q3-15 12-19" stroke-width="2.6"/>${eyeAt(560,292,1.1)}`:''}</g>`;
+ // ground-level creatures
+ o+=`<g stroke-linecap="round">`+CRE.filter(c=>sv>=c.at&&!['bird','flock','kite','smoke','village'].includes(c.k)&&(dayfolk||c.k!=='fly')).map((c,i)=>makeCre(c,i+1,night,si)).join('')+`</g>`;
+ o+=`</g>`; // end window clip
+ o+=`<path d="${WIN}" fill="none" stroke="var(--cut)" stroke-width="3.6"/><g transform="translate(0 0) scale(1)" opacity=".8"><path d="M80 304V122Q80 50 152 50H648Q720 50 720 122V304" fill="none" stroke="var(--cut)" stroke-width="1.4" stroke-dasharray="6 5"/></g>`;
+ o+=`</g></svg>`;
  const have=CRE.filter(c=>sv>=c.at).length,nx=CRE.find(c=>sv<c.at);
  return o+`<p class="life">${phase} in the valley · ${have} of ${CRE.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at} correct answers; you have ${sv})`:' · everyone is here'}</p>`}
 
