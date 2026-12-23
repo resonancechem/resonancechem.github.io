@@ -430,6 +430,47 @@ dialog .dx{position:absolute;top:10px;right:10px;width:34px;height:34px;display:
 dialog .dx:hover{background:var(--bg);border-color:var(--acc)}
 dialog .dx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
+/* Profile */
+.pf{max-width:880px}
+.pfhead{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.pfwho{flex:1 1 260px;min-width:0}.pfwho h1{margin:2px 0 4px;overflow-wrap:anywhere}.pfwho p{margin:0 0 14px}
+.pfav{display:inline-flex;align-items:center;justify-content:center;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;flex:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 30%,transparent);vertical-align:middle}
+.pfav img{width:100%;height:100%;object-fit:cover;display:block}
+.pfav .pfsp{display:block;image-rendering:auto;margin-top:6%}
+.pfav.ini b{font:600 calc(var(--s)*.5)/1 var(--serif);color:#2c241a}
+#user .pfav{margin-right:8px}
+.pfstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:16px 0 4px}
+.pfstats .card{padding:16px 18px;display:flex;flex-direction:column;gap:2px}.pfstats b{font:600 28px/1.1 var(--serif);color:var(--ink)}.pfstats span{color:var(--mut);font-size:15px}
+.pfcard{padding:22px 24px}.pfcard h3{margin:18px 0 6px;font-size:1.05rem}.pfcard h3 small{font-weight:400;font-size:.8em;margin-left:6px}
+.pfrng{display:flex;gap:8px;margin-bottom:8px}
+.pfch{width:100%;height:auto;display:block;overflow:visible}
+.pfch .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}.pfch .tx{fill:var(--mut);font:12px var(--body)}
+.pfch .bw{fill:color-mix(in srgb,var(--acc) 28%,var(--card))}.pfch .bc{fill:var(--acc)}
+.pfch .ln{fill:none;stroke:var(--acc2);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.pfch .dt{fill:var(--card);stroke:var(--acc2);stroke-width:2}
+.pfht{width:100%;max-width:520px;height:auto;display:block}
+.pfht .h0,.pfleg .h0{fill:var(--soft);background:var(--soft)}.pfht .h1,.pfleg .h1{fill:color-mix(in srgb,var(--acc) 30%,var(--soft));background:color-mix(in srgb,var(--acc) 30%,var(--soft))}.pfht .h2,.pfleg .h2{fill:color-mix(in srgb,var(--acc) 55%,var(--soft));background:color-mix(in srgb,var(--acc) 55%,var(--soft))}.pfht .h3,.pfleg .h3{fill:color-mix(in srgb,var(--acc) 80%,var(--soft));background:color-mix(in srgb,var(--acc) 80%,var(--soft))}.pfht .h4,.pfleg .h4{fill:var(--acc);background:var(--acc)}
+.pfleg{display:flex;align-items:center;gap:4px;font-size:14px;margin-top:6px}.pfleg i{width:13px;height:13px;border-radius:3px;display:inline-block}
+.pfu{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:var(--r2);padding:10px 8px;color:var(--ink);cursor:pointer;font:inherit}
+.pfu:hover{background:color-mix(in srgb,var(--soft) 70%,transparent)}.pfu .ico{color:var(--acc);display:grid;place-items:center}
+.pfun{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:17px}.pfun small{font-size:14px}
+.pfun .bar{display:block;height:8px;border-radius:6px;background:var(--soft);overflow:hidden}.pfun .bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.pfus{display:flex;flex-direction:column;align-items:flex-end;font-size:16px;min-width:120px;text-align:right}.pfus small{font-size:13.5px;color:var(--mut)}
+.pfcol{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px}
+.pfc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:var(--r2);background:var(--soft);font-size:14px;text-align:center}
+.pfc .pfsp{display:block;max-width:62px;max-height:62px;height:62px;width:auto!important;margin:0 auto}
+.pfc.lock .pfsp{filter:brightness(0);opacity:.22}.pfc.lock{color:var(--mut)}
+#dAv{max-width:520px;max-height:90vh;overflow:auto}#dAv h2{margin:0 0 8px;padding-right:40px}#dAv h3{margin:16px 0 8px;font-size:1rem}
+.pfprev{display:flex;justify-content:center;margin:6px 0 10px}
+.pflab{display:block;font-size:15px;color:var(--mut)}.pflab input{margin-top:4px}
+.pfpicks{display:flex;flex-wrap:wrap;gap:8px}
+.pfpick{position:relative;border:2px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer;line-height:0}
+.pfpick.on{border-color:var(--acc)}.pfpick:disabled{cursor:not-allowed;opacity:.45;filter:grayscale(.8)}
+.pfpick em{position:absolute;right:-2px;bottom:-2px;font:600 11px/1 var(--body);font-style:normal;background:var(--ink);color:var(--card);border-radius:8px;padding:2px 4px}
+.pfup{width:58px;height:58px;display:grid;place-items:center;border:2px dashed var(--line);font-size:13px;color:var(--mut);line-height:1.1}.pfup.on{border:2px solid var(--acc)}
+.pfsw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;position:relative;overflow:hidden}.pfsw.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.pfcu{background:conic-gradient(#f6a,#fd6,#7d9,#6bf,#c8f,#f6a)}.pfcu input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+@media(max-width:600px){.pfus{min-width:90px}.pfcard{padding:16px}}
+
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
@@ -1421,7 +1462,7 @@ let ME=LS.get('eo_session')||'', P=blank(), cfg={unc:false,pal:'auto',custom:nul
 const dkey=()=>'eo_data_'+(ME||'guest'), loadP=()=>{try{P={...blank(),...JSON.parse(LS.get(dkey())||'{}')}}catch{P=blank()}}, saveP=()=>LS.set(dkey(),JSON.stringify(P));
 const today=()=>new Date().toLocaleDateString('en-CA'), yest=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
 function rec(unit,sec,skill,ok){const u=P.u[unit]||(P.u[unit]={n:0,c:0}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0}),q=P.q[unit+'.'+sec]||(P.q[unit+'.'+sec]={n:0,c:0,r:[]});u.n++;s.n++;q.n++;if(ok){u.c++;s.c++;q.c++;P.xp+=10}q.r.push(ok?1:0);q.r=q.r.slice(-10);
- if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};saveP()}
+ if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};profRec(ok);saveP()}
 const secsOf=u=>u.secs.filter(s=>s.ok()),secM=(u,s)=>{const r=P.q?.[u.id+'.'+s.id]?.r||[];return Math.min(1,r.reduce((a,b)=>a+b,0)/10)};
 const mastery=id=>{const u=UNITS.find(x=>x.id===id),l=secsOf(u);return l.reduce((a,s)=>a+secM(u,s),0)/l.length};
 const level=m=>m<.25?'Getting started':m<.5?'Learning':m<.75?'Proficient':m<.9?'Strong':'Mastered';
@@ -2153,6 +2194,82 @@ window.ICS={
   },
 };
 
+/* ===== Profile page: avatar, stats and progress over time ===== */
+const PFC=['#e8d5a8','#f3c9b8','#cfe3c2','#c8dbe8','#e0cbe6','#f5dc8c','#b9d6cf','#d9b9a0'];
+function profRec(ok){const d=(P.days||(P.days={})),k=today(),e=d[k]||(d[k]={n:0,c:0});e.n++;if(ok)e.c++;if(!P.joined)P.joined=k;P.bs=Math.max(P.bs||0,P.st.n||0)}
+const pfSv=()=>sceneInfo().sv;
+const pfCat=()=>[...FR.map((f,i)=>({k:'fy'+(i+1),g:'Fairies',l:'Fairy '+(i+1),at:f.at,src:'art/f_fairy'+(i+1)+'.webp',n:3,w:FRW[i][0],h:FRW[i][1]})),
+ ...FAN.map(a=>({k:'an_'+a.k,g:'Animals',l:a.k[0].toUpperCase()+a.k.slice(1),at:a.at,src:'art/f_an_'+a.k+'.webp',n:2,w:a.w,h:a.h})),
+ {k:'moth',g:'Animals',l:'Luna moth',at:0,src:'art/f_moth.webp',n:12,w:172,h:216},{k:'stag',g:'Animals',l:'White stag',at:0,src:'art/f_stag.webp',n:8,w:234,h:260}];
+const pfName=()=>ME?(users()[ME]?.name||ME):'Guest';
+const pfInit=n=>{const t=String(n).trim();return(t[0]||'?').toUpperCase()};
+function pfAv(sz,a){a=a||P.av||{};const bg=a.bg||PFC[0],st=`--s:${sz}px;background:${bg}`;
+ if(a.k==='img'&&a.img)return`<span class="pfav" style="${st}"><img src="${a.img}" alt=""></span>`;
+ if(a.k==='g'&&users()[ME]?.pic)return`<span class="pfav" style="${st}"><img src="${esc(users()[ME].pic)}" referrerpolicy="no-referrer" alt=""></span>`;
+ const it=pfCat().find(x=>x.k===a.k);
+ if(it){const wp=Math.min(76,76*it.w/it.h);return`<span class="pfav" style="${st}"><i class="pfsp" style="width:${f1(wp)}%;aspect-ratio:${it.w}/${it.h};background:url(${it.src}) 0 0/${it.n*100}% 100% no-repeat"></i></span>`}
+ return`<span class="pfav ini" style="${st}"><b>${esc(pfInit(a.nm||pfName()))}</b></span>`}
+const pfDays=n=>Array.from({length:n},(_,i)=>new Date(Date.now()-(n-1-i)*864e5).toLocaleDateString('en-CA'));
+const pfFmt=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+function pfBars(N){const ds=pfDays(N),D=P.days||{},v=ds.map(d=>D[d]||{n:0,c:0}),mx=Math.max(5,...v.map(x=>x.n)),W=640,H=190,L=34,B=24,T=10,bw=(W-L-6)/N,sy=y=>T+(H-T-B)*(1-y/mx);
+ const top=Math.ceil(mx/5)*5,ticks=[0,Math.round(mx/2),mx];
+ let s=`<svg class="pfch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Questions answered per day over the last ${N} days">`+ticks.map(t=>`<line class="gl" x1="${L}" x2="${W}" y1="${sy(t)}" y2="${sy(t)}"/><text class="tx" x="${L-6}" y="${sy(t)+4}" text-anchor="end">${t}</text>`).join('');
+ v.forEach((x,i)=>{const bx=L+i*bw+bw*.12,w=Math.max(2,bw*.76);if(x.n){s+=`<rect class="bw" x="${f1(bx)}" y="${f1(sy(x.n))}" width="${f1(w)}" height="${f1(sy(0)-sy(x.n))}" rx="2"><title>${pfFmt(ds[i])}: ${x.n} answered, ${x.c} correct</title></rect><rect class="bc" x="${f1(bx)}" y="${f1(sy(x.c))}" width="${f1(w)}" height="${f1(sy(0)-sy(x.c))}" rx="2"/>`}});
+ [0,Math.floor(N/2),N-1].forEach((i,j)=>s+=`<text class="tx" x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="${j===0?'start':j===2?'end':'middle'}">${pfFmt(ds[i])}</text>`);
+ return s+'</svg>'}
+function pfLine(N){const ds=pfDays(N),D=P.days||{},pts=[];ds.forEach((d,i)=>{let n=0,c=0;for(let j=Math.max(0,i-6);j<=i;j++){const e=D[ds[j]];if(e){n+=e.n;c+=e.c}}if(n>=3&&D[d])pts.push([i,c/n*100,n])});
+ const W=640,H=190,L=34,B=24,T=10,bw=(W-L-6)/Math.max(1,N-1),sy=y=>T+(H-T-B)*(1-y/100);
+ let s=`<svg class="pfch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy, 7-day average, over the last ${N} days">`+[0,50,100].map(t=>`<line class="gl" x1="${L}" x2="${W}" y1="${sy(t)}" y2="${sy(t)}"/><text class="tx" x="${L-6}" y="${sy(t)+4}" text-anchor="end">${t}%</text>`).join('');
+ if(pts.length>1)s+=`<polyline class="ln" points="${pts.map(p=>f1(L+p[0]*bw)+','+f1(sy(p[1]))).join(' ')}"/>`;
+ pts.forEach(p=>s+=`<circle class="dt" cx="${f1(L+p[0]*bw)}" cy="${f1(sy(p[1]))}" r="3.4"><title>${pfFmt(ds[p[0]])}: ${Math.round(p[1])}% (last 7 days)</title></circle>`);
+ [0,Math.floor(N/2),N-1].forEach((i,j)=>s+=`<text class="tx" x="${L+i*bw}" y="${H-6}" text-anchor="${j===0?'start':j===2?'end':'middle'}">${pfFmt(ds[i])}</text>`);
+ return s+'</svg>'}
+function pfHeat(){const D=P.days||{},W=15,t0=new Date();t0.setHours(12,0,0,0);const start=new Date(t0.getTime()-((W-1)*7+t0.getDay())*864e5);let s=`<svg class="pfht" viewBox="0 0 ${W*17} 118" role="img" aria-label="Activity by day over the last ${W} weeks">`;
+ for(let w=0;w<W;w++)for(let d=0;d<7;d++){const dt=new Date(start.getTime()+(w*7+d)*864e5);if(dt>t0)continue;const k=dt.toLocaleDateString('en-CA'),n=D[k]?.n||0,lv=n===0?0:n<5?1:n<10?2:n<20?3:4;s+=`<rect class="h${lv}" x="${w*17}" y="${d*16.5}" width="14" height="14" rx="3"><title>${pfFmt(k)}: ${n} answered</title></rect>`}
+ return s+'</svg>'}
+function profile(){document.body.classList.remove('exm');view='profile';chrome();
+ const us=ME?users()[ME]||{}:{},us0=Object.values(P.u||{}),tot=us0.reduce((a,u)=>a+u.n,0),cor=us0.reduce((a,u)=>a+u.c,0),acc=tot?Math.round(cor/tot*100):0,D=P.days||{},act=Object.keys(D).length,cur=P.st.d===today()||P.st.d===yest()?P.st.n:0,best=Math.max(P.bs||0,P.st.n||0),sv=pfSv();
+ let rng=30;try{rng=+LS.get('pf_rng')||30}catch(_){}
+ const cat=pfCat(),have=cat.filter(x=>sv>=x.at&&x.at>0).length,tg=cat.filter(x=>x.at>0).length;
+ const weak=[];for(const u of UNITS)for(const sc of secsOf(u)){const x=P.q?.[u.id+'.'+sc.id];if(x&&x.r.length>=3)weak.push([u,sc,x.r.reduce((a,b)=>a+b,0)/x.r.length,x.n])}weak.sort((a,b)=>a[2]-b[2]);
+ const hasHist=act>=2;
+ $('main').innerHTML=`<section class="pf"><div class="card pfhead">${pfAv(112)}<div class="pfwho"><div class="eyebrow">${ME?'Your profile':'Guest profile'}</div><h1>${esc(pfName())}</h1><p class="mut">${P.joined?'Practicing since '+pfFmt(P.joined)+' · ':''}${act} active ${act===1?'day':'days'}${ME&&us.google?' · Signed in with Google':''}</p>
+ <div class="actions"><button class="btn pri" data-pf="edit">Edit profile</button>${ME?'<button class="btn" data-pf="out">Log out</button>':'<button class="btn" data-pf="in">Log in to keep your progress</button>'}</div></div></div>
+ <div class="pfstats"><div class="card"><b>${tot}</b><span>questions answered</span></div><div class="card"><b>${acc}%</b><span>answered correctly</span></div><div class="card"><b>${cur}</b><span>day streak (best ${best})</span></div><div class="card"><b>${P.xp||0}</b><span>XP</span></div><div class="card"><b>${have} of ${tg}</b><span>Fairy Ring friends</span></div></div>
+ <h2 class="sec">Progress over time</h2><div class="card pfcard"><div class="pfrng" role="group" aria-label="Time range">${[14,30,90].map(n=>`<button class="pill ${rng===n?'on':''}" data-pf="rng" data-n="${n}" aria-pressed="${rng===n}">${n} days</button>`).join('')}</div>
+ ${hasHist?'':'<p class="note" style="margin:6px 0 14px">Your history starts from the day you began using this version, so these charts fill in as you keep practicing.</p>'}
+ <h3>Questions per day <small class="mut">dark part is correct</small></h3>${pfBars(rng)}<h3>Accuracy <small class="mut">average of the last 7 days</small></h3>${pfLine(rng)}
+ <h3>Activity</h3>${pfHeat()}<div class="pfleg mut">Less <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> More</div></div>
+ <h2 class="sec">Mastery by unit</h2><div class="card pfcard">${UNITS.map(u=>{const m=mastery(u.id),x=P.u[u.id]||{n:0,c:0};return`<button class="pfu" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],24)}</span><span class="pfun">${u.t}<span class="bar"><i style="width:${Math.round(m*100)}%"></i></span></span><span class="pfus">${level(m)}<small>${x.n?Math.round(x.c/x.n*100)+'% correct · '+x.n+' solved':'not started'}</small></span></button>`}).join('')}</div>
+ ${weak.length?`<h2 class="sec">Worth another look</h2><div class="card pfcard">${weak.slice(0,4).map(([u,sc,a,n])=>`<button class="pfu" data-go="${u.id}" data-skill="${sc.id}"><span class="ico">${ic(UICON[u.id],24)}</span><span class="pfun">${sc.l}<small class="mut">${u.t}</small></span><span class="pfus">${Math.round(a*100)}%<small>last ${Math.min(10,n)} answers</small></span></button>`).join('')}</div>`:''}
+ <h2 class="sec">Fairy Ring friends</h2><div class="card pfcard"><p class="mut" style="margin:0 0 12px">Friends arrive as you answer questions correctly. Earned ones can be used as your picture.</p><div class="pfcol">${cat.filter(x=>x.at>0).map(x=>{const ok=sv>=x.at;return`<div class="pfc ${ok?'':'lock'}" title="${ok?x.l:'Arrives at '+x.at+' correct answers'}"><i class="pfsp" style="width:${f1(Math.min(100,100*x.w/x.h))}%;aspect-ratio:${x.w}/${x.h};background:url(${x.src}) 0 0/${x.n*100}% 100% no-repeat"></i><span>${ok?x.l:x.at}</span></div>`}).join('')}</div></div></section>`}
+/* avatar editor */
+const pfD=document.createElement('dialog');pfD.id='dAv';document.body.append(pfD);
+let pfS=null;
+function pfPaint(){const sv=pfSv(),us=ME?users()[ME]||{}:{},cat=pfCat(),grp=g=>cat.filter(x=>x.g===g).map(x=>{const ok=sv>=x.at;return`<button type="button" class="pfpick ${pfS.k===x.k?'on':''}" data-pk="${x.k}" ${ok?'':'disabled'} title="${ok?x.l:'Arrives at '+x.at+' correct answers'}" aria-label="${x.l}${ok?'':', locked'}" aria-pressed="${pfS.k===x.k}">${pfAv(54,{k:x.k,bg:pfS.bg})}${ok?'':'<em>'+x.at+'</em>'}</button>`}).join('');
+ pfD.innerHTML=`<button type="button" class="dx" id="avX" aria-label="Close without saving"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Edit profile</h2><div class="pfprev">${pfAv(120,pfS)}</div>
+ ${ME?`<label class="pflab">Display name<input type="text" id="avN" maxlength="24" value="${esc(pfS.nm)}"></label>`:''}
+ <h3>Picture</h3><div class="pfpicks"><button type="button" class="pfpick ${pfS.k==='ini'?'on':''}" data-pk="ini" aria-label="Your initial" aria-pressed="${pfS.k==='ini'}">${pfAv(54,{k:'ini',bg:pfS.bg,nm:pfS.nm||pfName()})}</button>${us.pic?`<button type="button" class="pfpick ${pfS.k==='g'?'on':''}" data-pk="g" aria-label="Your Google photo" aria-pressed="${pfS.k==='g'}">${pfAv(54,{k:'g',bg:pfS.bg})}</button>`:''}<label class="pfpick pfup ${pfS.k==='img'?'on':''}" title="Upload a photo"><input type="file" id="avF" accept="image/*" hidden>${pfS.k==='img'&&pfS.img?pfAv(54,{k:'img',img:pfS.img,bg:pfS.bg}):'<span>Upload</span>'}</label></div>
+ <h3>Fairies</h3><div class="pfpicks">${grp('Fairies')}</div><h3>Animals</h3><div class="pfpicks">${grp('Animals')}</div>
+ <h3>Background</h3><div class="pfpicks">${PFC.map(c=>`<button type="button" class="pfsw ${pfS.bg===c?'on':''}" data-bg="${c}" style="background:${c}" aria-label="Background ${c}" aria-pressed="${pfS.bg===c}"></button>`).join('')}<label class="pfsw pfcu" title="Custom color"><input type="color" id="avC" value="${/^#[0-9a-f]{6}$/i.test(pfS.bg)?pfS.bg:'#e8d5a8'}"></label></div>
+ <div class="actions"><button type="button" class="btn pri" id="avOk">Done</button></div>`}
+function pfOpen(){const a=P.av||{};pfS={k:a.k||'ini',bg:a.bg||PFC[0],img:a.img||'',nm:ME?(users()[ME]?.name||ME):''};pfPaint();pfD.showModal()}
+function pfSave(){const a=pfS;if(a.k==='img'&&!a.img)a.k='ini';P.av={k:a.k,bg:a.bg,img:a.k==='img'?a.img:''};
+ if(ME){const nm=(document.getElementById('avN')?.value||'').trim().slice(0,24);if(nm){const us=users();us[ME]={...us[ME],name:nm};LS.set('eo_users',JSON.stringify(us))}}
+ saveP();pfD.close();chrome();if(view==='profile')profile()}
+pfD.addEventListener('click',e=>{const t=e.target;
+ if(t===pfD){const r=pfD.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pfSave();return}
+ const pk=t.closest('[data-pk]');if(pk&&!pk.disabled){pfS.k=pk.dataset.pk;pfKeep();pfPaint();return}
+ const bg=t.closest('[data-bg]');if(bg){pfS.bg=bg.dataset.bg;pfKeep();pfPaint();return}
+ if(t.closest('#avX')){pfD.close();return}if(t.closest('#avOk'))pfSave()});
+function pfKeep(){const n=document.getElementById('avN');if(n)pfS.nm=n.value}
+pfD.addEventListener('input',e=>{if(e.target.id==='avC'){pfS.bg=e.target.value;pfKeep();const p=pfD.querySelector('.pfprev');if(p)p.innerHTML=pfAv(120,pfS)}});
+pfD.addEventListener('change',e=>{if(e.target.id!=='avF')return;const f=e.target.files[0];if(!f)return;pfKeep();const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=192;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,192,192);pfS.img=c.toDataURL('image/jpeg',.86);pfS.k='img';URL.revokeObjectURL(u);pfPaint()};im.onerror=()=>URL.revokeObjectURL(u);im.src=u});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const a=b.dataset.pf;
+ if(a==='edit')pfOpen();else if(a==='in')openAuth();else if(a==='out'){if(confirm('Log out of '+pfName()+'?')){ME='';LS.set('eo_session','');loadP();home()}}
+ else if(a==='rng'){LS.set('pf_rng',b.dataset.n);profile()}});
+
 const LOGOS=[{id: 'arrow', n: 'Resonance Arrow', d: 'A ring with a double-headed arrow and echoing waves.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon class="s1" points="24.0,7.0 8.4,16.0 8.4,34.0 24.0,43.0 39.6,34.0 39.6,16.0"/><path class="a1" d="M17.5 17.4q6.5-3.8 13 0M17.5 32.6q6.5 3.8 13 0"/><path class="a2" style="stroke-width:2.4" d="M12.5 25H35.5M12.5 25l5.2-4.6M12.5 25l5.2 4.6M35.5 25l-5.2-4.6M35.5 25l-5.2 4.6"/><path class="fs" d="M41 3.8l1.2 3.0 3.0 1.2-3.0 1.2-1.2 3.0-1.2-3.0-3.0-1.2 3.0-1.2z" stroke="none"/></svg>'}, {id: 'moon', n: 'Moon Ring', d: 'A benzene ring cradling a crescent moon.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon class="s1" points="24.0,9.0 10.1,17.0 10.1,33.0 24.0,41.0 37.9,33.0 37.9,17.0"/><path class="fb" stroke="none" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="a2" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="fs" d="M39 4.6l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z" stroke="none"/><path class="fs" d="M8 7.2l0.8 2.0 2.0 0.8-2.0 0.8-0.8 2.0-0.8-2.0-2.0-0.8 2.0-0.8z" stroke="none"/></svg>'}, {id: 'wreath', n: 'Leaf Wreath', d: 'Six leaves in a ring, a star at its heart.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(0 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(60 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(120 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(180 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(240 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(300 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><path class="fs" d="M24 17.8l1.7 4.5 4.5 1.7-4.5 1.7-1.7 4.5-1.7-4.5-4.5-1.7 4.5-1.7z" stroke="none"/></svg>'}, {id: 'book', n: 'Spellbook', d: 'An open grimoire with a ring and a spark.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1 fa" d="M5 13c6-2.6 13-1.6 19 2.6 6-4.2 13-5.2 19-2.6v24c-6-2.6-13-1.6-19 2.6-6-4.2-13-5.2-19-2.6z"/><path class="s1" d="M24 15.6v24"/><polygon class="a2" points="14.5,20.4 9.7,23.2 9.7,28.8 14.5,31.6 19.3,28.8 19.3,23.2"/><path class="fs" d="M34 19.4l1.3 3.3 3.3 1.3-3.3 1.3-1.3 3.3-1.3-3.3-3.3-1.3 3.3-1.3z" stroke="none"/><path class="fs" d="M24 3.6l1.0 2.4 2.4 1.0-2.4 1.0-1.0 2.4-1.0-2.4-2.4-1.0 2.4-1.0z" stroke="none"/></svg>'}, {id: 'flask', n: 'Toadstool Flask', d: 'A potion flask stoppered with a toadstool.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1" d="M20.5 15v6L9.8 37a4 4 0 0 0 3.4 6h21.6a4 4 0 0 0 3.4-6L27.5 21v-6"/><path class="fa" stroke="none" d="M13 33.5h22l3 4.2a3 3 0 0 1-2.5 4.8H12.5A3 3 0 0 1 10 37.7z"/><path class="fb a2" d="M14.5 15c-.5-6 4-10 9.5-10s10 4 9.5 10z"/><circle class="fs" stroke="none" cx="20" cy="10.6" r="1.6"/><circle class="fs" stroke="none" cx="27" cy="9" r="1.2"/><circle class="s1" cx="22.5" cy="31" r="1.2"/><circle class="s1" cx="27.5" cy="26" r="1"/></svg>'}, {id: 'sigil', n: 'Sigil', d: 'A magic circle with a hexagon and runes.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="s1" cx="24" cy="24" r="19"/><circle class="a1" cx="24" cy="24" r="16" stroke-dasharray="1.5 3.2"/><polygon class="a2 fb" points="24.0,13.5 14.9,18.8 14.9,29.2 24.0,34.5 33.1,29.3 33.1,18.8"/><circle class="s1" cx="24" cy="24" r="4.2"/><g transform="rotate(0 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(60 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(120 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(180 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(240 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(300 24 24)"><path class="s1" d="M24 1.6v2.6"/></g></svg>'}];
 const logoSvg=(id,pal)=>LOGOS.find(l=>l.id===id)||LOGOS[0];
 function applyLogo(){const l=LOGOS.find(x=>x.id===cfg.logo)||LOGOS[0],c=effPal(),css=`.s1{stroke:${c.ink}}.a1{stroke:${c.acc}}.a2{stroke:${c.acc2}}.fa{fill:${c.acc};fill-opacity:.3}.fb{fill:${c.acc2};fill-opacity:.42}.fs{fill:${c.acc2}}`;
@@ -2196,8 +2313,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>cfg.p
 const $=id=>document.getElementById(id);let view='home',unit=null,skill='mixed',cur=null,answered=false,solved=0,ed=null;
 function chrome(){const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
  $('stats').innerHTML=cfg.quiet?'':`<span>${ic('leaf',19)}${streak} day streak</span><span>${ic('spark',19)}${P.xp} XP</span>`;
- $('user').innerHTML=ME?`${ic('user',18)}${NAME()}`:'Log in';
- $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review</div></button><button class="ni ${view==='exams'||view==='exam'?'on':''}" data-go="exams">${ic('exam',19)}<div>Practice exams</div></button><h4>Units</h4>`+
+ $('user').innerHTML=ME?`${pfAv(24)}${NAME()}`:'Log in';
+ $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review</div></button><button class="ni ${view==='exams'||view==='exam'?'on':''}" data-go="exams">${ic('exam',19)}<div>Practice exams</div></button><button class="ni ${view==='profile'?'on':''}" data-go="profile">${ic('user',19)}<div>Profile</div></button><h4>Units</h4>`+
   UNITS.map(u=>{const on=view==='unit'&&skill!=='smart'&&unit.id===u.id;return`<button class="ni ${on?'on':''}" data-go="${u.id}">${ic(UICON[u.id],19)}<div>${u.t}<div class="bar"><i style="width:${mastery(u.id)*100}%"></i></div></div></button>`+(on?secsOf(u).map(s=>`<button class="sub ${skill===s.id?'on':''}" data-go="${u.id}" data-skill="${s.id}"><span>${s.l}</span><i style="--p:${secM(u,s)*100}%"></i></button>`).join(''):'')}).join('');
  $('nav').classList.remove('open')}
 function home(){document.body.classList.remove('exm');view='home';chrome();const dn=P.day.d===today()?P.day.n:0,h=new Date().getHours(),gr=h<12?'Good morning':h<18?'Good afternoon':'Good evening',lu=P.last&&UNITS.find(u=>u.id===P.last.u);
@@ -2243,7 +2360,7 @@ const GOOGLE_CLIENT_ID='859167560675-k4a67veji0fm6450bkd9745g58patede.apps.googl
 const jwtPart=t=>JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
 let gLoaded=null;
 const loadG=()=>gLoaded||(gLoaded=new Promise((res,rej)=>{if(window.google?.accounts?.id)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{gLoaded=null;rej(new Error('blocked'))};document.head.append(s)}));
-function gSign(resp){try{const p=jwtPart(resp.credential),id='g_'+p.sub,us=users();us[id]={google:true,name:(p.given_name||p.name||'friend').slice(0,30)};LS.set('eo_users',JSON.stringify(us));
+function gSign(resp){try{const p=jwtPart(resp.credential),id='g_'+p.sub,us=users();us[id]={google:true,name:(p.given_name||p.name||'friend').slice(0,30),pic:p.picture||''};LS.set('eo_users',JSON.stringify(us));
   if(!ME&&!LS.get('eo_data_'+id)&&LS.get('eo_data_guest'))LS.set('eo_data_'+id,LS.get('eo_data_guest'));
   ME=id;LS.set('eo_session',id);loadP();$('dAuth').close();home()}catch(e){$('aE').textContent='Google sign-in did not work. Please try again.'}}
 async function gInit(){const box=$('gbtn');box.innerHTML='';
@@ -2258,7 +2375,7 @@ $('aGo').onclick=async()=>{const n=$('aU').value.trim().toLowerCase(),pw=$('aP')
   if(!ME&&LS.get('eo_data_guest'))LS.set('eo_data_'+n,LS.get('eo_data_guest'))}
  else if(!us[n]||us[n].google||us[n].h!==await hash(pw,us[n].salt))return $('aE').textContent='Wrong username or password.';
  ME=n;LS.set('eo_session',n);loadP();$('dAuth').close();home()};
-$('user').onclick=()=>{if(ME){if(confirm('Log out of '+(users()[ME]?.name||ME)+'?')){ME='';LS.set('eo_session','');loadP();home()}}else openAuth()};
+$('user').onclick=()=>{if(ME)profile();else openAuth()};
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
@@ -2283,7 +2400,7 @@ $('sUnc').onchange=()=>{cfg.unc=$('sUnc').checked;saveCfg()};$('sQ').onchange=()
 $('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
 $('adX').onclick=()=>$('dAd').close();$('logo').onclick=home;$('menu').onclick=()=>$('nav').classList.toggle('open');$('gear').onclick=settings;
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.target.closest('[data-sk]')?.dataset.sk;
- if(g){document.body.classList.remove('exm');const id=g.dataset.go;id==='home'?home():id==='exams'?examHub():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
+ if(g){document.body.classList.remove('exm');const id=g.dataset.go;id==='home'?home():id==='profile'?profile():id==='exams'?examHub():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
 $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo();
 sync();loadP();home();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
