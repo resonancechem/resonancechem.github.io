@@ -1,104 +1,145 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resonance: Orgo that clicks</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7' fill='none' stroke='%235f8470' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='4.2' fill='none' stroke='%23c48a6a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
 <meta name="description" content="Endless organic chemistry practice with structure drawing, unit progress and a UNC CHEM 261 mode.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english@5.3.1/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.1/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.1/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sc@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sc@5.3.1/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5.3.1/600.css">
 <style>
-:root{--bg:#f1eadf;--card:#f9f5ed;--ink:#3d3a36;--acc:#5f8470;--acc2:#c48a6a;--ok:#5d8a5f;--no:#b5594f;--onacc:#fff;--paper:#f7f1e5;
---mut:color-mix(in srgb,var(--ink) 58%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,var(--bg));--soft:color-mix(in srgb,var(--acc) 14%,var(--card));
---okbg:color-mix(in srgb,var(--ok) 15%,var(--card));--nobg:color-mix(in srgb,var(--no) 14%,var(--card));
---serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace}
+:root{--mono:var(--body);--sans:var(--body);--bg:#f3e9d8;--card:#fbf5e8;--ink:#3b2f27;--acc:#3f6e4e;--acc2:#b9653f;--ok:#4f7d48;--no:#a8423f;--onacc:#fff;--paper:#f7f0e0;--tacc:#2f5a3e;
+--mut:color-mix(in srgb,var(--ink) 74%,var(--bg));--line:color-mix(in srgb,var(--ink) 34%,var(--bg));--faint:color-mix(in srgb,var(--ink) 11%,var(--bg));--soft:color-mix(in srgb,var(--acc) 15%,var(--card));
+--okbg:color-mix(in srgb,var(--ok) 15%,var(--card));--nobg:color-mix(in srgb,var(--no) 13%,var(--card));--glow:color-mix(in srgb,var(--acc2) 38%,transparent);
+--serif:'IM Fell English','IM Fell DW Pica',Georgia,'Times New Roman',serif;--body:'Alegreya',Georgia,'Times New Roman',serif;--hand:'Caveat','Segoe Script','Bradley Hand',cursive;--sc:'Alegreya SC','Alegreya',Georgia,serif;
+--r1:15px 11px 16px 10px/11px 16px 10px 15px;--r2:11px 8px 12px 8px/8px 12px 8px 11px;--r3:30px 24px 32px 22px/24px 32px 22px 30px}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html{scroll-behavior:smooth}
+body{margin:0;font:19px/1.55 var(--body);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;position:relative;min-height:100vh;
+ background-image:radial-gradient(120% 80% at 50% -10%,color-mix(in srgb,var(--acc2) 11%,transparent),transparent 60%),radial-gradient(90% 70% at 100% 100%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 65%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--ink);opacity:.075;
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M32 40l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z'/><path d='M190 62l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z'/><path d='M120 188l1.8 4.8 4.8 1.8-4.8 1.8-1.8 4.8-1.8-4.8-4.8-1.8 4.8-1.8z'/><path d='M222 206c7-1 11-6 11-13-7 1-11 6-11 13zM222 206l8-7'/><path d='M60 150c7-1 11-6 11-13-7 1-11 6-11 13zM60 150l8-7'/><circle cx='150' cy='22' r='1.6'/><circle cx='84' cy='108' r='1.3'/><circle cx='236' cy='128' r='1.5'/><circle cx='20' cy='226' r='1.4'/><path d='M158 140a7 7 0 1 0 7 9 5.5 5.5 0 0 1-7-9z'/></svg>");
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M32 40l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z'/><path d='M190 62l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z'/><path d='M120 188l1.8 4.8 4.8 1.8-4.8 1.8-1.8 4.8-1.8-4.8-4.8-1.8 4.8-1.8z'/><path d='M222 206c7-1 11-6 11-13-7 1-11 6-11 13zM222 206l8-7'/><path d='M60 150c7-1 11-6 11-13-7 1-11 6-11 13zM60 150l8-7'/><circle cx='150' cy='22' r='1.6'/><circle cx='84' cy='108' r='1.3'/><circle cx='236' cy='128' r='1.5'/><circle cx='20' cy='226' r='1.4'/><path d='M158 140a7 7 0 1 0 7 9 5.5 5.5 0 0 1-7-9z'/></svg>")}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body>*{position:relative;z-index:1}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.2}
-h1{font-size:clamp(28px,4vw,38px)}h2{font-size:22px}h3{font-size:15px;font-family:var(--sans);font-weight:600;margin:20px 0 8px}
-.mut{color:var(--mut)}.mono,.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.ic{display:block;flex:none}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;padding:8px 15px;border-radius:10px;border:1px solid var(--line);background:transparent;transition:background .15s,border-color .15s}
-.btn:hover{background:var(--soft);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.btn.pri:hover{filter:brightness(.94)}.btn.sm{padding:5px 11px;font-size:14px}
-.ib{width:36px;height:36px;display:inline-grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--mut)}.ib:hover{background:var(--soft);color:var(--ink)}
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;font:500 25px/1 var(--serif);letter-spacing:-.02em;cursor:pointer;user-select:none}
-.logo .rg{width:.78em;height:.78em;color:var(--acc);margin:0 .02em;display:inline-block}
-.tag{font-family:var(--mono);font-size:11px;color:var(--mut);margin-left:6px;align-self:flex-end;padding-bottom:3px;letter-spacing:.04em}
-.sp{flex:1}.stats{display:flex;gap:16px;font-size:14px;color:var(--mut)}.stats span{display:flex;align-items:center;gap:6px}.stats .ic{color:var(--acc)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.005em;margin:0;line-height:1.15}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:28px}h3{font-size:19px;font-family:var(--sc);font-weight:500;margin:22px 0 8px;letter-spacing:.04em}
+.mut{color:var(--mut)}.mono,.eyebrow{font-family:var(--sc);font-size:14.5px;letter-spacing:.14em;text-transform:lowercase;font-variant:small-caps;color:var(--mut)}
+.hand{font-family:var(--hand);font-size:1.32em;line-height:1.15;color:var(--acc);font-weight:600}
+.ic{display:block;flex:none;overflow:visible}.ic .f{fill:var(--acc2);fill-opacity:.4;stroke:none}.ic .g{fill:var(--acc);fill-opacity:.32;stroke:none}.ic .s{fill:currentColor;stroke:none}
+/* hand-inked outlines: a wobbly border drawn on a pseudo element so text stays crisp */
+:is(.card,.unit,.btn,.opt,.pill,.sw,dialog,.fb,.ed,.tile,.ni.on,.sub.on,.ad,.chip,.logoopt):before{content:"";position:absolute;inset:0;border:1.7px solid var(--bd,var(--line));border-radius:inherit;filter:url(#wob);pointer-events:none}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;font:500 18px var(--body);padding:8px 18px;border-radius:var(--r2);border:0;background:transparent;color:var(--ink);transition:background .15s,transform .15s}
+.btn:hover{background:var(--soft);transform:translateY(-1px) rotate(-.4deg);--bd:var(--acc)}
+.btn.pri{background:var(--acc);color:var(--onacc);--bd:color-mix(in srgb,var(--acc) 55%,#000)}.btn.pri:hover{background:color-mix(in srgb,var(--acc) 90%,#fff);--bd:color-mix(in srgb,var(--acc) 55%,#000)}.btn.sm{padding:5px 13px;font-size:16.5px}
+.btn.g{--bd:var(--line);background:var(--card)}
+.ib{position:relative;width:40px;height:40px;display:inline-grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--mut)}.ib:hover{background:var(--soft);color:var(--ink)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:8px 24px 10px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:9px;background:var(--line);opacity:.8;pointer-events:none;
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='9' viewBox='0 0 44 9'><path d='M0 3.5C5 1 9 6 14 4s7-3.5 11-1 8 4 12 1.5S41 2.5 44 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/></svg>") repeat-x;
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='9' viewBox='0 0 44 9'><path d='M0 3.5C5 1 9 6 14 4s7-3.5 11-1 8 4 12 1.5S41 2.5 44 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/></svg>") repeat-x}
+.logo{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;color:var(--ink)}
+.logo svg.mark{width:42px;height:42px;flex:none;overflow:visible}.logo .wm{font:400 31px/1 var(--serif);letter-spacing:.005em}
+.mark .s1{stroke:var(--ink)}.mark .a1{stroke:var(--acc)}.mark .a2{stroke:var(--acc2)}.mark .fa{fill:var(--acc);fill-opacity:.3}.mark .fb{fill:var(--acc2);fill-opacity:.42}.mark .fs{fill:var(--acc2)}
+.tag{font:600 22px/1 var(--hand);color:var(--acc);margin-left:4px;align-self:flex-end;padding-bottom:3px;transform:rotate(-3deg)}
+.sp{flex:1}.stats{display:flex;gap:18px;font-size:17px;color:var(--mut)}.stats span{display:flex;align-items:center;gap:7px}.stats .ic{color:var(--acc2)}
 #menu{display:none}
-.layout{display:grid;grid-template-columns:260px 1fr;max-width:1180px;margin:auto}
-nav{padding:20px 14px;position:sticky;top:57px;align-self:start;max-height:calc(100vh - 57px);overflow:auto}
-nav h4{margin:18px 10px 6px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.ni{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;color:var(--ink);font-size:14.5px}
-.ni .ic{color:var(--mut)}.ni:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}.ni.on{background:var(--soft)}.ni.on .ic{color:var(--acc)}
-.ni div{flex:1;min-width:0}.ni .bar{margin-top:5px;height:3px}
-.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .6s ease}
-main{padding:26px 30px 80px;min-width:0;max-width:880px}
-.ph{font-size:27px}.lede{color:var(--mut);margin:8px 0 0;max-width:56ch}.eyebrow{margin-bottom:10px}
-.welcome .actions{margin-top:22px}.goal{margin-top:22px;max-width:300px;display:grid;gap:7px}
-.note{color:var(--mut);font-size:14px;margin:22px 0 0}.note a{color:var(--acc)}
-.sec{margin:44px 0 14px}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.unit{display:grid;grid-template-columns:42px 1fr;gap:4px 14px;text-align:left;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .15s}
-.unit:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
-.unit .ico{grid-row:span 3;width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center}
-.unit b{font:500 17px/1.25 var(--serif)}.unit .d{font-size:13.5px;color:var(--mut);line-height:1.45}.unit .lv{font:12px var(--mono);color:var(--mut);margin-top:8px}.unit .bar{margin-top:6px}
-.tl.warn{color:var(--no);font-weight:500}
-.sub{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 30px);margin:1px 0 1px 30px;padding:6px 10px;border:0;background:none;border-radius:9px;font-size:13px;color:var(--mut);text-align:left}
-.sub:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}.sub.on{color:var(--ink);background:var(--soft)}
-.sub i,.pill .pm{display:block;position:relative;height:3px;border-radius:3px;background:color-mix(in srgb,currentColor 16%,transparent);overflow:hidden;flex:none}.sub i{width:32px}
-.sub i:after,.pill .pm:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--acc);border-radius:3px}
-.pill{display:inline-flex;flex-direction:column;align-items:stretch;gap:4px;padding-bottom:6px}.pill:not(:has(.pm)){padding-bottom:5px}
+.layout{display:grid;grid-template-columns:280px 1fr;max-width:1200px;margin:auto}
+nav{padding:26px 14px;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto}
+nav h4{margin:22px 12px 8px;font:500 15px var(--sc);letter-spacing:.14em;font-variant:small-caps;text-transform:lowercase;color:var(--mut)}
+.ni{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:var(--r2);color:var(--ink);font-size:18px;line-height:1.2}
+.ni .ic{color:var(--mut)}.ni:hover{background:color-mix(in srgb,var(--soft) 70%,transparent)}.ni.on{background:var(--soft)}.ni.on .ic{color:var(--acc)}
+.ni div{flex:1;min-width:0}.ni .bar{margin-top:6px;height:6px}
+.bar{position:relative;height:8px;border-radius:8px;background:var(--faint);overflow:hidden;box-shadow:inset 0 0 0 1.2px color-mix(in srgb,var(--ink) 22%,transparent)}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--acc);background-image:repeating-linear-gradient(115deg,transparent 0 5px,color-mix(in srgb,#fff 24%,transparent) 5px 8px);transition:width .8s cubic-bezier(.3,.9,.3,1)}
+main{padding:30px 34px 90px;min-width:0;max-width:940px}
+.ph{font-size:clamp(32px,4.4vw,44px)}.lede{color:var(--mut);margin:10px 0 0;max-width:58ch;font-size:20px}.eyebrow{margin-bottom:6px}
+.hero{position:relative;margin:-6px -8px 0}
+.hero svg{display:block;width:100%;height:auto;max-height:260px;overflow:visible}
+.hero .twinkle{animation:tw 3.4s ease-in-out infinite}.hero .twinkle:nth-of-type(2n){animation-delay:-1.3s}.hero .twinkle:nth-of-type(3n){animation-delay:-2.2s}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.hero .smoke{stroke-dasharray:3 6;animation:sm 7s linear infinite}@keyframes sm{to{stroke-dashoffset:-36}}
+.welcome{margin-top:4px}.welcome .actions{margin-top:22px}.goal{margin-top:24px;max-width:340px;display:grid;gap:8px}
+.note{color:var(--mut);font-size:17px;margin:24px 0 0}.note a{color:var(--acc)}
+.sec{margin:50px 0 6px;display:flex;align-items:center;gap:14px}.sec:after{content:"";flex:1;height:14px;background:var(--line);opacity:.85;
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'><path d='M0 8C10 3 14 11 24 7s16-5 24-1 14 5 24 1 14-3 22 0 18 4 26 0' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/><path d='M30 7c2-5 6-5 8-3-2 3-5 4-8 3zM82 8c2 5 6 5 8 3-2-3-5-4-8-3z' fill='black'/></svg>") repeat-x center/auto 100%;
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'><path d='M0 8C10 3 14 11 24 7s16-5 24-1 14 5 24 1 14-3 22 0 18 4 26 0' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/><path d='M30 7c2-5 6-5 8-3-2 3-5 4-8 3zM82 8c2 5 6 5 8 3-2-3-5-4-8-3z' fill='black'/></svg>") repeat-x center/auto 100%}
+.secd{color:var(--mut);margin:0 0 16px;font-size:18px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.unit{position:relative;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;text-align:left;padding:18px 18px 16px 26px;border-radius:var(--r1);border:0;background:var(--card);transition:transform .18s,box-shadow .18s;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 10%,transparent),0 12px 22px -16px color-mix(in srgb,var(--ink) 55%,transparent)}
+.unit:after{content:"";position:absolute;left:0;top:10px;bottom:10px;width:11px;border-radius:4px 2px 2px 4px;background:color-mix(in srgb,var(--acc) var(--sp,100%),var(--acc2));opacity:.9}
+.unit:hover{transform:translateY(-3px) rotate(-.5deg)}.unit:hover:before{--bd:var(--acc)}
+.unit .ico{grid-row:span 3;width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;margin-top:2px}
+.unit b{font:400 23px/1.15 var(--serif)}.unit b small{display:block;font:600 23px/1.05 var(--hand);color:var(--acc2);margin-top:2px}.unit .d{font-size:16.5px;color:var(--mut);line-height:1.35}.unit .lv{font:500 15px var(--sc);letter-spacing:.06em;color:var(--mut);margin-top:9px}.unit .bar{margin-top:8px}
+.tl.warn{color:var(--no);font-weight:600}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 34px);margin:2px 0 2px 34px;padding:6px 12px;border:0;background:none;border-radius:var(--r2);font-size:16.5px;color:var(--mut);text-align:left;position:relative}
+.sub:hover{background:color-mix(in srgb,var(--soft) 70%,transparent)}.sub.on{color:var(--ink);background:var(--soft)}
+.sub i,.pill .pm{display:block;position:relative;height:4px;border-radius:4px;background:color-mix(in srgb,currentColor 20%,transparent);overflow:hidden;flex:none}.sub i{width:34px}
+.sub i:after,.pill .pm:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--acc);border-radius:4px}
+.pill{position:relative;display:inline-flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px 15px 7px;border:0;background:transparent;border-radius:var(--r3);font-size:17px;color:var(--ink)}.pill:not(:has(.pm)){padding-bottom:6px}
+.pill:hover{background:var(--soft)}.pill.on{background:var(--soft);--bd:var(--acc);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 20px}
 .rk{display:inline-block;vertical-align:middle}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 14px}
-.pill{border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 13px;font-size:14px;color:var(--ink)}.pill:hover{background:var(--soft)}.pill.on{background:var(--soft);border-color:var(--acc);color:var(--ink);font-weight:500}
-.prog{display:flex;align-items:center;gap:12px;margin-top:10px;max-width:380px}.prog .bar{flex:1}.prog span{font:12px var(--mono);color:var(--mut);white-space:nowrap}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.qh{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:10px}
-.card p{margin:.2em 0 .6em}
-.tile{background:var(--paper);border-radius:10px;border:1px solid color-mix(in srgb,#3a3020 12%,var(--paper));display:inline-flex;align-items:center;justify-content:center;padding:4px;color:#2b2a2f}
-.tile svg{max-width:100%;height:auto;display:block}.qbox{width:90px;height:90px;font:500 40px var(--serif);color:var(--acc)}
-.rx{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:16px 0;text-align:center}
-.arr{display:flex;flex-direction:column;align-items:center;font:12px/1.35 var(--mono);min-width:70px;max-width:190px;color:var(--mut)}
-.arr i{display:block;width:100%;height:1.5px;background:currentColor;position:relative;margin-top:5px}
-.arr i:after{content:'';position:absolute;right:-1px;top:-4px;border:4.5px solid transparent;border-left:8px solid currentColor;border-right:0}
-.op{font:500 22px var(--serif);color:var(--mut)}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
-.opt{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:10px;min-height:54px;display:flex;align-items:center;justify-content:center;font-size:15px;transition:border-color .15s,background .15s}
-.opt:hover{border-color:var(--acc);background:var(--soft)}.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}.opt .tile{border:0}
-.fb{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:12px;line-height:1.5}
-.fb>.ic{margin-top:1px}.fb.ok{background:var(--okbg)}.fb.ok>.ic{color:var(--ok)}.fb.no{background:var(--nobg)}.fb.no>.ic{color:var(--no)}
-.fb b{font-weight:600}.why{margin-top:6px;font-size:15px}.why .rx{margin:10px 0}
-.ed{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);margin-top:10px}
-.tb{display:flex;flex-wrap:wrap;gap:3px;padding:6px;background:var(--card);border-bottom:1px solid var(--line);align-items:center}
-.tb button{height:34px;min-width:34px;padding:0 8px;display:inline-grid;place-items:center;border:1px solid transparent;background:transparent;border-radius:8px;color:var(--ink);font:600 14px var(--sans)}
-.tb button:hover{background:var(--soft)}.tb button.on{background:var(--soft);border-color:var(--acc);color:var(--acc)}
-.tb .sep{width:1px;height:20px;background:var(--line);margin:0 5px}.tb .tl{margin-left:auto;font:11.5px var(--mono);color:var(--mut);padding-right:6px}
+.prog{display:flex;align-items:center;gap:14px;margin-top:12px;max-width:420px}.prog .bar{flex:1}.prog span{font:500 15px var(--sc);letter-spacing:.06em;color:var(--mut);white-space:nowrap}
+.card{position:relative;background:var(--card);border-radius:var(--r1);padding:28px 30px 28px 52px;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 10%,transparent),0 18px 30px -22px color-mix(in srgb,var(--ink) 60%,transparent)}
+.card:after{content:"";position:absolute;left:34px;top:16px;bottom:16px;width:2px;background:color-mix(in srgb,var(--acc2) 55%,transparent);border-radius:2px}
+.card .ccorner{position:absolute;right:12px;top:10px;color:var(--acc);opacity:.75}
+.qh{display:flex;align-items:center;gap:10px;font:500 16px var(--sc);letter-spacing:.11em;font-variant:small-caps;text-transform:lowercase;color:var(--acc);margin-bottom:12px;padding-right:50px}
+.qh .seal{width:26px;height:26px;flex:none}
+.card p{margin:.25em 0 .65em;font-size:21px}
+.tile{position:relative;background:var(--paper);border-radius:var(--r2);display:inline-flex;align-items:center;justify-content:center;padding:5px;color:#2d251d;--bd:#7b6a52}
+.tile svg{max-width:100%;height:auto;display:block}.qbox{width:96px;height:96px;font:400 46px var(--serif);color:var(--tacc2)}
+.rx{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:18px 0;text-align:center}
+.arr{display:flex;flex-direction:column;align-items:center;font:500 15px/1.3 var(--body);font-style:italic;min-width:76px;max-width:200px;color:var(--mut)}
+.arr i{display:block;width:100%;height:2px;background:currentColor;position:relative;margin-top:6px;border-radius:2px}
+.arr i:after{content:'';position:absolute;right:-1px;top:-5px;border:5.5px solid transparent;border-left:9px solid currentColor;border-right:0}
+.op{font:400 26px var(--serif);color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.opt{position:relative;border:0;background:transparent;border-radius:var(--r1);padding:11px;min-height:58px;display:flex;align-items:center;justify-content:center;font-size:19px;transition:background .15s,transform .15s,box-shadow .15s}
+.opt:hover{background:var(--soft);--bd:var(--acc);transform:translateY(-2px) rotate(.4deg);box-shadow:0 0 0 4px var(--glow)}
+.opt.ok{--bd:var(--ok);background:var(--okbg);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 28%,transparent)}.opt.no{--bd:var(--no);background:var(--nobg)}.opt .tile:before{display:none}
+.fb{position:relative;display:flex;gap:14px;margin-top:20px;padding:16px 18px;border-radius:var(--r1);line-height:1.45;font-size:19px}
+.fb>.ic{margin-top:2px}.fb.ok{background:var(--okbg);--bd:var(--ok)}.fb.ok>.ic{color:var(--ok)}.fb.no{background:var(--nobg);--bd:var(--no)}.fb.no>.ic{color:var(--no)}
+.fb b{font:400 24px var(--serif)}.why{margin-top:6px;font-size:18.5px}.why .rx{margin:10px 0}
+.burst{position:absolute;left:34px;top:30px;width:0;height:0;pointer-events:none}.burst i{position:absolute;width:12px;height:12px;margin:-6px;background:var(--acc2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:bu .9s ease-out forwards;opacity:0}
+@keyframes bu{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(160deg)}}
+.ed{position:relative;border-radius:var(--r2);overflow:hidden;background:var(--paper);margin-top:12px;--bd:#7b6a52}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:7px;background:color-mix(in srgb,var(--paper) 84%,#8a7556);border-bottom:1.5px solid color-mix(in srgb,#7b6a52 40%,transparent);align-items:center}
+.tb button{height:36px;min-width:36px;padding:0 9px;display:inline-grid;place-items:center;border:1.5px solid transparent;background:transparent;border-radius:9px;color:#2d251d;font:600 16px var(--body)}
+.tb button:hover{background:color-mix(in srgb,var(--acc) 16%,transparent)}.tb button.on{background:color-mix(in srgb,var(--acc) 20%,var(--paper));border-color:var(--tacc);color:var(--tacc)}
+.tb .sep{width:1.5px;height:22px;background:color-mix(in srgb,#7b6a52 45%,transparent);margin:0 6px}.tb .tl{margin-left:auto;font:italic 15px var(--body);color:#5a4a38;padding-right:6px}
 canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
-.hint{font-size:13px;color:var(--mut);margin:8px 2px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-dialog{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card);color:var(--ink);max-width:460px;width:92%}dialog::backdrop{background:rgba(35,28,22,.5)}
-dialog input[type=text],dialog input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:6px 0;outline-color:var(--acc)}
-.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.sw{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:transparent;font-size:14px;text-align:left}
-.sw.on{border-color:var(--acc);background:var(--soft)}.dots{display:flex}.dots i{width:15px;height:15px;border-radius:50%;margin-left:-5px;border:1.5px solid var(--card)}.dots i:first-child{margin-left:0}
-details{margin-top:12px}summary{cursor:pointer;font-size:14.5px;color:var(--mut)}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:12px 0}.pk{display:flex;align-items:center;gap:10px;font-size:14px}
-.pk input{width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
-.row{display:flex;gap:12px;align-items:flex-start;margin:12px 0}.row input{margin-top:5px;accent-color:var(--acc)}.row small{display:block;color:var(--mut);font-size:13.5px}
-.ad{text-align:center;padding:22px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mut)}
+.hint{font-size:16.5px;color:var(--mut);margin:10px 2px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+dialog{border:0;border-radius:var(--r1);padding:28px;background:var(--card);color:var(--ink);max-width:500px;width:92%;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}dialog::backdrop{background:rgba(22,16,26,.58);backdrop-filter:blur(2px)}
+dialog h2{margin-bottom:4px}
+dialog input[type=text],dialog input[type=password]{width:100%;padding:11px 14px;border:1.6px solid var(--line);border-radius:var(--r2);background:var(--bg);margin:7px 0;outline-color:var(--acc);font-size:18px}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.sw{position:relative;display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;border-radius:var(--r2);background:transparent;font-size:17px;text-align:left;line-height:1.15}
+.sw.on{background:var(--soft);--bd:var(--acc)}.dots{display:flex}.dots i{width:17px;height:17px;border-radius:50%;margin-left:-6px;border:1.5px solid var(--card)}.dots i:first-child{margin-left:0}
+details{margin-top:14px}summary{cursor:pointer;font-size:17.5px;color:var(--mut)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;margin:14px 0}.pk{display:flex;align-items:center;gap:10px;font-size:17px}
+.pk input{width:36px;height:36px;padding:0;border:1.5px solid var(--line);border-radius:9px;background:none;cursor:pointer}
+.row{display:flex;gap:13px;align-items:flex-start;margin:14px 0}.row input{margin-top:7px;accent-color:var(--acc);width:18px;height:18px}.row small{display:block;color:var(--mut);font-size:16.5px;line-height:1.35}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.logoopt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 10px;border:0;background:transparent;border-radius:var(--r1);text-align:center;color:var(--ink)}
+.logoopt:hover{background:var(--soft)}.logoopt.on{background:var(--soft);--bd:var(--acc)}.logoopt svg{width:64px;height:64px;overflow:visible}.logoopt b{font:400 20px var(--serif)}.logoopt small{font-size:15px;color:var(--mut);line-height:1.2}
+.ad{position:relative;text-align:center;padding:24px;border-radius:var(--r1);color:var(--mut)}.ad:before{border-style:dashed}
+.gbtn{display:flex;justify-content:center;margin:14px 0 4px;min-height:44px}.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:16px;margin:10px 0}.or:before,.or:after{content:"";flex:1;height:1.5px;background:var(--line);opacity:.6;border-radius:2px}
+.avatar{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--onacc);font:500 14px var(--body)}
 a{color:var(--acc)}
-@media(max-width:840px){.layout{display:block}#menu{display:inline-grid}nav{display:none;position:static;max-height:none}nav.open{display:block}.tag{display:none}main{padding:24px 16px 70px}header{padding:8px 12px}.stats{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+:focus-visible{outline:2.5px solid var(--acc2);outline-offset:3px;border-radius:8px}
+@media(max-width:860px){.layout{display:block}#menu{display:inline-grid}nav{display:none;position:static;max-height:none}nav.open{display:block}.tag{display:none}main{padding:24px 16px 80px}header{padding:6px 12px 10px}.stats{display:none}.logo .wm{font-size:26px}.card{padding:22px 18px 24px 38px}.card:after{left:24px}.hero{margin:-6px -6px 0}body{font-size:18px}.card p{font-size:19.5px}.pick{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.hero .twinkle{opacity:.8}}
+:is(dialog,.ed):before{inset:3px}
+
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="wob" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4"/></filter><filter id="wob2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/></filter></defs></svg>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="tag">Orgo that clicks</span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
-<dialog id="dAuth"><h2 id="aT">Log in</h2><p class="mut" style="margin:8px 0 12px">Accounts are stored in this browser. Progress is saved to your account on this device.</p>
+<dialog id="dAuth"><h2 id="aT">Log in</h2><p class="mut" style="margin:8px 0 12px">Your progress is saved on this device. Sign in so it stays under your name.</p>
 <input type="text" id="aU" placeholder="Username" autocomplete="username"><input type="password" id="aP" placeholder="Password (6+ characters)" autocomplete="current-password"><div id="aE" style="color:var(--no);min-height:22px;font-size:14px"></div>
+<div class="or">or</div><div class="gbtn" id="gbtn"></div>
 <div class="actions"><button class="btn pri" id="aGo">Log in</button><button class="btn" id="aSw">Create account</button><button class="btn" id="aX">Cancel</button></div></dialog>
 <dialog id="dSet"><h2>Appearance and settings</h2>
+<h3>Logo</h3><div class="logos" id="logos"></div>
 <h3>Color palette</h3><div class="sws" id="sws"></div>
-<details id="cust"><summary>Customize every color</summary><div class="pick" id="pick"></div><button class="btn sm" id="pRe">Reset to Oat</button></details>
+<details id="cust"><summary>Customize every color</summary><div class="pick" id="pick"></div><button class="btn sm" id="pRe">Reset to Hearthside</button></details>
 <h3>Preferences</h3>
 <label class="row"><input type="checkbox" id="sUnc"><span><b>UNC Chapel Hill (CHEM 261) mode</b><small>Uses only the reagents and pKa values from your course materials.</small></span></label>
 <label class="row"><input type="checkbox" id="sQ"><span><b>Quiet mode</b><small>Hides streaks, XP and the daily goal.</small></span></label>
@@ -193,18 +234,18 @@ hal|CC1=CCCCC1|Br2, H2O|CC1(O)CCCCC1Br
 hal|CC1=CCCCC1|Br2, CH3OH|CC1(OC)CCCCC1Br
 ox|C=C{R}|mCPBA|C1OC1{R}
 ox|C=C{R}|1) O3 2) (CH3)2S|O=C{R}.C=O
-ox|C=C{R}|1) OsO4 2) NaHSO3|OCC(O){R}
-ox|C=C{R}|cold, dilute KMnO4, NaOH|OCC(O){R}
+ox*|C=C{R}|1) OsO4 2) NaHSO3|OCC(O){R}
+ox*|C=C{R}|cold, dilute KMnO4, NaOH|OCC(O){R}
 ox|C=C(C){A}|mCPBA|C1OC1(C){A}
 ox|C=C(C){A}|1) O3 2) (CH3)2S|C=O.O=C(C){A}
-ox|C=C(C){A}|1) OsO4 2) NaHSO3|OCC(C)(O){A}
+ox*|C=C(C){A}|1) OsO4 2) NaHSO3|OCC(C)(O){A}
 ox|CC=C(C){A}|mCPBA|CC1OC1(C){A}
 ox|CC=C(C){A}|1) O3 2) (CH3)2S|CC=O.O=C(C){A}
 ox|CC=CC|mCPBA|CC1OC1C
 ox|CC=CCC|1) O3 2) (CH3)2S|CC=O.CCC=O
 ox|C1=CCCCC1|mCPBA|C1CCC2OC2C1
 ox|C1=CCCCC1|1) O3 2) (CH3)2S|O=CCCCCC=O
-ox|C1=CCCCC1|1) OsO4 2) NaHSO3|OC1CCCCC1O
+ox*|C1=CCCCC1|1) OsO4 2) NaHSO3|OC1CCCCC1O
 ox|C1=CCCC1|1) O3 2) (CH3)2S|O=CCCCC=O
 ox|C1=CCCC1|mCPBA|C1CC2OC2C1
 ox|CC1=CCCCC1|mCPBA|CC12CCCCC1O2
@@ -223,22 +264,26 @@ ad|C#C{R}|HBr (2 equiv)|CC(Br)(Br){R}
 ad|C#C{R}|HCl (2 equiv)|CC(Cl)(Cl){R}
 ad|C#C{R}|HBr (1 equiv)|C=C(Br){R}
 ad|C#C{R}|HCl (1 equiv)|C=C(Cl){R}
-ad|C#C{R}|Br2 (2 equiv)|BrC(Br)C(Br)(Br){R}
-ad|C#C{R}|Cl2 (2 equiv)|ClC(Cl)C(Cl)(Cl){R}
+ad*|C#C{R}|Br2 (2 equiv)|BrC(Br)C(Br)(Br){R}
+ad*|C#C{R}|Cl2 (2 equiv)|ClC(Cl)C(Cl)(Cl){R}
 ad|C#C{R}|H2O, H2SO4, HgSO4|CC(=O){R}
 ad|C#C{R}|1) 9-BBN 2) H2O2, NaOH|O=CC{R}
 ad|CC#CC|H2O, H2SO4, HgSO4|CCC(C)=O
 ad|CC#CC|1) 9-BBN 2) H2O2, NaOH|CCC(C)=O
 ad|CC#CC|HBr (2 equiv)|CC(Br)(Br)CC
 ad|CCC#CCC|H2O, H2SO4, HgSO4|CCC(=O)CCC
-ad|CCC#CCC|Br2 (2 equiv)|CCC(Br)(Br)C(Br)(Br)CC
+ad|CC#CC|H2O, H2SO4|CCC(C)=O
+ad|CCC#CCC|H2O, H2SO4|CCC(=O)CCC
+ad|C#C{R}|H2O, LAuX (gold catalyst)|CC(=O){R}
+ad|CC#CC|H2O, LAuX (gold catalyst)|CCC(C)=O
+ad*|CCC#CCC|Br2 (2 equiv)|CCC(Br)(Br)C(Br)(Br)CC
 ar!|C#C{R}|H2, Pd/C|CC{R}
 ar!|CC#C{R}|H2, Pd/C|CCC{R}
 ar!|CCC#CCC|H2, Pt|CCCCCC
-ar*|CC#C{R}|H2, Lindlar catalyst|C/C=C\{R}
+ar|CC#C{R}|H2, Lindlar catalyst|C/C=C\{R}
 ar|CC#C{R}|Na, NH3 (l)|C/C=C/{R}
 ar|CCC#CCC|Na, NH3 (l)|CC/C=C/CC
-ar*|CCC#CCC|H2, Lindlar catalyst|CC/C=C\CC
+ar|CCC#CCC|H2, Lindlar catalyst|CC/C=C\CC
 ac|C#C{R}|1) NaNH2 2) CH3I|CC#C{R}
 ac|C#C{R}|1) NaNH2 2) CH3CH2Br|CCC#C{R}
 ac|C#C{R}|1) NaNH2 2) CH3CH2CH2Br|CCCC#C{R}
@@ -283,6 +328,18 @@ sn1|CCC(C)(C)Br|CH3CH2OH|CCC(C)(C)OCC
 sn1|CC(C)(C)Br|CH3OH|CC(C)(C)OC
 sn1|CC(C)(C)Br|H2O|CC(C)(C)O
 sn1|CC(C)(C)Cl|CH3CH2OH|CC(C)(C)OCC
+e1|CCC(C)(C)Br|H2O, heat|CC=C(C)C
+e1|CCC(C)(C)Br|CH3OH, heat|CC=C(C)C
+e1|CCC(C)(C)Cl|CH3CH2OH, heat|CC=C(C)C
+e1|CC(C)(C)Br|H2O, heat|C=C(C)C
+e1|CC(C)(C)Br|CH3OH, heat|C=C(C)C
+e1|CC(C)(C)I|CH3CH2OH, heat|C=C(C)C
+e1|CC1(Br)CCCCC1|CH3OH, heat|CC1=CCCCC1
+e1|CC1(Cl)CCCCC1|H2O, heat|CC1=CCCCC1
+e1|CC1(Br)CCCC1|CH3CH2OH, heat|CC1=CCCC1
+e1|CCC(C)(Br)CC|H2O, heat|CC=C(C)CC
+e1|CCC(C)(Br)CC|CH3OH, heat|CC=C(C)CC
+e1|CC(C)(Br)C(C)C|H2O, heat|CC(C)=C(C)C
 sn1|CC(C)(C)I|CH3OH|CC(C)(C)OC
 sn1|CC1(Br)CCCCC1|CH3OH|CC1(OC)CCCCC1
 sn1|CC1(Br)CCCCC1|H2O|CC1(O)CCCCC1
@@ -321,10 +378,10 @@ alc|CCC(C)(C)O|H2SO4, heat|CC=C(C)C
 alc|CC1(O)CCCCC1|H2SO4, heat|CC1=CCCCC1
 alc|OC1CCCCC1|H2SO4, heat|C1=CCCCC1
 alc|CC(C)(C)O|H2SO4, heat|C=C(C)C
-alc|OCC{R}|TsCl, pyridine|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}
-alc|CC(O){R}|TsCl, pyridine|CC1=CC=C(C=C1)S(=O)(=O)OC(C){R}
-alc!|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}|NaCN, DMSO|N#CCC{R}
-alc!|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}|NaN3, DMSO|[N-]=[N+]=NCC{R}
+alc*|OCC{R}|TsCl, pyridine|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}
+alc*|CC(O){R}|TsCl, pyridine|CC1=CC=C(C=C1)S(=O)(=O)OC(C){R}
+alc!*|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}|NaCN, DMSO|N#CCC{R}
+alc!*|CC1=CC=C(C=C1)S(=O)(=O)OCC{R}|NaN3, DMSO|[N-]=[N+]=NCC{R}
 alc|OCC{R}|NaH|[O-]CC{R}
 eth|OCC{R}|1) NaH 2) CH3I|COCC{R}
 eth|OCC{R}|1) NaH 2) CH3CH2Br|CCOCC{R}
@@ -333,8 +390,12 @@ eth|CC(O){R}|1) NaH 2) CH3CH2Br|CCOC(C){R}
 eth|CC(C)(C)O|1) NaH 2) CH3I|COC(C)(C)C
 eth|OC1CCCCC1|1) NaH 2) CH3CH2Br|CCOC1CCCCC1
 eth|[O-]CC{R}|CH3I|COCC{R}
-eth*|COCC|HBr (excess), heat|CBr.CCBr
-eth*|COCCC|HI (excess), heat|CI.CCCI
+eth|BrCCCCO|NaH|C1CCCO1
+eth|ClCCCCO|NaH|C1CCCO1
+eth|BrCCCCCO|NaH|C1CCCCO1
+eth|ICCCCO|NaH|C1CCCO1
+eth|COCC|HBr (excess), heat|CBr.CCBr
+eth|COCCC|HI (excess), heat|CI.CCCI
 epx|C1OC1{R}|NaOCH3, CH3OH|COCC(O){R}
 epx|C1OC1{R}|CH3OH, H2SO4|OCC(OC){R}
 epx|C1OC1{R}|1) NaCN 2) H2O|N#CCC(O){R}
@@ -458,7 +519,7 @@ function shiftQ(){const [s,a]=R([['C[CH+]C(C)C','Yes, by a hydride shift'],['C[C
  return mc(`<p>Will this carbocation rearrange?</p>${tile(s,230,150)}`,a,['Yes, by a hydride shift','Yes, by a methyl shift','No, it is already tertiary','No, a shift would only give another secondary cation'],'Carbocations rearrange only when a hydride or methyl shift gives a more stable cation.')}
 
 /* ============ alkyne / diene extras ============ */
-function pBase(){const s=R(['C#CC','C#CCC','C#CCCC','C#CC(C)C']);return mc(`<p>Which base can <b>fully deprotonate</b> this terminal alkyne (pKa about 25)?</p>${tile(s,230,140)}`,R(['NaNH2','NaH']),S(['NaOH','NaOCH3','NaOCH2CH3','KOC(CH3)3']),'The conjugate acid of the base must be much weaker than the alkyne. NH3 (pKa 38) and H2 (pKa 35) qualify; water and alcohols (pKa 16-18) do not.')}
+function pBase(){const s=R(['C#CC','C#CCC','C#CCCC','C#CC(C)C']);return mc(`<p>Which base can <b>fully deprotonate</b> this terminal alkyne (pKa about ${UNC?26:25})?</p>${tile(s,230,140)}`,R(['NaNH2','NaH']),S(['NaOH','NaOCH3','NaOCH2CH3','KOC(CH3)3']),UNC?'The conjugate acid of the base must be much weaker than the alkyne. NH3 (pKa 36) qualifies; water (14) and alcohols (16) do not.':'The conjugate acid of the base must be much weaker than the alkyne. NH3 (pKa 38) and H2 (pKa 35) qualify; water and alcohols (pKa 16-18) do not.')}
 function conjQ(){const yes=R(['C=CC=C','CC=CC=C','C=C(C)C=C','C1=CC=CCC1','C=CC=CC=C']),no=['C=CCC=C','C=CCCC=C','C=C=C','CC=C=CC','C1=CCC=CC1'];
  return mc('<p>Which molecule contains a <b>conjugated</b> diene?</p>',yes,S(no),'Conjugated dienes have double bonds separated by exactly one single bond, allowing overlap of the p orbitals.',1)}
 function dstab(){const fam=R([['C=CC=CC',['C=CCC=C'],['C=C=CCC','CC=C=CC']],['C=CC=CCC',['C=CCC=CC','C=CCCC=C'],['C=C=CCCC','CC=C=CCC']],['CC=CC=CC',['C=CCC=CC','C=CCCC=C'],['C=C=CCCC','CC=C=CCC']]]),least=Math.random()<.35,[c,iso,cum]=fam;
@@ -472,7 +533,7 @@ function sOut(){const [s,c,k]=R(OUT);const A=['Inversion of configuration','A ra
  return mc('<p>What is the stereochemical result at this carbon?</p>'+rx(tile(s,200,140),c,QB),A[k===0?0:k===1?1:2],[A[0],A[1],A[2],A[3]],['SN2 inverts the stereocenter.','SN1 passes through a planar carbocation that is attacked from either face.','E2 removes the proton and the leaving group, so the stereocenter becomes an sp2 carbon.'][k])}
 const ZA=[['CCC(C)(C)Br','NaOCH2CH3, heat','CC=C(C)C','C=C(C)CC','Zaitsev: small bases give the more substituted alkene.'],['CCC(C)(C)Br','KOC(CH3)3, heat','C=C(C)CC','CC=C(C)C','Hofmann: the bulky base removes the more accessible proton.'],['CC1(Br)CCCCC1','NaOCH2CH3, heat','CC1=CCCCC1','C=C1CCCCC1','Zaitsev: the more substituted ring alkene.'],['CC1(Br)CCCCC1','KOC(CH3)3, heat','C=C1CCCCC1','CC1=CCCCC1','Hofmann: the bulky base takes the methyl hydrogen.'],['CCC(C)(C)I','NaOCH3, heat','CC=C(C)C','C=C(C)CC','Zaitsev product predominates with a small base.'],['CCCC(C)(C)Br','NaOCH2CH3, heat','CCC=C(C)C','C=C(C)CCC','Zaitsev: the more substituted alkene.'],['CCCC(C)(C)Br','KOC(CH3)3, heat','C=C(C)CCC','CCC=C(C)C','Hofmann: the bulky base removes the less hindered proton.'],['CC(C)C(C)(C)Br','NaOCH2CH3, heat','CC(C)=C(C)C','C=C(C)C(C)C','Zaitsev: the tetrasubstituted alkene is most stable.'],['CC(C)C(C)(C)Br','KOC(CH3)3, heat','C=C(C)C(C)C','CC(C)=C(C)C','Hofmann: the bulky base takes the more accessible methyl hydrogen.'],['CC1(Br)CCCC1','NaOCH2CH3, heat','CC1=CCCC1','C=C1CCCC1','Zaitsev: the endocyclic alkene is more substituted.'],['CC1(Br)CCCC1','KOC(CH3)3, heat','C=C1CCCC1','CC1=CCCC1','Hofmann: the bulky base removes a methyl hydrogen.']];
 function zait(){const [s,c,a,b,y]=R(ZA);return mc('<p>Which alkene is the <b>major</b> elimination product?</p>'+rx(tile(s),c,QB),a,[b,'CC(C)(C)C','CCC(C)(C)OC'],rx(tile(s),c,tile(a))+y,1)}
-const MECH=[['CCCCBr','NaN3, DMSO','SN2'],['CCCCCCBr','KOC(CH3)3, heat','E2'],['CC(C)(C)Br','NaOCH2CH3, heat','E2'],['CC(C)(C)Br','CH3OH, 25 °C','SN1'],['CCC(C)Br','NaCN, DMSO','SN2'],['CCC(C)Br','NaOCH2CH3, heat','E2'],['CBr','NaSH','SN2'],['CCC(C)(C)I','NaOH, heat','E2'],['CCCCI','NaCN, DMSO','SN2'],['CC(C)(C)I','CH3CH2OH, 25 °C','SN1'],['BrC1CCCCC1','NaOCH3, heat','E2'],['CC1(Br)CCCCC1','H2O, 25 °C','SN1'],['CCBr','NaOCH3','SN2'],['CCC(C)(C)O','H2SO4, heat','E1'],['CC(C)Br','NaI, acetone','SN2'],['CC1(Br)CCCC1','CH3OH, 25 °C','SN1'],['ClCC','NaSCH3','SN2'],['CC(C)(C)Cl','KOC(CH3)3, heat','E2'],['OC1CCCCC1','H2SO4, heat','E1']];
+const MECH=[['CCCCBr','NaN3, DMSO','SN2'],['CCCCCCBr','KOC(CH3)3, heat','E2'],['CC(C)(C)Br','NaOCH2CH3, heat','E2'],['CC(C)(C)Br','CH3OH, 25 °C','SN1'],['CCC(C)Br','NaCN, DMSO','SN2'],['CCC(C)Br','NaOCH2CH3, heat','E2'],['CBr','NaSH','SN2'],['CCC(C)(C)I','NaOH, heat','E2'],['CCCCI','NaCN, DMSO','SN2'],['CC(C)(C)I','CH3CH2OH, 25 °C','SN1'],['BrC1CCCCC1','NaOCH3, heat','E2'],['CC1(Br)CCCCC1','H2O, 25 °C','SN1'],['CCBr','NaOCH3','SN2'],['CCC(C)(C)O','H2SO4, heat','E1'],['CC(C)Br','NaI, acetone','SN2'],['CC1(Br)CCCC1','CH3OH, 25 °C','SN1'],['ClCC','NaSCH3','SN2'],['CC(C)(C)Cl','KOC(CH3)3, heat','E2'],['OC1CCCCC1','H2SO4, heat','E1'],['CC(C)(C)Br','CH3OH, heat','E1'],['CC1(Br)CCCCC1','H2O, heat','E1'],['CCC(C)(C)Cl','CH3CH2OH, heat','E1']];
 const mech=()=>{const [s,c,a]=R(MECH);return mc('<p>Which mechanism predominates?</p>'+rx(tile(s),c,QB),a,['SN1','SN2','E1','E2'],'Weigh substrate, nucleophile or base strength, leaving group, solvent and temperature.')};
 const LG=[['[I-]',-10],['[Br-]',-9],['[Cl-]',-7],['[F-]',3],['[OH-]',15.7],['C[O-]',15.5],['[NH2-]',38],['CC(=O)[O-]',4.8],['[C-]#N',9.2]];
 function leaving(){const s=S(LG).slice(0,4).sort((a,b)=>a[1]-b[1]),worst=Math.random()<.35,x=worst?s[3]:s[0];return mc(`<p>Which is the <b>${worst?'worst':'best'} leaving group</b>?</p>`,x[0],s.map(y=>y[0]),worst?'The strongest bases are the poorest leaving groups.':'The best leaving groups are the weakest bases, which are the conjugate bases of strong acids.',1)}
@@ -589,7 +650,7 @@ function enantio(){const s=rnd(R(['C[C@H](O)CC','C[C@H](Br)CC','C[C@H](N)C(=O)O'
  return{kind:'draw',q:`<p>Draw the <b>enantiomer</b> of this molecule using wedges and hashes.</p>${tile(s,260,170)}`,draw:{accept:[flip(s)],mode:'full'},why:`<div class="rx">${tile(s)}<span class="op">↔</span>${tile(flip(s))}</div>`}}
 function chair(){const n=R([2,3,4]),c=R(['cis','trans']),X=R([['C','methyl'],['CC','ethyl'],['Br','bromine'],['Cl','chlorine'],['O','hydroxyl']]),ee=(n===3)===(c==='cis'),s={2:['X[C@H]1CCCC[C@H]1X','X[C@H]1CCCC[C@@H]1X'],3:['X[C@H]1CCC[C@@H](X)C1','X[C@H]1CCC[C@H](X)C1'],4:['X[C@H]1CC[C@@H](X)CC1','X[C@H]1CC[C@H](X)CC1']}[n][c==='cis'?0:1].replace(/X/g,X[0]);
  return mc(`<p>This is the ${c} isomer. In its most stable chair, the two ${X[1]} groups are:</p>${tile(s,240,160)}`,ee?'both equatorial':'one axial, one equatorial',['both equatorial','one axial, one equatorial','both axial'],`${c}-1,${n}-disubstituted cyclohexanes can ${ee?'place both groups equatorial':'only have one group equatorial, the other axial'}.`)}
-function newman(fa,ba,off=0){const c=80,r=30,L=56,col='#2b2a2f',X=(a,q)=>(c+q*Math.cos(a*Math.PI/180)).toFixed(1),Y=(a,q)=>(c-q*Math.sin(a*Math.PI/180)).toFixed(1);
+function newman(fa,ba,off=0){const c=80,r=30,L=56,col='currentColor',X=(a,q)=>(c+q*Math.cos(a*Math.PI/180)).toFixed(1),Y=(a,q)=>(c-q*Math.sin(a*Math.PI/180)).toFixed(1);
  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Newman projection"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="2"/>`;
  const lab=(a,t)=>`<text x="${X(a,L+13)}" y="${+Y(a,L+13)+4}" text-anchor="middle" font-size="13" fill="${col}" font-family="DM Sans,system-ui,sans-serif">${t}</text>`;
  [0,1,2].forEach(k=>{const a=ba+off+120*k;s+=`<line x1="${X(a,r)}" y1="${Y(a,r)}" x2="${X(a,L)}" y2="${Y(a,L)}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`+lab(a,k?'H':'CH₃')});
@@ -627,56 +688,329 @@ function halSel(){const a=R(['CCC(C)C','CC(C)C','CC(C)CC','CC(C)CCC','CC1CCCCC1'
  return mc(`<p>This alkane is halogenated by a radical chain reaction. Which halogen gives ${sel?'a <b>higher proportion of the tertiary halide</b>':'the <b>more evenly mixed</b> set of products'}?</p>${tile(a,230,150)}`,sel?'Bromine (Br2, light)':'Chlorine (Cl2, light)',['Bromine (Br2, light)','Chlorine (Cl2, light)'],"Bromine's hydrogen abstraction is endothermic with a late transition state, so it strongly favors the most stable radical. Chlorine's is fast and early, so it is much less selective.")}
 function radSel(){const [a,p]=R([['CCC(C)C','CCC(C)(C)Br'],['CC(C)C','CC(C)(C)Br'],['CC(C)CC','CC(C)(Br)CC'],['CC1CCCCC1','CC1(Br)CCCCC1'],['CC(C)CCC','CC(C)(Br)CCC'],['CC(C)C(C)C','CC(C)C(C)(C)Br'],['CC(C)CC(C)C','CC(C)CC(C)(C)Br'],['CCC(C)CC','CCC(C)(Br)CC']]);
  return mc('<p>Which conditions convert this alkane selectively into the tertiary bromide?</p>'+rx(tile(a),'?',tile(p)),'Br2, light',['Br2, light','Cl2, light','HBr','NaBr'],'Bromine radicals are far more selective than chlorine radicals, so Br2 and light favors the most stable (tertiary) radical.')}
+/* ============ course-aligned additions (CHEM 261 audit) ============ */
+const MINUS='\u2212', DASH='\u2013';
+const num=(x,d=1)=>{const t=Math.abs(x)<1e-9?'0':x.toFixed(d);return t};
+const uniq=a=>[...new Set(a)];
+
+/* ---- Foundations: bonding, polarity, formal charge, representations ---- */
+const ENEG={H:2.1,C:2.5,N:3.0,O:3.5,F:4.0,Cl:3.0,Br:2.8,I:2.5,S:2.5};
+function polarBond(){
+ const P=[['C','H'],['C','N'],['C','O'],['C','F'],['C','Cl'],['C','Br'],['O','H'],['N','H'],['S','H'],['N','O'],['H','Cl'],['H','Br'],['O','F'],['N','F'],['S','O'],['N','Cl']];
+ const d=p=>Math.round(Math.abs(ENEG[p[0]]-ENEG[p[1]])*10)/10, pick=S(P).slice(0,4).sort((a,b)=>d(a)-d(b)), most=Math.random()<.6;
+ const ok=most?d(pick[3])-d(pick[2])>=0.3:d(pick[1])-d(pick[0])>=0.3;
+ if(!ok)return polarBond();
+ const t=most?pick[3]:pick[0], lab=p=>p[0]+DASH+p[1];
+ return mc(`<p>Which bond is the <b>${most?'most':'least'} polar</b>?</p>`,lab(t),pick.map(lab),`Electronegativity differences: ${pick.map(p=>lab(p)+' '+num(d(p))).join(', ')}. The larger the difference, the more polar the bond.`)}
+function sigpi(){
+ const s=R(['C=CC#N','CC(=O)C','C=CC=C','CC#CC','O=CC=C','C#C','CC=O','C1=CCCCC1','C=CC(=O)O','N#CCC#N','CC(=O)OC','C=CC#C','C=C(C)C','CC(=O)N','C=CC=O','CC#N','C=CCO','O=C(C)C=C(C)C','C1=CC=CCC1','C=CC(C)=O']);
+ const m=mol(s);m.ensureHelperArrays(M.cHelperNeighbours);let sg=m.getAllBonds(),pi=0;for(let i=0;i<m.getAllAtoms();i++)sg+=m.getImplicitHydrogens(i);for(let b=0;b<m.getAllBonds();b++)pi+=m.getBondOrder(b)-1;
+ const f=(a,b)=>`${a} σ and ${b} π`,ans=f(sg,pi);
+ return mc(`<p>How many σ and π bonds does this molecule contain?</p>${tile(s,230,150)}`,ans,[f(sg,pi+1),f(sg-1,pi),f(sg+1,pi),f(sg,Math.max(0,pi-1)),f(sg+pi,0)],'Every bond contains one σ bond (include every C'+DASH+'H bond). Each additional bond in a double or triple bond is a π bond.')}
+const OVL=[['CC=C','the C'+DASH+'C <b>single</b> bond','sp³'+DASH+'sp²'],['CC=C','the σ bond of the C=C double bond','sp²'+DASH+'sp²'],['CC=C','the π bond of the C=C double bond','p'+DASH+'p (side-on)'],
+ ['CC#C','the C'+DASH+'C <b>single</b> bond','sp³'+DASH+'sp'],['CC#C','the σ bond of the C≡C triple bond','sp'+DASH+'sp'],['CC#C','a π bond of the C≡C triple bond','p'+DASH+'p (side-on)'],
+ ['CC','the C'+DASH+'C bond','sp³'+DASH+'sp³'],['C=C','a C'+DASH+'H bond','sp²'+DASH+'s'],['C#C','a C'+DASH+'H bond','sp'+DASH+'s'],['CC','a C'+DASH+'H bond','sp³'+DASH+'s'],
+ ['C=CC=C','the central C'+DASH+'C <b>single</b> bond','sp²'+DASH+'sp²'],['CC#N','the C'+DASH+'C <b>single</b> bond','sp³'+DASH+'sp'],['CC#N','the σ bond of the C≡N triple bond','sp'+DASH+'sp'],
+ ['CC=O','the C'+DASH+'C <b>single</b> bond','sp³'+DASH+'sp²'],['CC=O','the π bond of the C=O double bond','p'+DASH+'p (side-on)'],['C=CC#C','the C'+DASH+'C <b>single</b> bond','sp²'+DASH+'sp'],['C=CC=O','the C'+DASH+'C <b>single</b> bond','sp²'+DASH+'sp²']];
+function overlap(){
+ const [s,w,a]=R(OVL),all=['sp³'+DASH+'sp³','sp³'+DASH+'sp²','sp³'+DASH+'sp','sp²'+DASH+'sp²','sp²'+DASH+'sp','sp'+DASH+'sp','sp²'+DASH+'s','sp'+DASH+'s','sp³'+DASH+'s','p'+DASH+'p (side-on)'];
+ const near=all.filter(x=>x!==a),opts=S(near).slice(0,3);
+ return mc(`<p>Which orbitals overlap to form ${w}?</p>${tile(s,230,140)}`,a,opts,'Match the hybridization of each atom (sp³ 25% s, sp² 33% s, sp 50% s). π bonds always form by side-on overlap of unhybridized p orbitals.')}
+const FCH=[['[NH4+]','nitrogen','+1'],['[OH3+]','oxygen','+1'],['C[O-]','oxygen',MINUS+'1'],['[OH-]','oxygen',MINUS+'1'],['C[NH3+]','nitrogen','+1'],['C[N+](C)(C)C','nitrogen','+1'],['[NH2-]','nitrogen',MINUS+'1'],['CC(=O)[O-]','the single-bonded oxygen',MINUS+'1'],['CC(=O)[O-]','the double-bonded oxygen','0'],['C[S-]','sulfur',MINUS+'1'],['C[NH2+]C','nitrogen','+1'],['CC=[OH+]','oxygen','+1'],['C[N+](=O)[O-]','nitrogen','+1'],['C[N+](=O)[O-]','the single-bonded oxygen',MINUS+'1'],['C[N+](=O)[O-]','the double-bonded oxygen','0'],['CC[O-]','oxygen',MINUS+'1'],['C=[OH+]','oxygen','+1'],['CC(=O)O','the hydroxyl oxygen','0'],['CN','nitrogen','0'],['C[NH-]','nitrogen',MINUS+'1']];
+function formalCharge(){
+ const [s,a,c]=R(FCH);return mc(`<p>What is the <b>formal charge</b> on ${a.startsWith('the ')?a:'the '+a+' atom'}?</p>${tile(s,200,130)}`,c,['0','+1',MINUS+'1','+2'],'Formal charge = valence electrons '+MINUS+' nonbonding electrons '+MINUS+' bonds. Oxygen has 6 valence electrons, nitrogen 5, sulfur 6, carbon 4.')}
+const COND=[['CH₃CH₂CH(OH)CH₃','CCC(C)O'],['(CH₃)₂CHCH₂Br','CC(C)CBr'],['CH₃CH₂C(=O)CH₃','CCC(C)=O'],['(CH₃)₃CCl','CC(C)(C)Cl'],['CH₃CH=CHCH₃','CC=CC'],['CH₃C≡CCH₂CH₃','CC#CCC'],['(CH₃CH₂)₂O','CCOCC'],['CH₃CH₂CO₂H','CCC(=O)O'],['CH₃CO₂CH₂CH₃','CC(=O)OCC'],['(CH₃)₂CHCH₂CH₂OH','CC(C)CCO'],['CH₃CH₂CH₂NH₂','CCCN'],['(CH₃)₂NCH₂CH₃','CCN(C)C'],['CH₃CH₂CHO','CCC=O'],['CH₂=CHCH₂CH₃','C=CCC'],['(CH₃)₂CHCH(Cl)CH₃','CC(C)C(C)Cl'],['HOCH₂CH₂OH','OCCO'],['CH₃CH₂C≡N','CCC#N'],['CH₃CH₂SH','CCS'],['(CH₃)₂C=CH₂','CC(C)=C'],['CH₃CONH₂','CC(N)=O'],['CH₃CH₂CH(CH₃)CH₂CH₃','CCC(C)CC'],['CH₃OCH₂CH₃','COCC'],['(CH₃)₂CHOH','CC(C)O'],['CH₃CH₂CH₂Cl','CCCCl'],['CH₃CH₂CH₂CO₂CH₃','CCCC(=O)OC'],['CH₂=CHCH=CH₂','C=CC=C']];
+function condensed(){
+ const k=Math.random()<.5,[c,s]=R(COND);
+ if(k){const w=S(COND.filter(x=>x[1]!==s)).sort((a,b)=>Math.abs(fcount(a[1]).C-fcount(s).C)-Math.abs(fcount(b[1]).C-fcount(s).C)+(Math.random()-.5)*3).slice(0,6).map(x=>x[1]);
+  return mc(`<p>Which skeletal structure matches the condensed formula <b>${c}</b>?</p>`,s,w,'Expand each CH₃, CH₂ and CH group into carbons with the right number of bonds, then put each substituent on the carbon it follows in the formula.',1)}
+ const w=S(COND.filter(x=>x[0]!==c)).sort((a,b)=>Math.abs(a[0].length-c.length)-Math.abs(b[0].length-c.length)+(Math.random()-.5)*4).slice(0,6).map(x=>x[0]);
+ return mc(`<p>Which condensed formula matches this skeletal structure?</p>${tile(s,230,150)}`,c,w,'Each vertex and end of a line is a carbon; fill in hydrogens to give four bonds on every carbon, then write the groups in order along the chain.')}
+const MOS=[['H₂',2,'σ₁ₛ',1],['H₂⁺',1,'σ₁ₛ',.5],['H₂⁻',3,'σ₁ₛ and σ*₁ₛ',.5],['He₂',4,'σ₁ₛ and σ*₁ₛ',0],['He₂⁺',3,'σ₁ₛ and σ*₁ₛ',.5],['HeH⁺',2,'σ₁ₛ',1],['Li₂',6,'σ₂ₛ and the filled core',1],['Be₂',8,'σ*₂ₛ',0],['Li₂⁺',5,'σ₂ₛ and the filled core',.5]];
+function bondOrder(){
+ const [n,e,,b]=R(MOS),k=Math.random()<.5;
+ if(k)return mc(`<p>Using molecular orbital theory, what is the <b>bond order</b> of ${n}?</p>`,num(b),['0','0.5','1','1.5','2'].filter(x=>x!==num(b)),`Bond order = (bonding electrons ${MINUS} antibonding electrons) ÷ 2. ${n} has ${e} electrons${e<=4?' in the σ₁ₛ and σ*₁ₛ orbitals':''}.`);
+ return mc(`<p>According to MO theory, is <b>${n}</b> expected to be a stable species?</p>`,b>0?'Yes, the bond order is greater than zero':'No, the bond order is zero',['Yes, the bond order is greater than zero','No, the bond order is zero','Yes, because all its electrons are paired'],`Bond order = (bonding ${MINUS} antibonding) ÷ 2 = ${num(b)}. A bond order of zero means no net bonding.`)}
+
+/* ---- Foundations: carbon classes ---- */
+function carbClass(){
+ const s=R(['CC(C)CC','CC(C)(C)CC','CCC(C)(C)C','CC(C)C(C)C','CC(C)CC(C)(C)C','CCC(C)CC','CC(C)(C)C(C)C','CC(C)CCC(C)C','CC(C)(C)CC(C)C','CCCC(C)CC(C)C','CC(C)(C)C(C)(C)C','CC(C)C(C)C(C)C']),m=mol(s);m.ensureHelperArrays(M.cHelperNeighbours);
+ const cnt={1:0,2:0,3:0,4:0};for(let i=0;i<m.getAllAtoms();i++){let d=0;for(let k=0;k<m.getConnAtoms(i);k++)if(m.getAtomicNo(m.getConnAtom(i,k))===6)d++;if(cnt[d]!==undefined)cnt[d]++}
+ const t=R([1,2,3,4].filter(x=>cnt[x]>0)),nm={1:'primary (1°)',2:'secondary (2°)',3:'tertiary (3°)',4:'quaternary (4°)'}[t];
+ return mc(`<p>How many <b>${nm}</b> carbons does this molecule contain?</p>${tile(s,230,150)}`,String(cnt[t]),uniq([cnt[t]+1,cnt[t]+2,Math.max(0,cnt[t]-1),cnt[t]+3].map(String)),'A carbon is classified by the number of other carbons it is bonded to: one (1°), two (2°), three (3°) or four (4°).')}
+function alcClass(){
+ const T=[['CCCO','primary','alcohol'],['CC(C)O','secondary','alcohol'],['CC(C)(C)O','tertiary','alcohol'],['CCC(C)O','secondary','alcohol'],['CC(C)CO','primary','alcohol'],['CCC(C)(C)O','tertiary','alcohol'],['OC1CCCCC1','secondary','alcohol'],['CC1(O)CCCCC1','tertiary','alcohol'],['CCCCN','primary','amine'],['CCNCC','secondary','amine'],['CCN(C)C','tertiary','amine'],['CNC','secondary','amine'],['CN(C)C','tertiary','amine'],['CC(C)N','primary','amine'],['C1CCNCC1','secondary','amine'],['CC(C)(C)N','primary','amine'],['CC(C)NC','secondary','amine'],['CCCBr','primary','alkyl halide'],['CC(C)Br','secondary','alkyl halide'],['CC(C)(C)Br','tertiary','alkyl halide'],['CC1(Cl)CCCC1','tertiary','alkyl halide']];
+ const [s,a,k]=R(T),why=k==='amine'?'Amines are classified by the number of carbons bonded to <b>nitrogen</b> (1 = primary, 2 = secondary, 3 = tertiary).':`${k[0].toUpperCase()+k.slice(1)}s are classified by the number of carbons bonded to the carbon that bears the ${k==='alcohol'?'OH':'halogen'}.`;
+ return mc(`<p>Is this ${k} primary, secondary or tertiary?</p>${tile(s,200,130)}`,a,['primary','secondary','tertiary'],why)}
+
+/* ---- Foundations: physical properties ---- */
+const IMFS=[['CCCCC','London dispersion'],['CCCCCC','London dispersion'],['C1CCCCC1','London dispersion'],['CCCCCCC','London dispersion'],['CCCCO','hydrogen bonding'],['CCO','hydrogen bonding'],['CC(C)O','hydrogen bonding'],['CC(=O)O','hydrogen bonding'],['CCCN','hydrogen bonding'],['CCNCC','hydrogen bonding'],['CC(C)(C)O','hydrogen bonding'],['CC(=O)C','dipole'+DASH+'dipole'],['CCC(C)=O','dipole'+DASH+'dipole'],['CCC=O','dipole'+DASH+'dipole'],['CCOCC','dipole'+DASH+'dipole'],['CCCCCl','dipole'+DASH+'dipole'],['CCBr','dipole'+DASH+'dipole'],['CC(=O)OCC','dipole'+DASH+'dipole'],['CN(C)C','dipole'+DASH+'dipole'],['CC#N','dipole'+DASH+'dipole']];
+function imf(){
+ const [s,a]=R(IMFS);return mc(`<p>What is the <b>strongest</b> intermolecular force between molecules of this pure compound?</p>${tile(s,200,130)}`,a,['London dispersion','dipole'+DASH+'dipole','hydrogen bonding'],'Nonpolar molecules have only dispersion forces. Polar molecules without an O'+DASH+'H or N'+DASH+'H bond add dipole'+DASH+'dipole attraction. Molecules with O'+DASH+'H or N'+DASH+'H can hydrogen bond.')}
+const BPF=[[['propane','CCC',-42],['dimethyl ether','COC',-24],['acetaldehyde','CC=O',20],['ethanol','CCO',78],['formic acid','OC=O',101]],
+ [['butane','CCCC',-1],['propanal','CCC=O',49],['propan-1-ol','CCCO',97],['acetic acid','CC(=O)O',118]],
+ [['pentane','CCCCC',36],['butanal','CCCC=O',75],['butan-1-ol','CCCCO',118],['propanoic acid','CCC(=O)O',141]],
+ [['hexane','CCCCCC',69],['pentanal','CCCCC=O',103],['pentan-1-ol','CCCCCO',138],['butanoic acid','CCCC(=O)O',164]]];
+const BPS=[['CCC',-42],['CCCC',-1],['CCCCC',36],['CCCCCC',69],['CCCCCCC',98],['CCCCCCCC',126]];
+function bp(){
+ const k=R([0,0,1,2]);
+ if(k===1){const [a,b]=S(BPS).slice(0,2),hi=Math.random()<.5,top=a[1]>b[1]?a:b,bot=top===a?b:a;return mc(`<p>Which alkane has the <b>${hi?'higher':'lower'} boiling point</b>?</p><div class="rx">${tile(a[0],170,100)}<span class="op">or</span>${tile(b[0],170,100)}</div>`,hi?top[0]:bot[0],[a[0],b[0]],'Larger alkanes have more surface area, so stronger London dispersion forces and a higher boiling point.',1)}
+ if(k===2){const P=R([['CC(C)(C)C','CC(C)CC','CCCCC'],['CC(C)C','CCCC'],['CC(C)(C)CC','CC(C)CCC','CCCCCC']]),hi=Math.random()<.5,a=hi?P[P.length-1]:P[0];return mc(`<p>These alkanes are isomers. Which has the <b>${hi?'highest':'lowest'} boiling point</b>?</p><div class="rx">${P.map(x=>tile(x,150,100)).join('')}</div>`,a,P,'Branching shrinks the surface area that molecules can use to contact each other, weakening dispersion forces. The straight-chain isomer boils highest.',1)}
+ let f=S(R(BPF)),pick=[];for(const x of f){if(pick.every(y=>Math.abs(y[2]-x[2])>=12))pick.push(x);if(pick.length===4)break}if(pick.length<3)return bp();
+ const hi=Math.random()<.5,o=[...pick].sort((a,b)=>a[2]-b[2]),t=hi?o[o.length-1]:o[0];
+ return mc(`<p>These compounds have similar molecular weights. Which has the <b>${hi?'highest':'lowest'} boiling point</b>?</p><div class="rx">${pick.map(x=>tile(x[1],150,100)).join('')}</div>`,t[1],pick.map(x=>x[1]),'At similar molecular weight: hydrogen bonding (O'+DASH+'H) > dipole'+DASH+'dipole (C=O) > dispersion only (alkane). Carboxylic acids form two hydrogen bonds, so they boil highest.',1)}
+const SOLA=[['CO','methanol'],['CCO','ethanol'],['CCCO','propan-1-ol'],['CCCCO','butan-1-ol'],['CCCCCO','pentan-1-ol'],['CCCCCCO','hexan-1-ol']];
+const SOLP=[['CCCCCC','CCCCCCO'],['CCCCC','CCCCCO'],['C1CCCCC1','OC1CCCCC1'],['CCCCCCC','CCCCCCCO'],['CCCCCC','CCCCCC(C)=O'],['CC(C)CC','CC(C)CCO']];
+function solub(){
+ if(Math.random()<.6){const s=S(SOLA).slice(0,4).sort((a,b)=>b[0].length-a[0].length),lo=Math.random()<.4,t=lo?s[0]:s[3];if(new Set(s.map(x=>x[0].length)).size<4)return solub();return mc(`<p>Which alcohol is the <b>${lo?'least':'most'} soluble in water</b>?</p>`,t[0],s.map(x=>x[0]),'Every alcohol can hydrogen bond to water through its OH, but each added CH₂ makes the nonpolar tail larger and the molecule more hydrophobic.',1)}
+ const [np,p]=R(SOLP),lo=Math.random()<.5,sw=Math.random()<.5;return mc(`<p>Which compound is <b>${lo?'less':'more'} soluble in water</b>?</p><div class="rx">${sw?tile(np,150,100)+'<span class="op">or</span>'+tile(p,150,100):tile(p,150,100)+'<span class="op">or</span>'+tile(np,150,100)}</div>`,lo?np:p,[np,p],'The alcohol or ketone can hydrogen bond with water; the hydrocarbon cannot, so it is hydrophobic.',1)}
+const LPO=[['CC(=O)N','the nitrogen of this amide','p'],['CCN','the nitrogen of this amine','sp³'],['n1ccccc1','the nitrogen of pyridine','sp²'],['CCOCC','the oxygen of this ether','sp³'],['C=COC','the oxygen of this vinyl ether','p'],['Oc1ccccc1','the oxygen of phenol','p'],['CC(C)=O','the <b>carbonyl</b> oxygen','sp²'],['CC(=O)OC','the <b>single-bonded</b> oxygen of this ester','p'],['CCO','the oxygen of this alcohol','sp³'],['CC#N','the nitrogen of this nitrile','sp'],['Nc1ccccc1','the nitrogen of aniline','p'],['CC=O','the oxygen of this aldehyde','sp²'],['CC(=O)NC','the nitrogen of this amide','p'],['CNC','the nitrogen of this amine','sp³']];
+function lpOrbital(){
+ const [s,w,a]=R(LPO);return mc(`<p>In which type of orbital does the lone pair on ${w} reside?</p>${tile(s,200,130)}`,a,['sp³','sp²','p','sp'],a==='p'?'The lone pair is conjugated with an adjacent π system, so the atom is sp² and the lone pair sits in an unhybridized p orbital to delocalize.':'A lone pair that cannot delocalize occupies a hybrid orbital with the same hybridization as its atom (sp³ for four electron domains, sp² for three, sp for two).')}
+
+/* ---- Foundations: name generator (acyclic alkanes, halides, alcohols) ---- */
+const PRE={methyl:'C',ethyl:'CC',chloro:'Cl',bromo:'Br',fluoro:'F',iodo:'I'};
+const MULT=['','','di','tri','tetra'];
+function chainName(n,subs,oh){
+ const P=['','meth','eth','prop','but','pent','hex','hept','oct','non','dec'][n],par=oh?P+'an':P+'ane';
+ const nm=d=>{const items=subs.map(x=>({p:d?n+1-x.p:x.p,t:x.t})),ohp=oh?(d?n+1-oh:oh):0;return{items,ohp}};
+ const cmp=(a,b)=>{for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])return a[i]-b[i];return a.length-b.length};
+ const fw=nm(0),bw=nm(1),loc=x=>x.items.map(i=>i.p).sort((a,b)=>a-b);
+ let pick;
+ if(oh&&fw.ohp!==bw.ohp)pick=fw.ohp<bw.ohp?fw:bw;else{const c=cmp(loc(fw),loc(bw));if(c!==0)pick=c<0?fw:bw;else{const al=x=>x.items.slice().sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).map(i=>i.p);pick=cmp(al(fw),al(bw))<=0?fw:bw}}
+ const g={};pick.items.forEach(i=>(g[i.t]=g[i.t]||[]).push(i.p));
+ const parts=Object.keys(g).sort().map(t=>`${g[t].sort((a,b)=>a-b).join(',')}-${MULT[g[t].length]}${t}`);
+ const pre=parts.join('-');
+ return oh?`${pre}${par}-${pick.ohp}-ol`:`${pre}${par}`}
+function genChain(){
+ for(let t=0;t<200;t++){
+  const n=R([5,6,6,7,8]),oh=Math.random()<.3?R([1,2,3,n-1,n].filter(x=>x>=1&&x<=n)):0,subs=[],use=new Array(n+2).fill(0);
+  const types=['methyl','methyl','chloro','bromo','ethyl','methyl','fluoro','iodo'],k=R([1,2,2,3]);
+  for(let i=0;i<k*4&&subs.length<k;i++){const ty=R(types),p=1+Math.floor(Math.random()*n);
+   if((ty==='methyl')&&(p===1||p===n))continue;
+   if(ty==='ethyl'&&!(n>=7&&p>=3&&p<=n-2&&2+Math.max(p,n-p+1)<n))continue;
+   if(use[p]>=(ty==='methyl'?2:1)||(p===oh&&ty!=='methyl'&&false))continue;
+   if(use[p]&&(ty!=='methyl'||subs.some(s=>s.p===p&&s.t!=='methyl')))continue;
+   if(p===oh)continue;
+   if((ty==='chloro'||ty==='bromo'||ty==='fluoro'||ty==='iodo')&&use[p])continue;
+   use[p]++;subs.push({p,t:ty})}
+  if(subs.length<1)continue;
+  // avoid chain ambiguity: methyl at C2 / C(n-1) next to a substituted terminal carbon
+  if(subs.some(s=>s.t==='methyl'&&(s.p===2&&(subs.some(x=>x.p===1)||oh===1)||s.p===n-1&&(subs.some(x=>x.p===n)||oh===n))))continue;
+  const sm=(i)=>{let b=[];for(const s of subs)if(s.p===i)b.push(PRE[s.t]);if(oh===i)b.push('O');return b.map(x=>'('+x+')').join('')};
+  let smi='';for(let i=1;i<=n;i++)smi+='C'+sm(i);
+  return{smi,name:chainName(n,subs,oh),n,subs,oh}}
+ throw new Error('genChain')}
+function nameWrongs(c){
+ const out=new Set(),{n,subs,oh}=c;
+ const rev=subs.map(s=>({p:n+1-s.p,t:s.t})); // names with mirror numbering (not lowest)
+ const nmRaw=(sb,o)=>{const g={};sb.forEach(i=>(g[i.t]=g[i.t]||[]).push(i.p));const P=['','meth','eth','prop','but','pent','hex','hept','oct'][n],par=o?P+'an':P+'ane';const pre=Object.keys(g).sort().map(t=>`${g[t].sort((a,b)=>a-b).join(',')}-${MULT[g[t].length]}${t}`).join('-');return o?`${pre}${par}-${o}-ol`:`${pre}${par}`};
+ out.add(nmRaw(rev,oh?n+1-oh:0));
+ subs.forEach((s,i)=>{for(const dlt of[-1,1]){const q=s.p+dlt;if(q<1||q>n)continue;const sb=subs.map((x,j)=>j===i?{p:q,t:x.t}:x);out.add(nmRaw(sb,oh));}});
+ if(oh){out.add(nmRaw(subs,oh===n?n-1:oh+1))}
+ const sw={chloro:'bromo',bromo:'chloro',methyl:'ethyl',ethyl:'methyl',fluoro:'chloro',iodo:'bromo'};out.add(nmRaw(subs.map((x,i)=>i===0?{p:x.p,t:sw[x.t]}:x),oh));
+ out.delete(c.name);return[...out].filter(x=>!/--|,,/.test(x))}
+function nameChain(){
+ const c=genChain(),w=nameWrongs(c);if(w.length<3)return nameChain();
+ return mc(`<p>What is the IUPAC name?</p>${tile(c.smi,240,150)}`,c.name,S(w),'Find the longest chain (containing the OH if present), number from the end that gives the lowest locants (the OH first), then list substituents alphabetically.')}
+function drawChain(){const c=genChain();return{kind:'draw',q:`<p>Draw the structure of <b>${c.name}</b>.</p>`,draw:{accept:[c.smi],mode:'none'},why:`<div class="rx">${tile(c.smi,240,150)}</div>`}}
+
+/* ---- Stereochemistry: numeric conformational energies (course approximations) ---- */
+function newman2(fa,ba,off,l2){const c=80,r=30,L=56,col='currentColor',X=(a,q)=>(c+q*Math.cos(a*Math.PI/180)).toFixed(1),Y=(a,q)=>(c-q*Math.sin(a*Math.PI/180)).toFixed(1);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" width="170" height="170" role="img" aria-label="Newman projection"><circle cx="85" cy="85" r="${r}" fill="none" stroke="${col}" stroke-width="2"/><g transform="translate(5 5)">`;
+ const lab=(a,t,big)=>`<text x="${X(a,L+(t.length>3?21:13))}" y="${+Y(a,L+(t.length>3?21:13))+4}" text-anchor="middle" font-size="${t.length>4?11:13}" fill="${col}" font-family="DM Sans,system-ui,sans-serif">${t}</text>`;
+ [0,1,2].forEach(k=>{const a=ba+off+120*k;s+=`<line x1="${X(a,r)}" y1="${Y(a,r)}" x2="${X(a,L)}" y2="${Y(a,L)}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`+lab(a,k?'H':l2)});
+ [0,1,2].forEach(k=>{const a=fa+120*k;s+=`<line x1="${c}" y1="${c}" x2="${X(a,L)}" y2="${Y(a,L)}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>`+lab(a,k?'H':'CH₃')});
+ return s+'</g></svg>'}
+const GAUCHE=[['CH₃',0.9],['CH₂CH₃',0.96],['CH(CH₃)₂',1.1]];
+function newmanNum(){
+ const [l2,g]=R(GAUCHE),d=R([60,120,180,240,300]),fa=R([90,210,330]),en=d===180?0:d%120===0?3:g,sv=newman2(fa,fa+d,d%120===0?12:0,l2);
+ const f=x=>x===0?'0':String(+x.toFixed(2)),A=f(en);
+ return mc(`<p>Looking down the C2${DASH}C3 bond, estimate the <b>relative strain energy</b> of this conformer. Use 1 kcal/mol for each eclipsing interaction, and gauche CH₃/${l2} = ${g} kcal/mol (H${DASH}H has no steric strain).</p><div class="tile">${sv}</div>`,A,uniq([0,1,g,2,3,g+3,2*g].map(f)).filter(x=>x!==A),`${d===180?'Anti: no eclipsing and no gauche interaction, so 0 kcal/mol.':d%120===0?'Eclipsed: three eclipsing interactions at 1 kcal/mol each = 3 kcal/mol.':'Staggered with the two groups gauche (60° apart): one gauche interaction = '+g+' kcal/mol.'}`)}
+const CHG=[['C[C@H]1CCCC[C@H]1C','cis-1,2-dimethylcyclohexane',0,0,'Each chair has one axial CH₃ (2 × 0.9 = 1.8) plus one gauche CH₃/CH₃ (0.9): 2.7 kcal/mol either way, so the chairs are equal in energy.'],
+ ['C[C@H]1CCCC[C@@H]1C','trans-1,2-dimethylcyclohexane',2.7,4,'Diequatorial has one gauche CH₃/CH₃ (0.9). Diaxial has four CH₃/H 1,3-diaxial interactions (4 × 0.9 = 3.6). The difference is 2.7 kcal/mol.'],
+ ['C[C@H]1CC[C@@H](C)CC1','cis-1,4-dimethylcyclohexane',0,0,'Each chair has exactly one axial CH₃ (2 × 0.9 = 1.8), so the chairs are equal in energy.'],
+ ['C[C@H]1CC[C@H](C)CC1','trans-1,4-dimethylcyclohexane',3.6,4,'Diequatorial has no strain. Diaxial has four CH₃/H 1,3-diaxial interactions (4 × 0.9 = 3.6).'],
+ ['C[C@H]1CCCCC1','methylcyclohexane',1.8,2,'Axial CH₃ has two CH₃/H 1,3-diaxial interactions (2 × 0.9 = 1.8); equatorial has none.']];
+const KEQ=[[0,'1'],[0.9,'5'],[1.8,'20'],[2.7,'100'],[3.6,'400']];
+const GNOTE='<br><small>Course approximation: 0.9 kcal/mol for each CH₃/H 1,3-diaxial interaction and for each gauche CH₃/CH₃.</small>';
+function chairG(){
+ const k=R([0,1,2]),T=k===2?CHG.filter(x=>x[2]>0):CHG,[s,nm,mag,worse,why]=R(T),f=x=>x===0?'0':String(x);
+ if(k===0)return mc(`<p>How much more stable (kcal/mol) is the <b>more stable chair</b> of ${nm} than the other chair? Use 0.9 kcal/mol for a CH₃/H 1,3-diaxial interaction and for a CH₃/CH₃ gauche interaction.</p>${tile(s,240,150)}`,f(mag),['0','0.9','1.8','2.7','3.6'].filter(x=>x!==f(mag)),why,0);
+ if(k===1){const a=KEQ.find(x=>Math.abs(x[0]-mag)<.01)[1];return mc(`<p>The two chairs of ${nm} interconvert at 25 °C (RT ≈ 0.59 kcal/mol). Estimate K<sub>eq</sub> for the equilibrium that favors the more stable chair, using ΔG° = ${MINUS}RT ln K<sub>eq</sub>.</p>${tile(s,240,150)}`,a,KEQ.map(x=>x[1]),(mag===0?why+' ΔG° = 0, so K = 1.':why+` ΔG° = ${MINUS}${num(mag)}, so K<sub>eq</sub> = e<sup>${num(mag)}/0.59</sup> ≈ ${a}.`),0)}
+ return mc(`<p>How many <b>CH₃/H 1,3-diaxial interactions</b> are there in the <b>less stable</b> chair of ${nm}?</p>${tile(s,240,150)}`,String(worse),['0','1','2','3','4'].filter(x=>x!==String(worse)),'Each axial CH₃ has two 1,3-diaxial interactions with axial hydrogens. '+(worse===4?'Both CH₃ groups are axial in the less stable chair: 2 × 2 = 4.':'One CH₃ is axial: 2 interactions.'),0)}
+function chairE2(){
+ const X=R(['Cl','Br','I']),B=R(['NaOCH2CH3','NaOCH3','NaOH','KOC(CH3)3']),cis=`CC(C)(C)[C@H]1CC[C@@H](${X})CC1`,trans=`CC(C)(C)[C@H]1CC[C@H](${X})CC1`,sw=Math.random()<.5,a=sw?trans:cis,b=sw?cis:trans,fast=Math.random()<.65;
+ return mc(`<p>Which isomer of 1-${{Cl:'chloro',Br:'bromo',I:'iodo'}[X]}-4-tert-butylcyclohexane undergoes E2 with ${B} <b>${fast?'faster':'more slowly'}</b>?</p><div class="rx">${tile(a,200,130)}<span class="op">or</span>${tile(b,200,130)}</div>`,fast?cis:trans,[cis,trans],'E2 needs the leaving group and a β-hydrogen both axial (anti-periplanar). The huge tert-butyl group locks itself equatorial, so only the cis isomer has '+X+' axial in the reactive chair; the trans isomer has '+X+' equatorial and is far slower.',1)}
+
+/* ---- Energy diagrams, thermodynamics and alkene stability ---- */
+function enSVG(E,labs){
+ const W=340,H=210,L=40,Bm=30,T=16,n=E.length,mn=Math.min(...E),mx=Math.max(...E),span=(mx-mn)||1,y=e=>T+(H-T-Bm)*(1-(0.08+0.84*(e-mn)/span)),x=i=>L+22+i*(W-L-44)/(n-1),tw=19;
+ let d=`M${x(0)-tw} ${y(E[0])}L${x(0)+tw} ${y(E[0])}`;
+ for(let i=1;i<n;i++){const x1=x(i-1)+tw,x2=x(i)-tw,mx2=(x1+x2)/2;d+=`C${mx2} ${y(E[i-1])},${mx2} ${y(E[i])},${x2} ${y(E[i])}L${x(i)+tw} ${y(E[i])}`}
+ let t='';for(let i=0;i<n;i++){const pk=(i>0?E[i]>E[i-1]:true)&&(i<n-1?E[i]>E[i+1]:true),up=pk||(i===0&&E[0]>E[1]);t+=`<text x="${x(i)}" y="${y(E[i])+(up?-8:18)}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" font-family="DM Sans,system-ui,sans-serif">${labs[i]}</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Reaction coordinate diagram" style="max-width:100%"><path d="M${L} ${T-4}V${H-Bm+6}H${W-8}" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".6"/><path d="${d}" fill="none" stroke="var(--tacc)" stroke-width="2.6" stroke-linecap="round"/>${t}<text x="${(L+W)/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75" font-family="DM Sans,system-ui,sans-serif">Reaction coordinate</text><text transform="translate(12 ${(T+H-Bm)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="currentColor" opacity=".75" font-family="DM Sans,system-ui,sans-serif">Energy</text></svg>`}
+function enDiag(steps,forced){
+ for(let tries=0;tries<120;tries++){
+  const E=[R([2,3,4])],kind=['R'];
+  for(let st=0;st<steps;st++){const prev=E[E.length-1],ts=prev+R([2.5,3,4,5,6]);E.push(ts);kind.push('TS');const last=st===steps-1;E.push(Math.max(.5,ts-R(last?[1.5,2.5,3.5,4.5,5.5,6.5,7.5]:[1.5,2.5,3.5,4.5])));kind.push(last?'P':'I')}
+  const labs=E.map((_,i)=>String.fromCharCode(65+i)),ts=E.map((e,i)=>kind[i]==='TS'?e:-1),top=Math.max(...ts);
+  if(ts.filter(x=>x===top).length>1)continue;
+  let ok=true;for(let i=1;i<E.length;i++)if(Math.abs(E[i]-E[i-1])<1.2)ok=false;
+  if(!ok||Math.abs(E[E.length-1]-E[0])<1.2)continue;
+  if(forced&&!forced(E,kind))continue;
+  return{E,kind,labs}}
+ throw new Error('enDiag')}
+function edExo(){
+ const steps=R([1,2]),D=enDiag(steps),exo=D.E[D.E.length-1]<D.E[0];
+ return mc(`<p>Is the overall reaction shown in this diagram <b>exergonic or endergonic</b>?</p><div class="tile">${enSVG(D.E,D.labs)}</div>`,exo?'Exergonic':'Endergonic',['Exergonic','Endergonic','Isoergic (ΔG° = 0)'],`The products (${D.labs[D.labs.length-1]}) are ${exo?'lower':'higher'} in energy than the reactants (A), so ΔG° is ${exo?'negative: exergonic, and K<sub>eq</sub> > 1':'positive: endergonic, and K<sub>eq</sub> < 1'}.`)}
+function edCount(){
+ const steps=R([1,2,3]),D=enDiag(steps),ask=R(['steps','int']);
+ if(ask==='steps')return mc(`<p>How many <b>steps</b> does this mechanism have?</p><div class="tile">${enSVG(D.E,D.labs)}</div>`,String(steps),['1','2','3','4'].filter(x=>x!==String(steps)),'Each peak is a transition state, and each peak is one elementary step.');
+ const I=D.kind.map((k,i)=>k==='I'?D.labs[i]:null).filter(Boolean);
+ return mc(`<p>How many <b>intermediates</b> are formed in this reaction?</p><div class="tile">${enSVG(D.E,D.labs)}</div>`,String(steps-1),['0','1','2','3'].filter(x=>x!==String(steps-1)),`Intermediates sit in the valleys between peaks. This diagram has ${steps} peak${steps>1?'s':''} and ${steps-1} intermediate${steps-1===1?'':'s'}${I.length?` (${I.join(', ')})`:''}.`)}
+function edRDS(){
+ const steps=R([2,3]),D=enDiag(steps),ts=D.kind.map((k,i)=>k==='TS'?i:-1).filter(i=>i>=0),top=ts.reduce((a,b)=>D.E[a]>D.E[b]?a:b),as=D.labs[top];
+ return mc(`<p>Which letter marks the <b>transition state of the rate-determining step</b>?</p><div class="tile">${enSVG(D.E,D.labs)}</div>`,as,[...ts.map(i=>D.labs[i]),...D.labs.filter((l,i)=>!ts.includes(i))],`The rate-determining step has the highest-energy transition state, which is ${as} here.`)}
+function edHam(){
+ const D=enDiag(R([1,2])),exo=D.E[2]<D.E[0],tsL=D.labs[1],late=`The ${D.kind[2]==='P'?'products':'intermediate'} (late transition state)`,early='The reactants (early transition state)';
+ return mc(`<p>The first step of this reaction is <b>${exo?'exergonic':'endergonic'}</b>. According to the Hammond postulate, transition state ${tsL} most resembles:</p><div class="tile">${enSVG(D.E,D.labs)}</div>`,exo?early:late,[early,late,'Exactly halfway between the two'],exo?'In an exergonic step the transition state is reached early and looks like the reactants.':'In an endergonic step the transition state is reached late and looks like what the step produces.')}
+function edBarrier(){
+ const D=enDiag(2),b1=D.E[1]-D.E[0],b2=D.E[3]-D.E[2];if(Math.abs(b1-b2)<1)return edBarrier();
+ return mc(`<p>Which step has the <b>larger activation energy (ΔG‡)</b> measured from the species just before it?</p><div class="tile">${enSVG(D.E,D.labs)}</div>`,b1>b2?'Step 1 (A to C)':'Step 2 (C to E)',['Step 1 (A to C)','Step 2 (C to E)','They are equal'],`Step 1 climbs ${num(b1,0)} units (A to B) and step 2 climbs ${num(b2,0)} units (C to D). The larger climb is the larger barrier.`)}
+function dgKeq(){
+ const g=R([-0.9,-1.8,-2.7,-3.6,0.9,1.8,2.7,3.6]),k=R([0,1]),a=Math.abs(g);
+ if(k===0)return mc(`<p>A reaction has ΔG° = ${g>0?'+':MINUS}${num(a)} kcal/mol. Which statement is true?</p>`,g<0?'It is exergonic and K<sub>eq</sub> > 1':'It is endergonic and K<sub>eq</sub> < 1',['It is exergonic and K<sub>eq</sub> > 1','It is endergonic and K<sub>eq</sub> < 1','It is exergonic and K<sub>eq</sub> < 1','It is endergonic and K<sub>eq</sub> > 1'],'ΔG° = '+MINUS+'RT ln K<sub>eq</sub>. A negative ΔG° means products are favored (exergonic, K<sub>eq</sub> > 1).');
+ const m=KEQ.find(x=>Math.abs(x[0]-a)<.01)[1],ans=g<0?`about ${m}`:`about 1/${m}`;
+ return mc(`<p>A reaction at 25 °C has ΔG° = ${g>0?'+':MINUS}${num(a)} kcal/mol (RT ≈ 0.59 kcal/mol). Estimate K<sub>eq</sub>.</p>`,ans,[...KEQ.filter(x=>x[0]>0).map(x=>`about ${x[1]}`),...KEQ.filter(x=>x[0]>0).map(x=>`about 1/${x[1]}`)].filter(x=>x!==ans),`K<sub>eq</sub> = e<sup>${g<0?'':MINUS}${num(a)}/0.59</sup> ≈ ${g<0?m:'1/'+m}.`)}
+const HH=[['C=CCC',30.3,'monosubstituted'],['C/C=C\\C',28.6,'cis disubstituted'],['C=C(C)C',28.4,'1,1-disubstituted'],['C/C=C/C',27.6,'trans disubstituted'],['CC=C(C)C',26.9,'trisubstituted'],['CC(C)=C(C)C',26.6,'tetrasubstituted']];
+function alkStab(){
+ let p=[];for(const x of S(HH)){if(p.every(y=>Math.abs(y[1]-x[1])>=1))p.push(x);if(p.length===4)break}
+ if(p.length<3)return alkStab();const o=[...p].sort((a,b)=>a[1]-b[1]),k=R([0,1,2]);
+ const row=`<div class="rx">${p.map(x=>tile(x[0],150,90)).join('')}</div>`;
+ if(k===0)return mc(`<p>Which alkene is the <b>most stable</b>?</p>${row}`,o[0][0],p.map(x=>x[0]),'More substituted alkenes are more stable, and trans is more stable than cis. A more stable alkene releases less heat when hydrogenated: '+o.map(x=>x[1]+' kcal/mol ('+x[2]+')').join(', ')+'.',1);
+ if(k===1)return mc(`<p>Which alkene releases the <b>most heat</b> on catalytic hydrogenation (H₂, Pd/C)?</p>${row}`,o[o.length-1][0],p.map(x=>x[0]),'All of them give an alkane. The least stable alkene starts highest in energy, so it releases the most heat: '+o.map(x=>x[1]+' kcal/mol ('+x[2]+')').join(', ')+'.',1);
+ const sw=Math.random()<.5,hi0=p[0][1]>p[1][1]?p[0]:p[1],lo0=hi0===p[0]?p[1]:p[0],A=sw?hi0:lo0,B=sw?lo0:hi0;
+ return mc(`<p>Alkene A has a heat of hydrogenation of ${A[1]} kcal/mol and alkene B has ${B[1]} kcal/mol. Both give the same alkane. Which statement is true?</p>`,sw?'B is more stable than A':'A is more stable than B',['A is more stable than B','B is more stable than A','They have the same stability'],'Both alkenes hydrogenate to the same alkane, so the one with the smaller heat of hydrogenation started lower in energy.')}
+
+/* ---- Alkene unit: energy section skills collected ---- */
+
+/* ---- Substitution and elimination additions ---- */
+const E1T=[['CC(C)(C)Br','C=C(C)C','CC(C)(C)O'],['CC1(Br)CCCCC1','CC1=CCCCC1','CC1(O)CCCCC1'],['CCC(C)(C)Br','CC=C(C)C','CCC(C)(C)O'],['CC(C)(C)I','C=C(C)C','CC(C)(C)O'],['CC1(Cl)CCCC1','CC1=CCCC1','CC1(O)CCCC1'],['CCC(C)(CC)Br','CC=C(C)CC','CCC(C)(CC)O']];
+const E1S=[['H2O',''],['CH3OH','C'],['CH3CH2OH','CC']];
+function e1vs(){
+ const [s,alk,ol]=R(E1T),[sv,r]=R(E1S),hot=Math.random()<.5,sn=r?ol+r:ol,wrong=[hot?sn:alk],h=hot?'heat':'25 °C';
+ const base=ol.replace(/O$/,'')+'O'+r; // same as sn
+ const other=R([ 'CC(C)(C)C','CC(C)(C)OC','CC(C)C(C)(C)O' ].filter(x=>x!==alk&&x!==sn&&x!==ol));
+ return mc(`<p>Predict the <b>major</b> product of this reaction. The weakly basic solvent acts as the nucleophile.</p>`+rx(tile(s),`${sv}, ${h}`,QB),hot?alk:sn,[hot?sn:alk,other,'C=CC'],`A tertiary halide with a weak nucleophile ionizes (SN1/E1). At 25 °C substitution (SN1) predominates; heat favors elimination (E1) because ΔS° is positive for the elimination, so −TΔS° makes it more favorable at high temperature.`,1)}
+const MCH=[['CCCCBr','SN2'],['CC(C)(C)Br','SN1'],['CCC(C)(C)Br','E1'],['CC(C)Br','SN2'],['CBr','SN2'],['CC1(Br)CCCCC1','SN1'],['CC(C)(C)I','E2'],['CCCI','SN2']];
+const RLAW={'SN2':['rate = k[R'+DASH+'X][nucleophile]','SN2 is a single concerted step involving both the alkyl halide and the nucleophile.'],'E2':['rate = k[R'+DASH+'X][base]','E2 is a single concerted step involving both the alkyl halide and the base.'],'SN1':['rate = k[R'+DASH+'X]','The slow step is loss of the leaving group; the nucleophile is not involved in it.'],'E1':['rate = k[R'+DASH+'X]','The slow step is loss of the leaving group; the base is not involved in it.']};
+const RLOPT=['rate = k[R'+DASH+'X]','rate = k[R'+DASH+'X][nucleophile]','rate = k[R'+DASH+'X][base]','rate = k[R'+DASH+'X]²','rate = k[nucleophile]'];
+function rateLaw(){
+ const T=[['CCCCBr','NaN3, DMSO','SN2'],['CC(C)(C)Br','CH3OH, 25 °C','SN1'],['CC(C)(C)Br','NaOCH2CH3, heat','E2'],['CCC(C)(C)Br','H2O, heat','E1'],['CCBr','NaCN, DMSO','SN2'],['CC1(Br)CCCCC1','KOC(CH3)3, heat','E2'],['CC1(Cl)CCCC1','CH3CH2OH, 25 °C','SN1'],['CCCCCI','NaOH','SN2'],['CC(C)(C)I','H2O, heat','E1']];
+ const [s,c,a]=R(T),ans=RLAW[a][0],pick=a==='SN2'?RLOPT.filter(x=>x!==RLOPT[2]):a==='E2'?RLOPT.filter(x=>x!==RLOPT[1]):RLOPT;
+ return mc(`<p>What is the <b>rate law</b> for this reaction?</p>`+rx(tile(s),c,QB),ans,pick,RLAW[a][1]+' ('+a+')')}
+const DIEL=[['water',79,'protic'],['methanol',33,'protic'],['ethanol',24,'protic'],['acetic acid',6,'protic'],['acetonitrile',37,'aprotic'],['DMF',38,'aprotic'],['DMSO',47,'aprotic']];
+function dielSolv(){
+ const k=R([0,1,2]);
+ if(k===0){const p=S(DIEL.filter(x=>x[2]==='protic')).slice(0,3),hi=Math.random()<.7,o=[...p].sort((a,b)=>b[1]-a[1]),t=hi?o[0]:o[2];return mc(`<p>An <b>SN1</b> reaction of a tertiary alkyl halide is run in each of these polar protic solvents (dielectric constants: ${p.map(x=>x[0]+' '+x[1]).join(', ')}). In which does it run <b>${hi?'fastest':'slowest'}</b>?</p>`,t[0],p.map(x=>x[0]),'In SN1 the rate-determining transition state has partial charges, so a more polar solvent (higher dielectric constant) stabilizes it more and lowers ΔG‡.')}
+ if(k===1){const o=['DMSO (ε 47)','acetonitrile (ε 37)','methanol (ε 33)'];return mc('<p>The SN2 reaction of 1-bromobutane with <b>sodium azide (a charged nucleophile)</b> is run in each solvent below. Which gives the <b>fastest</b> rate?</p>','acetonitrile (ε 37)',o,'Protic solvents (methanol) cage the nucleophile and slow SN2 dramatically. Among aprotic solvents, a charged nucleophile reacts fastest in the <i>less polar</i> one, because the nucleophile (starting material) is destabilized more than the transition state.')}
+ const a=S(DIEL).slice(0,4),hi=Math.random()<.6,o=[...a].sort((x,y)=>y[1]-x[1]);if(o[0][1]-o[1][1]<5&&hi||o[2][1]-o[3][1]<3&&!hi)return dielSolv();
+ return mc(`<p>Which solvent is the <b>${hi?'most':'least'} polar</b> (${hi?'highest':'lowest'} dielectric constant)?</p>`,hi?o[0][0]:o[3][0],a.map(x=>x[0]),'Dielectric constants: '+o.map(x=>x[0]+' '+x[1]).join(', ')+'.')}
+function e2rank(){
+ const P=S([[R(['CCCBr','CCCCBr','CC(C)CBr','CCCCCBr']),'primary'],[R(['CC(C)Br','CCC(C)Br','BrC1CCCCC1','CC(C)CC(C)Br']),'secondary'],[R(['CC(C)(C)Br','CCC(C)(C)Br','CC1(Br)CCCCC1','CCC(C)(C)I'.replace('I','Br')]),'tertiary']]),L=['A','B','C'],ord=P.map((x,i)=>({l:L[i],r:x[1]==='tertiary'?3:x[1]==='secondary'?2:1})).sort((a,b)=>b.r-a.r);
+ const ans=ord.map(x=>x.l).join(' > '),perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(p=>p.map(i=>L[i]).join(' > ')).filter(x=>x!==ans);
+ return mc(`<p>Rank these alkyl bromides from <b>fastest to slowest</b> in an E2 reaction with ${R(['NaOCH2CH3','NaOH','KOC(CH3)3','NaOCH3'])}.</p><div class="rx">${P.map((x,i)=>`<div>${tile(x[0],140,90)}<br><b>${L[i]}</b></div>`).join('')}</div>`,ans,perms,'E2 rate increases with substitution: tertiary > secondary > primary, because more β-hydrogens are available and the alkene formed is more substituted and stable.')}
+function sn2rank(){
+ const P=S([['CBr','methyl'],['CCBr','primary'],['CC(C)Br','secondary'],['CC(C)(C)Br','tertiary']]).slice(0,3),L=['A','B','C'],v={methyl:1200,primary:40,secondary:1,tertiary:0},ord=P.map((x,i)=>({l:L[i],r:v[x[1]]})).sort((a,b)=>b.r-a.r);
+ const ans=ord.map(x=>x.l).join(' > '),perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(p=>p.map(i=>L[i]).join(' > ')).filter(x=>x!==ans);
+ return mc(`<p>Rank these alkyl bromides from <b>fastest to slowest</b> in an SN2 reaction with NaOH.</p><div class="rx">${P.map((x,i)=>`<div>${tile(x[0],140,90)}<br><b>${L[i]}</b></div>`).join('')}</div>`,ans,perms,'Relative SN2 rates: methyl 1200, primary 40, secondary 1, tertiary no reaction. More alkyl substituents block backside attack.')}
+
+/* ---- Organometallics ---- */
+function grigPrep(){
+ const k=R([0,1,2,3]);
+ if(k===0){const s=R(['CBr','CCBr','CCCBr','CC(C)Br','CCCCBr','CC(C)CBr','BrC1CCCCC1','BrC1CCCC1','CCC(C)Br']);return mc(`<p>Which reagent converts this alkyl bromide into the <b>Grignard reagent</b>?</p>${rx(tile(s,170,110),'?','R'+DASH+'MgBr')}`,'Mg, diethyl ether',['Mg, diethyl ether','MgBr₂, H₂O','Mg(OH)₂, ethanol','NaH, THF'],'Magnesium metal inserts into the C'+DASH+'Br bond in an ether solvent that coordinates and stabilizes the Grignard reagent.')}
+ if(k===1){const s=R(['CBr','CCBr','CCCBr','CC(C)Br','CCCCBr','CC(C)CBr','BrC1CCCCC1','CCC(C)Br']);return mc(`<p>Which reagent converts this alkyl bromide into the <b>organolithium</b> reagent?</p>${rx(tile(s,170,110),'?','R'+DASH+'Li')}`,'2 Li',['2 Li','LiOH','Li₂SO₄','LiBr'],'Lithium metal (2 equivalents) replaces Br: R'+DASH+'Br + 2 Li gives R'+DASH+'Li + LiBr.')}
+ if(k===2){const M=S([['Li',1.0],['Mg',1.2],['Zn',1.6],['Cu',1.9]]).slice(0,3).sort((a,b)=>a[1]-b[1]),most=Math.random()<.7,t=most?M[0]:M[2];if(M[1][1]-M[0][1]<.15&&most)return grigPrep();return mc(`<p>Which carbon–metal bond makes the <b>${most?'most':'least'} reactive</b> organometallic reagent? (Electronegativity: C 2.5; ${M.map(x=>x[0]+' '+x[1]).join(', ')})</p>`,'C'+DASH+t[0],M.map(x=>'C'+DASH+x[0]),most?'The lower the metal electronegativity, the more polar the C'+DASH+'M bond and the more carbanion-like (nucleophilic and basic) the carbon.':'The metal closest in electronegativity to carbon gives the least polar bond and the least reactive reagent.')}
+ const S2=R([['ether or THF','Water or alcohol solvents would protonate (destroy) the Grignard reagent.'],['ether or THF','Water or alcohol solvents would protonate (destroy) the Grignard reagent.']]);
+ return mc('<p>Which solvent is appropriate for preparing and using a Grignard reagent?</p>',R(['diethyl ether','tetrahydrofuran (THF)']),S(['water','methanol','ethanol']).slice(0,3).concat([]),'Grignard reagents are strong bases. Any O'+DASH+'H solvent (water, alcohols) protonates them instantly, so only aprotic ether solvents work.')}
+
+/* ---- Radicals (course data: relative rates and bond enthalpies) ---- */
+const RRATE={Cl:[1.0,3.8,5.0],Br:[1,82,1600]};
+function monoProd(sm){
+ const m=mol(sm);m.ensureHelperArrays(M.cHelperNeighbours);const out=new Map();
+ for(let i=0;i<m.getAllAtoms();i++){if(m.getAtomicNo(i)!==6)continue;const h=m.getImplicitHydrogens(i);if(!h)continue;let d=0;for(let k=0;k<m.getConnAtoms(i);k++)if(m.getAtomicNo(m.getConnAtom(i,k))===6)d++;
+  const t=Math.min(d,3)-1,add=X=>{const p=m.getCompactCopy(),j=p.addAtom(X==='Cl'?17:35);p.addBond(i,j);return p};
+  for(const X of['Cl','Br']){const p=add(X),key=X+kN(p),o=out.get(key)||{X,smi:p.toSmiles(),h:0,t};o.h+=h;out.set(key,o)}}
+ return[...out.values()]}
+const RSUB=['CCCC','CC(C)C','CCC','CC(C)CC','CCCCC','CC(C)CCC','CCC(C)CC','CC(C)C(C)C'];
+function radPct(){
+ const s=R(RSUB),X=R(['Cl','Br']),P=monoProd(s).filter(p=>p.X===X),r=RRATE[X],amt=p=>p.h*r[p.t],tot=P.reduce((a,p)=>a+amt(p),0),t=R(P),pc=Math.round(100*amt(t)/tot);
+ const hc=Math.round(100*t.h/P.reduce((a,p)=>a+p.h,0)),rt=Math.round(100*r[t.t]/P.reduce((a,p)=>a+r[p.t],0)),opts=uniq([hc,rt,Math.max(1,Math.min(99,pc+R([-12,-8,8,12]))),Math.max(1,100-pc)].map(x=>x+'%')).filter(x=>x!==pc+'%');
+ if(opts.length<3)return radPct();
+ const temp=X==='Cl'?'25 °C':'125 °C',data=X==='Cl'?'tertiary 5.0, secondary 3.8, primary 1.0':'tertiary 1600, secondary 82, primary 1';
+ return mc(`<p>The radical ${X==='Cl'?'chlorination':'bromination'} of this alkane (${X}₂, light, ${temp}) gives a mixture of monohalides. Using relative rates of radical formation (${data}), what is the approximate <b>percent yield</b> of the product shown?</p><div class="rx">${tile(s,190,120)}<div class="arr"><span>${X}₂, light</span><i></i></div>${tile(t.smi,190,120)}</div>`,pc+'%',opts,'Relative amount = (number of equivalent H) × (relative rate). '+P.map(p=>`${p.h} H × ${r[p.t]} = ${+(amt(p)).toFixed(1)}`).join('; ')+`. Percent = ${+amt(t).toFixed(1)} ÷ ${+tot.toFixed(1)}.`,0)}
+const RSTE=[['CCCC','Br2, light','CCC(C)Br','Enantiomers'],['CCC(C)CC','Br2, light','CCC(C)(Br)CC','Achiral, not meso'],['CC(C)CC','Br2, light','CCC(C)(C)Br','Achiral, not meso'],['CCC(C)CCC','Br2, light','CCC(C)(Br)CCC','Enantiomers'],['CC(C)CCC','Br2, light','CCCC(C)(C)Br','Achiral, not meso'],['CC1CCCCC1','Br2, light','CC1(Br)CCCCC1','Achiral, not meso'],['CC(C)C(C)C','Br2, light','CC(C)C(C)(C)Br','Achiral, not meso'],['CCCC','Cl2, light','CCC(C)Cl','Enantiomers'],['CC[C@H](C)CCC','Br2, light','CCC(C)(Br)CCC','Enantiomers']];
+function radStereo(){
+ const [s,c,p,a]=R(RSTE);return mc(`<p>Predict the <b>major</b> product and describe its stereochemistry.</p>${rx(tile(s,180,110),c,tile(p,180,110))}`,a,['Enantiomers','Diastereomers','A single chiral product','A meso compound','Achiral, not meso'],'The carbon radical is sp² and planar, so the halogen can bond to either face. '+(a==='Enantiomers'?'A new stereocenter forms with no preference, giving a racemic mixture of enantiomers.':'The product has no stereocenter, so it is achiral.'))}
+const BDE=[['CH₃'+DASH+'H',105],['CH₃CH₂'+DASH+'H',101],['(CH₃)₂CH'+DASH+'H',99],['(CH₃)₃C'+DASH+'H',97]],BHX=[['F',136],['Cl',103],['Br',88],['I',71]];
+function radRDS(){
+ const [rh,a]=R(BDE),[x,b]=R(BHX),d=a-b,sg=v=>(v>0?'+':v<0?MINUS:'')+Math.abs(v),f=v=>`${sg(v)} kcal/mol (${v>0?'endothermic':'exothermic'})`,ans=f(d);
+ return mc(`<p>Calculate ΔH° for the propagation step R${DASH}H + ${x}• → R• + H${DASH}${x} with R${DASH}H = <b>${rh}</b>. Bond enthalpies (kcal/mol): ${rh} ${a}; H${DASH}${x} ${b}.</p>`,ans,uniq([f(-d),f(a+b>0?d+R([-6,6,10]):d),f(a-b+R([4,-4,8]))]).filter(z=>z!==ans),`ΔH° = (bond broken) ${MINUS} (bond formed) = ${a} ${MINUS} ${b} = ${sg(d)} kcal/mol. ${d>0?'The step is endothermic, so the transition state is late and product-like (more selective).':'The step is exothermic, so the transition state is early and reactant-like (less selective).'}`)}
+
 /* ============ units and sections ============ */
 const rsec=(id,l,d,ex=[],ss=[id])=>({id,l,d,sk:[...rs(ss),...ex],ok:()=>all().some(e=>ss.includes(e.sec))});
 const gsec=(id,l,d,sk)=>({id,l,d,sk});
 const ALLSEC=()=>[...new Set(all().map(e=>e.sec))];
 const UNITS=[
  {id:'found',t:'Foundations',l:'Lessons 1-4',d:'Hybridization, functional groups, naming, isomers and unsaturation',secs:[
-  gsec('bond','Bonding & hybridization','Hybridization, bond angles, lone pairs and molecular formulas.',[{id:'hyb',l:'Count hybridized carbons',gen:hybQ},{id:'ang',l:'Bond angles',gen:angleQ},{id:'lp',l:'Lone pairs',gen:lonePairs},{id:'fml',l:'Molecular formula',gen:formulaQ}]),
+  gsec('bond','Bonding & orbitals','Hybridization, σ and π bonds, orbital overlap, MO theory, polarity and formal charge.',[{id:'hyb',l:'Count hybridized carbons',gen:hybQ},{id:'ang',l:'Bond angles',gen:angleQ},{id:'lp',l:'Lone pairs',gen:lonePairs},{id:'fml',l:'Molecular formula',gen:formulaQ},{id:'sp',l:'Count σ and π bonds',gen:sigpi},{id:'ov',l:'Orbital overlap',gen:overlap},{id:'mo',l:'MO bond order',gen:bondOrder},{id:'pb',l:'Bond polarity',gen:polarBond},{id:'fc',l:'Formal charge',gen:formalCharge},{id:'cd',l:'Condensed and skeletal',gen:condensed}]),
   gsec('fg','Functional groups','Recognize every major group in isolation and in polyfunctional molecules.',[{id:'fg1',l:'Identify the group',gen:fgroup},{id:'fg2',l:'Find the group',gen:fgFind},{id:'fg3',l:'Polyfunctional molecules',gen:polyFG}]),
-  gsec('name','Nomenclature','Name alkanes, alkenes, alkynes, halides and alcohols, and draw from a name.',[{id:'nm1',l:'Name the compound',gen:nameIt},{id:'nm2',l:'Draw from the name',gen:drawName},{id:'nm3',l:'Alkyl groups',gen:alkylName}]),
-  gsec('iso','Isomers & unsaturation','Constitutional isomers, formulas and degrees of unsaturation.',[{id:'ihd',l:'Degrees of unsaturation',gen:ihd},{id:'iso1',l:'Isomer or not?',gen:isoPair},{id:'iso2',l:'Fit the formula',gen:fitFormula}])]},
+  gsec('name','Nomenclature','Name alkanes, alkenes, alkynes, halides and alcohols, and draw from a name.',[{id:'nm1',l:'Name the compound',gen:nameIt},{id:'nm2',l:'Draw from the name',gen:drawName},{id:'nm3',l:'Alkyl groups',gen:alkylName},{id:'nm4',l:'Name a substituted chain',gen:nameChain},{id:'nm5',l:'Draw a substituted chain',gen:drawChain}]),
+  gsec('iso','Isomers & unsaturation','Constitutional isomers, formulas and degrees of unsaturation.',[{id:'ihd',l:'Degrees of unsaturation',gen:ihd},{id:'iso1',l:'Isomer or not?',gen:isoPair},{id:'iso2',l:'Fit the formula',gen:fitFormula},{id:'cl1',l:'Classify carbons',gen:carbClass},{id:'cl2',l:'Classify alcohols, amines and halides',gen:alcClass}]),
+  gsec('props','Physical properties','Intermolecular forces, boiling points and solubility.',[{id:'if',l:'Intermolecular forces',gen:imf},{id:'bp',l:'Boiling points',gen:bp},{id:'so',l:'Water solubility',gen:solub}])]},
  {id:'acid',t:'Acids & Bases',l:'Lessons 8-10',d:'pKa, equilibrium, conjugate pairs, structure effects and resonance',secs:[
   gsec('pka','Acid strength & pKa','Rank acids and recognize strong versus weak.',[{id:'str',l:'Strongest or weakest',gen:strong},{id:'rank',l:'Rank the acids',gen:rankPka}]),
   gsec('eq','Equilibrium','Predict which side an acid-base reaction favors and by how much.',[{id:'keq',l:'Estimate Keq',gen:keq},{id:'dir',l:'Equilibrium direction',gen:eqdir},{id:'dep',l:'Will the base work?',gen:canDep}]),
   gsec('conj','Conjugate pairs','Draw and identify conjugate acids and bases.',[{id:'cb',l:'Draw the conjugate base',gen:conjBase},{id:'ca',l:'Draw the conjugate acid',gen:conjAcid},{id:'cid',l:'Identify the conjugate acid',gen:conjId}]),
   gsec('ario','Structure & acidity','Atom, resonance, induction and orbital effects (ARIO).',[{id:'aw',l:'Which is stronger?',gen:arioWhich},{id:'ay',l:'Which factor?',gen:arioWhy}]),
   gsec('lewis','Lewis acids & bases','Electron-pair acceptors and donors.',[{id:'lw',l:'Acid or base?',gen:lewis}]),
-  gsec('res','Resonance','Count contributors, spot delocalization and draw other contributors.',[{id:'rc',l:'Count contributors',gen:resCount},{id:'ry',l:'Does it have resonance?',gen:resYes},{id:'rd',l:'Draw a contributor',gen:resDraw}])]},
+  gsec('res','Resonance','Count contributors, spot delocalization and draw other contributors.',[{id:'rc',l:'Count contributors',gen:resCount},{id:'ry',l:'Does it have resonance?',gen:resYes},{id:'rd',l:'Draw a contributor',gen:resDraw},{id:'lo',l:'Lone pair orbitals',gen:lpOrbital}])]},
  {id:'stereo',t:'Stereochemistry & Conformations',l:'Lessons 5-7',d:'Chirality, R/S, E/Z, isomer relationships and conformations',secs:[
   gsec('chir','Chirality','Stereocenters, chiral versus achiral, and mirror images.',[{id:'ch1',l:'Chiral or achiral?',gen:isChiral},{id:'ch2',l:'Count stereocenters',gen:nStereocenters},{id:'enan',l:'Draw the enantiomer',gen:enantio}]),
   gsec('cip','R and S','Assign and draw R/S configurations.',[{id:'rs',l:'Assign R / S',gen:cip},{id:'rsd',l:'Draw from the name',gen:drawRS}]),
   gsec('ezs','E and Z','Assign and draw alkene geometry.',[{id:'ez',l:'Assign E / Z',gen:ez},{id:'ezd',l:'Draw from the name',gen:drawEZ}]),
   gsec('rel','Relationships','Enantiomers, diastereomers, meso compounds and counting.',[{id:'rel',l:'How are they related?',gen:rel},{id:'meso',l:'Find the meso compound',gen:meso},{id:'ms',l:'Is it meso?',gen:isMeso},{id:'cnt',l:'Count stereoisomers',gen:nStereo}]),
-  gsec('conf','Conformations','Newman projections, ring strain and chair conformations.',[{id:'nm',l:'Name the conformation',gen:newmanName},{id:'ne',l:'Compare energies',gen:newmanEnergy},{id:'rg',l:'Ring strain',gen:ringStrain},{id:'chair',l:'Chair conformations',gen:chair},{id:'ax',l:'Axial or equatorial',gen:axial}])]},
+  gsec('conf','Conformations','Newman projections, ring strain and chair conformations.',[{id:'nm',l:'Name the conformation',gen:newmanName},{id:'ne',l:'Compare energies',gen:newmanEnergy},{id:'rg',l:'Ring strain',gen:ringStrain},{id:'chair',l:'Chair conformations',gen:chair},{id:'ax',l:'Axial or equatorial (A-values)',gen:axial,g:true},{id:'nn',l:'Newman strain energies',gen:newmanNum},{id:'cg',l:'Chair flips and ΔG°',gen:chairG}])]},
  {id:'alkene',t:'Alkene Reactions',l:'Lessons 11-15',d:'Additions, oxidations, carbocations and stereochemistry',secs:[
   rsec('mk','Markovnikov additions','HX, hydration, ether formation: the more substituted carbon gets the nucleophile.'),
   rsec('anti','Anti-Markovnikov additions','Hydroboration-oxidation and radical HBr addition.'),
   rsec('hal','Halogenation & halohydrins','Br2, Cl2 and halonium ions trapped by water or alcohol.'),
   rsec('ox','Oxidation & hydrogenation','Epoxides, diols, ozonolysis and catalytic hydrogenation.'),
   gsec('cat','Carbocations & rearrangements','Stability, hydride and methyl shifts.',[{id:'cat',l:'Carbocation stability',gen:cation},{id:'cd',l:'Draw the carbocation',gen:drawCat},{id:'sh',l:'Will it rearrange?',gen:shiftQ},{id:'rr',l:'Rearrangement products',gen:rearr}]),
-  gsec('st','Stereochemistry of additions','Syn versus anti, meso versus racemic outcomes.',[{id:'sd',l:'Draw with stereochemistry',gen:pStereoRx},{id:'so',l:'Stereochemical outcome',gen:stOut},{id:'sa',l:'Syn or anti?',gen:synAnti}])]},
+  gsec('st','Stereochemistry of additions','Syn versus anti, meso versus racemic outcomes.',[{id:'sd',l:'Draw with stereochemistry',gen:pStereoRx},{id:'so',l:'Stereochemical outcome',gen:stOut},{id:'sa',l:'Syn or anti?',gen:synAnti}]),
+  gsec('energy','Energy diagrams & stability','Exergonic versus endergonic, steps and intermediates, Hammond postulate, ΔG° and alkene stability.',[{id:'x1',l:'Exergonic or endergonic',gen:edExo},{id:'x2',l:'Steps and intermediates',gen:edCount},{id:'x3',l:'Rate-determining step',gen:edRDS},{id:'x4',l:'Hammond postulate',gen:edHam},{id:'x5',l:'Compare barriers',gen:edBarrier},{id:'x6',l:'ΔG° and K',gen:dgKeq},{id:'x7',l:'Alkene stability',gen:alkStab}])]},
  {id:'alkyne',t:'Alkynes & Dienes',l:'Lessons 16-17',d:'Alkyne additions, reductions, acetylides and conjugated dienes',secs:[
   rsec('ad','Additions to alkynes','HX, X2, hydration and hydroboration.'),
   rsec('ar','Reductions of alkynes','Lindlar, dissolving metal and full hydrogenation.'),
   rsec('ac','Acetylide chemistry','Deprotonate terminal alkynes and build carbon chains.',[{id:'bs',l:'Choose the base',gen:pBase}]),
   rsec('di','Conjugated dienes','Kinetic versus thermodynamic 1,2 and 1,4 addition.',[{id:'cj',l:'Spot the conjugated diene',gen:conjQ},{id:'ds',l:'Diene stability',gen:dstab}])]},
  {id:'subst',t:'Substitution & Elimination',l:'Lessons 18-22',d:'SN2, SN1, E2 and the factors that choose between them',secs:[
-  rsec('sn2','SN2','Backside attack, strong nucleophiles, inversion.',[{id:'inv',l:'Draw the inverted product',gen:inversion}]),
+  rsec('sn2','SN2','Backside attack, strong nucleophiles, inversion.',[{id:'inv',l:'Draw the inverted product',gen:inversion},{id:'sr',l:'Rank SN2 reactivity',gen:sn2rank}]),
   rsec('sn1','SN1','Tertiary substrates and weak nucleophiles.',[{id:'so1',l:'Stereochemical result',gen:sOut}]),
-  rsec('e2','E2 elimination','Strong bases, Zaitsev and Hofmann products.',[{id:'za',l:'Zaitsev or Hofmann',gen:zait}]),
+  rsec('e1','E1 elimination','Tertiary halides with weak bases: carbocation, then loss of H⁺. Heat favors elimination.',[{id:'ev',l:'SN1 or E1 product',gen:e1vs}]),
+  rsec('e2','E2 elimination','Strong bases, Zaitsev and Hofmann products.',[{id:'za',l:'Zaitsev or Hofmann',gen:zait},{id:'er',l:'Rank E2 reactivity',gen:e2rank},{id:'ec',l:'E2 in cyclohexanes',gen:chairE2}]),
   gsec('mech','Which mechanism?','Weigh substrate, reagent, solvent and temperature.',[{id:'mech',l:'Pick the mechanism',gen:mech},{id:'so2',l:'Stereochemical result',gen:sOut}]),
-  gsec('ln','Nucleophiles, leaving groups & solvents','The factors that set reaction rates.',[{id:'lg',l:'Leaving groups',gen:leaving},{id:'nu',l:'Nucleophilicity',gen:nuc},{id:'sv',l:'Classify the solvent',gen:solvent},{id:'bs',l:'Best solvent',gen:bestSolv},{id:'rate',l:'Reaction rates',gen:rate}])]},
+  gsec('ln','Nucleophiles, leaving groups & solvents','The factors that set reaction rates.',[{id:'lg',l:'Leaving groups',gen:leaving},{id:'nu',l:'Nucleophilicity',gen:nuc},{id:'sv',l:'Classify the solvent',gen:solvent},{id:'bs',l:'Best solvent',gen:bestSolv},{id:'rate',l:'Reaction rates',gen:rate},{id:'rl',l:'Rate laws',gen:rateLaw},{id:'dc',l:'Solvent polarity',gen:dielSolv}])]},
  {id:'oxy',t:'Alcohols, Ethers, Epoxides, Organometallics',l:'Lessons 23-25',d:'Converting alcohols, ether synthesis, epoxide opening and Grignards',secs:[
   rsec('alc','Reactions of alcohols','Halides, tosylates, dehydration and alkoxides.'),
-  rsec('eth','Ethers','Williamson synthesis and ether cleavage.',[{id:'wl',l:'Plan the ether synthesis',gen:williamson}]),
+  rsec('eth','Ethers','Williamson synthesis, intramolecular ring closure (5 and 6-membered rings) and ether cleavage with HX.',[{id:'wl',l:'Plan the ether synthesis',gen:williamson}]),
   rsec('epx','Epoxides','Ring opening under basic and acidic conditions.'),
-  rsec('org','Organometallics','Grignard reagents and acetylides as carbon nucleophiles.',[{id:'gb',l:'Grignard compatibility',gen:grigBad}])]},
+  rsec('org','Organometallics','Grignard reagents and acetylides as carbon nucleophiles.',[{id:'gb',l:'Grignard compatibility',gen:grigBad},{id:'gp',l:'Prepare organometallics',gen:grigPrep}])]},
  {id:'rad',t:'Radical Reactions',l:'Lesson 26',d:'Radical halogenation, selectivity and mechanism',secs:[
   rsec('hl','Radical halogenation','Predict products of radical bromination and chlorination.'),
-  gsec('sel','Selectivity','Bromine versus chlorine and counting products.',[{id:'sel',l:'Choose the conditions',gen:radSel},{id:'hs',l:'Which halogen?',gen:halSel},{id:'mc',l:'Count products',gen:monoCount}]),
-  gsec('rmech','Mechanism & stability','Initiation, propagation, termination and radical stability.',[{id:'stp',l:'Classify the step',gen:radStep},{id:'rst',l:'Radical stability',gen:radStab}])]},
+  gsec('sel','Selectivity','Bromine versus chlorine and counting products.',[{id:'sel',l:'Choose the conditions',gen:radSel},{id:'hs',l:'Which halogen?',gen:halSel},{id:'mc',l:'Count products',gen:monoCount},{id:'rp',l:'Percent yield of each product',gen:radPct}]),
+  gsec('rmech','Mechanism & stability','Initiation, propagation, termination and radical stability.',[{id:'stp',l:'Classify the step',gen:radStep},{id:'rst',l:'Radical stability',gen:radStab},{id:'rs',l:'Stereochemistry of radical halogenation',gen:radStereo},{id:'rd',l:'Propagation step enthalpy',gen:radRDS}])]},
  {id:'synth',t:'Synthesis Roadmaps',l:'Capstone',d:'Multi-step problems that combine every unit',secs:[
   {id:'one',l:'One-step conversions',d:'Any reaction from the course.',sk:rs(null),ok:()=>true},
   gsec('two','Two-step syntheses','Chain two reactions together.',[{id:'t1',l:'Draw the final product',gen:()=>pChain(2)},{id:'t2',l:'Choose the reagents',gen:()=>pChainReag(2)},{id:'t3',l:'Find the intermediate',gen:pInter}]),
@@ -692,7 +1026,8 @@ for(const u of UNITS){u.sk=[];for(const s of u.secs){s.u=u.id;if(!s.ok)s.ok=()=>
 const IC={home:'<path d="M4 11l8-6.5L20 11v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>',leaf:'<path d="M6 18C6 10.5 11 5.5 19 5c0 8-4.5 13-13 13z"/><path d="M6 18l7-7"/>',spark:'<path d="M12 3.5l1.9 5.4 5.4 1.9-5.4 1.9L12 18.1l-1.9-5.4-5.4-1.9 5.4-1.9z"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.9-3.8 3.7-5.8 7-5.8s6.1 2 7 5.8"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7 5.3-5.6"/>',x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
  flask:'<path d="M9.5 3.5h5M10.5 3.5v5.8L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3l-5.3-8.7V3.5"/><path d="M8 15h8"/>',drop:'<path d="M12 3.5s6 6.2 6 10.7a6 6 0 0 1-12 0c0-4.5 6-10.7 6-10.7z"/>',mirror:'<path d="M9.5 6L4 12l5.5 6zM14.5 6L20 12l-5.5 6z"/><path d="M12 3v18" stroke-dasharray="2 2.5"/>',alkene:'<circle cx="5.5" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/><path d="M7.5 10.6h9M7.5 13.4h9"/>',alkyne:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 9.8h10M7 12h10M7 14.2h10"/>',swap:'<path d="M4 8h13l-3-3.2M20 16H7l3 3.2"/>',epoxide:'<path d="M12 5l8 13.5H4z"/><circle cx="12" cy="14" r="1.2"/>',radical:'<circle cx="12" cy="12" r="2.4"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18M18 6l-2.1 2.1M8.1 15.9L6 18"/>',route:'<path d="M4 18l5-6 4 3.5L20 7"/><path d="M15 7h5v5"/>',
  bond:'<path d="M5 19L19 5"/>',wedge:'<path d="M5 19L18.5 7.5L20 15z" fill="currentColor"/>',hash:'<path d="M6.6 16.7L7.6 18M8.85 13.8L10.95 16.5M11.1 10.9L14.3 15M13.3 8L17.7 13.5M15.6 5.1L21 12"/>',erase:'<path d="M4.5 15l9-9.2a2 2 0 0 1 2.8 0l2.9 2.9a2 2 0 0 1 0 2.8L11.5 19H7.5z"/><path d="M11.5 19H20"/>',hex:'<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/>',pent:'<path d="M12 3.5l8 5.8-3 9.4H7l-3-9.4z"/>',sq:'<rect x="5" y="5" width="14" height="14" rx="1.2"/>',tri:'<path d="M12 5l8 14H4z"/>',tidy:'<path d="M4 20L14 10M14 5.5l1.2-2.5M18.5 9l2.5-1.2M19 4.5l-1.2 1.2M10 4v2.2M21 13.5h-2.2"/>',undo:'<path d="M9 6L4 11l5 5"/><path d="M4 11h9a5.5 5.5 0 0 1 0 11h-3"/>',trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7"/>'};
-const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+Object.assign(IC,{home:'<path d="M3.5 11.5L12 4.2l8.5 7.3"/><path class="f" d="M6 10.4V20h12v-9.6L12 5z"/><path d="M6 10.4V20h12v-9.6"/><path class="g" d="M10 20v-4.6a2 2 0 0 1 4 0V20z"/><path d="M10 20v-4.6a2 2 0 0 1 4 0V20"/><path d="M16.4 5.6V8"/>',target:'<circle class="f" cx="12" cy="10.2" r="6.4"/><circle cx="12" cy="10.2" r="6.4"/><path d="M7.4 19.2h9.2l-1.5 2h-6.2z"/><path d="M8.7 8.2c.5-1.4 1.5-2.2 2.9-2.5"/><path d="M12 8.2l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z"/>',leaf:'<path class="f" d="M12 3c1.2 3.8 5.2 5.6 5.2 10.2a5.2 5.2 0 0 1-10.4 0C6.8 11 8 9.6 9 8.6c.3 1.5 1 2.3 1.9 2.5C10.3 7.9 11 5.4 12 3z"/><path d="M12 3c1.2 3.8 5.2 5.6 5.2 10.2a5.2 5.2 0 0 1-10.4 0C6.8 11 8 9.6 9 8.6c.3 1.5 1 2.3 1.9 2.5C10.3 7.9 11 5.4 12 3z"/><path d="M12 14.2c1 1 1.3 1.8 1.3 2.5"/>',spark:'<path class="f" d="M12 3.2l2 6.1 6.1 2-6.1 2-2 6.1-2-6.1-6.1-2 6.1-2z"/><path d="M12 3.2l2 6.1 6.1 2-6.1 2-2 6.1-2-6.1-6.1-2 6.1-2z"/>',check:'<path class="f" d="M12 3.4l1.9 5.2 5.4.2-4.3 3.4 1.5 5.3L12 14.4 7.5 17.5 9 12.2 4.7 8.8l5.4-.2z"/><path d="M12 3.4l1.9 5.2 5.4.2-4.3 3.4 1.5 5.3L12 14.4 7.5 17.5 9 12.2 4.7 8.8l5.4-.2z"/>',x:'<path class="f" d="M12 4c4.4 0 8 3.4 8 7.6 0 3.6-3 7.2-6.6 8.2-3.8 1-8-1.6-8.7-5.6C4 10 7.4 4 12 4z"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle class="f" cx="15" cy="7" r="2"/><circle cx="15" cy="7" r="2"/><circle class="f" cx="9" cy="17" r="2"/><circle cx="9" cy="17" r="2"/>',user:'<path class="f" d="M5 20.5c.9-3.8 3.7-5.8 7-5.8s6.1 2 7 5.8z"/><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20.5c.9-3.8 3.7-5.8 7-5.8s6.1 2 7 5.8z"/>',flask:'<path class="f" d="M12 3c1 3.6 5 5.4 5 9.6a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.6 1 2.4 1.8 2.6C10.2 7.8 11 5.4 12 3z"/><path d="M12 3c1 3.6 5 5.4 5 9.6a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.6 1 2.4 1.8 2.6C10.2 7.8 11 5.4 12 3z"/><path d="M4.5 20.5l15-2.2M4.5 18.4l15 2.2"/>',drop:'<path d="M9.8 3h4.4M10.6 3v4.6L6.4 16a3.6 3.6 0 0 0 3.3 5h4.6a3.6 3.6 0 0 0 3.3-5l-4.2-8.4V3"/><path class="f" d="M7.9 14.6h8.2l1.2 2.4a2.5 2.5 0 0 1-2.3 3.5H9a2.5 2.5 0 0 1-2.3-3.5z"/><circle cx="11" cy="17.2" r=".7"/><circle cx="13.6" cy="18.6" r=".6"/><path d="M13 5.2c.9-.4 1.4-1.2 1.2-2"/>',mirror:'<ellipse class="f" cx="12" cy="9" rx="5.8" ry="6.6"/><ellipse cx="12" cy="9" rx="5.8" ry="6.6"/><path d="M12 15.6v5.4M9.8 21h4.4"/><path d="M8.6 7.2c.4-1.2 1.4-2 2.6-2.2"/><path d="M16.8 2.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/>',alkene:'<path d="M12 21v-9.5"/><path class="g" d="M12 13.4C12 9 8.6 6.3 4.4 6.8c0 4.2 3.2 7 7.6 6.6z"/><path d="M12 13.4C12 9 8.6 6.3 4.4 6.8c0 4.2 3.2 7 7.6 6.6z"/><path class="f" d="M12 11.2c0-4 2.9-6.6 7.6-6.6 0 4-3 6.6-7.6 6.6z"/><path d="M12 11.2c0-4 2.9-6.6 7.6-6.6 0 4-3 6.6-7.6 6.6z"/><path d="M7.5 21h9"/>',alkyne:'<circle class="f" cx="9.5" cy="13" r="6"/><circle cx="9.5" cy="13" r="6"/><circle cx="9.5" cy="13" r="1.3"/><path d="M9.5 7v12M3.5 13h12M5.3 8.8l8.4 8.4M13.7 8.8l-8.4 8.4"/><path d="M15.5 13H21M19 11.2l2 1.8-2 1.8"/>',swap:'<path d="M12 3.5v17.5M9 21h6"/><path class="f" d="M12 5.2h6.2l2 2.1-2 2.1H12z"/><path d="M12 5.2h6.2l2 2.1-2 2.1H12z"/><path class="g" d="M12 11.2H5.8l-2 2.1 2 2.1H12z"/><path d="M12 11.2H5.8l-2 2.1 2 2.1H12z"/>',epoxide:'<path d="M8 3.8h8M9 3.8V7M15 3.8V7"/><path class="f" d="M7 7h10v1.6a2.2 2.2 0 0 1 .5 1.4v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9A2.2 2.2 0 0 1 7 8.6z"/><path d="M7 7h10v1.6a2.2 2.2 0 0 1 .5 1.4v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9A2.2 2.2 0 0 1 7 8.6z"/><rect x="9.2" y="12" width="5.6" height="4" rx=".8" fill="var(--card)"/>',radical:'<path d="M12 2.6v2M9.2 4.6h5.6M8 7h8l1.1 10.2H6.9z"/><path class="f" d="M8 7h8l1.1 10.2H6.9z"/><path d="M8.2 20.2h7.6"/><path class="s" d="M12 9.6c1.3 1.7 2.1 2.6 2.1 4.2a2.1 2.1 0 0 1-4.2 0c0-1.6.8-2.5 2.1-4.2z" fill="var(--acc2)"/><path d="M3.3 6.5l1 1M20.7 6.5l-1 1M3 12h1.6M21 12h-1.6"/>',route:'<path class="f" d="M5 4.4h11.2a2.3 2.3 0 0 1 2.3 2.3V19H7.3A2.3 2.3 0 0 1 5 16.7z"/><path d="M5 4.4h11.2a2.3 2.3 0 0 1 2.3 2.3V19H7.3A2.3 2.3 0 0 1 5 16.7z"/><path d="M5 16.7a2.3 2.3 0 0 1 2.3-2.3h11.2"/><path d="M11.8 6.8l.9 2 2.1.3-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.3z" fill="var(--card)"/>'});
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const RING='<svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const UICON={found:'flask',acid:'drop',stereo:'mirror',alkene:'alkene',alkyne:'alkyne',subst:'swap',oxy:'epoxide',rad:'radical',synth:'route'};
 
@@ -777,50 +1112,67 @@ function grade(m,d){const kn=kN(m),accN=d.accept.map(kN);if(d.mode==='none')retu
 const mem={},LS={get:k=>{try{return localStorage.getItem(k)}catch{return mem[k]??null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{mem[k]=v}}};
 const users=()=>JSON.parse(LS.get('eo_users')||'{}'), blank=()=>({u:{},s:{},q:{},xp:0,st:{d:'',n:0},day:{d:'',n:0}});
 async function hash(pw,salt){if(crypto?.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=2166136261;for(const c of salt+pw){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return'f'+(h>>>0)}
-let ME=LS.get('eo_session')||'', P=blank(), cfg={unc:false,pal:'auto',custom:null,quiet:false,...JSON.parse(LS.get('eo_cfg')||'{}')};
+let ME=LS.get('eo_session')||'', P=blank(), cfg={unc:false,pal:'auto',custom:null,quiet:false,logo:'moon',...JSON.parse(LS.get('eo_cfg')||'{}')};
 const dkey=()=>'eo_data_'+(ME||'guest'), loadP=()=>{try{P={...blank(),...JSON.parse(LS.get(dkey())||'{}')}}catch{P=blank()}}, saveP=()=>LS.set(dkey(),JSON.stringify(P));
 const today=()=>new Date().toLocaleDateString('en-CA'), yest=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
 function rec(unit,sec,skill,ok){const u=P.u[unit]||(P.u[unit]={n:0,c:0}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0}),q=P.q[unit+'.'+sec]||(P.q[unit+'.'+sec]={n:0,c:0,r:[]});u.n++;s.n++;q.n++;if(ok){u.c++;s.c++;q.c++;P.xp+=10}q.r.push(ok?1:0);q.r=q.r.slice(-10);
  if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};saveP()}
 const secsOf=u=>u.secs.filter(s=>s.ok()),secM=(u,s)=>{const r=P.q?.[u.id+'.'+s.id]?.r||[];return Math.min(1,r.reduce((a,b)=>a+b,0)/10)};
 const mastery=id=>{const u=UNITS.find(x=>x.id===id),l=secsOf(u);return l.reduce((a,s)=>a+secM(u,s),0)/l.length};
-const level=m=>m<.25?'Getting started':m<.5?'Learning':m<.75?'Proficient':m<.9?'Strong':'Mastered';
+const level=m=>m<.25?'Novice':m<.5?'Apprentice':m<.75?'Adept':m<.9?'Enchanter':'Archmage';
+const ROOM={found:'The Hearth',acid:'The Cauldron',stereo:'The Looking-Glass Room',alkene:'The Greenhouse',alkyne:'The Spinning Wheel',subst:'The Crossroads',oxy:'The Apothecary',rad:'The Firefly Lantern',synth:'The Grand Grimoire'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NAME=()=>esc(users()[ME]?.name||ME);
+const HERO='<svg viewBox="0 0 800 250" role="img" aria-label="A little cottage at night with a glowing window" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="twinkle"><path d="M70 35l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M210 23l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M300 65l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M380 25l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M640 29l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M730 59l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M760 17l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M120 105l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M590 65l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><path d="M450 17l1.3 3.7 3.7 1.3-3.7 1.3-1.3 3.7-1.3-3.7-3.7-1.3 3.7-1.3z" fill="var(--acc2)" stroke="none"/></g><path d="M150 38a24 24 0 1 0 0 48 19 19 0 0 1 0-48z" fill="var(--acc2)" fill-opacity=".8"/><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity="0"/><stop offset=".15" stop-color="var(--acc)" stop-opacity=".28"/><stop offset=".85" stop-color="var(--acc)" stop-opacity=".28"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs><path d="M0 214C90 184 170 196 260 206S440 190 540 200 700 188 800 206V250H0z" fill="url(#hg)" stroke="none"/><path d="M30 213C100 190 170 197 260 206S440 190 540 200 700 188 770 202" stroke-opacity=".85"/><g fill="var(--acc)" fill-opacity=".32"><path d="M40 205l20-62 20 62z"/><path d="M62 208l16-48 16 48z"/><path d="M718 200l20-70 20 70z"/><path d="M742 204l16-50 16 50z"/></g><g fill="none"><path d="M60 143l0 0M78 160l-18-17-18 17M72 175l-12-14-12 14" stroke-opacity=".0"/></g><path d="M396 206v-38"/><path d="M372 150c-6-18 14-30 26-24 12-8 30 4 24 20 8 14-6 24-20 20-10 6-26 0-30-16z" fill="var(--acc)" fill-opacity=".4"/><rect x="470" y="138" width="130" height="70" rx="4" fill="var(--card)"/><path d="M452 142L535 78l83 64c-26-8-56-10-83-10s-57 2-83 10z" fill="var(--acc2)" fill-opacity=".55"/><path d="M468 138c22-9 44-12 67-12s45 3 67 12M480 128c18-6 36-8 55-8s37 2 55 8" stroke-width="1.4" stroke-opacity=".7"/><rect x="572" y="84" width="17" height="34" fill="var(--card)"/><path class="smoke" d="M580 78c-6-8 6-14 0-22s6-14 0-22" stroke-width="2"/><path d="M512 208v-34a15 15 0 0 1 30 0v34z" fill="var(--acc)" fill-opacity=".4"/><circle cx="537" cy="192" r="1.6" fill="var(--ink)"/><rect x="558" y="156" width="26" height="24" rx="3" fill="var(--acc2)" fill-opacity=".8" stroke-width="2"/><path d="M571 156v24M558 168h26" stroke-width="1.4"/><circle cx="535" cy="116" r="7.5" fill="var(--acc2)" fill-opacity=".8"/><path d="M470 208c6-14 4-26 10-38 2 8 8 10 6 20M600 208c-4-12 0-22-4-32" stroke="var(--tacc)" stroke-width="1.8"/><g fill="var(--card)"><path d="M250 208c-12-2-16-12-12-20 8-8 28-8 36 0 4 8 0 18-12 20z" stroke="none"/><path d="M243 190c-4-14 8-22 20-22s24 8 20 22c-14-4-26-4-40 0z" fill="var(--acc2)" fill-opacity=".7"/><path d="M257 190v18M269 190v18"/><circle cx="256" cy="181" r="2.2" fill="var(--card)" stroke="none"/><circle cx="270" cy="178" r="1.8" fill="var(--card)" stroke="none"/></g><g><path d="M300 208c-2-9 5-14 12-14s14 5 12 14z" fill="var(--acc)" fill-opacity=".55"/><path d="M308 208v-6M316 208v-6"/></g><g><path d="M672 208V146M664 146h16M668 146v-4h8v4"/><path d="M666 150h12l-1 12h-10z" fill="var(--acc2)" fill-opacity=".85"/></g><g class="twinkle"><circle cx="418" cy="150" r="3" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><circle cx="440" cy="132" r="2.2" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><circle cx="352" cy="176" r="2.6" fill="var(--acc2)" stroke="none"/></g><g class="twinkle"><circle cx="640" cy="160" r="2.4" fill="var(--acc2)" stroke="none"/></g></svg>';
+const LOGOS=[{id: 'moon', n: 'Moon Ring', d: 'A benzene ring cradling a crescent moon.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon class="s1" points="24.0,9.0 10.1,17.0 10.1,33.0 24.0,41.0 37.9,33.0 37.9,17.0"/><path class="fb" stroke="none" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="a2" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="fs" d="M39 4.6l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z" stroke="none"/><path class="fs" d="M8 7.2l0.8 2.0 2.0 0.8-2.0 0.8-0.8 2.0-0.8-2.0-2.0-0.8 2.0-0.8z" stroke="none"/></svg>'}, {id: 'wreath', n: 'Leaf Wreath', d: 'Six leaves in a ring, a star at its heart.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(0 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(60 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(120 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(180 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(240 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(300 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><path class="fs" d="M24 17.8l1.7 4.5 4.5 1.7-4.5 1.7-1.7 4.5-1.7-4.5-4.5-1.7 4.5-1.7z" stroke="none"/></svg>'}, {id: 'book', n: 'Spellbook', d: 'An open grimoire with a ring and a spark.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1 fa" d="M5 13c6-2.6 13-1.6 19 2.6 6-4.2 13-5.2 19-2.6v24c-6-2.6-13-1.6-19 2.6-6-4.2-13-5.2-19-2.6z"/><path class="s1" d="M24 15.6v24"/><polygon class="a2" points="14.5,20.4 9.7,23.2 9.7,28.8 14.5,31.6 19.3,28.8 19.3,23.2"/><path class="fs" d="M34 19.4l1.3 3.3 3.3 1.3-3.3 1.3-1.3 3.3-1.3-3.3-3.3-1.3 3.3-1.3z" stroke="none"/><path class="fs" d="M24 3.6l1.0 2.4 2.4 1.0-2.4 1.0-1.0 2.4-1.0-2.4-2.4-1.0 2.4-1.0z" stroke="none"/></svg>'}, {id: 'flask', n: 'Toadstool Flask', d: 'A potion flask stoppered with a toadstool.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1" d="M20.5 15v6L9.8 37a4 4 0 0 0 3.4 6h21.6a4 4 0 0 0 3.4-6L27.5 21v-6"/><path class="fa" stroke="none" d="M13 33.5h22l3 4.2a3 3 0 0 1-2.5 4.8H12.5A3 3 0 0 1 10 37.7z"/><path class="fb a2" d="M14.5 15c-.5-6 4-10 9.5-10s10 4 9.5 10z"/><circle class="fs" stroke="none" cx="20" cy="10.6" r="1.6"/><circle class="fs" stroke="none" cx="27" cy="9" r="1.2"/><circle class="s1" cx="22.5" cy="31" r="1.2"/><circle class="s1" cx="27.5" cy="26" r="1"/></svg>'}, {id: 'sigil', n: 'Sigil', d: 'A magic circle with a hexagon and runes.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="s1" cx="24" cy="24" r="19"/><circle class="a1" cx="24" cy="24" r="16" stroke-dasharray="1.5 3.2"/><polygon class="a2 fb" points="24.0,13.5 14.9,18.8 14.9,29.2 24.0,34.5 33.1,29.3 33.1,18.8"/><circle class="s1" cx="24" cy="24" r="4.2"/><g transform="rotate(0 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(60 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(120 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(180 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(240 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(300 24 24)"><path class="s1" d="M24 1.6v2.6"/></g></svg>'}, {id: 'arrow', n: 'Resonance Arrow', d: 'Two Kekule rings joined by a double-headed arrow.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon class="s1" points="9.5,18.6 3.1,22.3 3.1,29.7 9.5,33.4 15.9,29.7 15.9,22.3"/><path class="a1" d="M5.7 22.2l3.8-2.2M13.3 22.2v7.6M5.7 29.8l3.8 2.2" stroke-width="1.6"/><polygon class="s1" points="38.5,18.6 32.1,22.3 32.1,29.7 38.5,33.4 44.9,29.7 44.9,22.3"/><path class="a1" d="M42.3 22.2L38.5 20M34.7 22.2v7.6M42.3 29.8l-3.8 2.2" stroke-width="1.6"/><path class="a2" d="M19 26h10M22 23l-3 3 3 3M26 23l3 3-3 3"/><path class="fs" d="M24 5.4l1.3 3.3 3.3 1.3-3.3 1.3-1.3 3.3-1.3-3.3-3.3-1.3 3.3-1.3z" stroke="none"/><path class="fs" d="M24 38l0.8 2.2 2.2 0.8-2.2 0.8-0.8 2.2-0.8-2.2-2.2-0.8 2.2-0.8z" stroke="none"/></svg>'}];
+const logoSvg=(id,pal)=>LOGOS.find(l=>l.id===id)||LOGOS[0];
+function applyLogo(){const l=LOGOS.find(x=>x.id===cfg.logo)||LOGOS[0],c=curPal(),css=`.s1{stroke:${c.ink}}.a1{stroke:${c.acc}}.a2{stroke:${c.acc2}}.fa{fill:${c.acc};fill-opacity:.3}.fb{fill:${c.acc2};fill-opacity:.42}.fs{fill:${c.acc2}}`;
+ $('logo').innerHTML=l.svg+'<span class="wm">Resonance</span>';
+ const f=l.svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" ').replace('>','><style>'+css+'</style><rect x="-2" y="-2" width="52" height="52" rx="11" fill="'+c.bg+'" stroke="none"/>');
+ $('fav').href='data:image/svg+xml,'+encodeURIComponent(f)}
+function logos(){$('logos').innerHTML=LOGOS.map(l=>`<button class="logoopt ${(cfg.logo||'moon')===l.id?'on':''}" data-logo="${l.id}">${l.svg}<b>${l.n}</b><small>${l.d}</small></button>`).join('')}
+
 
 /* ============ palettes ============ */
 const PAL={
- oat:{n:'Oat',c:{bg:'#f1eadf',card:'#f9f5ed',ink:'#3d3a36',acc:'#5f8470',acc2:'#c48a6a',ok:'#5d8a5f',no:'#b5594f'}},
- matcha:{n:'Matcha',c:{bg:'#eceee0',card:'#f6f7ec',ink:'#343a30',acc:'#66803f',acc2:'#c4a456',ok:'#587a4a',no:'#a95a4c'}},
- rose:{n:'Rose tea',c:{bg:'#f3e6e3',card:'#faf1ef',ink:'#433534',acc:'#a8606a',acc2:'#8c7aa6',ok:'#5e8a6c',no:'#a8444e'}},
- paper:{n:'Paper',c:{bg:'#f6f5f1',card:'#ffffff',ink:'#1d1d1b',acc:'#2f5d8a',acc2:'#a0522d',ok:'#2e7d4f',no:'#b3261e'}},
- dusk:{n:'Dusk',c:{bg:'#1f1d2b',card:'#2a2740',ink:'#e6e1f0',acc:'#a99be0',acc2:'#e3a7b8',ok:'#8bc4a0',no:'#e08a8a'}},
- cocoa:{n:'Cocoa',c:{bg:'#231d1a',card:'#2f2723',ink:'#eadfd4',acc:'#d29b6e',acc2:'#9fb59a',ok:'#9cc79f',no:'#e0907f'}},
- midnight:{n:'Midnight',c:{bg:'#161b26',card:'#1f2635',ink:'#dfe5f0',acc:'#7fa6d6',acc2:'#d6b97f',ok:'#7fc4a2',no:'#e08a8a'}}};
+ hearth:{n:'Hearthside',c:{'bg': '#f3e9d8', 'card': '#fbf5e8', 'ink': '#3b2f27', 'acc': '#3f6e4e', 'acc2': '#b9653f', 'ok': '#4f7d48', 'no': '#a8423f'}},
+ rosehip:{n:'Rosehip',c:{'bg': '#f4e4e2', 'card': '#fcf1ef', 'ink': '#432c30', 'acc': '#9c3f4d', 'acc2': '#587a5a', 'ok': '#4c7a55', 'no': '#a43a3a'}},
+ wisteria:{n:'Wisteria',c:{'bg': '#eadff0', 'card': '#f5f1fa', 'ink': '#2f2740', 'acc': '#65428c', 'acc2': '#9a6b12', 'ok': '#3f7a56', 'no': '#a63d4f'}},
+ honey:{n:'Honey & Thyme',c:{'bg': '#f5ebc6', 'card': '#fcf6dc', 'ink': '#3a3015', 'acc': '#8a5a0c', 'acc2': '#1f6d6a', 'ok': '#4d7a2c', 'no': '#a8402a'}},
+ seaglass:{n:'Sea Glass',c:{'bg': '#d8eaee', 'card': '#ecf6f8', 'ink': '#17323a', 'acc': '#0d6482', 'acc2': '#b8741a', 'ok': '#2f7a58', 'no': '#a8404a'}},
+ bluebell:{n:'Bluebell',c:{'bg': '#e3e9f4', 'card': '#f1f4fb', 'ink': '#222c44', 'acc': '#34519a', 'acc2': '#b8527a', 'ok': '#357a5e', 'no': '#a8433f'}},
+ garden:{n:'Midnight Garden',c:{'bg': '#131f1b', 'card': '#1c2c26', 'ink': '#e4eedf', 'acc': '#a9d283', 'acc2': '#f0bf66', 'ok': '#8fcf93', 'no': '#f0937f'}},
+ witching:{n:'Witching Hour',c:{'bg': '#1c1525', 'card': '#2a2037', 'ink': '#efe6f6', 'acc': '#b79af0', 'acc2': '#efb669', 'ok': '#8fd0a4', 'no': '#f08c9a'}},
+ embers:{n:'Embers',c:{'bg': '#211713', 'card': '#2f221c', 'ink': '#f2e5d7', 'acc': '#e8864f', 'acc2': '#9dbd94', 'ok': '#9ccf95', 'no': '#f08e7a'}},
+ loch:{n:'Moonlit Loch',c:{'bg': '#111a26', 'card': '#1a2635', 'ink': '#e2eaf4', 'acc': '#86b8e6', 'acc2': '#eaa4b8', 'ok': '#86d0b0', 'no': '#f08e96'}}};
+const MIG={oat:'hearth',matcha:'honey',rose:'rosehip',paper:'bluebell',dusk:'witching',cocoa:'embers',midnight:'loch'};
 const PK=['bg','card','ink','acc','acc2','ok','no'],PL={bg:'Background',card:'Cards',ink:'Text',acc:'Accent',acc2:'Second accent',ok:'Correct',no:'Incorrect'};
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const onCol=h=>con(h,'#ffffff')>=con(h,'#1f1d1a')?'#ffffff':'#1f1d1a';
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-const palKey=()=>cfg.pal==='auto'?(dark()?'dusk':'oat'):(cfg.pal==='custom'&&!cfg.custom?'oat':cfg.pal);
-const curPal=()=>{const k=palKey();return k==='custom'?{...PAL.oat.c,...cfg.custom}:PAL[k]?.c||PAL.oat.c};
-function applyPal(){const c=curPal(),st=document.documentElement.style;PK.forEach(k=>st.setProperty('--'+k,c[k]));st.setProperty('--onacc',onCol(c.acc));st.colorScheme=lum(c.bg)<.3?'dark':'light'}
-const sync=()=>{UNC=cfg.unc;applyPal()};
+const palKey=()=>cfg.pal==='auto'?(dark()?'garden':'hearth'):(cfg.pal==='custom'&&!cfg.custom?'hearth':cfg.pal);
+const curPal=()=>{const k=palKey();return k==='custom'?{...PAL.hearth.c,...cfg.custom}:PAL[k]?.c||PAL.hearth.c};
+const onPaper=h=>{let x=h;for(let i=0;i<14&&con(x,'#f7f0e0')<4.5;i++){const c=[1,3,5].map(j=>Math.round(parseInt(x.slice(j,j+2),16)*.9));x='#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}return x};
+function applyPal(){const c=curPal(),st=document.documentElement.style;PK.forEach(k=>st.setProperty('--'+k,c[k]));st.setProperty('--onacc',onCol(c.acc));st.setProperty('--tacc',onPaper(c.acc));st.setProperty('--tacc2',onPaper(c.acc2));st.colorScheme=lum(c.bg)<.3?'dark':'light';if(typeof applyLogo==='function'&&$('logo'))applyLogo()}
+const sync=()=>{UNC=cfg.unc;if(cfg.pal!=='auto'&&cfg.pal!=='custom'&&!PAL[cfg.pal])cfg.pal=MIG[cfg.pal]||'hearth';applyPal()};
 const saveCfg=()=>{LS.set('eo_cfg',JSON.stringify(cfg));sync()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>cfg.pal==='auto'&&applyPal());
 
 /* ============ app UI ============ */
 const $=id=>document.getElementById(id);let view='home',unit=null,skill='mixed',cur=null,answered=false,solved=0,ed=null;
 function chrome(){const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
- $('stats').innerHTML=cfg.quiet?'':`<span>${ic('leaf',17)}${streak} day streak</span><span>${ic('spark',17)}${P.xp} XP</span>`;
- $('user').innerHTML=ME?`${ic('user',16)}${ME}`:'Log in';
- $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review</div></button><h4>Units</h4>`+
+ $('stats').innerHTML=cfg.quiet?'':`<span title="Your candle burns while you practice daily">${ic('leaf',19)}${streak} night${streak===1?'':'s'} lit</span><span>${ic('spark',19)}${P.xp} stardust</span>`;
+ $('user').innerHTML=ME?`${ic('user',18)}${NAME()}`:'Log in';
+ $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Scrying <span class="mut">(smart review)</span></div></button><h4>The rooms</h4>`+
   UNITS.map(u=>{const on=view==='unit'&&skill!=='smart'&&unit.id===u.id;return`<button class="ni ${on?'on':''}" data-go="${u.id}">${ic(UICON[u.id],19)}<div>${u.t}<div class="bar"><i style="width:${mastery(u.id)*100}%"></i></div></div></button>`+(on?secsOf(u).map(s=>`<button class="sub ${skill===s.id?'on':''}" data-go="${u.id}" data-skill="${s.id}"><span>${s.l}</span><i style="--p:${secM(u,s)*100}%"></i></button>`).join(''):'')}).join('');
  $('nav').classList.remove('open')}
 function home(){view='home';chrome();const dn=P.day.d===today()?P.day.n:0,h=new Date().getHours(),gr=h<12?'Good morning':h<18?'Good afternoon':'Good evening',lu=P.last&&UNITS.find(u=>u.id===P.last.u);
- $('main').innerHTML=`<section class="welcome"><div class="eyebrow">${cfg.unc?'UNC CHEM 261 mode':'General organic chemistry I'}</div><h1>${gr}${ME?', '+ME:''}.</h1><p class="lede">Pick a unit and work at your own pace, or let Smart review choose what needs the most attention.</p>
- <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',17)}Smart review</button></div>
- ${cfg.quiet?'':`<div class="goal"><span class="mono">Today: ${Math.min(dn,10)} of 10</span><div class="bar"><i style="width:${Math.min(dn,10)*10}%"></i></div></div>`}</section>
- ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name.</p>'}
- <h2 class="sec">Units</h2><div class="shelf">${UNITS.map(u=>{const m=mastery(u.id),n=P.u[u.id]?.n||0,l=secsOf(u),st=l.filter(s=>(P.q?.[u.id+'.'+s.id]?.n||0)>0).length;return`<button class="unit" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],22)}</span><b>${u.t}</b><span class="d">${u.d}</span><div><div class="bar"><i style="width:${m*100}%"></i></div><div class="lv">${level(m)} · ${Math.round(m*100)}% · ${st} of ${l.length} sections · ${n} solved</div></div></button>`}).join('')}</div>`;
+ $('main').innerHTML=`<section class="welcome"><div class="hero">${HERO}</div><div class="eyebrow">${cfg.unc?'UNC CHEM 261 mode':'General organic chemistry I'}</div><h1>${gr}${ME?', '+NAME():''}.</h1><p class="lede">Every reaction is a spell, and every unit is a room of the cottage. Learn a charm, cast it, and let scrying pick what needs the most practice.</p>
+ <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',19)}Scrying: smart review</button></div>
+ ${cfg.quiet?'':`<div class="goal"><span class="hand">Tonight's candle: ${Math.min(dn,10)} of 10 spells</span><div class="bar"><i style="width:${Math.min(dn,10)*10}%"></i></div></div>`}</section>
+ ${ME?'':'<p class="note">You are practicing as a wandering guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name.</p>'}
+ <h2 class="sec">The rooms of the cottage</h2><p class="secd">Each room is a unit. Every unit holds several charms (sections) to learn.</p><div class="shelf">${UNITS.map(u=>{const m=mastery(u.id),n=P.u[u.id]?.n||0,l=secsOf(u),st=l.filter(s=>(P.q?.[u.id+'.'+s.id]?.n||0)>0).length;return`<button class="unit" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],30)}</span><b>${u.t}<small class="hand">${ROOM[u.id]}</small></b><span class="d">${u.d}</span><div><div class="bar"><i style="width:${m*100}%"></i></div><div class="lv">${level(m)} · ${Math.round(m*100)}% · ${st} of ${l.length} charms · ${n} cast</div></div></button>`}).join('')}</div>`;
  $('lg')?.addEventListener('click',e=>{e.preventDefault();openAuth()})}
 function weakSec(){const c=[];for(const u of UNITS)for(const sc of secsOf(u)){const x=P.q?.[u.id+'.'+sc.id],acc=x&&x.r.length?x.r.reduce((a,b)=>a+b,0)/x.r.length:.2;c.push([u,sc,1.3-acc+(x&&x.r.length?0:.4)])}let r=Math.random()*c.reduce((a,b)=>a+b[2],0);for(const q of c){r-=q[2];if(r<=0)return q}return c[0]}
 function openUnit(id,sk='mixed'){view='unit';unit=UNITS.find(u=>u.id===id);if(sk!=='mixed'&&!unit.secs.some(x=>x.id===sk))sk='mixed';skill=sk;P.last={u:id,s:sk};saveP();chrome();problem()}
@@ -829,51 +1181,66 @@ const pull=(key,items)=>{let b=BAG[key];if(!b||!b.length)b=BAG[key]=S(items.map(
 function problem(){let u=unit,sec;
  if(skill==='smart'){[u,sec]=weakSec()}else{const ss=secsOf(u);sec=skill==='mixed'?pull('S'+u.id+(UNC?1:0),ss):ss.find(x=>x.id===skill)||ss[0]}
  const key='K'+u.id+sec.id+(UNC?1:0);
- for(let i=0;i<40;i++){const k=pull(key,sec.sk);try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/m\d+/g,''))+'|'+(g.a||g.draw.accept.join())+(g.opts?[...g.opts].sort().join():'');if(HIST.includes(sg)&&i<39)continue;cur={u,s:k,sec,...g};HIST.push(sg);if(HIST.length>200)HIST.shift();break}catch(e){if(i===39){console.error(e);throw e}}}
+ for(let i=0;i<40;i++){const k=pull(key,sec.sk.filter(z=>!(UNC&&z.g)));try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/m\d+/g,''))+'|'+(g.a||g.draw.accept.join())+(g.opts?[...g.opts].sort().join():'');if(HIST.includes(sg)&&i<39)continue;cur={u,s:k,sec,...g};HIST.push(sg);if(HIST.length>200)HIST.shift();break}catch(e){if(i===39){console.error(e);throw e}}}
  answered=false;paint();window.scrollTo({top:0})}
 function paint(){const u=unit,m=mastery(cur.u.id);
- const pills=skill==='smart'?'':`<div class="pills"><button class="pill ${skill==='mixed'?'on':''}" data-sk="mixed">All sections</button>${secsOf(u).map(x=>`<button class="pill ${skill===x.id?'on':''}" data-sk="${x.id}">${x.l}<i class="pm" style="--p:${secM(u,x)*100}%"></i></button>`).join('')}</div>`;
- $('main').innerHTML=`<div class="eyebrow">${skill==='smart'?'Smart review · '+cur.u.t:u.l}</div><h1 class="ph">${skill==='smart'?'Smart review':u.t}</h1>
+ const pills=skill==='smart'?'':`<div class="pills"><button class="pill ${skill==='mixed'?'on':''}" data-sk="mixed">All charms</button>${secsOf(u).map(x=>`<button class="pill ${skill===x.id?'on':''}" data-sk="${x.id}">${x.l}<i class="pm" style="--p:${secM(u,x)*100}%"></i></button>`).join('')}</div>`;
+ $('main').innerHTML=`<div class="eyebrow">${skill==='smart'?'Scrying · '+cur.u.t:ROOM[u.id]}</div><h1 class="ph">${skill==='smart'?'Scrying':u.t}</h1>
  <div class="prog"><div class="bar"><i style="width:${m*100}%"></i></div><span>${level(m)} · ${Math.round(m*100)}%</span></div>${pills}
- <div class="card"><div class="qh">${cur.sec.l} · ${cur.s.l}</div>${cur.q}<div id="ans"></div><div id="fb"></div></div>`;
+ <div class="card"><span class="ccorner">${ic('spark',22)}</span><div class="qh">${ic(UICON[cur.u.id],24)}${cur.sec.l} · ${cur.s.l}</div>${cur.q}<div id="ans"></div><div id="fb"></div></div>`;
  const A=$('ans');
  if(cur.kind==='mc'){A.className='opts';cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=cur.mols?tile(o,200,140):o;b.onclick=()=>pick(b,o);b.dataset.o=o;A.append(b)})}
- else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Drag to draw. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
+ else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Drag to draw. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">${ic('spark',18)}Cast it</button><button class="btn" id="giv">Peek in the grimoire</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer from the grimoire.')}}
 function finish(ok,msg){if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,ok);chrome();solved++;if(solved%8===0)setTimeout(()=>$('dAd').showModal(),800)}
- $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Next problem${ic('arrow',17)}</button></div>`;$('nx').onclick=problem;$('nx').focus({preventScroll:true})}
-function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'Correct.':'Not quite.')}
-function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Draw a structure first.</b></div></div>`;return}
+ $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}$('nx').onclick=problem;$('nx').focus({preventScroll:true})}
+function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'The spell holds.':'The charm fizzled.')}
+function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Draw your structure first, then cast.</b></div></div>`;return}
  let g;try{g=grade(ed.toMol(),cur.draw)}catch(e){console.error(e);g=0}
- if(g===1)finish(true,answered?'Correct, after a retry.':'Correct.');
- else{const msg=g===2?'Right connectivity, but the stereochemistry is off. Check wedges and alkene geometry, then try again.':'Not quite. Edit your drawing and check again, or show the answer.';
+ if(g===1)finish(true,answered?'The spell holds, on a second cast.':'The spell holds.');
+ else{const msg=g===2?'The atoms are bonded correctly, but the 3D arrangement is off. Check wedges and alkene geometry, then cast again.':'The charm fizzled. Tweak your drawing and cast again, or peek in the grimoire.';
   if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,false);chrome();solved++}$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>${msg}</b></div></div>`}}
 
 /* dialogs & events */
 let authMode='in';
-function openAuth(){authMode='in';authUi();$('aU').value=$('aP').value='';$('aE').textContent='';$('dAuth').showModal()}
+function openAuth(){authMode='in';authUi();gInit();$('aU').value=$('aP').value='';$('aE').textContent='';$('dAuth').showModal()}
+
+/* ---- Google sign-in (Google Identity Services) ----
+   Paste your OAuth "Web application" client ID here (see the setup steps in the README). Leave empty to keep the button inactive. */
+const GOOGLE_CLIENT_ID='';
+const jwtPart=t=>JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
+let gLoaded=null;
+const loadG=()=>gLoaded||(gLoaded=new Promise((res,rej)=>{if(window.google?.accounts?.id)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{gLoaded=null;rej(new Error('blocked'))};document.head.append(s)}));
+function gSign(resp){try{const p=jwtPart(resp.credential),id='g_'+p.sub,us=users();us[id]={google:true,name:(p.given_name||p.name||'friend').slice(0,30)};LS.set('eo_users',JSON.stringify(us));
+  if(!ME&&!LS.get('eo_data_'+id)&&LS.get('eo_data_guest'))LS.set('eo_data_'+id,LS.get('eo_data_guest'));
+  ME=id;LS.set('eo_session',id);loadP();$('dAuth').close();home()}catch(e){$('aE').textContent='Google sign-in did not work. Please try again.'}}
+async function gInit(){const box=$('gbtn');box.innerHTML='';
+ if(!GOOGLE_CLIENT_ID){box.innerHTML='<button class="btn g" id="gOff"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>';$('gOff').onclick=()=>{$('aE').textContent='Google sign-in is not switched on for this site yet.'};return}
+ try{await loadG();google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gSign,auto_select:false});google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',width:280})}
+ catch(e){box.innerHTML='<span class="mut" style="font-size:16px">Google sign-in could not load. Check your connection or ad blocker.</span>'}}
 function authUi(){$('aT').textContent=authMode==='in'?'Log in':'Create account';$('aGo').textContent=authMode==='in'?'Log in':'Sign up';$('aSw').textContent=authMode==='in'?'Create account':'I have an account'}
 $('aSw').onclick=()=>{authMode=authMode==='in'?'up':'in';authUi()};$('aX').onclick=()=>$('dAuth').close();
 $('aGo').onclick=async()=>{const n=$('aU').value.trim().toLowerCase(),pw=$('aP').value,us=users();$('aE').textContent='';
  if(!/^[a-z0-9_]{3,20}$/.test(n))return $('aE').textContent='Username: 3-20 letters, numbers or underscores.';if(pw.length<6)return $('aE').textContent='Password must be 6+ characters.';
  if(authMode==='up'){if(us[n])return $('aE').textContent='That username is taken.';const salt=crypto?.getRandomValues?[...crypto.getRandomValues(new Uint8Array(8))].join(''):''+Math.random();us[n]={salt,h:await hash(pw,salt)};LS.set('eo_users',JSON.stringify(us));
   if(!ME&&LS.get('eo_data_guest'))LS.set('eo_data_'+n,LS.get('eo_data_guest'))}
- else if(!us[n]||us[n].h!==await hash(pw,us[n].salt))return $('aE').textContent='Wrong username or password.';
+ else if(!us[n]||us[n].google||us[n].h!==await hash(pw,us[n].salt))return $('aE').textContent='Wrong username or password.';
  ME=n;LS.set('eo_session',n);loadP();$('dAuth').close();home()};
-$('user').onclick=()=>{if(ME){if(confirm('Log out of '+ME+'?')){ME='';LS.set('eo_session','');loadP();home()}}else openAuth()};
-function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.oat.c,...cfg.custom}}]]:[])];
- $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.oat.c.bg,PAL.oat.c.acc,PAL.dusk.c.bg,PAL.dusk.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
+$('user').onclick=()=>{if(ME){if(confirm('Log out of '+(users()[ME]?.name||ME)+'?')){ME='';LS.set('eo_session','');loadP();home()}}else openAuth()};
+function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
+ $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
-function settings(){$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';$('dSet').showModal()}
+function settings(){logos();$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';$('dSet').showModal()}
+$('logos').onclick=e=>{const b=e.target.closest('[data-logo]');if(!b)return;cfg.logo=b.dataset.logo;saveCfg();logos()};
 $('sws').onclick=e=>{const b=e.target.closest('[data-pal]');if(!b)return;cfg.pal=b.dataset.pal;saveCfg();swatches();pickers()};
 $('pick').oninput=e=>{const k=e.target.dataset.k;if(!k)return;cfg.custom={...curPal(),[k]:e.target.value};cfg.pal='custom';saveCfg();swatches()};
-$('pRe').onclick=()=>{cfg.pal='oat';cfg.custom=null;saveCfg();swatches();pickers()};
+$('pRe').onclick=()=>{cfg.pal='hearth';cfg.custom=null;saveCfg();swatches();pickers()};
 $('sUnc').onchange=()=>{cfg.unc=$('sUnc').checked;saveCfg()};$('sQ').onchange=()=>{cfg.quiet=$('sQ').checked;saveCfg();chrome()};
 $('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
 $('adX').onclick=()=>$('dAd').close();$('logo').onclick=home;$('menu').onclick=()=>$('nav').classList.toggle('open');$('gear').onclick=settings;
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.target.closest('[data-sk]')?.dataset.sk;
  if(g){const id=g.dataset.go;id==='home'?home():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
-$('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);$('logo').innerHTML='Res'+RING+'nance';
+$('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo();
 sync();loadP();home();
-window.__orgo={UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
+window.__orgo={chainName,genChain,monoProd,enDiag,enSVG,fcount,UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
 </script></body></html>
