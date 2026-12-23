@@ -2235,7 +2235,7 @@ function openAuth(){authMode='in';authUi();gInit();$('aU').value=$('aP').value='
 
 /* ---- Google sign-in (Google Identity Services) ----
    Paste your OAuth "Web application" client ID here (see the setup steps in the README). Leave empty to keep the button inactive. */
-const GOOGLE_CLIENT_ID='';
+const GOOGLE_CLIENT_ID='859167560675-k4a67veji0fm6450bkd9745g58patede.apps.googleusercontent.com';
 const jwtPart=t=>JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));
 let gLoaded=null;
 const loadG=()=>gLoaded||(gLoaded=new Promise((res,rej)=>{if(window.google?.accounts?.id)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{gLoaded=null;rej(new Error('blocked'))};document.head.append(s)}));
