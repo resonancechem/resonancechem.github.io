@@ -147,9 +147,19 @@ a{color:var(--acc)}
 .opt.ok:after,.opt.no:after{position:absolute;top:5px;right:11px;font:700 19px/1 var(--body)}
 .opt.ok:after{content:"\2713";color:var(--ok)}.opt.no:after{content:"\2715";color:var(--no)}
 .opt.no:before,.fb.no:before{border-style:dashed}
-.sc .floaty{animation:floaty 7s ease-in-out var(--l) infinite alternate}@keyframes floaty{to{transform:translateY(-9px)}}
-.sc .wind{stroke-dasharray:6 10;animation:wd 6s linear var(--l) infinite}@keyframes wd{to{stroke-dashoffset:-64}}
-.sc .ff.up{animation-name:emb}@keyframes emb{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-70px)}}
+.sc .bob{animation:bobk var(--d,4s) ease-in-out infinite alternate}@keyframes bobk{to{transform:translateY(-8px)}}
+.sc .rock{animation:bobk var(--d,5s) ease-in-out infinite alternate;transform-box:fill-box}
+.sc .dash{stroke-dasharray:8 12;animation:wd 5s linear var(--l,0s) infinite}.sc .ribbon{stroke-dasharray:14 10;animation-duration:3.4s}@keyframes wd{to{stroke-dashoffset:-80}}
+.sc .cdrift{animation:cdr var(--d,60s) ease-in-out var(--l,0s) infinite alternate}@keyframes cdr{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.sc .spin{animation:spk 90s linear infinite}@keyframes spk{to{transform:rotate(360deg)}}
+.sc .sl{animation:slk var(--d,14s) linear infinite}.sc .sr{animation:srk var(--d,14s) linear infinite}@keyframes slk{to{transform:translateX(-40px)}}@keyframes srk{from{transform:translateX(-40px)}}
+.sc .surge{animation:surgek 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 100%}@keyframes surgek{to{transform:translate(4px,-6px) rotate(-2deg)}}
+.sc .cross{animation:crossk var(--d,46s) linear var(--l,0s) infinite}@keyframes crossk{to{transform:translateX(1060px)}}
+.sc .bisonfly .leg{animation:legk .9s ease-in-out var(--l,0s) infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes legk{to{transform:rotate(-14deg)}}
+.sc .plume{animation:plk 6s ease-out var(--l,0s) infinite;transform-box:fill-box}@keyframes plk{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translate(10px,-34px)}}
+.sc .ember{animation:emb var(--d,3s) ease-out var(--l,0s) infinite}@keyframes emb{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-64px)}}
+.sc .lant{animation:lnk 16s ease-in var(--l,0s) infinite;transform-box:fill-box}@keyframes lnk{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--x,0),-210px)}}
+@media (prefers-reduced-motion:reduce){.sc *{animation:none!important}}
 /* Four Elements style */
 .el{--r1:26px;--r2:20px}
 .el h1,.el h2,.el .logo .wm,.el .unit b,.el .fb b,.el h3{font-family:'Marcellus','IM Fell English',Georgia,serif;letter-spacing:.02em}
@@ -1283,53 +1293,88 @@ function carvedScene(){const{h,sv}=sceneInfo();
  return o+`<p class="life">${phase} in the valley · ${have} of ${CRE.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at} correct answers; you have ${sv})`:' · everyone is here'}</p>`}
 
 
-/* ===== Four Elements style: a painted landscape ===== */
+/* ===== Four Elements style: temple-art landscape with every element ===== */
 const mixh=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
-function island(x,y,s,sy){return`<g transform="translate(${x} ${y}) scale(${s})"><g class="floaty" style="--l:${sy}s"><path d="M-46 0Q-30 -10 0 -10T46 0Q40 8 30 14Q18 34 0 46Q-18 34 -30 14Q-40 8 -46 0Z" fill="#7a6a58" stroke="#3a2c20" stroke-width="3"/><path d="M-46 0Q-30 -10 0 -10T46 0Q20 6 0 4T-46 0Z" fill="var(--pa)" stroke="#3a2c20" stroke-width="3"/><path d="M-10 -9v-12h20v12zM-14 -21q14-8 28 0zM-8 -29h16l-8-9z" fill="#fff6e6" stroke="#3a2c20" stroke-width="2.4" stroke-linejoin="round"/><path d="M-12 14l4 16M10 12l-3 20" stroke="#3a2c20" stroke-width="2"/></g></g>`}
-function swirl(x,y,s,d){return`<g transform="translate(${x} ${y}) scale(${s})"><path class="wind" style="--l:${d}s" d="M0 0C30 -14 60 -6 84 -16S128 -34 120 -50S88 -52 92 -40S112 -38 108 -44" fill="none" stroke="#fffaf0" stroke-opacity=".85" stroke-width="3.4" stroke-linecap="round"/></g>`}
-function paintedScene(){const{h,sv}=sceneInfo(),pc=curPal(),eff=cfg.cb?{...pc,...(lum(pc.bg)<.3?CBD:CBL)}:pc,A=eff.acc,A2=eff.acc2,el=cfg.el||'air';
+const TI='#3a2a20';
+/* ruyi cloud: temple-style scrolling cloud */
+function ruyi(x,y,s,fill,dur,dl){return`<g transform="translate(${x} ${y}) scale(${s})"><g class="cdrift" style="--d:${dur}s;--l:${dl}s"><path d="M-46 8C-60 8-62-10-46-12C-44-28-22-30-16-18C-8-30 18-28 20-12C34-20 52-8 46 6C56 10 50 22 36 20H-36C-50 22-56 14-46 8Z" fill="${fill}" stroke="${TI}" stroke-width="2.6"/><path d="M-30 8c-8-4-4-14 4-12M-6 6c-8-4-4-16 6-14M16 8c-8-4-4-14 4-12" stroke="${TI}" stroke-width="2.2" fill="none" stroke-opacity=".7"/></g></g>`}
+/* floating air temple: tiered pagoda roofs on a rock */
+function temple(x,y,s,d,A,A2){return`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="--d:${d}s"><path d="M-44 0Q-26 -9 0 -9T44 0Q36 10 26 14Q16 36 0 50Q-16 36 -26 14Q-36 10 -44 0Z" fill="#a8916f" stroke="${TI}" stroke-width="3"/><path d="M-44 0Q-26 -9 0 -9T44 0Q20 7 0 4T-44 0Z" fill="#7da560" stroke="${TI}" stroke-width="3"/><path d="M-18 -8v-14h36v14z" fill="#fff4de" stroke="${TI}" stroke-width="2.6"/><path d="M-26 -22Q0 -30 26 -22L18 -28H-18zM-16 -28Q0 -36 16 -28L10 -34H-10z" fill="${A}" stroke="${TI}" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 -34v-8M-4 -40h8" stroke="${TI}" stroke-width="2.4"/><path d="M-10 -8v-9h6v9M4 -8v-9h6v9" fill="${A2}" stroke="${TI}" stroke-width="1.8"/><path d="M-14 16l3 16M10 14l-2 20" stroke="${TI}" stroke-width="2"/></g></g>`}
+/* sky bison: original shaggy flying beast, six legs, broad flat tail, horns */
+function bison(x,y,s,flip,night){const body=night>.5?'#d9cdb0':'#fbf3e1',br='#b9783c';return`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><g class="bisonfly"><g class="bob" style="--d:3.2s">
+<path d="M-60 -2C-84 -34-124 -22-122 6C-120 30-84 36-58 16Z" fill="${body}" stroke="${TI}" stroke-width="3.4"/><path d="M-70 4C-84 -12-110 -6-112 8C-108 22-88 24-72 14" fill="${br}" stroke="${TI}" stroke-width="2.6"/>
+${[-36,2,40].map((lx,i)=>`<g class="leg" style="--l:${-i*.25}s"><path d="M${lx+8} 24v18q0 8 7 8h10q6 0 6-7v-3z" fill="#e8dcc2" stroke="${TI}" stroke-width="2.8"/></g>`).join('')}
+<path d="M-62 -4C-66 -34-20 -44 20 -40C58 -38 76 -22 72 8C70 30 40 40 4 38C-30 38-58 28-62 -4Z" fill="${body}" stroke="${TI}" stroke-width="3.4"/>
+<path d="M-56 20q6 10 12 0q6 10 12 0q6 10 12 0q6 10 12 0q6 10 12 0q6 10 12 0q6 10 12 0" fill="none" stroke="${TI}" stroke-width="2.2"/>
+<path d="M-30 -36C-10 -46 24 -48 52 -34L44 -22C20 -30-6 -28-30 -22Z" fill="${br}" stroke="${TI}" stroke-width="2.6"/>
+${[-30,-6,18].map((lx,i)=>`<g class="leg" style="--l:${-i*.25-.12}s"><path d="M${lx+4} 26v18q0 8 7 8h10q6 0 6-7v-3z" fill="${body}" stroke="${TI}" stroke-width="3"/></g>`).join('')}
+<path d="M58 -30C94 -42 126 -22 124 6C122 30 92 38 66 26C56 18 54 -14 58 -30Z" fill="${body}" stroke="${TI}" stroke-width="3.4"/>
+<path d="M62 -30C98 -40 118 -24 120 -8C100 -14 82 -14 62 -10Z" fill="${br}" stroke="${TI}" stroke-width="2.6"/>
+<path d="M74 -34C64 -66 34 -70 22 -52" fill="none" stroke="${TI}" stroke-width="6.5"/><path d="M74 -34C64 -66 34 -70 22 -52" fill="none" stroke="#f1d9a0" stroke-width="2.6"/>
+<path d="M102 -32C104 -62 130 -70 142 -54" fill="none" stroke="${TI}" stroke-width="6.5"/><path d="M102 -32C104 -62 130 -70 142 -54" fill="none" stroke="#f1d9a0" stroke-width="2.6"/>
+<circle cx="102" cy="-4" r="4.6" fill="${TI}"/><circle cx="103.6" cy="-5.6" r="1.6" fill="#fff"/><path d="M118 8q6 5 4 13" fill="none" stroke="${TI}" stroke-width="2.8"/><path d="M92 14q10 8 22 2" fill="none" stroke="${TI}" stroke-width="2.4"/>
+</g></g></g>`}
+/* lotus (Buddhist offering flower) */
+function lotus(x,y,s,c){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-6-18 4-26q6 12 0 26zM22 0q6-18-4-26q-6 12 0 26zM-12 0q-10-26 12-38q22 12 12 38zM-4 0q-4-20 4-28q8 8 4 28z" fill="${c}" stroke="${TI}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-30 2q30 8 60 0" stroke="${TI}" stroke-width="2.4" fill="none"/></g>`}
+function paintedScene(){const{h,sv}=sceneInfo(),pc=curPal(),eff=cfg.cb?{...pc,...(lum(pc.bg)<.3?CBD:CBL)}:pc,A=eff.acc,A2=eff.acc2;
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1,twi=up&&e>.03&&e<.3?1-(e-.03)/.27:0;
- const cx=f1(120+560*t),cy=f1(226-150*Math.sin(Math.PI*t)),HZ=226,dayfolk=night<.6;
+ const cx=f1(130+540*t),cy=f1(206-110*Math.sin(Math.PI*t)),dayfolk=night<.6;
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
- const dT=mixh(A2,'#ffffff',.7),dB=mixh(A,'#ffffff',.88),tT=mixh('#2a2550',A,.2),tB=mixh(A2,'#ff9a52',.55),nT=mixh('#0f1322',A2,.14),nB=mixh('#1a2038',A,.2);
+ const dT='#bfe3ec',dB='#fdf1d2',tT='#3a3470',tB='#ffa464',nT='#0e1426',nB='#212a4a';
  const sT=twi>0?mixh(dT,tT,Math.min(1,twi*1.6)):night>.5?mixh(dT,nT,night):dT,sB=twi>0?mixh(dB,tB,Math.min(1,twi*1.5)):night>.5?mixh(dB,nB,night):dB;
- const far=mixh(A,'#ffffff',el==='water'?.7:.55),mid=mixh(A,'#ffffff',.36),near=mixh(A,'#1a1410',.4),wat=mixh(A2,'#ffffff',.5),bank=mixh(A,'#ffffff',.5),ink=night>.5?'#f1e6d0':'#3a2c20';
- let o=`<svg class="sc" viewBox="0 0 800 340" role="img" aria-label="A painted landscape. It is ${phase.toLowerCase()} and the world grows livelier as you learn." style="--cut:${ink};--blk:${ink};--pa:${mixh(A,'#ffffff',.2)}" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+ const ink=night>.5?'#f1e6d0':TI;
+ let o=`<svg class="sc" viewBox="0 0 800 340" role="img" aria-label="A temple-art landscape with floating air temples, ice peaks, stone pillars, a volcano, ocean waves and a flying sky bison. It is ${phase.toLowerCase()}." style="--cut:${ink};--blk:${night>.5?'#3a2f2a':'#fbf3e1'}" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
  o+=`<defs><clipPath id="pf"><rect x="12" y="12" width="776" height="316" rx="28"/></clipPath><linearGradient id="psk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sT}"/><stop offset="1" stop-color="${sB}"/></linearGradient>
  <linearGradient id="pmist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
- <radialGradient id="pg"><stop offset="0" stop-color="${A2}" stop-opacity=".75"/><stop offset="1" stop-color="${A2}" stop-opacity="0"/></radialGradient></defs>`;
- o+=`<g clip-path="url(#pf)"><rect x="0" y="0" width="800" height="340" fill="url(#psk)"/>`;
- // stars + celestial
+ <radialGradient id="pg"><stop offset="0" stop-color="#ffc56a" stop-opacity=".8"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="lava"><stop offset="0" stop-color="#ffd35a"/><stop offset="1" stop-color="#e0562a" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#pf)"><rect width="800" height="340" fill="url(#psk)"/>`;
  const ST=[[90,60],[160,110],[250,50],[330,96],[420,56],[520,100],[610,54],[700,96],[740,150],[60,150],[470,140]];
  if(night>.35)o+=`<g style="opacity:${f1(Math.min(1,(night-.35)/.5))}">`+ST.map(([x,y],i)=>`<circle class="twinkle" cx="${x}" cy="${y}" r="${i%3?1.8:2.8}" fill="#fff8e6"/>`).join('')+`</g>`;
- if(up){o+=`<circle cx="${cx}" cy="${cy}" r="110" fill="url(#pg)" opacity="${f1(.4+.5*(1-e))}"/><g transform="translate(${cx} ${cy})"><circle r="48" stroke="${A2}" stroke-opacity=".45" stroke-width="2"/><circle r="38" fill="${mixh(A2,'#fff3c9',.35)}" stroke="${A2}" stroke-width="3"/><circle r="26" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></g>`}
- else{o+=`<circle cx="${cx}" cy="${cy}" r="80" fill="#fff4d6" opacity=".16"/><g transform="translate(${cx} ${cy})"><circle r="32" fill="#fbf1d6" stroke="#e8d9b0" stroke-width="2"/><circle cx="-9" cy="-6" r="6" fill="#e6d7ae"/><circle cx="10" cy="9" r="4.5" fill="#e6d7ae"/><circle cx="6" cy="-14" r="3" fill="#e6d7ae"/></g>`}
- if(dayfolk&&e>.15)o+=`<g fill="#fffaf0" opacity=".9"><ellipse cx="170" cy="96" rx="34" ry="11"/><ellipse cx="196" cy="86" rx="22" ry="10"/><ellipse cx="560" cy="74" rx="38" ry="12"/><ellipse cx="590" cy="64" rx="22" ry="10"/><ellipse cx="350" cy="150" rx="28" ry="9"/></g>`;
- if(el==='air')o+=island(160,118,1,0)+island(556,78,.8,-3)+island(690,150,.6,-6)+swirl(250,70,1,0)+swirl(430,170,.7,-2);
- // far mountains
- const FM='M0 226L82 158Q112 136 138 166L226 98Q250 80 276 104L330 150L396 120Q420 108 444 130L520 96Q544 84 570 106L640 156L700 134Q730 124 760 150L800 190V340H0Z';
- o+=`<path d="${FM}" fill="${far}" stroke="${far}" stroke-width="8"/>`;
- if(el==='water')o+=`<g fill="#fff"><path d="M226 98l-22 30l14-6l10 14l10-12l12 8z"/><path d="M520 96l-22 30l14-6l10 14l10-12l12 8z"/></g>`;
- if(el==='fire')o+=`<path d="M300 226L396 86L492 226Z" fill="${mixh('#3a2c20',A,.25)}" stroke="${mixh('#3a2c20',A,.25)}" stroke-width="8"/><path d="M372 110L396 86L420 110Q396 124 372 110Z" fill="${A2}"/><path d="M386 112l-8 40M404 114l10 34M396 120v50" stroke="${A}" stroke-width="5"/><g class="embers">${[0,1,2,3,4,5].map(i=>`<circle class="ff up" cx="${382+i*9}" cy="86" r="2.6" fill="${A2}" style="--d:${2.4+i*.5}s;--l:${-i*.7}s"/>`).join('')}</g>`;
- if(el==='earth')o+=`<g fill="${mixh(A2,'#ffffff',.15)}" stroke="#3a2c20" stroke-width="3">${[[110,226,70],[168,226,104],[596,226,92],[652,226,60],[720,226,84]].map(([x,y,hh])=>`<path d="M${x-14} ${y}V${y-hh}h28V${y}z"/>`).join('')}</g>`;
- o+=`<rect x="0" y="170" width="800" height="62" fill="url(#pmist)" opacity="${f1(1-night*.75)}"/>`;
+ // sun with lotus-petal halo / moon
+ if(up){o+=`<circle cx="${cx}" cy="${cy}" r="120" fill="url(#pg)" opacity="${f1(.35+.5*(1-e))}"/><g transform="translate(${cx} ${cy})"><g class="spin">${Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5})" d="M0 -62q-9-12 0-24q9 12 0 24z" fill="#ffd774" stroke="${TI}" stroke-width="2"/>`).join('')}</g><circle r="50" fill="#fff3c6" stroke="${TI}" stroke-width="3"/><circle r="36" fill="#ffd774" stroke="${TI}" stroke-width="2.4"/><circle r="22" fill="none" stroke="${TI}" stroke-width="1.8" stroke-dasharray="2 5"/></g>`}
+ else{o+=`<circle cx="${cx}" cy="${cy}" r="86" fill="#fff4d6" opacity=".14"/><g transform="translate(${cx} ${cy})"><g class="spin">${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0 -46q-6-9 0-17q6 8 0 17z" fill="#f4e7c3" stroke="#f4e7c3" stroke-width="1.5"/>`).join('')}</g><circle r="32" fill="#fbf1d6" stroke="#e8d9b0" stroke-width="2"/><circle cx="-9" cy="-6" r="6" fill="#e6d7ae"/><circle cx="10" cy="9" r="4.5" fill="#e6d7ae"/></g>`}
+ // ruyi clouds
+ o+=ruyi(150,86,1,dayfolk?'#fffaf0':'#8f93b4',60,0)+ruyi(560,64,1.1,dayfolk?'#fffaf0':'#8f93b4',74,-20)+ruyi(380,140,.7,dayfolk?'#fff3df':'#7d82a6',52,-10);
+ // far wind ribbons (air)
+ o+=`<g class="windg" stroke="#ffffff" stroke-width="3.2" stroke-opacity=".9"><path class="dash" d="M30 120C90 100 150 130 210 108S300 86 340 104C372 118 360 144 336 136" style="--l:0s"/><path class="dash" d="M440 178C500 160 560 188 620 166S720 150 770 170" style="--l:-3s"/></g>`;
+ // floating air temples
+ o+=temple(148,150,1,6,A,A2)+temple(612,104,.78,7.5,A,A2)+temple(722,176,.55,5.5,A,A2);
+ // ice peaks (water) left, volcano (fire) centre, stone pillars (earth) right
+ o+=`<path d="M0 232L58 150L92 188L128 120L176 196L214 160L262 232Z" fill="#d6ecf5" stroke="${TI}" stroke-width="3"/><path d="M128 120l-16 28l12-4l8 14l8-12l12 10z" fill="#fff" stroke="${TI}" stroke-width="2"/><path d="M58 150l-12 20l10-3l6 10z" fill="#fff" stroke="${TI}" stroke-width="2"/><path d="M80 186l10 12M150 168l8 14" stroke="#7fb8d0" stroke-width="2.4"/>`;
+ o+=`<path d="M290 236L368 112Q392 92 416 112L494 236Z" fill="#7a4a3a" stroke="${TI}" stroke-width="3"/><path d="M368 112Q392 126 416 112Q392 100 368 112Z" fill="#ff9a3c" stroke="${TI}" stroke-width="2.4"/><circle cx="392" cy="112" r="24" fill="url(#lava)"/><path d="M382 120q-6 34 -2 70M402 122q8 30 4 64" stroke="#ff8a2c" stroke-width="4.2" fill="none"/>`;
+ o+=`<g class="smoke">${[0,1,2].map(i=>`<path class="plume" style="--l:${-i*2.4}s" d="M392 98q-14-14 0-26q14-12 0-26" stroke="${night>.5?'#b8aab0':'#8a7a72'}" stroke-width="4" fill="none"/>`).join('')}</g>`;
+ o+=`<g class="embers">${[0,1,2,3,4,5,6].map(i=>`<circle class="ember" cx="${376+i*7}" cy="104" r="2.6" fill="#ffc24a" style="--d:${2.2+i*.45}s;--l:${-i*.6}s"/>`).join('')}</g>`;
+ o+=`<g fill="#b89b6c" stroke="${TI}" stroke-width="3">${[[560,236,88,40],[604,236,124,34],[646,236,70,38],[690,236,104,42],[738,236,60,34]].map(([x,y,hh,w])=>`<g class="rock" style="--d:${5+hh/40}s"><path d="M${x-w/2} ${y}V${y-hh}h${w}V${y}z"/><path d="M${x-w/2} ${y-hh}h${w}" stroke-width="5"/><path d="M${x-w/2+6} ${y-hh*.5}h${w-12}M${x-w/2+6} ${y-hh*.25}h${w-12}" stroke-width="1.6" stroke-opacity=".6"/></g>`).join('')}</g>`;
+ // earthbent floating boulders
+ o+=`<g fill="#b89b6c" stroke="${TI}" stroke-width="3"><g class="bob" style="--d:3.6s"><path d="M520 150l14-10l16 4l6 14l-12 10l-18-2z"/></g><g class="bob" style="--d:4.4s"><path d="M470 186l10-7l12 3l4 10l-9 7l-13-2z"/></g></g>`;
+ o+=`<rect x="0" y="176" width="800" height="62" fill="url(#pmist)" opacity="${f1(.9*(1-night*.7))}"/>`;
  o+=CRE.filter(c=>c.k==='village'&&sv>=c.at).map((c,i)=>makeCre(c,i,night,ink)).join('');
- // hills
- o+=`<path d="M0 262Q120 212 240 240T440 250T640 232T800 236V340H0Z" fill="${mid}" stroke="${mid}" stroke-width="6"/><g transform="translate(588 176)">${hut(0,1,night)}</g><rect x="0" y="214" width="800" height="40" fill="url(#pmist)" opacity="${f1(.6*(1-night*.8))}"/>`;
- // water + bank
- o+=`<path d="M0 268C170 256 250 284 360 270S560 256 800 272V294C560 278 470 304 360 292S170 278 0 292Z" fill="${wat}" stroke="${A2}" stroke-width="2.4"/><path d="M60 278q10-5 20 0t20 0M210 284q10-5 20 0t20 0M340 276q10-5 20 0t20 0M480 268q10-5 20 0t20 0M620 276q10-5 20 0t20 0" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.6"/>`;
- if(el==='water')o+=`<g fill="none" stroke="#ffffff" stroke-width="3" stroke-opacity=".9"><path d="M120 282c14-16 36-6 28 8c-6 8-18 4-14-4"/><path d="M600 280c14-16 36-6 28 8c-6 8-18 4-14-4"/></g>`;
- o+=`<path d="M0 292Q250 282 480 294T800 288V340H0Z" fill="${bank}" stroke="${bank}" stroke-width="4"/>`;
- o+=`<g stroke="${night>.5?'#f1e6d0':'#3a2c20'}" stroke-width="2.6" fill="none" opacity=".75">${fern(60,330,120,-14,1)}${fern(120,330,80,12,.8)}${fern(740,330,120,14,1)}${fern(686,330,80,-12,.8)}</g>`;
- if(el==='earth')o+=`<g fill="${mixh(A2,'#ffffff',.2)}" stroke="#3a2c20" stroke-width="3"><path d="M280 330l10-18h22l10 18z"/><path d="M500 330l8-14h18l8 14z"/></g>`;
- o+=`<g stroke-linecap="round">`+CRE.filter(c=>sv>=c.at&&!['village','smoke'].includes(c.k)&&c.k!=='fireflies'&&(dayfolk||!['bird','flock','fly'].includes(c.k))).map((c,i)=>makeCre(c,i+1,night,ink)).join('')+`</g>`;
- if(sv>=320)o+=makeCre(CRE[CRE.length-1],0,night,ink);
- // night / twilight tint, then lights
- if(night>.05)o+=`<rect x="0" y="0" width="800" height="340" fill="#0d1230" opacity="${f1(.5*night)}" style="mix-blend-mode:multiply"/>`;
- if(twi>0)o+=`<rect x="0" y="${HZ-70}" width="800" height="120" fill="url(#pg)" opacity="${f1(twi*.7)}"/>`;
- if(night>.3)o+=CRE.filter(c=>c.k==='fireflies'&&sv>=c.at).map(c=>makeCre(c,0,night,ink)).join('')+`<g fill="${A2}"><circle cx="612" cy="205" r="9" opacity=".5"/><circle cx="612" cy="205" r="4"/></g>`;
- o+=`</g><rect x="12" y="12" width="776" height="316" rx="28" stroke="${A2}" stroke-width="4"/><rect x="22" y="22" width="756" height="296" rx="20" stroke="${A2}" stroke-width="1.6" stroke-opacity=".7"/>`;
- o+=[[34,34,1,1],[766,34,-1,1],[34,306,1,-1],[766,306,-1,-1]].map(([x,y,sx,sy])=>`<path transform="translate(${x} ${y}) scale(${sx} ${sy})" d="M0 0q16 0 16 14q0 12-12 12q-8 0-8-8q0-6 6-6" stroke="${A2}" stroke-width="2.6"/>`).join('');
+ // hills + hut
+ o+=`<path d="M0 262Q120 218 240 244T440 252T640 236T800 240V340H0Z" fill="#9db87a" stroke="${TI}" stroke-width="3"/><g transform="translate(588 184)">${hut(0,1,night)}</g>`;
+ // ocean of seigaiha / temple wave scrolls
+ const W=['#2a8aa8','#34a0b8','#5ab9c8','#8fd2dc','#bde8ee'];
+ o+=`<rect x="0" y="266" width="800" height="70" fill="${W[0]}" stroke="${TI}" stroke-width="3"/>`;
+ for(let j=0;j<5;j++){const y=270+j*11,dir=j%2?'sl':'sr';o+=`<g class="${dir}" style="--d:${14+j*3}s">`;for(let i=-1;i<22;i++){const x=i*40+(j%2)*20;o+=`<path d="M${x-22} ${y+14}a22 22 0 0 1 44 0z" fill="${W[Math.min(4,j+1)]}" stroke="${TI}" stroke-width="2.2"/><path d="M${x-15} ${y+14}a15 15 0 0 1 30 0M${x-8} ${y+14}a8 8 0 0 1 16 0" stroke="${TI}" stroke-width="1.6" stroke-opacity=".75"/>`}o+=`</g>`}
+ // water-bent ribbon arcing out of the sea
+ o+=`<path class="dash ribbon" style="--l:0s" d="M250 296C270 230 340 214 400 244S480 300 520 262" stroke="#ffffff" stroke-width="7" stroke-opacity=".9"/><path class="dash ribbon" style="--l:-1.6s" d="M250 296C270 230 340 214 400 244S480 300 520 262" stroke="${W[1]}" stroke-width="3.4"/>`;
+ // great curling wave with claw-like spirals (left foreground)
+ o+=`<g class="surge"><path d="M-6 336V292C0 262 24 238 62 230C94 224 120 238 122 258C112 248 94 248 88 260C102 262 106 278 98 288C88 274 72 276 70 290C66 306 72 322 84 336Z" fill="${W[3]}" stroke="${TI}" stroke-width="3.4"/><path d="M26 290C32 266 52 250 72 246M44 306C50 290 62 280 78 278" stroke="${TI}" stroke-width="2.2" fill="none" stroke-opacity=".75"/><g fill="#fff" stroke="${TI}" stroke-width="2"><circle cx="104" cy="252" r="5"/><circle cx="116" cy="262" r="4"/><circle cx="96" cy="240" r="3.4"/><circle cx="76" cy="234" r="3"/></g></g>`;
+ // bank with lotuses
+ o+=`<path d="M0 306Q250 292 480 308T800 300V340H0Z" fill="#e4c99a" stroke="${TI}" stroke-width="3"/>`;
+ o+=lotus(300,326,.9,'#ffb3c1')+lotus(372,330,.7,'#fff0f3')+lotus(560,328,.85,'#ffb3c1')+lotus(646,332,.7,'#fff0f3');
+ o+=`<g stroke="${TI}" stroke-width="2.6" fill="none" opacity=".8">${fern(742,336,110,12,1)}${fern(690,336,76,-12,.8)}</g>`;
+ // creatures
+ o+=`<g stroke-linecap="round">`+CRE.filter(c=>sv>=c.at&&!['village','smoke','fireflies'].includes(c.k)&&(dayfolk||!['bird','flock','fly'].includes(c.k))).map((c,i)=>makeCre(c,i+1,night,ink)).join('')+`</g>`;
+ // sky bison
+ o+=`<g class="cross" style="--d:46s;--l:-17s"><g transform="translate(-170 0)">${bison(0,96,.42,false,night)}</g></g><g class="cross" style="--d:70s;--l:-44s"><g transform="translate(-170 0)">${bison(0,190,.26,true,night)}</g></g>`;
+ // fire lanterns rising
+ o+=`<g class="lanterns">${[0,1,2,3,4].map(i=>`<g class="lant" style="--l:${-i*3.2}s;--x:${i*18}px"><g transform="translate(${664+i*20} 300)"><path d="M-6 -8h12l3 14h-18z" fill="#ff8a3c" stroke="${TI}" stroke-width="2"/><path d="M-6 -8q6-6 12 0" stroke="${TI}" stroke-width="2"/></g></g>`).join('')}</g>`;
+ if(night>.05)o+=`<rect width="800" height="340" fill="#0d1230" opacity="${f1(.42*night)}" style="mix-blend-mode:multiply"/>`;
+ if(twi>0)o+=`<rect x="0" y="150" width="800" height="120" fill="url(#pg)" opacity="${f1(twi*.6)}"/>`;
+ if(night>.3)o+=CRE.filter(c=>c.k==='fireflies'&&sv>=c.at).map(c=>makeCre(c,0,night,ink)).join('');
+ o+=`</g><rect x="12" y="12" width="776" height="316" rx="28" stroke="${TI}" stroke-width="5"/><rect x="21" y="21" width="758" height="298" rx="20" stroke="#d9a441" stroke-width="2"/>`;
+ // temple-eave corner scrolls
+ o+=[[34,34,1,1],[766,34,-1,1],[34,306,1,-1],[766,306,-1,-1]].map(([x,y,sx,sy])=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="M0 0q18 0 18 14q0 12-12 12q-8 0-8-8q0-6 6-6" stroke="#d9a441" stroke-width="2.8"/><circle cx="9" cy="14" r="2" fill="#d9a441" stroke="none"/></g>`).join('');
  o+=`</svg>`;
  const have=CRE.filter(c=>sv>=c.at).length,nx=CRE.find(c=>sv<c.at);
  return o+`<p class="life">${phase} in the valley · ${have} of ${CRE.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at} correct answers; you have ${sv})`:' · everyone is here'}</p>`}
@@ -1366,7 +1411,7 @@ const onCol=h=>con(h,'#ffffff')>=con(h,'#1f1d1a')?'#ffffff':'#1f1d1a';
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const palKey=()=>cfg.pal==='auto'?(dark()?'garden':'hearth'):(cfg.pal==='custom'&&!cfg.custom?'hearth':cfg.pal);
 const effPal=()=>{const c=curPal();return cfg.cb?{...c,...(lum(c.bg)<.3?CBD:CBL)}:c};
-const curPal=()=>{if(cfg.style==='elements')return ELP[cfg.el||'air'].c;const k=palKey();return k==='custom'?{...PAL.hearth.c,...cfg.custom}:PAL[k]?.c||PAL.hearth.c};
+const curPal=()=>{if(cfg.style==='elements')return ELP.air.c;const k=palKey();return k==='custom'?{...PAL.hearth.c,...cfg.custom}:PAL[k]?.c||PAL.hearth.c};
 const onPaper=h=>{let x=h;for(let i=0;i<14&&con(x,'#f7f0e0')<4.5;i++){const c=[1,3,5].map(j=>Math.round(parseInt(x.slice(j,j+2),16)*.9));x='#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}return x};
 function applyPal(){const c=effPal(),st=document.documentElement.style;PK.forEach(k=>st.setProperty('--'+k,c[k]));st.setProperty('--onacc',onCol(c.acc));st.setProperty('--tacc',onPaper(c.acc));{const dk=lum(c.bg)<.3,mx=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');st.setProperty('--blk',dk?mx(c.bg,'#2a1a10',.45):mx(c.ink,'#7a4a2a',.5));st.setProperty('--cut',dk?c.ink:c.card)}st.setProperty('--tacc2',onPaper(c.acc2));st.colorScheme=lum(c.bg)<.3?'dark':'light';document.body.classList.toggle('el',cfg.style==='elements');{const AM=cfg.cb?ATCB:AT;Object.keys(AM).forEach(k=>{ALAB[k]=AM[k];st.setProperty('--a-'+k,AM[k])})}if(typeof applyLogo==='function'&&$('logo'))applyLogo()}
 const sync=()=>{UNC=cfg.unc;if(!cfg.logoPicked)cfg.logo='arrow';if(cfg.pal!=='auto'&&cfg.pal!=='custom'&&!PAL[cfg.pal])cfg.pal=MIG[cfg.pal]||'hearth';applyPal()};
@@ -1443,7 +1488,7 @@ $('user').onclick=()=>{if(ME){if(confirm('Log out of '+(users()[ME]?.name||ME)+'
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
-function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','Four Elements']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=!on;$('els').innerHTML=EL_KEYS.map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=on}
+function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','Four Elements']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=true;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=on}
 const rescene=()=>{chrome();if(view==='home')home()};
 function settings(){styles();$('sCB').checked=!!cfg.cb;logos();$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';$('dSet').showModal()}
 $('logos').onclick=e=>{const b=e.target.closest('[data-logo]');if(!b)return;cfg.logo=b.dataset.logo;cfg.logoPicked=true;saveCfg();logos()};
