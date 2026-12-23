@@ -202,28 +202,30 @@ body.po .sc{border-radius:6px;box-shadow:7px 7px 0 var(--acc2)}
 .a-s{position:absolute;transform:translate(-50%,-100%)}
 .a-s img{display:block;width:100%;height:auto}
 .artframe{position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,#d9a441 80%,transparent)}
-@keyframes aFly{0%{left:-8%;margin-top:0}25%{margin-top:-1.4%}50%{margin-top:.8%}75%{margin-top:-1%}100%{left:108%;margin-top:0}}
-.a-fly{animation:aFly var(--d,50s) linear var(--l,0s) infinite;transform:translate(-50%,-50%)}
+.a-track{position:absolute;inset:0;will-change:transform,opacity;backface-visibility:hidden}
+@keyframes aTrack{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),0,0)}}
+@keyframes aTrackF{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate3d(var(--dx),0,0);opacity:0}}
+.tk-fly{animation:aTrack var(--d,50s) linear var(--l,0s) infinite}
+.tk-walk,.tk-swim{animation:aTrackF var(--d,34s) linear var(--l,0s) infinite}
+@keyframes aBobF{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}25%{transform:translate3d(0,-1.2%,0) rotate(-1.5deg)}50%{transform:translate3d(0,.4%,0) rotate(0)}75%{transform:translate3d(0,-1%,0) rotate(1.5deg)}}
+.a-bird{animation:aBobF 5.5s ease-in-out infinite}
 @keyframes aW1{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes aW2{0%,49%{opacity:0}50%,100%{opacity:1}}
-.a-fly .a-w1{animation:aW1 .5s steps(1) infinite}.a-fly .a-w2{position:absolute;left:0;top:0;animation:aW2 .5s steps(1) infinite}
-@keyframes aWalk{0%{left:var(--x0);opacity:0}8%{opacity:1}92%{opacity:1}100%{left:var(--x1);opacity:0}}
-.a-walk{animation:aWalk var(--d,34s) linear infinite}
-@keyframes aBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
-.a-walk img{animation:aBob .9s ease-in-out infinite}
-@keyframes aSwim{0%{left:var(--x0);opacity:0}10%{opacity:1}90%{opacity:1}100%{left:var(--x1);opacity:0}}
-.a-swim{animation:aSwim var(--d,40s) linear infinite}
-.a-swim img{animation:aSway 3s ease-in-out infinite}
+.a-bird .a-w1{animation:aW1 .42s steps(1) infinite}.a-bird .a-w2{position:absolute;left:0;top:0;animation:aW2 .42s steps(1) infinite}
+@keyframes aStep{0%,100%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(0,-2.2%,0) rotate(-.8deg)}50%{transform:translate3d(0,0,0) rotate(0)}75%{transform:translate3d(0,-2.2%,0) rotate(.8deg)}}
+.a-step img{animation:aStep 1.1s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes aFish{0%,100%{transform:translate3d(0,0,0) rotate(-2deg)}50%{transform:translate3d(0,-4%,0) rotate(2.5deg)}}
+.a-fishw img{animation:aFish 3.2s ease-in-out infinite}
 @keyframes aSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-3%)}}
 .a-sway img{transform-origin:50% 90%;animation:aSway 6s ease-in-out infinite}
 @keyframes aHop{0%,86%,100%{transform:translateY(0)}92%{transform:translateY(-30%)}}
 .a-hop img{animation:aHop 7s ease-in-out infinite}
 @keyframes aBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.03)}}
 .a-breathe img{transform-origin:50% 100%;animation:aBreathe 5s ease-in-out infinite}
-@keyframes aRise{0%{top:96%;opacity:0}12%{opacity:.95}85%{opacity:.8}100%{top:12%;opacity:0}}
-.a-rise{animation:aRise var(--d,40s) linear var(--l,0s) infinite}
+@keyframes aRise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translate3d(0,-85vh,0);opacity:0}}
+.a-rise{top:96%;will-change:transform,opacity}.a-rise img{animation:aRise var(--d,40s) linear var(--l,0s) infinite}
 @keyframes aFf{0%,100%{transform:translate(0,0);opacity:.1}50%{transform:translate(14px,-18px);opacity:1}}
 .a-ff{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 8px 3px #ffd36b99;animation:aFf var(--d,6s) ease-in-out var(--l,0s) infinite}
-@media (prefers-reduced-motion:reduce){.a-fly,.a-walk,.a-swim,.a-rise,.a-ff,.a-s img{animation:none!important}.a-w2{display:none}.a-fly{left:60%}.a-walk,.a-swim{left:var(--x0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.a-track,.a-bird,.a-s img,.a-ff{animation:none!important}.a-w2{display:none}.tk-walk,.tk-swim{opacity:1}.tk-fly{transform:translateX(60%)}}
 
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
@@ -1485,17 +1487,19 @@ function paintingScene(){const{h,sv}=sceneInfo();
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
  const has=id=>sv>=ARV.find(a=>a.id===id).at,fl=`filter:brightness(${f1(1-.45*night)}) saturate(${f1(1-.25*night)})`;
  const S=(c,id,w,st,inner)=>`<div class="a-s ${c}" style="width:${w}%;${st}"><img src="art/s_${id}.png" alt="" style="${id==='lantern'?`filter:drop-shadow(0 0 ${f1(10*night)}px #ffb347)`:fl}">${inner||''}</div>`;
+ const T=(k,x0,dx,top,w,d,l,inner,cls)=>`<div class="a-track tk-${k}" style="--dx:${dx}%;--d:${d}s;--l:${l||0}s"><div class="a-s ${cls||''}" style="left:${x0}%;top:${top}%;width:${w}%">${inner}</div></div>`;
+ const I=(id)=>`<img src="art/s_${id}.png" alt="" style="${fl}">`;
  let o=`<div class="artwrap"><img class="artimg" src="art/day.jpg" alt="A painted mountain valley with a river, pavilions, floating islands and a drifting sky bison"><img class="artimg" src="art/night.jpg" alt="" style="opacity:${f1(night)}">`;
  if(twi>0)o+=`<div class="arttint" style="background:linear-gradient(0deg,#ff9a52,#ffcf8a00);mix-blend-mode:soft-light;opacity:${f1(.8*twi)}"></div>`;
  o+=`<div class="a-layer">`;
- if(has('bird'))o+=`<div class="a-s a-fly" style="width:5%;top:16%;--d:46s;--l:-8s"><img class="a-w1" src="art/s_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.png" alt="" style="${fl}"></div>`;
- if(has('flock'))o+=`<div class="a-s a-fly" style="width:6.5%;top:30%;--d:70s;--l:-40s"><img src="art/s_flock.png" alt="" style="${fl}"></div>`;
+ if(has('bird'))o+=T('fly',-6,114,16,5,46,-8,`<img class="a-w1" src="art/s_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.png" alt="" style="${fl}">`,'a-bird');
+ if(has('flock'))o+=T('fly',-8,116,30,6.5,70,-40,I('flock'),'a-bird');
  if(has('frog'))o+=S('a-hop','frog',4.3,'left:18%;top:87%');
  if(has('lotus'))o+=S('a-sway','lotus',4.8,'left:59%;top:93%');
- if(has('fox'))o+=S('a-walk','fox',8.5,'--x0:37%;--x1:50%;top:82.5%;--d:34s');
+ if(has('fox'))o+=T('walk',37,13,82.5,8.5,34,0,I('fox'),'a-step');
  if(has('deer'))o+=S('a-breathe','deer',4.2,'left:78%;top:84%');
- if(has('koi'))o+=S('a-swim','koi',5,'--x0:24%;--x1:48%;top:92%;--d:42s');
- if(has('person'))o+=S('a-walk a-step','person',3.9,'--x0:67%;--x1:80%;top:73.5%;--d:30s');
+ if(has('koi'))o+=T('swim',24,24,92,5,42,0,I('koi'),'a-fishw');
+ if(has('person'))o+=T('walk',67,13,73.5,3.9,30,0,I('person'),'a-step');
  if(has('lant'))o+=[22,40,56,71].map((x,i)=>S('a-rise','lantern',1.9,`left:${x}%;--d:${34+i*7}s;--l:${-i*9}s`)).join('');
  if(night>.35)o+=Array.from({length:12},(_,i)=>`<i class="a-ff" style="left:${8+i*7.6}%;top:${58+((i*37)%30)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
  o+=`</div><div class="artframe"></div></div>`;
