@@ -152,7 +152,7 @@ a{color:var(--acc)}
 .sc .dash{stroke-dasharray:8 12;animation:wd 5s linear var(--l,0s) infinite}.sc .ribbon{stroke-dasharray:14 10;animation-duration:3.4s}@keyframes wd{to{stroke-dashoffset:-80}}
 .sc .cdrift{animation:cdr var(--d,60s) ease-in-out var(--l,0s) infinite alternate}@keyframes cdr{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
 .sc .spin{animation:spk 90s linear infinite}@keyframes spk{to{transform:rotate(360deg)}}
-.sc .sl{animation:slk var(--d,14s) linear infinite}.sc .sr{animation:srk var(--d,14s) linear infinite}@keyframes slk{to{transform:translateX(-40px)}}@keyframes srk{from{transform:translateX(-40px)}}
+.sc .lavaf{animation:lvk 3s ease-in-out infinite alternate}@keyframes lvk{to{stroke-width:6;stroke:#ffb040}}.sc .sl{animation:slk var(--d,14s) linear infinite}.sc .sr{animation:srk var(--d,14s) linear infinite}@keyframes slk{to{transform:translateX(calc(-1*var(--p,110px)))}}@keyframes srk{from{transform:translateX(calc(-1*var(--p,110px)))}}
 .sc .surge{animation:surgek 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 100%}@keyframes surgek{to{transform:translate(4px,-6px) rotate(-2deg)}}
 .sc .cross{animation:crossk var(--d,46s) linear var(--l,0s) infinite}@keyframes crossk{to{transform:translateX(1060px)}}
 .sc .bisonfly .leg{animation:legk .9s ease-in-out var(--l,0s) infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes legk{to{transform:rotate(-14deg)}}
@@ -1293,13 +1293,11 @@ function carvedScene(){const{h,sv}=sceneInfo();
  return o+`<p class="life">${phase} in the valley · ${have} of ${CRE.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at} correct answers; you have ${sv})`:' · everyone is here'}</p>`}
 
 
-/* ===== Four Elements style: temple-art landscape with every element ===== */
+/* ===== Four Elements style: hand-drawn, flowing temple-art landscape ===== */
 const mixh=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
-const TI='#3a2a20';
-/* ruyi cloud: temple-style scrolling cloud */
-function ruyi(x,y,s,fill,dur,dl){return`<g transform="translate(${x} ${y}) scale(${s})"><g class="cdrift" style="--d:${dur}s;--l:${dl}s"><path d="M-46 8C-60 8-62-10-46-12C-44-28-22-30-16-18C-8-30 18-28 20-12C34-20 52-8 46 6C56 10 50 22 36 20H-36C-50 22-56 14-46 8Z" fill="${fill}" stroke="${TI}" stroke-width="2.6"/><path d="M-30 8c-8-4-4-14 4-12M-6 6c-8-4-4-16 6-14M16 8c-8-4-4-14 4-12" stroke="${TI}" stroke-width="2.2" fill="none" stroke-opacity=".7"/></g></g>`}
-/* floating air temple: tiered pagoda roofs on a rock */
-function temple(x,y,s,d,A,A2){return`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="--d:${d}s"><path d="M-44 0Q-26 -9 0 -9T44 0Q36 10 26 14Q16 36 0 50Q-16 36 -26 14Q-36 10 -44 0Z" fill="#a8916f" stroke="${TI}" stroke-width="3"/><path d="M-44 0Q-26 -9 0 -9T44 0Q20 7 0 4T-44 0Z" fill="#7da560" stroke="${TI}" stroke-width="3"/><path d="M-18 -8v-14h36v14z" fill="#fff4de" stroke="${TI}" stroke-width="2.6"/><path d="M-26 -22Q0 -30 26 -22L18 -28H-18zM-16 -28Q0 -36 16 -28L10 -34H-10z" fill="${A}" stroke="${TI}" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 -34v-8M-4 -40h8" stroke="${TI}" stroke-width="2.4"/><path d="M-10 -8v-9h6v9M4 -8v-9h6v9" fill="${A2}" stroke="${TI}" stroke-width="1.8"/><path d="M-14 16l3 16M10 14l-2 20" stroke="${TI}" stroke-width="2"/></g></g>`}
+const TI='#4a3829';
+function swirlCloud(x,y,s,fill,dur,dl){return`<g transform="translate(${x} ${y}) scale(${s})"><g class="cdrift" style="--d:${dur}s;--l:${dl}s"><path d="M-62 14C-76 2-60-14-44-8C-46-28-18-34-6-16C2-36 34-32 36-10C56-18 74 0 58 12C40 22-20 22-62 14Z" fill="${fill}" stroke="${TI}" stroke-width="2.2"/><path d="M-36 8C-48 6-46-8-36-8C-28-8-28 2-34 2M-2 4C-12 2-10-14 0-14C10-14 10-2 2-2M30 8C20 6 22-6 30-6C38-6 38 4 32 4" fill="none" stroke="${TI}" stroke-width="1.8" stroke-opacity=".75"/></g></g>`}
+function temple(x,y,s,d,A,A2){return`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="--d:${d}s"><path d="M-48 2C-34-8-14-10 0-8C16-10 36-6 48 2C44 12 34 14 28 22C22 38 12 46 4 58C-2 46-14 40-22 26C-32 18-44 12-48 2Z" fill="#b59a76" stroke="${TI}" stroke-width="2.4"/><path d="M-12 30C-16 40-12 46-14 54M14 26C18 36 14 44 16 52" stroke="#6f8a4c" stroke-width="2.4" fill="none"/><path d="M-48 2C-34-10-14-12 0-9C16-12 36-8 48 2C30 8 12 4 0 6C-14 4-32 8-48 2Z" fill="#86ad62" stroke="${TI}" stroke-width="2.4"/><path d="M-18-8C-18-18-17-22-16-26H16C17-22 18-18 18-8Z" fill="#fff4de" stroke="${TI}" stroke-width="2.2"/><path d="M-32-20C-18-20-8-26 0-32C8-26 18-20 32-20C36-22 38-28 34-32C30-26 22-24 16-24C10-24 4-28 0-32C-4-28-10-24-16-24C-22-24-30-26-34-32C-38-28-36-22-32-20Z" fill="${A}" stroke="${TI}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-20-34C-10-34-4-40 0-48C4-40 10-34 20-34C24-36 26-40 22-44C18-40 12-38 8-38C4-42 2-46 0-48C-2-46-4-42-8-38C-12-38-18-40-22-44C-26-40-24-36-20-34Z" fill="${A}" stroke="${TI}" stroke-width="2" stroke-linejoin="round"/><path d="M-9-10C-9-14-8-16-7-18H-3C-2-16-2-14-2-10ZM3-10C3-14 4-16 5-18H9C10-16 10-14 10-10Z" fill="${A2}" stroke="${TI}" stroke-width="1.5"/><path d="M0-52C-1-58 2-60 4-58" stroke="${TI}" stroke-width="2" fill="none"/></g></g>`}
 /* sky bison: original shaggy flying beast, six legs, broad flat tail, horns */
 function bison(x,y,s,flip,night){const body=night>.5?'#d9cdb0':'#fbf3e1',br='#b9783c';return`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><g class="bisonfly"><g class="bob" style="--d:3.2s">
 <path d="M-60 -2C-84 -34-124 -22-122 6C-120 30-84 36-58 16Z" fill="${body}" stroke="${TI}" stroke-width="3.4"/><path d="M-70 4C-84 -12-110 -6-112 8C-108 22-88 24-72 14" fill="${br}" stroke="${TI}" stroke-width="2.6"/>
@@ -1314,8 +1312,13 @@ ${[-30,-6,18].map((lx,i)=>`<g class="leg" style="--l:${-i*.25-.12}s"><path d="M$
 <path d="M102 -32C104 -62 130 -70 142 -54" fill="none" stroke="${TI}" stroke-width="6.5"/><path d="M102 -32C104 -62 130 -70 142 -54" fill="none" stroke="#f1d9a0" stroke-width="2.6"/>
 <circle cx="102" cy="-4" r="4.6" fill="${TI}"/><circle cx="103.6" cy="-5.6" r="1.6" fill="#fff"/><path d="M118 8q6 5 4 13" fill="none" stroke="${TI}" stroke-width="2.8"/><path d="M92 14q10 8 22 2" fill="none" stroke="${TI}" stroke-width="2.4"/>
 </g></g></g>`}
-/* lotus (Buddhist offering flower) */
+
 function lotus(x,y,s,c){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-6-18 4-26q6 12 0 26zM22 0q6-18-4-26q-6 12 0 26zM-12 0q-10-26 12-38q22 12 12 38zM-4 0q-4-20 4-28q8 8 4 28z" fill="${c}" stroke="${TI}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-30 2q30 8 60 0" stroke="${TI}" stroke-width="2.4" fill="none"/></g>`}
+const LOTUS=lotus(300,330,.9,'#ffb3c1')+lotus(372,334,.7,'#fff0f3')+lotus(560,332,.85,'#ffb3c1')+lotus(646,336,.7,'#fff0f3');
+
+function waveLayer(y,amp,P,fill,foam,dur,dir,j){let d=`M-${P} ${y}`;const n=Math.ceil(940/P)+2;for(let i=0;i<n;i++){const x=-P+i*P;d+=`C${x+P*.25} ${y-amp*1.5} ${x+P*.55} ${y-amp*1.7} ${x+P*.68} ${y-amp*.6}C${x+P*.62} ${y-amp*1.1} ${x+P*.74} ${y-amp*1.2} ${x+P*.78} ${y-amp*.5}C${x+P*.86} ${y+amp*.2} ${x+P*.95} ${y+amp*.1} ${x+P} ${y}`}
+ d+=`V340H-${P}Z`;let c='';for(let i=0;i<n;i++){const x=-P+i*P;c+=`<path d="M${x+P*.3} ${y-amp*1.3}C${x+P*.5} ${y-amp*1.9} ${x+P*.66} ${y-amp*1.2} ${x+P*.68} ${y-amp*.7}" stroke="${foam}" stroke-width="2.2" fill="none" stroke-opacity=".9"/><path d="M${x+P*.62} ${y-amp*.9}c2-3 6-2 6 0" stroke="${TI}" stroke-width="1.5" fill="none" stroke-opacity=".6"/>`}
+ return`<g class="${dir}" style="--d:${dur}s;--p:${P}px"><path d="${d}" fill="${fill}" stroke="${TI}" stroke-width="2"/>${c}</g>`}
 function paintedScene(){const{h,sv}=sceneInfo(),pc=curPal(),eff=cfg.cb?{...pc,...(lum(pc.bg)<.3?CBD:CBL)}:pc,A=eff.acc,A2=eff.acc2;
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1,twi=up&&e>.03&&e<.3?1-(e-.03)/.27:0;
  const cx=f1(130+540*t),cy=f1(206-110*Math.sin(Math.PI*t)),dayfolk=night<.6;
@@ -1323,58 +1326,53 @@ function paintedScene(){const{h,sv}=sceneInfo(),pc=curPal(),eff=cfg.cb?{...pc,..
  const dT='#bfe3ec',dB='#fdf1d2',tT='#3a3470',tB='#ffa464',nT='#0e1426',nB='#212a4a';
  const sT=twi>0?mixh(dT,tT,Math.min(1,twi*1.6)):night>.5?mixh(dT,nT,night):dT,sB=twi>0?mixh(dB,tB,Math.min(1,twi*1.5)):night>.5?mixh(dB,nB,night):dB;
  const ink=night>.5?'#f1e6d0':TI;
- let o=`<svg class="sc" viewBox="0 0 800 340" role="img" aria-label="A temple-art landscape with floating air temples, ice peaks, stone pillars, a volcano, ocean waves and a flying sky bison. It is ${phase.toLowerCase()}." style="--cut:${ink};--blk:${night>.5?'#3a2f2a':'#fbf3e1'}" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
- o+=`<defs><clipPath id="pf"><rect x="12" y="12" width="776" height="316" rx="28"/></clipPath><linearGradient id="psk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sT}"/><stop offset="1" stop-color="${sB}"/></linearGradient>
+ let o=`<svg class="sc" viewBox="0 0 800 340" role="img" aria-label="A hand-drawn temple-art landscape with floating air temples, ice peaks, stone spires, a volcano, rolling waves and a flying sky bison. It is ${phase.toLowerCase()}." style="--cut:${ink};--blk:${night>.5?'#3a2f2a':'#fbf3e1'}" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
+ o+=`<defs><filter id="hd" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter><clipPath id="pf"><rect x="12" y="12" width="776" height="316" rx="28"/></clipPath><linearGradient id="psk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sT}"/><stop offset="1" stop-color="${sB}"/></linearGradient>
  <linearGradient id="pmist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
  <radialGradient id="pg"><stop offset="0" stop-color="#ffc56a" stop-opacity=".8"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></radialGradient>
- <radialGradient id="lava"><stop offset="0" stop-color="#ffd35a"/><stop offset="1" stop-color="#e0562a" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#pf)"><rect width="800" height="340" fill="url(#psk)"/>`;
+ <radialGradient id="lava"><stop offset="0" stop-color="#ffd35a"/><stop offset="1" stop-color="#e0562a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="vol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a38"/><stop offset="1" stop-color="#b9805e"/></linearGradient>
+ <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fbfe"/><stop offset="1" stop-color="#b9dbea"/></linearGradient>
+ <linearGradient id="stn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cdb283"/><stop offset="1" stop-color="#a68b5f"/></linearGradient></defs><g clip-path="url(#pf)"><rect width="800" height="340" fill="url(#psk)"/><g filter="url(#hd)">`;
  const ST=[[90,60],[160,110],[250,50],[330,96],[420,56],[520,100],[610,54],[700,96],[740,150],[60,150],[470,140]];
  if(night>.35)o+=`<g style="opacity:${f1(Math.min(1,(night-.35)/.5))}">`+ST.map(([x,y],i)=>`<circle class="twinkle" cx="${x}" cy="${y}" r="${i%3?1.8:2.8}" fill="#fff8e6"/>`).join('')+`</g>`;
- // sun with lotus-petal halo / moon
- if(up){o+=`<circle cx="${cx}" cy="${cy}" r="120" fill="url(#pg)" opacity="${f1(.35+.5*(1-e))}"/><g transform="translate(${cx} ${cy})"><g class="spin">${Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5})" d="M0 -62q-9-12 0-24q9 12 0 24z" fill="#ffd774" stroke="${TI}" stroke-width="2"/>`).join('')}</g><circle r="50" fill="#fff3c6" stroke="${TI}" stroke-width="3"/><circle r="36" fill="#ffd774" stroke="${TI}" stroke-width="2.4"/><circle r="22" fill="none" stroke="${TI}" stroke-width="1.8" stroke-dasharray="2 5"/></g>`}
- else{o+=`<circle cx="${cx}" cy="${cy}" r="86" fill="#fff4d6" opacity=".14"/><g transform="translate(${cx} ${cy})"><g class="spin">${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0 -46q-6-9 0-17q6 8 0 17z" fill="#f4e7c3" stroke="#f4e7c3" stroke-width="1.5"/>`).join('')}</g><circle r="32" fill="#fbf1d6" stroke="#e8d9b0" stroke-width="2"/><circle cx="-9" cy="-6" r="6" fill="#e6d7ae"/><circle cx="10" cy="9" r="4.5" fill="#e6d7ae"/></g>`}
- // ruyi clouds
- o+=ruyi(150,86,1,dayfolk?'#fffaf0':'#8f93b4',60,0)+ruyi(560,64,1.1,dayfolk?'#fffaf0':'#8f93b4',74,-20)+ruyi(380,140,.7,dayfolk?'#fff3df':'#7d82a6',52,-10);
- // far wind ribbons (air)
- o+=`<g class="windg" stroke="#ffffff" stroke-width="3.2" stroke-opacity=".9"><path class="dash" d="M30 120C90 100 150 130 210 108S300 86 340 104C372 118 360 144 336 136" style="--l:0s"/><path class="dash" d="M440 178C500 160 560 188 620 166S720 150 770 170" style="--l:-3s"/></g>`;
- // floating air temples
- o+=temple(148,150,1,6,A,A2)+temple(612,104,.78,7.5,A,A2)+temple(722,176,.55,5.5,A,A2);
- // ice peaks (water) left, volcano (fire) centre, stone pillars (earth) right
- o+=`<path d="M0 232L58 150L92 188L128 120L176 196L214 160L262 232Z" fill="#d6ecf5" stroke="${TI}" stroke-width="3"/><path d="M128 120l-16 28l12-4l8 14l8-12l12 10z" fill="#fff" stroke="${TI}" stroke-width="2"/><path d="M58 150l-12 20l10-3l6 10z" fill="#fff" stroke="${TI}" stroke-width="2"/><path d="M80 186l10 12M150 168l8 14" stroke="#7fb8d0" stroke-width="2.4"/>`;
- o+=`<path d="M290 236L368 112Q392 92 416 112L494 236Z" fill="#7a4a3a" stroke="${TI}" stroke-width="3"/><path d="M368 112Q392 126 416 112Q392 100 368 112Z" fill="#ff9a3c" stroke="${TI}" stroke-width="2.4"/><circle cx="392" cy="112" r="24" fill="url(#lava)"/><path d="M382 120q-6 34 -2 70M402 122q8 30 4 64" stroke="#ff8a2c" stroke-width="4.2" fill="none"/>`;
- o+=`<g class="smoke">${[0,1,2].map(i=>`<path class="plume" style="--l:${-i*2.4}s" d="M392 98q-14-14 0-26q14-12 0-26" stroke="${night>.5?'#b8aab0':'#8a7a72'}" stroke-width="4" fill="none"/>`).join('')}</g>`;
- o+=`<g class="embers">${[0,1,2,3,4,5,6].map(i=>`<circle class="ember" cx="${376+i*7}" cy="104" r="2.6" fill="#ffc24a" style="--d:${2.2+i*.45}s;--l:${-i*.6}s"/>`).join('')}</g>`;
- o+=`<g fill="#b89b6c" stroke="${TI}" stroke-width="3">${[[560,236,88,40],[604,236,124,34],[646,236,70,38],[690,236,104,42],[738,236,60,34]].map(([x,y,hh,w])=>`<g class="rock" style="--d:${5+hh/40}s"><path d="M${x-w/2} ${y}V${y-hh}h${w}V${y}z"/><path d="M${x-w/2} ${y-hh}h${w}" stroke-width="5"/><path d="M${x-w/2+6} ${y-hh*.5}h${w-12}M${x-w/2+6} ${y-hh*.25}h${w-12}" stroke-width="1.6" stroke-opacity=".6"/></g>`).join('')}</g>`;
- // earthbent floating boulders
- o+=`<g fill="#b89b6c" stroke="${TI}" stroke-width="3"><g class="bob" style="--d:3.6s"><path d="M520 150l14-10l16 4l6 14l-12 10l-18-2z"/></g><g class="bob" style="--d:4.4s"><path d="M470 186l10-7l12 3l4 10l-9 7l-13-2z"/></g></g>`;
- o+=`<rect x="0" y="176" width="800" height="62" fill="url(#pmist)" opacity="${f1(.9*(1-night*.7))}"/>`;
+ if(up){o+=`<circle cx="${cx}" cy="${cy}" r="130" fill="url(#pg)" opacity="${f1(.4+.5*(1-e))}"/><g transform="translate(${cx} ${cy})"><g class="spin">${Array.from({length:14},(_,i)=>`<path transform="rotate(${i*25.7})" d="M0 -48C-9 -58-8 -70 0 -82C8 -70 9 -58 0 -48Z" fill="#ffd774" stroke="${TI}" stroke-width="1.8"/>`).join('')}</g><circle r="42" fill="#ffe9a8" stroke="${TI}" stroke-width="2.4"/><path d="M-20 -6C-12 -20 12 -22 20 -6M-24 8C-8 22 10 22 24 8" stroke="${TI}" stroke-width="1.6" stroke-opacity=".6"/></g>`}
+ else{o+=`<circle cx="${cx}" cy="${cy}" r="90" fill="#fff4d6" opacity=".14"/><g transform="translate(${cx} ${cy})"><g class="spin">${Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0 -40C-6 -46-6 -56 0 -62C6 -56 6 -46 0 -40Z" fill="#f4e7c3" opacity=".8"/>`).join('')}</g><circle r="32" fill="#fbf1d6" stroke="#e8d9b0" stroke-width="2"/><circle cx="-9" cy="-6" r="6" fill="#e6d7ae"/><circle cx="10" cy="9" r="4.5" fill="#e6d7ae"/></g>`}
+ const cf=dayfolk?'#fffaf0':'#8f93b4';
+ o+=swirlCloud(150,80,1,cf,60,0)+swirlCloud(570,60,1.1,cf,74,-20)+swirlCloud(390,128,.7,dayfolk?'#fff3df':'#7d82a6',52,-10);
+ o+=`<g stroke="#ffffff" stroke-width="3.2" stroke-opacity=".9"><path class="dash" d="M24 126C80 96 140 132 196 112C250 92 296 84 332 104C364 122 346 150 324 138C310 130 318 118 330 122" style="--l:0s"/><path class="dash" d="M440 182C500 160 560 190 620 168C680 148 734 152 776 176" style="--l:-3s"/></g>`;
+ o+=temple(150,146,1,6,A,A2)+temple(618,100,.8,7.5,A,A2)+temple(726,172,.55,5.5,A,A2);
+ // ice peaks
+ o+=`<path d="M-6 244C20 214 36 186 60 154C70 144 82 164 94 178C108 152 118 128 132 110C146 128 158 160 178 180C190 172 200 164 214 156C232 182 250 214 280 244Z" fill="url(#ice)" stroke="${TI}" stroke-width="2.4"/><path d="M132 110C124 124 118 132 112 142C120 140 126 146 132 150C138 144 146 140 152 142C146 132 138 122 132 110Z" fill="#fff" stroke="${TI}" stroke-width="1.8"/><path d="M96 200C104 206 108 214 108 224M190 196C196 204 198 212 196 222" stroke="#7fb8d0" stroke-width="2" fill="none"/>`;
+ // volcano
+ o+=`<path d="M276 246C330 226 356 168 372 126C378 112 388 106 398 108C410 106 418 112 424 126C440 168 470 226 520 246Z" fill="url(#vol)" stroke="${TI}" stroke-width="2.6"/><path d="M372 126C384 134 392 128 398 134C406 128 416 134 424 126C418 112 408 104 398 108C388 104 378 112 372 126Z" fill="#ff9a3c" stroke="${TI}" stroke-width="2"/><circle cx="398" cy="118" r="26" fill="url(#lava)"/><path class="lavaf" d="M386 134C380 154 392 164 384 186C378 204 388 214 382 232M406 136C414 152 404 168 412 184C418 200 410 214 416 230" stroke="#ff8a2c" stroke-width="4.4" fill="none"/><path d="M330 226C346 212 352 200 360 184M452 224C440 210 436 198 430 184" stroke="${TI}" stroke-width="1.6" stroke-opacity=".5" fill="none"/>`;
+ o+=`<g>${[0,1,2].map(i=>`<path class="plume" style="--l:${-i*2.4}s" d="M398 100C384 88 396 76 398 66C400 56 386 48 396 38" stroke="${night>.5?'#b8aab0':'#8a7a72'}" stroke-width="4" fill="none"/>`).join('')}</g>`;
+ o+=`<g>${[0,1,2,3,4,5,6].map(i=>`<circle class="ember" cx="${382+i*6}" cy="108" r="2.6" fill="#ffc24a" style="--d:${2.2+i*.45}s;--l:${-i*.6}s"/>`).join('')}</g>`;
+ // stone spires
+ o+=`<g stroke="${TI}" stroke-width="2.4" fill="url(#stn)">${[[572,240,110,15],[608,240,146,16],[646,240,88,14],[684,240,124,16],[726,240,78,14]].map(([x,y,hh,w],i)=>`<g class="rock" style="--d:${5+i*.7}s"><path d="M${x-w} ${y}C${x-w-3} ${y-hh*.4} ${x-w+4} ${y-hh*.75} ${x-w*.5} ${y-hh+6}C${x-w*.3} ${y-hh-6} ${x+w*.3} ${y-hh-6} ${x+w*.5} ${y-hh+6}C${x+w-4} ${y-hh*.7} ${x+w+3} ${y-hh*.35} ${x+w} ${y}Z"/><path d="M${x-w*.4} ${y-hh+8}c-5 6-5 12-3 18M${x+w*.3} ${y-hh*.6}c4 8 2 14 0 22M${x-w*.2} ${y-hh*.3}c-3 6-1 12 0 16" fill="none" stroke-opacity=".55" stroke-width="1.6"/><path d="M${x-w*.5} ${y-hh+6}C${x-w*.3} ${y-hh-6} ${x+w*.3} ${y-hh-6} ${x+w*.5} ${y-hh+6}C${x+w*.2} ${y-hh+2} ${x-w*.2} ${y-hh+2} ${x-w*.5} ${y-hh+6}Z" fill="#86ad62" stroke-width="1.8"/></g>`).join('')}</g>`;
+ o+=`<g fill="url(#stn)" stroke="${TI}" stroke-width="2.4"><g class="bob" style="--d:3.6s"><path d="M518 152C522 142 534 138 544 142C552 146 556 156 550 164C542 172 528 170 520 164C516 160 516 156 518 152Z"/></g><g class="bob" style="--d:4.4s"><path d="M470 188C474 180 484 178 490 182C496 188 494 196 486 198C478 200 470 196 470 188Z"/></g></g>`;
+ o+=`<rect x="0" y="176" width="800" height="64" fill="url(#pmist)" opacity="${f1(.9*(1-night*.7))}"/>`;
  o+=CRE.filter(c=>c.k==='village'&&sv>=c.at).map((c,i)=>makeCre(c,i,night,ink)).join('');
- // hills + hut
- o+=`<path d="M0 262Q120 218 240 244T440 252T640 236T800 240V340H0Z" fill="#9db87a" stroke="${TI}" stroke-width="3"/><g transform="translate(588 184)">${hut(0,1,night)}</g>`;
- // ocean of seigaiha / temple wave scrolls
- const W=['#2a8aa8','#34a0b8','#5ab9c8','#8fd2dc','#bde8ee'];
- o+=`<rect x="0" y="266" width="800" height="70" fill="${W[0]}" stroke="${TI}" stroke-width="3"/>`;
- for(let j=0;j<5;j++){const y=270+j*11,dir=j%2?'sl':'sr';o+=`<g class="${dir}" style="--d:${14+j*3}s">`;for(let i=-1;i<22;i++){const x=i*40+(j%2)*20;o+=`<path d="M${x-22} ${y+14}a22 22 0 0 1 44 0z" fill="${W[Math.min(4,j+1)]}" stroke="${TI}" stroke-width="2.2"/><path d="M${x-15} ${y+14}a15 15 0 0 1 30 0M${x-8} ${y+14}a8 8 0 0 1 16 0" stroke="${TI}" stroke-width="1.6" stroke-opacity=".75"/>`}o+=`</g>`}
- // water-bent ribbon arcing out of the sea
- o+=`<path class="dash ribbon" style="--l:0s" d="M250 296C270 230 340 214 400 244S480 300 520 262" stroke="#ffffff" stroke-width="7" stroke-opacity=".9"/><path class="dash ribbon" style="--l:-1.6s" d="M250 296C270 230 340 214 400 244S480 300 520 262" stroke="${W[1]}" stroke-width="3.4"/>`;
- // great curling wave with claw-like spirals (left foreground)
- o+=`<g class="surge"><path d="M-6 336V292C0 262 24 238 62 230C94 224 120 238 122 258C112 248 94 248 88 260C102 262 106 278 98 288C88 274 72 276 70 290C66 306 72 322 84 336Z" fill="${W[3]}" stroke="${TI}" stroke-width="3.4"/><path d="M26 290C32 266 52 250 72 246M44 306C50 290 62 280 78 278" stroke="${TI}" stroke-width="2.2" fill="none" stroke-opacity=".75"/><g fill="#fff" stroke="${TI}" stroke-width="2"><circle cx="104" cy="252" r="5"/><circle cx="116" cy="262" r="4"/><circle cx="96" cy="240" r="3.4"/><circle cx="76" cy="234" r="3"/></g></g>`;
- // bank with lotuses
- o+=`<path d="M0 306Q250 292 480 308T800 300V340H0Z" fill="#e4c99a" stroke="${TI}" stroke-width="3"/>`;
- o+=lotus(300,326,.9,'#ffb3c1')+lotus(372,330,.7,'#fff0f3')+lotus(560,328,.85,'#ffb3c1')+lotus(646,332,.7,'#fff0f3');
- o+=`<g stroke="${TI}" stroke-width="2.6" fill="none" opacity=".8">${fern(742,336,110,12,1)}${fern(690,336,76,-12,.8)}</g>`;
- // creatures
+ o+=`<path d="M-6 268C60 244 130 236 220 250C300 262 360 252 440 250C520 248 600 232 700 240C750 244 790 250 806 252V340H-6Z" fill="#9db87a" stroke="${TI}" stroke-width="2.4"/><path d="M60 258C100 250 150 252 190 260M520 254C580 244 640 246 690 252" stroke="#6f8a4c" stroke-width="2" fill="none"/><g transform="translate(588 188)">${hut(0,1,night)}</g>`;
+ // flowing sea
+ const W=['#2a8aa8','#3aa3b9','#62bccb','#94d4de'];
+ o+=`<rect x="0" y="276" width="800" height="70" fill="${W[0]}"/>`;
+ o+=waveLayer(284,8,110,W[0],'#fff','16','sl',0)+waveLayer(294,9,94,W[1],'#fff','12','sr',1)+waveLayer(304,10,120,W[2],'#fff','14','sl',2);
+ // water ribbon
+ o+=`<path class="dash ribbon" style="--l:0s" d="M250 298C268 232 340 214 400 244C450 270 490 296 526 262" stroke="#ffffff" stroke-width="7" stroke-opacity=".9"/><path class="dash ribbon" style="--l:-1.6s" d="M250 298C268 232 340 214 400 244C450 270 490 296 526 262" stroke="${W[1]}" stroke-width="3.4"/>`;
+ // great curling wave, left
+ o+=`<g class="surge"><path d="M-6 340V300C0 270 22 246 56 236C86 228 118 238 124 260C128 276 118 288 106 284C112 274 108 264 98 264C88 264 84 274 90 282C96 292 90 304 80 308C70 312 66 324 76 340Z" fill="${W[3]}" stroke="${TI}" stroke-width="2.6"/><path d="M24 296C30 272 50 256 74 250C92 246 108 252 112 262M44 312C52 296 66 288 80 290" stroke="${TI}" stroke-width="1.8" fill="none" stroke-opacity=".65"/><g fill="#fff" stroke="${TI}" stroke-width="1.6"><circle cx="112" cy="250" r="4.4"/><circle cx="124" cy="262" r="3.4"/><circle cx="100" cy="240" r="3"/><circle cx="80" cy="236" r="2.6"/></g></g>`;
+ o+=`<path d="M-6 316C140 306 300 314 480 316C620 318 720 308 806 312V340H-6Z" fill="#e8d0a0" stroke="${TI}" stroke-width="2.4"/>`;
+ o+=LOTUS;
+ o+=`<g stroke="${TI}" stroke-width="2.2" fill="none" opacity=".8">${fern(744,338,110,12,1)}${fern(694,338,76,-12,.8)}</g>`;
  o+=`<g stroke-linecap="round">`+CRE.filter(c=>sv>=c.at&&!['village','smoke','fireflies'].includes(c.k)&&(dayfolk||!['bird','flock','fly'].includes(c.k))).map((c,i)=>makeCre(c,i+1,night,ink)).join('')+`</g>`;
- // sky bison
  o+=`<g class="cross" style="--d:46s;--l:-17s"><g transform="translate(-170 0)">${bison(0,96,.42,false,night)}</g></g><g class="cross" style="--d:70s;--l:-44s"><g transform="translate(-170 0)">${bison(0,190,.26,true,night)}</g></g>`;
- // fire lanterns rising
- o+=`<g class="lanterns">${[0,1,2,3,4].map(i=>`<g class="lant" style="--l:${-i*3.2}s;--x:${i*18}px"><g transform="translate(${664+i*20} 300)"><path d="M-6 -8h12l3 14h-18z" fill="#ff8a3c" stroke="${TI}" stroke-width="2"/><path d="M-6 -8q6-6 12 0" stroke="${TI}" stroke-width="2"/></g></g>`).join('')}</g>`;
+ o+=`<g>${[0,1,2,3,4].map(i=>`<g class="lant" style="--l:${-i*3.2}s;--x:${i*18}px"><g transform="translate(${664+i*20} 306)"><path d="M-6 -8C-8 0-8 6-5 10H5C8 6 8 0 6-8C2-11-2-11-6-8Z" fill="#ff8a3c" stroke="${TI}" stroke-width="1.8"/></g></g>`).join('')}</g></g>`;
  if(night>.05)o+=`<rect width="800" height="340" fill="#0d1230" opacity="${f1(.42*night)}" style="mix-blend-mode:multiply"/>`;
  if(twi>0)o+=`<rect x="0" y="150" width="800" height="120" fill="url(#pg)" opacity="${f1(twi*.6)}"/>`;
  if(night>.3)o+=CRE.filter(c=>c.k==='fireflies'&&sv>=c.at).map(c=>makeCre(c,0,night,ink)).join('');
- o+=`</g><rect x="12" y="12" width="776" height="316" rx="28" stroke="${TI}" stroke-width="5"/><rect x="21" y="21" width="758" height="298" rx="20" stroke="#d9a441" stroke-width="2"/>`;
- // temple-eave corner scrolls
- o+=[[34,34,1,1],[766,34,-1,1],[34,306,1,-1],[766,306,-1,-1]].map(([x,y,sx,sy])=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="M0 0q18 0 18 14q0 12-12 12q-8 0-8-8q0-6 6-6" stroke="#d9a441" stroke-width="2.8"/><circle cx="9" cy="14" r="2" fill="#d9a441" stroke="none"/></g>`).join('');
+ o+=`</g><rect x="12" y="12" width="776" height="316" rx="28" stroke="${TI}" stroke-width="4"/><rect x="21" y="21" width="758" height="298" rx="20" stroke="#d9a441" stroke-width="1.8"/>`;
+ o+=[[34,34,1,1],[766,34,-1,1],[34,306,1,-1],[766,306,-1,-1]].map(([x,y,sx,sy])=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="M0 0C18 0 20 16 10 22C2 26-6 18 0 12C4 8 10 12 8 16" stroke="#d9a441" stroke-width="2.4"/></g>`).join('');
  o+=`</svg>`;
  const have=CRE.filter(c=>sv>=c.at).length,nx=CRE.find(c=>sv<c.at);
  return o+`<p class="life">${phase} in the valley · ${have} of ${CRE.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at} correct answers; you have ${sv})`:' · everyone is here'}</p>`}
