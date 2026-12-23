@@ -366,6 +366,20 @@ i.exc{display:inline-block;width:16px;aspect-ratio:1;vertical-align:middle;margi
 .exwhy{margin-top:12px}
 @media (prefers-reduced-motion:reduce){.extimer.crit{animation:none}}
 
+/* ===== free response, pKa and reagent study ===== */
+.frqb{display:inline-block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:1px 10px;border-radius:999px;border:1.5px solid var(--acc2);color:color-mix(in srgb,var(--acc2) 45%,var(--ink));margin-bottom:8px}
+.tparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.tp{display:grid;gap:4px}.tp.wide{grid-column:1/-1}.tp span{font-size:15px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.tin{font:inherit;font-size:20px;padding:10px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+.tin:focus{outline:2.5px solid var(--acc);outline-offset:1px}
+.tin.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}.tin.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--card))}
+.tans{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--ok) 10%,var(--card));margin:8px 0}
+.pkt{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px;padding:12px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent)}.pkt b{flex:0 0 100%;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.pkt span{font-size:16px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 10%,var(--card))}.pkt span i{font-style:normal;margin-left:8px;font-weight:600}.pkt span.hi{background:var(--acc);color:var(--bg)}
+.pkset{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.pkset figure{margin:0;text-align:center}.pkset figcaption{font-size:20px;font-weight:600}
+.reag{display:inline-block;padding:1px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,var(--card));font-weight:600}
+.exovr{margin-top:8px}
+
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
@@ -388,7 +402,7 @@ i.exc{display:inline-block;width:16px;aspect-ratio:1;vertical-align:middle;margi
 import * as OCL from 'https://cdn.jsdelivr.net/npm/openchemlib@9.26.0/dist/openchemlib.js';
 /* ============ chemistry helpers ============ */
 const R=a=>a[Math.random()*a.length|0], S=a=>[...a].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const M=OCL.Molecule, mol=s=>M.fromSmiles(s), cp=x=>typeof x==='string'?mol(x):x.getCompactCopy();
+const M=OCL.Molecule, mol=s=>{const m=M.fromSmiles(s);for(let b=0;b<m.getAllBonds();b++)if(m.getBondType(b)===M.cBondTypeCross)m.setBondType(b,M.cBondTypeDouble);return m}, cp=x=>typeof x==='string'?mol(x):x.getCompactCopy();
 const kN=x=>{const m=cp(x);m.stripStereoInformation();return m.getIDCode()}, kF=x=>cp(x).getIDCode();
 const flip=s=>s.replace(/@@?/g,m=>m==='@'?'@@':'@'), chiral=s=>kF(s)!==kF(flip(s)), hasSt=s=>/[\/\\@]/.test(s);
 let uid=0, UNC=false;
@@ -1690,17 +1704,210 @@ function carvedPaintScene(){const{h,sv}=sceneInfo();
  return o+`<p class="life">${phase} · ${sv} correct answers · ${have} of ${ARC.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at})`:' · everyone is here'}</p>`}
 
 
+/* ===== Free response (typed answers), pKa memorization, SN1/SN2/E1/E2 sorting, reagent memorization ===== */
+const SUBD={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+const tn=s=>String(s).replace(/<[^>]+>/g,'').toLowerCase().replace(/[₀-₉]/g,c=>SUBD[c]).replace(/[–—−‐‑]/g,'-').replace(/⁻/g,'-').replace(/⁺/g,'+').replace(/\s+/g,' ').trim();
+const tf=s=>tn(s).replace(/[^a-z0-9]/g,'');
+const plain=h=>String(h).replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').trim();
+const TT={
+ num:(v,tol=0)=>s=>{const m=String(s).replace(/[−–]/g,'-').match(/-?\d+(?:\.\d+)?/);return !!m&&Math.abs(parseFloat(m[0])-v)<=tol+1e-9},
+ txt:(a,alts=[])=>{const set=new Set([a,...alts].map(tf));return s=>set.has(tf(s))},
+ frm:f=>{const parse=x=>{const c={};String(x).replace(/<[^>]+>/g,'').replace(/[₀-₉]/g,m=>SUBD[m]).replace(/[^A-Za-z0-9]/g,'').toUpperCase().replace(/CL/g,'Cl').replace(/BR/g,'Br').replace(/([A-Z][a-z]?)(\d*)/g,(m,e,n)=>{c[e]=(c[e]||0)+(n?+n:1);return m});return JSON.stringify(Object.entries(c).sort())},want=parse(f);return s=>parse(s)===want}
+};
+const tpart=(l,a,ok,o={})=>({l,a,ok,...o});
+const typed=(q,parts,why,extra={})=>({kind:'type',q:'<span class="frqb">Free response</span>'+q,parts,why:why||'',...extra});
+const typedOk=(parts,vals)=>parts.map((p,i)=>!!String(vals[i]||'').trim()&&!!p.ok(vals[i]));
+
+/* ---------- reagent matching by tokens ---------- */
+const R_STOP=new Set(['cold','dilute','conc','heat','equiv','then','and','or','l','with','catalyst','in','of','the','a','at','using','add','use','followed','by','step','c','aq','aqueous','reagent','reagents','solvent']);
+const R_ALIAS={mei:'ch3i',etbr:'ch3ch2br',eti:'ch3ch2i',prbr:'ch3ch2ch2br',peroxide:'roor',peroxides:'roor',me2s:'ch32s',dms:'ch32s',meoh:'ch3oh',etoh:'ch3ch2oh',naome:'naoch3',naoet:'naoch2ch3',nome:'och3',bh3thf:'bh3',sia2bh:'sia2bh'};
+const rtok=s=>{let t=tn(s).replace(/\b\d\)/g,' ').replace(/[·•]/g,' ').replace(/[()]/g,'').replace(/h3o\+/g,'h3o');return t.split(/[^a-z0-9]+/).filter(x=>x&&!R_STOP.has(x)).map(x=>R_ALIAS[x]||x)};
+const TOKX={
+ 'H2O, H2SO4':[['h2o','h'],['h2o','h3o'],['h3o']],
+ 'CH3OH, H2SO4':[['ch3oh','h'],['ch3oh','h3o']],
+ 'CH3CH2OH, H2SO4':[['ch3ch2oh','h'],['ch3ch2oh','h3o']],
+ '1) Hg(OAc)2, H2O 2) NaBH4':[['hgo2cch32','h2o','nabh4'],['hg','h2o','nabh4']],
+ '1) Hg(OAc)2, CH3OH 2) NaBH4':[['hgo2cch32','ch3oh','nabh4'],['hg','ch3oh','nabh4']],
+ '1) BH3 2) H2O2, NaOH':[['bh3','h2o2','oh'],['bh3','h2o2','ho'],['bh3','h2o2','koh']],
+ '1) 9-BBN 2) H2O2, NaOH':[['bbn','h2o2','naoh'],['bbn','h2o2','oh'],['bbn','h2o2','ho']],
+ 'HBr, ROOR':[['hbr','h2o2'],['hbr','hv']],
+ 'Br2, H2O':[['nbs','h2o']],'Cl2, H2O':[['ncs','h2o']],
+ 'mCPBA':[['rco3h'],['peroxyacid'],['peracid'],['m','cpba']],
+ '1) O3 2) (CH3)2S':[['o3','zn'],['o3','pph3'],['o3','ch3sch3']],
+ '1) OsO4 2) NaHSO3':[['oso4','nmo'],['oso4','h2o2'],['oso4']],
+ 'cold, dilute KMnO4, NaOH':[['kmno4','oh'],['kmno4','ho'],['kmno4']],
+ 'H2, Pd/C':[['h2','pd'],['h2','pt'],['h2','ni']],'H2, Pt':[['h2','pd'],['h2','pt'],['h2','ni']],'H2, Ni':[['h2','pd'],['h2','pt'],['h2','ni']],
+ 'H2, Lindlar catalyst':[['h2','pd','baso4'],['h2','pd','caco3'],['h2','pd','quinoline'],['h2','pd','pb']],
+ 'Na, NH3 (l)':[['li','nh3']],
+ 'HBr (2 equiv)':[['hbr','excess']],'HCl (2 equiv)':[['hcl','excess']],'HBr (1 equiv)':[['hbr']],'HCl (1 equiv)':[['hcl']],
+ 'Br2 (2 equiv)':[['br2','excess']],'Cl2 (2 equiv)':[['cl2','excess']],
+ 'H2O, H2SO4, HgSO4':[['h2o','h','hg2'],['h2o','hgso4'],['h2o','hg'],['h2o','h3o','hgso4']],
+ 'H2O, LAuX (gold catalyst)':[['h2o','au'],['h2o','gold'],['h2o','laux']],
+ '1) NaNH2 2) CH3I':[['nh2','ch3i']],'1) NaNH2 2) CH3CH2Br':[['nh2','ch3ch2br']],'1) NaNH2 2) CH3CH2CH2Br':[['nh2','ch3ch2ch2br']],'1) NaNH2 2) CH3CH2I':[['nh2','ch3ch2i']],
+ '1) NaNH2 2) ethylene oxide 3) H3O+':[['nanh2','oxirane','h3o'],['nanh2','eo','h3o'],['nanh2','ethylene','oxide','h'],['nanh2','oxirane','h']],
+ 'PBr3, pyridine':[['pbr3']],'PCl3, pyridine':[['pcl3']],'SOCl2, pyridine':[['socl2']],'TsCl, pyridine':[['tscl']],
+ 'NaCN, DMSO':[['nacn']],'NaN3, DMSO':[['nan3']],
+ 'NaOCH3, CH3OH':[['naoch3'],['och3','ch3oh']],
+ '1) NaCN 2) H2O':[['nacn'],['cn','h2o']],'H3O+':[['h','h2o'],['h2so4','h2o'],['h']],
+ '1) NaH 2) CH3I':[['nah','ch3i']],
+ 'HBr (excess), heat':[['hbr']],'HI (excess), heat':[['hi']]
+};
+const TOKB={'H2, Pd/C':['lindlar','baso4','caco3','quinoline','pb'],'H2, Pt':['lindlar','baso4','caco3','quinoline','pb'],'H2, Ni':['lindlar','baso4','caco3','quinoline','pb'],
+ 'HBr (1 equiv)':['excess','2'],'HCl (1 equiv)':['excess','2'],'cold, dilute KMnO4, NaOH':['hot','h3o','h2so4'],'Br2':['hv','light'],'Cl2':['hv','light']};
+const EQV=[{s:['mk','anti','hal','ox','ar'],g:['H2, Pd/C','H2, Pt','H2, Ni']},{s:['ox'],g:['1) OsO4 2) NaHSO3','cold, dilute KMnO4, NaOH']},{s:['anti'],g:['1) BH3 2) H2O2, NaOH','1) 9-BBN 2) H2O2, NaOH']},{s:['ad'],g:['H2O, H2SO4, HgSO4','H2O, LAuX (gold catalyst)','H2O, H2SO4']}];
+const FAMS={alkene:['mk','anti','hal','ox'],alkyne:['ad','ar','ac'],oxy:['alc','eth','epx','org']};
+const rAlts=c=>{const b=[...new Set(rtok(c))];return[b,...(TOKX[c]||[])]};
+const eqvOf=t=>{for(const e of EQV)if(e.s.includes(t.sec)&&e.g.includes(t.c))return e.g;return[t.c]};
+const famOf=sec=>Object.values(FAMS).find(f=>f.includes(sec))||[sec];
+function rgOk(s,t){const typedT=new Set(rtok(s));if(!typedT.size)return false;const grp=eqvOf(t);if((TOKB[t.c]||[]).some(b=>typedT.has(b)))return false;
+ const hit=[];for(const c of grp)for(const a of rAlts(c))if(a.every(x=>typedT.has(x)))hit.push(a);if(!hit.length)return false;
+ const fam=famOf(t.sec),others=[...new Set(all().filter(e=>fam.includes(e.sec)).map(e=>e.c))].filter(c=>!grp.includes(c));
+ for(const c2 of others)for(const b of rAlts(c2))if(b.every(x=>typedT.has(x))&&hit.some(a=>a.length<b.length&&a.every(x=>b.includes(x))))return false;
+ return true}
+function typedRg(secs){const t=pickRx(secs),grp=eqvOf(t),alt=grp.filter(c=>c!==t.c);
+ return typed('<p>Type the reagents that carry out this reaction. List each step in order.</p>'+rx(tile(t.r),'?',tile(t.p)),[tpart('Reagents',t.c+(alt.length?` <small>(also accepted: ${alt.join('; ')})</small>`:''),s=>rgOk(s,t),{ph:'e.g. 1) BH3  2) H2O2, NaOH',wide:1})],rx(tile(t.r),t.c,tile(t.p)))}
+
+/* ---------- converting existing multiple-choice generators into typed ones ---------- */
+const skOf=(u,id)=>UNITS.find(x=>x.id===u).sk.find(k=>k.id===id);
+const cv=(u,id,l,mk)=>({id:'t_'+id,l,gen:()=>{const g=skOf(u,id).gen();if(g.kind!=='mc'||!g.a)throw new Error('not convertible');return mk(g)}});
+const asNum=(hint,tol=0)=>g=>{const v=parseFloat(plain(g.a).replace('−','-').match(/-?\d+(\.\d+)?/)[0]);return typed(g.q,[tpart('Your answer',String(v),TT.num(v,tol),{num:1,ph:hint})],g.why)};
+const FSYN={'alkyl halide':['halide','haloalkane','alkyl bromide','alkyl chloride','alkyl iodide','alkyl fluoride','bromoalkane','chloroalkane','iodoalkane'],'carboxylic acid':['carboxyl','acid'],'alcohol':['hydroxyl'],'thiol':['mercaptan'],'carboxyl':['carboxylic acid','acid'],
+ 'hydrogen bonding':['h-bonding','hydrogen bond','hydrogen bonds','h bonding','hbonding','hydrogen bonds'],'dipole–dipole':['dipole-dipole','dipole dipole','dipole','dipole interactions'],'London dispersion':['dispersion','london','london forces','london dispersion forces','van der waals','vdw','dispersion forces'],
+ 'Diastereomers':['diastereomer','diastereoisomers'],'Enantiomers':['enantiomer'],'Identical':['same','the same compound','same compound','identical compounds'],'Constitutional isomers':['constitutional','structural isomers','constitutional isomer','structural isomer'],
+ 'Fully eclipsed':['totally eclipsed','eclipsed (fully)','syn','fully eclipsed conformation'],'Syn addition':['syn'],'Anti addition':['anti'],'Both faces (no stereocontrol)':['both','both faces','no stereocontrol','mixture','both syn and anti','syn and anti'],
+ 'Polar protic':['protic'],'Polar aprotic':['aprotic'],'Nonpolar':['non-polar','nonpolar solvent']};
+const asTxt=hint=>g=>{const a=plain(g.a);return typed(g.q,[tpart('Your answer',a,TT.txt(a,FSYN[a]||[]),{ph:hint})],g.why)};
+const asYN=hint=>g=>{const a=plain(g.a),yes=/^yes/i.test(a);return typed(g.q,[tpart('Yes or no',yes?'Yes':'No',TT.txt(yes?'yes':'no',yes?['y','yes meso','meso','true']:['n','no chiral','not meso','chiral','false']),{ph:hint||'yes or no'})],g.why)};
+const asFG=g=>{const a=plain(g.a),ws=a.split(' and ').map(x=>x.trim()),al=x=>[x,...(FSYN[x]||[])].map(tf);return typed(g.q.replace('Which pair','Name the pair'),[tpart('Both groups',a,s=>ws.every(w=>al(w).some(x=>tf(s).includes(x))),{ph:'e.g. alcohol and alkene'})],g.why)};
+const asName=g=>{const a=plain(g.a);return typed(g.q+'<p class="mut sm">Write the full IUPAC name, including locants and hyphens.</p>',[tpart('IUPAC name',a,TT.txt(a),{ph:'e.g. 3-methylhexane'})],g.why)};
+const asFml=g=>{const a=plain(g.a);return typed(g.q,[tpart('Formula',g.a,TT.frm(a),{ph:'e.g. C6H12O'})],g.why)};
+const asSP=g=>{const [s,p]=plain(g.a).match(/\d+/g).map(Number);return typed(g.q,[tpart('σ bonds',String(s),TT.num(s),{num:1,ph:'number'}),tpart('π bonds',String(p),TT.num(p),{num:1,ph:'number'})],g.why)};
+const asKeq=g=>{const m=plain(g.a).replace('−','-').match(/-?\d+(\.\d+)?/)[0],v=parseFloat(m);return typed(g.q+'<p class="mut sm">Give the exponent x, so that Keq = 10<sup>x</sup>. Use the pKa values: log Keq = pKa(product acid) − pKa(reactant acid).</p>',[tpart('log Keq',String(v),TT.num(v,.6),{num:1,ph:'e.g. −4.5'})],g.why)};
+const asMech=g=>{const a=plain(g.a);return typed(g.q,[tpart('Mechanism',a,TT.txt(a,[a.replace('SN','S N')]),{ph:'SN1, SN2, E1 or E2'})],g.why)};
+
+/* ---------- more typed generators ---------- */
+const CONJ=[['HCOOH','HCOO⁻','formate',['hcoo','hco2','formate']],['CH3COOH','CH3COO⁻','acetate',['ch3coo','ch3co2','acetate']],['H2O','OH⁻','hydroxide',['oh','ho','hydroxide']],['CH3OH','CH3O⁻','methoxide',['ch3o','och3','methoxide']],['CH3CH2OH','CH3CH2O⁻','ethoxide',['ch3ch2o','och2ch3','ethoxide','etoh-']],['NH3','NH2⁻','amide',['nh2','amide']],['HCl','Cl⁻','chloride',['cl','chloride']],['HBr','Br⁻','bromide',['br','bromide']],['CH3SH','CH3S⁻','thiolate',['ch3s','sch3','thiolate','methanethiolate']],['HC≡CH','HC≡C⁻','acetylide',['hcc','hc≡c','hc#c','c2h','acetylide','chcc']]];
+const CONJA=[['NH3','NH4⁺',['nh4','ammonium']],['H2O','H3O⁺',['h3o','hydronium']],['CH3O⁻','CH3OH',['ch3oh','methanol','hoch3']],['OH⁻','H2O',['h2o','water']],['CH3COO⁻','CH3COOH',['ch3cooh','acetic acid','ch3co2h','hoac']],['CH3CH2O⁻','CH3CH2OH',['ch3ch2oh','ethanol','etoh']],['NH2⁻','NH3',['nh3','ammonia']],['Cl⁻','HCl',['hcl','hydrochloric acid']]];
+function conjFrq(){if(Math.random()<.5){const [a,b,n,al]=R(CONJ);return typed(`<p>Write the formula of the <b>conjugate base</b> of ${a}.</p>`,[tpart('Conjugate base',b,TT.txt(b,al),{ph:'formula or name'})],`Remove H⁺ from ${a} to get ${b} (${n}).`)}
+ const [a,b,al]=R(CONJA);return typed(`<p>Write the formula of the <b>conjugate acid</b> of ${a}.</p>`,[tpart('Conjugate acid',b,TT.txt(b,al),{ph:'formula or name'})],`Add H⁺ to ${a} to get ${b}.`)}
+
+/* ---------- pKa memorization ---------- */
+const PKL={'Cl':'HCl','Br':'HBr','[OH3+]':'hydronium (H₃O⁺)','CC(=O)O':'carboxylic acid','C#N':'HCN','OC1=CC=CC=C1':'phenol','CS':'thiol','C[NH3+]':'ammonium (R–NH₃⁺)','O':'water','CO':'alcohol','CC(C)(C)O':'tertiary alcohol','CC#C':'terminal alkyne','N':'amine or ammonia (N–H)','CC':'alkane (C–H)'};
+const pkRows=()=>AL().map(([a,b,p])=>({a,b,p,n:PKL[a]||a}));
+const pkTol=p=>p>=45?10:p>=30?4:p>=20?2.5:2;
+const pkTable=hi=>`<div class="pkt"><b>The table to memorize</b>${pkRows().sort((x,y)=>x.p-y.p).map(r=>`<span class="${hi&&r.a===hi.a?'hi':''}">${r.n}<i>${r.p}</i></span>`).join('')}</div>`;
+function pkMatch(){const rows=pkRows(),r=R(rows),w=S(rows.filter(x=>Math.abs(x.p-r.p)>=2)).slice(0,3);
+ return mc(`<p>What is the approximate pKa of this acid? The acidic hydrogen is the one on the heteroatom or carbon shown.</p>${tile(r.a,170,120)}`,String(r.p),w.map(x=>String(x.p)),`<p><b>${r.n}</b> has a pKa of about <b>${r.p}</b>.</p>`+pkTable(r))}
+function pkWhich(){const rows=pkRows(),r=R(rows),w=S(rows.filter(x=>Math.abs(x.p-r.p)>=3)).slice(0,3);
+ return mc(`<p>Which acid has a pKa closest to <b>${r.p}</b>?</p>`,r.a,w.map(x=>x.a),`<p><b>${r.n}</b> has a pKa of about ${r.p}.</p>`+pkTable(r),1)}
+function pkOrder(){const rows=pkRows();let s;for(let i=0;i<60;i++){s=S(rows).slice(0,4);const o=[...s].sort((a,b)=>a.p-b.p);if(o.every((x,j)=>!j||x.p-o[j-1].p>=2))break}
+ const L='ABCD',ord=s.map((x,i)=>[x,L[i]]).sort((a,b)=>a[0].p-b[0].p).map(x=>x[1]),a=ord.join(' > '),perm=new Set([a]);let g=0;while(perm.size<4&&g++<60)perm.add(S(ord).join(' > '));
+ return mc(`<p>Rank these acids from <b>most acidic</b> to <b>least acidic</b>.</p><div class="pkset">${s.map((x,i)=>`<figure>${tile(x.a,150,100)}<figcaption>${L[i]}</figcaption></figure>`).join('')}</div>`,a,[...perm].filter(x=>x!==a),`<p>${ord.map(l=>{const x=s[L.indexOf(l)];return `${l}: ${x.n} (${x.p})`}).join(', ')}.</p>`+pkTable())}
+function pkType(){const rows=pkRows(),r=R(rows);return typed(`<p>Give the approximate pKa of this acid.</p>${tile(r.a,170,120)}<p class="mut sm">Within a few units is accepted${r.p>=45?' (alkane C–H pKa values are only known roughly)':''}.</p>`,[tpart('pKa',String(r.p),TT.num(r.p,pkTol(r.p)),{num:1,ph:'a number'})],`<p><b>${r.n}</b> has a pKa of about <b>${r.p}</b>.</p>`+pkTable(r))}
+function pkName(){const rows=pkRows(),r=R(rows);return typed(`<p>Which functional group or compound class has a pKa of about <b>${r.p}</b>? Name it.</p>`,[tpart('Acid',r.n,s=>{const w=tf(s);return w.length>=3&&rows.filter(x=>Math.abs(x.p-r.p)<=pkTol(r.p)/2).some(x=>tf(x.n).includes(w)||w.includes(tf(x.n).slice(0,6)))},{ph:'e.g. phenol'})],`<p><b>${r.n}</b> has a pKa of about ${r.p}.</p>`+pkTable(r))}
+const PKM=[['OC(=O)CCO',['carboxylic acid','alcohol']],['Oc1ccc(CO)cc1',['phenol','alcohol']],['C#CCCO',['terminal alkyne','alcohol']],['OCCS',['alcohol','thiol']],['NCCO',['amine or ammonia (N–H)','alcohol']],['C#CCCS',['terminal alkyne','thiol']],['OC(=O)CCN',['carboxylic acid','amine or ammonia (N–H)']],['Oc1ccc(C(=O)O)cc1',['phenol','carboxylic acid']],['C#CCCN',['terminal alkyne','amine or ammonia (N–H)']],['OC(=O)CCC#C',['carboxylic acid','terminal alkyne']],['C#CCC(O)CC(=O)O',['terminal alkyne','alcohol','carboxylic acid']],['Oc1ccc(CCS)cc1',['phenol','thiol']],['C#CCC(O)CS',['terminal alkyne','alcohol','thiol']]];
+function pkMost(){const [s,gs]=R(PKM.filter(x=>x[0]!=='Oc1ccc(CCS)cc1')),val=n=>(pkRows().find(r=>r.n===n)||{p:99}).p,tbl=pkRows();
+ const gv=gs.map(n=>[n,val(n)]).sort((a,b)=>a[1]-b[1]),a=gv[0][0],opts=[...gs,'alkane (C–H)'];
+ return mc(`<p>Which functional group in this molecule has the <b>most acidic</b> hydrogen?</p>${tile(s,230,150)}`,a,opts.filter(x=>x!==a),`<p>${gv.map(x=>`${x[0]} (${x[1]})`).join(', ')}. The lowest pKa wins: <b>${a}</b>.</p>`+pkTable(tbl.find(r=>r.n===a)))}
+
+/* ---------- SN1 / SN2 / E1 / E2 ---------- */
+const SUBS={m:['CBr','CI','CCl'],p:['CCCBr','CCCCBr','CCI','CCCCI','CCCCCl','CCCCCBr'],s:['CC(C)Br','CCC(C)Br','BrC1CCCCC1','CCCC(C)Br','CC(C)I','CCC(C)Cl'],t:['CC(C)(C)Br','CCC(C)(C)Br','CC1(Br)CCCCC1','CC(C)(C)Cl','CCC(C)(C)I','CC1(Br)CCCC1']};
+const SNC=[{c:'NaCN, DMSO',k:'nuc'},{c:'NaN3, DMSO',k:'nuc'},{c:'NaI, acetone',k:'nuc'},{c:'NaSH',k:'nuc'},{c:'NaSCH3',k:'nuc'},{c:'NaOCH3',k:'sb'},{c:'NaOCH2CH3',k:'sb'},{c:'NaOCH3, heat',k:'sbh'},{c:'NaOCH2CH3, heat',k:'sbh'},{c:'NaOH, heat',k:'sbh'},{c:'KOC(CH3)3, heat',k:'bulky'},{c:'H2O, 25 °C',k:'sol'},{c:'CH3OH, 25 °C',k:'sol'},{c:'CH3CH2OH, 25 °C',k:'sol'},{c:'H2O, heat',k:'solh'},{c:'CH3OH, heat',k:'solh'},{c:'CH3CH2OH, heat',k:'solh'}];
+const SNR={m:{nuc:'SN2',sb:'SN2'},p:{nuc:'SN2',sb:'SN2',bulky:'E2'},s:{nuc:'SN2',sbh:'E2',bulky:'E2'},t:{sbh:'E2',bulky:'E2',sol:'SN1',solh:'E1'}};
+const SNW={SN2:'A strong nucleophile attacks an unhindered carbon from the back in one step.',SN1:'Tertiary carbon, weak nucleophile, polar protic solvent, low temperature: the halide leaves first to give a carbocation, then the solvent attacks.',E1:'Tertiary carbon, weak base, polar protic solvent and heat: a carbocation forms and loses a proton to give an alkene.',E2:'A strong base takes a β-hydrogen in one concerted step while the leaving group departs.'};
+const SNCL={m:'methyl',p:'primary',s:'secondary',t:'tertiary'};
+function snPick(cls){cls=cls||R(['m','p','p','s','s','s','t','t','t','t']);const sub=R(SUBS[cls]),ok=SNC.filter(x=>SNR[cls][x.k]),c=R(ok);return{cls,sub,c,m:SNR[cls][c.k]}}
+const snWhy=x=>`<p>This is a <b>${SNCL[x.cls]}</b> halide with <b>${x.c.c}</b>.</p><p>${SNW[x.m]}</p>`;
+function snPred(){const x=snPick();return mc('<p>Which mechanism predominates?</p>'+rx(tile(x.sub),x.c.c,QB),x.m,['SN1','SN2','E1','E2'],snWhy(x))}
+function snCond(){let x,ok,tries=0;do{x=snPick();ok=SNC.filter(y=>SNR[x.cls][y.k]);tries++}while(ok.filter(y=>SNR[x.cls][y.k]!==x.m).length<3&&tries<80);
+ const right=R(ok.filter(y=>SNR[x.cls][y.k]===x.m)),wrong=S(ok.filter(y=>SNR[x.cls][y.k]!==x.m)).slice(0,3);
+ return mc(`<p>Which conditions would make this ${SNCL[x.cls]} halide react mainly by <b>${x.m}</b>?</p>${tile(x.sub,190,120)}`,right.c,wrong.map(y=>y.c),`<p>${SNW[x.m]}</p><p>The other choices give: ${wrong.map(y=>`${y.c} → ${SNR[x.cls][y.k]}`).join('; ')}.</p>`)}
+const CLUES=[['A single step in which the nucleophile attacks the carbon from the side opposite the leaving group.','SN2'],['The rate law is rate = k[R–X]; the first step is ionization to a carbocation, and the solvent then attacks it.','SN1'],['A carbocation forms in the slow step, and then a weak base removes a β-hydrogen to give an alkene.','E1'],['A strong base removes a β-hydrogen as the leaving group departs; the H and the leaving group must be anti-periplanar.','E2'],['At a chiral center the product has inverted configuration.','SN2'],['At a chiral center the product is an approximately racemic mixture of substitution products.','SN1'],['The product is a rearranged substitution product (a hydride or methyl shift occurred).','SN1'],['The product is a rearranged alkene.','E1'],['The rate is first order in alkyl halide and first order in strong base, and an alkene forms.','E2'],['Tertiary alkyl halides do not undergo this substitution because backside attack is blocked.','SN2'],['A bulky base such as KOC(CH3)3 gives mainly the less substituted (Hofmann) alkene in one concerted step.','E2'],['Heating a tertiary alkyl halide in ethanol, with no added base, gives mainly an alkene by way of a carbocation.','E1'],['A polar aprotic solvent and a good, weakly basic nucleophile are used on a primary halide.','SN2'],['The rate does not depend on the nucleophile concentration, and the product is a substitution product.','SN1'],['Doubling the nucleophile concentration doubles the rate, and the stereocenter is inverted.','SN2'],['The more substituted (Zaitsev) alkene forms by loss of a proton from a carbocation.','E1']];
+const clueQ=()=>{const [t,a]=R(CLUES);return mc(`<p><b>Which mechanism fits this description?</b></p><p>${t}</p>`,a,['SN1','SN2','E1','E2'].filter(x=>x!==a),`This describes <b>${a}</b>. ${SNW[a]}`)};
+const FACTS={SN1:{t:['It passes through a carbocation intermediate.','The rate depends only on the alkyl halide concentration.','Tertiary substrates react faster than secondary, and primary are very slow.','Polar protic solvents favor it.','It can give a racemic mixture at a stereocenter.','Carbocation rearrangements can occur.'],f:['It requires a strong nucleophile.','It inverts every stereocenter it touches.','Methyl halides react fastest.','It happens in one concerted step.']},
+ SN2:{t:['It happens in a single concerted step.','The rate depends on both the substrate and the nucleophile.','Methyl halides react faster than primary, and primary faster than secondary.','Polar aprotic solvents favor it.','It inverts the configuration at the stereocenter.','No carbocation forms, so no rearrangement occurs.'],f:['Tertiary halides react fastest.','It passes through a carbocation.','It gives a racemic mixture from a chiral substrate.','The rate does not depend on the nucleophile.']},
+ E1:{t:['It passes through a carbocation intermediate.','The rate depends only on the alkyl halide concentration.','Heat favors it over SN1.','It gives mainly the more substituted (Zaitsev) alkene.','A weak base is enough.','Carbocation rearrangements can occur.'],f:['It needs an anti-periplanar H and leaving group.','It requires a strong base.','It happens in one concerted step.','A bulky base is needed.']},
+ E2:{t:['It happens in a single concerted step.','The rate depends on both the substrate and the base.','The H and the leaving group must be anti-periplanar.','A strong base is required.','A bulky base gives the less substituted (Hofmann) alkene.','No carbocation forms, so no rearrangement occurs.'],f:['It passes through a carbocation.','The rate does not depend on the base.','A weak base is enough.','The first step is ionization of the leaving group.']}};
+const factQ=()=>{const m=R(Object.keys(FACTS)),f=FACTS[m];return mc(`<p>Which statement about the <b>${m}</b> mechanism is <b>true</b>?</p>`,R(f.t),S(f.f).slice(0,3),`${SNW[m]}`)};
+function snType(){const x=snPick(),sub=x.m[0]==='S'?'Substitution':'Elimination';return typed('<p>Name the major mechanism (SN1, SN2, E1 or E2), and say whether the major product comes from substitution or elimination.</p>'+rx(tile(x.sub),x.c.c,QB),[tpart('Mechanism',x.m,TT.txt(x.m),{ph:'SN1, SN2, E1 or E2'}),tpart('Substitution or elimination?',sub,TT.txt(sub,[sub.toLowerCase().slice(0,3)==='sub'?'sn':'e',sub==='Substitution'?'substituted':'eliminated']),{ph:'substitution or elimination'})],snWhy(x))}
+
+/* ---------- alkene and alkyne reagent memorization ---------- */
+const DD=(d,rg,st,rr)=>({d,rg,st,rr});
+const MKV='Markovnikov',AMK='Anti-Markovnikov',SY='Syn addition',AN='Anti addition',BO='Both faces (no stereocontrol)';
+const DESC={'HBr':DD('Markovnikov alkyl halide',MKV,BO,'Yes'),'HCl':DD('Markovnikov alkyl halide',MKV,BO,'Yes'),'HI':DD('Markovnikov alkyl halide',MKV,BO,'Yes'),
+ 'H2O, H2SO4':DD('Markovnikov alcohol (rearrangements possible)',MKV,BO,'Yes'),'CH3OH, H2SO4':DD('Markovnikov ether (rearrangements possible)',MKV,BO,'Yes'),'CH3CH2OH, H2SO4':DD('Markovnikov ether (rearrangements possible)',MKV,BO,'Yes'),
+ '1) Hg(OAc)2, H2O 2) NaBH4':DD('Markovnikov alcohol, no rearrangement',MKV,BO,'No'),'1) Hg(OAc)2, CH3OH 2) NaBH4':DD('Markovnikov ether, no rearrangement',MKV,BO,'No'),
+ '1) BH3 2) H2O2, NaOH':DD('Anti-Markovnikov alcohol',AMK,SY,'No'),'1) 9-BBN 2) H2O2, NaOH':DD('Anti-Markovnikov alcohol',AMK,SY,'No'),'HBr, ROOR':DD('Anti-Markovnikov alkyl bromide',AMK,BO,'No'),
+ 'Br2':DD('Vicinal dihalide',null,AN,'No'),'Cl2':DD('Vicinal dihalide',null,AN,'No'),'Br2, H2O':DD('Halohydrin',MKV,AN,'No'),'Cl2, H2O':DD('Halohydrin',MKV,AN,'No'),'Br2, CH3OH':DD('Halo ether',MKV,AN,'No'),'Cl2, CH3OH':DD('Halo ether',MKV,AN,'No'),
+ 'mCPBA':DD('Epoxide',null,SY,'No'),'1) O3 2) (CH3)2S':DD('Aldehydes and ketones (the C=C is cleaved)',null,null,'No'),'1) OsO4 2) NaHSO3':DD('Syn diol',null,SY,'No'),'cold, dilute KMnO4, NaOH':DD('Syn diol',null,SY,'No'),
+ 'H2, Pd/C':DD('Alkane',null,SY,'No'),'H2, Pt':DD('Alkane',null,SY,'No'),'H2, Ni':DD('Alkane',null,SY,'No')};
+const DESCY={'HBr (1 equiv)':DD('Vinyl halide (one Markovnikov addition)',MKV),'HCl (1 equiv)':DD('Vinyl halide (one Markovnikov addition)',MKV),'HBr (2 equiv)':DD('Geminal dihalide (two Markovnikov additions)',MKV),'HCl (2 equiv)':DD('Geminal dihalide (two Markovnikov additions)',MKV),
+ 'Br2 (2 equiv)':DD('Tetrahalide (two additions of X₂)'),'Cl2 (2 equiv)':DD('Tetrahalide (two additions of X₂)'),'H2O, H2SO4, HgSO4':DD('Ketone (Markovnikov hydration through an enol)',MKV),'H2O, H2SO4':DD('Ketone (Markovnikov hydration through an enol)',MKV),'H2O, LAuX (gold catalyst)':DD('Ketone (Markovnikov hydration through an enol)',MKV),
+ '1) 9-BBN 2) H2O2, NaOH':DD('Aldehyde (anti-Markovnikov hydration of a terminal alkyne)',AMK),'H2, Pd/C':DD('Alkane (complete hydrogenation)',null,SY),'H2, Pt':DD('Alkane (complete hydrogenation)',null,SY),'H2, Lindlar catalyst':DD('cis (Z) alkene',null,SY),'Na, NH3 (l)':DD('trans (E) alkene',null,AN),
+ '1) NaNH2 2) CH3I':DD('Internal alkyne (a new C–C bond from an SN2 reaction of the acetylide)'),'1) NaNH2 2) CH3CH2Br':DD('Internal alkyne (a new C–C bond from an SN2 reaction of the acetylide)'),'1) NaNH2 2) CH3CH2CH2Br':DD('Internal alkyne (a new C–C bond from an SN2 reaction of the acetylide)'),'1) NaNH2 2) CH3CH2I':DD('Internal alkyne (a new C–C bond from an SN2 reaction of the acetylide)'),'1) NaNH2 2) ethylene oxide 3) H3O+':DD('Alkynyl alcohol (the acetylide opens the epoxide)')};
+const rgList=(secs,tbl)=>[...new Set(all().filter(e=>secs.includes(e.sec)).map(e=>e.c))].filter(c=>tbl[c]);
+const rgLabel=c=>`<span class="reag">${c}</span>`;
+function rgWhat(secs,tbl,sub){const cs=rgList(secs,tbl),c=R(cs),d=tbl[c].d,w=[...new Set(cs.map(x=>tbl[x].d))].filter(x=>x!==d);
+ return mc(`<p>${sub==='alkene'?'An alkene':'An alkyne'} is treated with ${rgLabel(c)}. What is the product?</p>`,d,S(w).slice(0,3),`<p>${rgLabel(c)} gives a <b>${d.toLowerCase()}</b>.</p>`)}
+function rgWhich(secs,tbl,sub){const cs=rgList(secs,tbl),c=R(cs),d=tbl[c].d,w=cs.filter(x=>tbl[x].d!==d);
+ return mc(`<p>Which reagents convert ${sub==='alkene'?'an alkene':'an alkyne'} into a <b>${d.toLowerCase()}</b>?</p>`,c,S(w).slice(0,3),`<p>${rgLabel(c)} gives a <b>${d.toLowerCase()}</b>.</p>`)}
+function rgReg(secs,tbl,sub){const cs=rgList(secs,tbl).filter(c=>tbl[c].rg),c=R(cs),a=tbl[c].rg;
+ return mc(`<p>${rgLabel(c)} adds to ${sub==='alkene'?'an unsymmetrical alkene':'a terminal alkyne'}. What is the regiochemistry?</p>`,a,[MKV,AMK].filter(x=>x!==a).concat(['No regiochemistry (the two carbons are treated the same)']),`<p>${rgLabel(c)}: <b>${a}</b>. ${a===MKV?'The nucleophile or electrophilic partner ends up on the more substituted carbon.':'The OH or Br ends up on the less substituted carbon.'}</p>`)}
+function rgSt(secs,tbl,sub){const cs=rgList(secs,tbl).filter(c=>tbl[c].st),c=R(cs),a=tbl[c].st;
+ return mc(`<p>How do the new groups add across the ${sub==='alkene'?'alkene':'alkyne'} with ${rgLabel(c)}?</p>`,a,[SY,AN,BO].filter(x=>x!==a),`<p>${rgLabel(c)}: <b>${a.toLowerCase()}</b>.</p>`)}
+function rgRr(secs,tbl){const cs=rgList(secs,tbl).filter(c=>tbl[c].rr),c=R(cs),a=tbl[c].rr;
+ return mc(`<p>Can a carbocation rearrangement occur with ${rgLabel(c)}?</p>`,a==='Yes'?'Yes, a carbocation intermediate forms':'No, there is no free carbocation',[a==='Yes'?'No, there is no free carbocation':'Yes, a carbocation intermediate forms'],a==='Yes'?'The alkene is protonated to a carbocation, which can shift to a more stable one.':'The mechanism is concerted, or goes through a bridged ion (mercurinium or halonium), so the skeleton does not rearrange.')}
+const rgSkills=(secs,tbl,sub)=>[{id:'rg1',l:'Reagent to product',gen:()=>rgWhat(secs,tbl,sub)},{id:'rg2',l:'Product to reagent',gen:()=>rgWhich(secs,tbl,sub)},{id:'rg3',l:'Regiochemistry',gen:()=>rgReg(secs,tbl,sub)},{id:'rg4',l:'Syn or anti',gen:()=>rgSt(secs,tbl,sub)},...(sub==='alkene'?[{id:'rg5',l:'Rearrangements',gen:()=>rgRr(secs,tbl)}]:[]),{id:'rg6',l:'Type the reagents',gen:()=>typedRg(secs)}];
+
+/* ---------- add the new sections ---------- */
+(()=>{const U=id=>UNITS.find(u=>u.id===id),add=(id,after,sec)=>{const u=U(id),i=after?u.secs.findIndex(s=>s.id===after)+1:u.secs.length;u.secs.splice(i,0,sec)};
+ add('found','props',gsec('frq','Free response','Type your answers instead of picking them: names, formulas, counts and short answers.',[cv('found','nm1','Name the compound',asName),cv('found','nm4','Name a substituted chain',asName),cv('found','fml','Molecular formula',asFml),cv('found','hyb','Count hybridized carbons',asNum('a number')),cv('found','lp','Count lone pairs',asNum('a number')),cv('found','ang','Bond angles',asNum('degrees',.6)),cv('found','sp','Count σ and π bonds',asSP),cv('found','ihd','Degrees of unsaturation',asNum('a number')),cv('found','cl1','Classify carbons',asNum('a number')),cv('found','cl2','Classify alcohols and amines',asTxt('primary, secondary or tertiary')),cv('found','fg1','Identify the group',asTxt('e.g. ketone')),cv('found','fg3','Name both groups',asFG),cv('found','if','Intermolecular forces',asTxt('type of force'))]));
+ add('acid','pka',gsec('pkm','pKa memorization','Learn the pKa table: match groups to values, order them from memory and type the numbers.',[{id:'pm1',l:'Match the group to its pKa',gen:pkMatch},{id:'pm2',l:'Which acid has this pKa?',gen:pkWhich},{id:'pm3',l:'Order from memory',gen:pkOrder},{id:'pm4',l:'Most acidic group in a molecule',gen:pkMost},{id:'pm5',l:'Type the pKa',gen:pkType},{id:'pm6',l:'Name the group from the pKa',gen:pkName}]));
+ add('acid',null,gsec('frq','Free response','Type pKa values, exponents and conjugate acids and bases.',[{id:'f1',l:'Type the pKa',gen:pkType},cv('acid','keq','Estimate log Keq',asKeq),{id:'f3',l:'Conjugate acids and bases',gen:conjFrq},cv('acid','rc','Count resonance contributors',asNum('a number'))]));
+ add('stereo',null,gsec('frq','Free response','Type R and S, E and Z, counts and isomer relationships.',[cv('stereo','rs','Assign R / S',asTxt('R or S')),cv('stereo','ez','Assign E / Z',asTxt('E or Z')),cv('stereo','ch1','Chiral or achiral?',asTxt('chiral or achiral')),cv('stereo','ch2','Count stereocenters',asNum('a number')),cv('stereo','cnt','Count stereoisomers',asNum('a number')),cv('stereo','rel','How are they related?',asTxt('e.g. enantiomers')),cv('stereo','nm','Name the conformation',asTxt('e.g. gauche'))]));
+ add('alkene','hal',{id:'rgm',l:'Reagent memorization',d:'Memorize what each alkene reagent does: product, regiochemistry, syn or anti, and rearrangements.',sk:rgSkills(FAMS.alkene,DESC,'alkene'),ok:()=>true});
+ add('alkene',null,gsec('frq','Free response','Type the reagents and the stereochemistry.',[{id:'f1',l:'Type the reagents',gen:()=>typedRg(FAMS.alkene)},cv('alkene','sa','Syn or anti?',asTxt('syn, anti or both faces'))]));
+ add('alkyne','ac',{id:'rgm',l:'Reagent memorization',d:'Memorize what each alkyne reagent does: hydration, reductions, halide additions and acetylide alkylation.',sk:rgSkills(['ad','ar','ac'],DESCY,'alkyne'),ok:()=>true});
+ add('alkyne',null,gsec('frq','Free response','Type the reagents that carry out each alkyne reaction.',[{id:'f1',l:'Type the reagents',gen:()=>typedRg(['ad','ar','ac'])}]));
+ add('subst','e2',gsec('sort','SN1, SN2, E1 or E2?','Decide the mechanism from the substrate and conditions, choose conditions for a target, and learn the facts that separate the four.',[{id:'sn1',l:'Predict the mechanism',gen:snPred},{id:'sn2',l:'Choose the conditions',gen:snCond},{id:'sn3',l:'Which mechanism fits the clue?',gen:clueQ},{id:'sn4',l:'True statements',gen:factQ},{id:'sn5',l:'Stereochemical result',gen:sOut},{id:'sn6',l:'Type the mechanism',gen:snType}]));
+ add('subst',null,gsec('frq','Free response','Type the mechanism, and say whether substitution or elimination wins.',[{id:'f1',l:'Type the mechanism',gen:snType},cv('subst','mech','Name the mechanism',asMech),cv('subst','sv','Classify the solvent',asTxt('e.g. polar protic'))]));
+ add('oxy',null,gsec('frq','Free response','Type the reagents for alcohol and epoxide reactions.',[{id:'f1',l:'Type the reagents',gen:()=>typedRg(['alc','epx'])},{id:'f2',l:'Type the reagents for ether and organometallic reactions',gen:()=>typedRg(['eth','org'])}]));
+ add('synth',null,gsec('frq','Free response','Type the reagents for a one-step conversion from any unit.',[{id:'f1',l:'Type the reagents',gen:()=>typedRg(ALLSEC())}]));
+ for(const u of UNITS){u.sk=[];for(const s of u.secs){s.u=u.id;if(!s.ok)s.ok=()=>true;for(const k of s.sk)u.sk.push(k)}}
+})();
+
+/* ---------- typed-answer interface (practice mode) ---------- */
+const typedAnsHtml=()=>`<div class="tans">${cur.parts.map(p=>`<div><b>${cur.parts.length>1?p.l:'Answer'}:</b> ${p.a}</div>`).join('')}</div>`;
+function typedPaint(A){
+ A.innerHTML=`<div class="tparts">${cur.parts.map((p,i)=>`<label class="tp ${p.wide?'wide':''}"><span>${p.l}</span><input class="tin" data-i="${i}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(p.ph||'')}" ${p.num?'inputmode="decimal"':''}></label>`).join('')}</div><div class="actions"><button class="btn pri" id="tchk">Check answer</button><button class="btn" id="tgiv">Show answer</button></div>`;
+ const ins=[...A.querySelectorAll('.tin')];ins[0]&&ins[0].focus({preventScroll:true});
+ ins.forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();typedCheck()}}));
+ $('tchk').onclick=typedCheck;$('tgiv').onclick=()=>{ins.forEach(x=>x.disabled=true);cur.why=typedAnsHtml()+(cur.why||'');finish(false,'Here is the answer.')}}
+function typedCheck(){const ins=[...document.querySelectorAll('.tin')],vals=ins.map(x=>x.value);
+ if(!vals.some(v=>v.trim())){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Type an answer first.</b></div></div>`;return}
+ const res=typedOk(cur.parts,vals);ins.forEach((x,i)=>{x.classList.toggle('ok',res[i]);x.classList.toggle('no',!res[i])});
+ if(res.every(Boolean)){ins.forEach(x=>x.disabled=true);cur.why=typedAnsHtml()+(cur.why||'');finish(true,answered?'Correct, after a retry.':'Correct.')}
+ else{if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,false);chrome();solved++}
+  $('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>${cur.parts.length>1?`${res.filter(Boolean).length} of ${cur.parts.length} parts correct.`:'Not quite.'}</b><div class="why">Check spelling and notation, then try again, or show the answer.</div></div></div>`}}
+
+window.__frq={rgOk,typedOk,rtok,tf};
+
+
 /* ===== Practice exams: timed, seeded forms, answer-change tracking and feedback ===== */
+const EXV=2;
 const EXAMS=[
- {id:'e1',t:'Exam 1',sub:'Foundations, acids and bases, stereochemistry',units:{found:9,acid:5,stereo:6}},
- {id:'e2',t:'Exam 2',sub:'Resonance and acidity, alkenes, alkynes',units:{acid:5,alkene:10,alkyne:5}},
- {id:'e3',t:'Exam 3',sub:'Substitution, elimination, alcohols, ethers and epoxides',units:{subst:10,oxy:7,synth:3}},
- {id:'fin',t:'Final exam',sub:'Every unit, cumulative',units:{found:3,acid:3,stereo:3,alkene:4,alkyne:3,subst:5,oxy:4,rad:2,synth:3}}];
+ {id:'e1',t:'Exam 1',sub:'Foundations, acids and bases, stereochemistry',units:{found:7,acid:4,stereo:5},frq:{found:2,acid:1,stereo:1}},
+ {id:'e2',t:'Exam 2',sub:'Resonance and acidity, alkenes, alkynes',units:{acid:4,alkene:8,alkyne:4},frq:{acid:1,alkene:2,alkyne:1}},
+ {id:'e3',t:'Exam 3',sub:'Substitution, elimination, alcohols, ethers and epoxides',units:{subst:8,oxy:6,synth:2},frq:{subst:2,oxy:1,synth:1}},
+ {id:'fin',t:'Final exam',sub:'Every unit, cumulative',units:{found:2,acid:2,stereo:2,alkene:3,alkyne:2,subst:3,oxy:3,rad:1,synth:3},frq:{found:1,acid:1,stereo:1,alkene:2,alkyne:1,subst:2,oxy:1}}];
+const exTotal=d=>Object.values(d.units).reduce((a,b)=>a+b,0)+Object.values(d.frq||{}).reduce((a,b)=>a+b,0);
+let exTT=null;
 const EXDUR=[[30,'30 min'],[45,'45 min'],[60,'60 min'],[75,'75 min'],[90,'90 min'],[0,'No timer']];
 let EX=null,EXQ=[],exTick=null,exWarn=0;
 const exKey=()=>'eo_exam_'+(ME||'guest');
 const exSave=()=>{try{LS.set(exKey(),EX&&!EX.done?JSON.stringify(EX):'')}catch(e){}};
-const exLoad=()=>{try{const s=LS.get(exKey());return s?JSON.parse(s):null}catch{return null}};
+const exLoad=()=>{try{const s=LS.get(exKey()),o=s?JSON.parse(s):null;return o&&o.ver===EXV?o:null}catch{return null}};
+const exHas=(q,a)=>q.kind==='mc'?exSel(a)!=null:q.kind==='type'?(a?.t||[]).some(v=>String(v).trim()):!!a?.d;
 const exFmt=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),m=Math.floor(s/60);return(m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):String(m))+':'+String(s%60).padStart(2,'0')};
 const exDef=id=>EXAMS.find(e=>e.id===id);
 const exSeed=(id,f)=>{const i=EXAMS.findIndex(e=>e.id===id);return f==='A'?1009+i*131:f==='B'?2017+i*197:(Date.now()%2147483000)+1};
@@ -1709,10 +1916,13 @@ const exSeq=a=>{const s=[];(a?.h||[]).forEach(x=>{if(x.o!=null&&s[s.length-1]!==
 const exSel=a=>{const h=a?.h||[];return h.length?h[h.length-1].o:null};
 function buildExam(def,seed,unc){const R0=Math.random,rg=mul(seed>>>0||1),U0=UNC;Math.random=rg;UNC=unc;
  try{const qs=[],seen=new Set();
-  for(const[uid,n]of Object.entries(def.units)){const u=UNITS.find(x=>x.id===uid);if(!u)continue;const secs=secsOf(u);let order=[];
-   for(let i=0;i<n;i++){if(!order.length)order=S(secs);const sec=order.pop();
-    for(let t=0;t<40;t++){const sk=sec.sk.filter(z=>!(unc&&z.g));if(!sk.length)break;const k=sk[Math.random()*sk.length|0];
-     try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/\d+/g,''))+'|'+(g.mols?[...g.mols].join():'')+(g.a||g.draw.accept.join())+(g.opts?[...g.opts].sort().join():'');if(seen.has(sg))continue;seen.add(sg);qs.push({u,sec,s:k,...g,pts:g.kind==='mc'?4:8});break}catch(e){}}}}
+  const sig=(k,g)=>k.id+'|'+hsh(g.q.replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/\d+/g,''))+'|'+(g.mols?[...g.mols].join():'')+(g.a||(g.draw?g.draw.accept.join():g.parts.map(p=>p.a).join()))+(g.opts?[...g.opts].sort().join():'');
+  const take=(u,secs,n)=>{let order=[];for(let i=0;i<n;i++){if(!order.length)order=S(secs);const sec=order.pop();
+   for(let t=0;t<40;t++){const sk=sec.sk.filter(z=>!(unc&&z.g));if(!sk.length)break;const k=sk[Math.random()*sk.length|0];
+    try{const g=k.gen(),sg=sig(k,g);if(seen.has(sg))continue;seen.add(sg);qs.push({u,sec,s:k,...g});break}catch(e){}}}};
+  for(const[uid,n]of Object.entries(def.units)){const u=UNITS.find(x=>x.id===uid);if(u)take(u,secsOf(u).filter(s=>s.id!=='frq'),n)}
+  for(const[uid,n]of Object.entries(def.frq||{})){const u=UNITS.find(x=>x.id===uid),f=u&&secsOf(u).filter(s=>s.id==='frq');if(f&&f.length)take(u,f,n)}
+  const W=q=>q.kind==='mc'?1:2.5,tot=qs.reduce((a,q)=>a+W(q),0);qs.forEach(q=>q.pts=Math.round(W(q)/tot*1000)/10);
   return qs}finally{Math.random=R0;UNC=U0}}
 const exA=i=>EX.ans[i]||(EX.ans[i]={h:[],d:null,ms:0});
 
@@ -1723,25 +1933,25 @@ function examHub(){document.body.classList.remove('exm');clearInterval(exTick);v
  $('main').innerHTML=`<div class="eyebrow">Exam practice</div><h1 class="ph">Practice exams</h1>
  <p class="lede">Timed, closed-book practice built from the same topics as the course exams. Each exam has a fixed Form A and Form B, or you can generate a brand new random one. Answers are hidden until you submit, and the timer cuts you off when it runs out.</p>
  ${prog?`<div class="card exres"><b>You have an exam in progress.</b><p class="mut">${exDef(prog.id).t}, ${prog.form==='R'?'random form':'Form '+prog.form}. The clock kept running while you were away.</p><div class="actions"><button class="btn pri" id="exRes">Resume exam</button><button class="btn" id="exAb">Discard it</button></div></div>`:''}
- <div class="exhub">${EXAMS.map(d=>`<div class="card exc2"><h3>${d.t}</h3><p class="mut">${d.sub}</p><p class="mut sm">${Object.values(d.units).reduce((a,b)=>a+b,0)} questions · 100 points</p>
+ <div class="exhub">${EXAMS.map(d=>`<div class="card exc2"><h3>${d.t}</h3><p class="mut">${d.sub}</p><p class="mut sm">${exTotal(d)} questions · 100 points</p>
   <div class="actions">${['A','B'].map(f=>`<button class="btn ${f==='A'?'pri':''}" data-ex="${d.id}:${f}">Form ${f}${best(d.id,f)!=null?` <small>(best ${best(d.id,f)}%)</small>`:''}</button>`).join('')}<button class="btn" data-ex="${d.id}:R">New random</button></div></div>`).join('')}</div>
  ${hist.length?`<h3 style="margin-top:30px">Your attempts</h3><div class="exhist">${hist.slice(0,12).map((x,i)=>`<div class="exrow"><div><b>${exDef(x.id).t}</b> · ${x.form==='R'?'Random':'Form '+x.form}<div class="mut sm">${new Date(x.end).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${x.auto?' · time ran out':''}</div></div><div class="exs">${x.pct}%</div><button class="btn" data-rv="${P.exams.length-1-i}">Review</button></div>`).join('')}</div>`:''}`;
  $('exRes')&&($('exRes').onclick=examResume);$('exAb')&&($('exAb').onclick=()=>{LS.set(exKey(),'');EX=null;examHub()})}
 function examIntro(id,f){document.body.classList.remove('exm');const d=exDef(id);view='exams';chrome();
  $('main').innerHTML=`<div class="eyebrow">${d.t} · ${f==='R'?'New random exam':'Form '+f}</div><h1 class="ph">${d.sub}</h1>
- <div class="card exintro"><p>Before you begin:</p><ul class="exrules"><li>${Object.values(d.units).reduce((a,b)=>a+b,0)} questions: multiple choice and drawing, 100 points in total.</li><li>You can move between questions, flag ones to revisit, and change answers until you submit.</li><li>No feedback appears until you submit. When the timer ends, your exam is submitted automatically.</li><li>Refreshing the page will not stop the clock.</li></ul>
+ <div class="card exintro"><p>Before you begin:</p><ul class="exrules"><li>${exTotal(d)} questions: multiple choice, drawing, and free response where you type your answer, worth 100 points in total.</li><li>You can move between questions, flag ones to revisit, and change answers until you submit.</li><li>No feedback appears until you submit. When the timer ends, your exam is submitted automatically.</li><li>Refreshing the page will not stop the clock.</li></ul>
  <label class="exlab">Time limit <select id="exDur">${EXDUR.map(([m,l])=>`<option value="${m}" ${m===60?'selected':''}>${l}</option>`).join('')}</select></label>
  <label class="exlab chk"><input type="checkbox" id="exPl"> I will complete this exam on my own, without notes or outside help.</label>
  <div class="actions"><button class="btn pri" id="exGo" disabled>${ic('clock',17)}Begin exam</button><button class="btn" id="exBk">Back</button></div></div>`;
  $('exPl').onchange=()=>$('exGo').disabled=!$('exPl').checked;$('exBk').onclick=examHub;
  $('exGo').onclick=()=>examBegin(id,f,+$('exDur').value)}
-function examBegin(id,f,dur){const d=exDef(id);EX={id,form:f,seed:exSeed(id,f),unc:!!cfg.unc,dur,start:Date.now(),cur:null,since:Date.now(),ans:{},flag:{},done:false};
+function examBegin(id,f,dur){const d=exDef(id);EX={ver:EXV,id,form:f,seed:exSeed(id,f),unc:!!cfg.unc,dur,start:Date.now(),cur:null,since:Date.now(),ans:{},flag:{},done:false};
  EXQ=buildExam(d,EX.seed,EX.unc);exSave();examRun(0)}
 function examResume(){EX=exLoad();if(!EX){examHub();return}EXQ=buildExam(exDef(EX.id),EX.seed,EX.unc);
  if(EX.dur&&Date.now()>=EX.start+EX.dur*60000){examSubmit(true);return}examRun(EX.cur||0)}
 
 /* ---------- running an exam ---------- */
-function exLeaveQ(){if(!EX||EX.cur==null)return;const q=EXQ[EX.cur],a=exA(EX.cur);if(q.kind!=='mc'&&typeof ed!=='undefined'&&ed&&ed.s)a.d=ed.s.a.length?JSON.stringify(ed.s):null;a.ms=(a.ms||0)+Date.now()-EX.since;EX.since=Date.now()}
+function exLeaveQ(){if(!EX||EX.cur==null)return;const q=EXQ[EX.cur],a=exA(EX.cur);if(q.kind==='type')a.t=[...document.querySelectorAll('#exAns .tin')].map(y=>y.value);else if(q.kind!=='mc'&&typeof ed!=='undefined'&&ed&&ed.s)a.d=ed.s.a.length?JSON.stringify(ed.s):null;a.ms=(a.ms||0)+Date.now()-EX.since;EX.since=Date.now()}
 function examRun(i){document.body.classList.add('exm');view='exam';
  $('main').innerHTML=`<div class="exbar"><div><div class="eyebrow">${exDef(EX.id).t} · ${EX.form==='R'?'Random form':'Form '+EX.form}</div></div><div class="extimer" id="exT" role="timer">${ic('clock',18)}<span id="exTv">${EX.dur?'':'No timer'}</span></div><button class="btn pri" id="exSub">Submit exam</button></div>
  <div class="sr" id="exLive" aria-live="polite"></div><div class="exgrid"><aside class="exnav" id="exN" aria-label="Question navigator"></aside><section class="card exq" id="exQ"></section></div>`;
@@ -1750,37 +1960,41 @@ function tick(){if(!EX||EX.done)return;if(!EX.dur)return;const left=EX.start+EX.
  if(left<=0){clearInterval(exTick);examSubmit(true);return}
  if(v)v.textContent=exFmt(left);if(t){t.classList.toggle('warn',left<600000);t.classList.toggle('crit',left<60000)}
  const live=$('exLive');if(live){if(left<600000&&exWarn<1){exWarn=1;live.textContent='Ten minutes remaining.'}else if(left<300000&&exWarn<2){exWarn=2;live.textContent='Five minutes remaining.'}else if(left<60000&&exWarn<3){exWarn=3;live.textContent='One minute remaining.'}}}
-function exNav(){const n=$('exN');if(!n)return;n.innerHTML=`<div class="exnt">Questions</div><div class="exchips">${EXQ.map((q,k)=>{const a=EX.ans[k],has=q.kind==='mc'?exSel(a)!=null:!!a?.d;return`<button class="exc ${k===EX.cur?'on':''} ${has?'done':''} ${EX.flag[k]?'flag':''}" data-q="${k}" aria-label="Question ${k+1}${has?', answered':''}${EX.flag[k]?', flagged':''}">${k+1}</button>`}).join('')}</div><div class="exleg"><span><i class="exc done"></i>Answered</span><span><i class="exc flag"></i>Flagged</span></div>`;
+function exNav(){const n=$('exN');if(!n)return;n.innerHTML=`<div class="exnt">Questions</div><div class="exchips">${EXQ.map((q,k)=>{const a=EX.ans[k],has=exHas(q,a);return`<button class="exc ${k===EX.cur?'on':''} ${has?'done':''} ${EX.flag[k]?'flag':''}" data-q="${k}" aria-label="Question ${k+1}${has?', answered':''}${EX.flag[k]?', flagged':''}">${k+1}</button>`}).join('')}</div><div class="exleg"><span><i class="exc done"></i>Answered</span><span><i class="exc flag"></i>Flagged</span></div>`;
  n.querySelectorAll('.exc[data-q]').forEach(b=>b.onclick=()=>exShow(+b.dataset.q))}
 function exShow(i,first){if(!first)exLeaveQ();EX.cur=i;EX.since=Date.now();exSave();const q=EXQ[i],a=exA(i),n=EXQ.length;
  $('exQ').innerHTML=`<div class="qh">${ic(UICON[q.u.id],24)}Question ${i+1} of ${n}<span class="expts">${q.pts} pts</span></div>${q.q}<div id="exAns"></div>
  <div class="actions exfoot"><button class="btn" id="exPrev" ${i===0?'disabled':''}>Previous</button><button class="btn ${EX.flag[i]?'on':''}" id="exFlag">${ic('flag',16)}${EX.flag[i]?'Flagged':'Flag for review'}</button><button class="btn pri" id="exNext">${i===n-1?'Review answers':'Next'}${ic('arrow',17)}</button></div>`;
  const A=$('exAns');
  if(q.kind==='mc'){A.className='opts';const sel=exSel(a);q.opts.forEach(o=>{const b=document.createElement('button');b.className='opt'+(o===sel?' sel':'');b.setAttribute('aria-pressed',o===sel);b.innerHTML=q.mols?tile(o,200,140):o;b.dataset.o=o;b.onclick=()=>{const cur=exSel(a);a.h.push({o:cur===o?null:o,t:Date.now()-EX.start});exSave();const s2=exSel(a);A.querySelectorAll('.opt').forEach(x=>{const on=x.dataset.o===s2;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});exNav()};A.append(b)})}
+ else if(q.kind==='type'){A.innerHTML=`<div class="tparts">${q.parts.map((p,k)=>`<label class="tp ${p.wide?'wide':''}"><span>${p.l}</span><input class="tin" data-i="${k}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(p.ph||'')}" ${p.num?'inputmode="decimal"':''} value="${esc((a.t&&a.t[k])||'')}"></label>`).join('')}</div><p class="hint">Type your answer. It is graded when you submit, so spelling and notation matter.</p>`;
+  A.querySelectorAll('.tin').forEach(x=>x.addEventListener('input',()=>{a.t=[...A.querySelectorAll('.tin')].map(y=>y.value);clearTimeout(exTT);exTT=setTimeout(()=>{exSave();exNav()},250)}))}
  else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Draw your answer. Click a bond to cycle single, double and triple; pick an element first to place other atoms. Your drawing is saved as you move between questions.</p>`;ed=new Editor($('edh'));if(a.d){try{ed.s=JSON.parse(a.d);ed.draw()}catch(e){}}
   const sv=()=>setTimeout(()=>{if(ed&&ed.s){a.d=ed.s.a.length?JSON.stringify(ed.s):null;exSave();exNav()}},30);$('edh').addEventListener('pointerup',sv);$('edh').addEventListener('click',sv)}
  $('exPrev').onclick=()=>exShow(i-1);$('exNext').onclick=()=>i===n-1?examConfirm():exShow(i+1);
  $('exFlag').onclick=()=>{EX.flag[i]=!EX.flag[i];exSave();exShow(i)};exNav();$('exQ').scrollIntoView({block:'nearest'})}
 function examConfirm(){exLeaveQ();exSave();let d=$('dEx');if(!d){d=document.createElement('dialog');d.id='dEx';document.body.append(d)}
- const un=EXQ.map((q,k)=>k).filter(k=>{const a=EX.ans[k];return EXQ[k].kind==='mc'?exSel(a)==null:!a?.d}),fl=EXQ.map((q,k)=>k).filter(k=>EX.flag[k]);
+ const un=EXQ.map((q,k)=>k).filter(k=>{const a=EX.ans[k];return !exHas(EXQ[k],a)}),fl=EXQ.map((q,k)=>k).filter(k=>EX.flag[k]);
  d.innerHTML=`<h2>Submit your exam?</h2><p>${un.length?`You have <b>${un.length}</b> unanswered question${un.length>1?'s':''} (${un.map(k=>k+1).join(', ')}).`:'Every question has an answer.'}${fl.length?` ${fl.length} flagged for review (${fl.map(k=>k+1).join(', ')}).`:''}</p><p class="mut">You will not be able to change answers after submitting.</p><div class="actions"><button class="btn pri" id="exYes">Submit</button><button class="btn" id="exNo">Keep working</button></div>`;
  d.showModal();$('exNo').onclick=()=>d.close();$('exYes').onclick=()=>{d.close();examSubmit(false)}}
 
 /* ---------- grading ---------- */
-function exGradeQ(q,a){if(q.kind==='mc'){const sel=exSel(a);return{ok:sel!=null&&sel===q.a,earn:sel===q.a?q.pts:0,sel}}
+function exGradeQ(q,a){if(q.kind==='type'){const vals=a?.t||[],res=typedOk(q.parts,vals),n=res.filter(Boolean).length;return{ok:n===q.parts.length,part:n>0&&n<q.parts.length,earn:q.pts*n/q.parts.length,vals,res}}
+ if(q.kind==='mc'){const sel=exSel(a);return{ok:sel!=null&&sel===q.a,earn:sel===q.a?q.pts:0,sel}}
  let g=0,mol=null;if(a?.d){try{const h=document.createElement('div'),e2=new Editor(h);e2.s=JSON.parse(a.d);mol=e2.toMol();g=grade(mol,q.draw)}catch(e){g=0}}
  return{ok:g===1,part:g===2,earn:g===1?q.pts:g===2?q.pts/2:0,mol,has:!!a?.d}}
 function examSubmit(auto){if(!EX||EX.done)return;clearInterval(exTick);exLeaveQ();EX.done=true;EX.end=Date.now();EX.auto=!!auto;
  const res=EXQ.map((q,i)=>exGradeQ(q,EX.ans[i])),tot=EXQ.reduce((a,q)=>a+q.pts,0),earn=res.reduce((a,r)=>a+r.earn,0);EX.pct=Math.round(earn/tot*100);
- P.exams=P.exams||[];P.exams.push({id:EX.id,form:EX.form,seed:EX.seed,unc:EX.unc,dur:EX.dur,start:EX.start,end:EX.end,auto:EX.auto,pct:EX.pct,ans:EX.ans,flag:EX.flag});if(P.exams.length>40)P.exams.shift();
+ P.exams=P.exams||[];P.exams.push({ver:EXV,id:EX.id,form:EX.form,seed:EX.seed,unc:EX.unc,dur:EX.dur,start:EX.start,end:EX.end,auto:EX.auto,pct:EX.pct,ans:EX.ans,flag:EX.flag});if(P.exams.length>40)P.exams.shift();
  try{EXQ.forEach((q,i)=>rec(q.u.id,q.sec.id,q.s.id,res[i].ok))}catch(e){}saveP();LS.set(exKey(),'');chrome();
  examReview(P.exams[P.exams.length-1],auto)}
 
 /* ---------- review ---------- */
 function examReviewIdx(i){examReview(P.exams[i])}
-function examReview(E,auto){document.body.classList.remove('exm');clearInterval(exTick);view='exams';chrome();
- const d=exDef(E.id),Q=buildExam(d,E.seed,E.unc),A=E.ans||{};EX={...E,done:true,ans:A};
- const res=Q.map((q,i)=>exGradeQ(q,A[i])),tot=Q.reduce((a,q)=>a+q.pts,0),earn=res.reduce((a,r)=>a+r.earn,0),score=Math.round(earn/tot*1000)/10;
+function examReview(E,auto,keep){const y0=window.scrollY;document.body.classList.remove('exm');clearInterval(exTick);view='exams';chrome();
+ const d=exDef(E.id);if((E.ver||1)!==EXV){$('main').innerHTML=`<div class="eyebrow">${d.t} · results</div><h1 class="ph">${E.pct} / 100</h1><div class="card"><p>This attempt was taken before the exams were updated with free-response questions, so the questions can no longer be rebuilt for review. Your score is kept.</p><div class="actions"><button class="btn pri" id="exHub">All exams</button></div></div>`;$('exHub').onclick=examHub;return}
+ const Q=buildExam(d,E.seed,E.unc),A=E.ans||{};EX={...E,done:true,ans:A};
+ const res=Q.map((q,i)=>{const r=exGradeQ(q,A[i]);return E.ovr&&E.ovr[i]?{...r,ok:true,part:false,earn:q.pts,ovr:1}:r}),tot=Q.reduce((a,q)=>a+q.pts,0),earn=res.reduce((a,r)=>a+r.earn,0),score=Math.round(earn/tot*1000)/10;if(E.pct!==Math.round(score)&&E.id){E.pct=Math.round(score);try{saveP()}catch(e){}}
  const used=E.end-E.start,secs={};Q.forEach((q,i)=>{const k=q.u.t,s=secs[k]||(secs[k]={n:0,c:0,p:0,e:0,secs:{}});s.n++;s.p+=q.pts;s.e+=res[i].earn;if(res[i].ok)s.c++;const z=s.secs[q.sec.id]||(s.secs[q.sec.id]={l:q.sec.l,u:q.u.id,p:0,e:0});z.p+=q.pts;z.e+=res[i].earn});
  let wr=0,rw=0,ww=0,rr=0,gain=0,lose=0,changed=0;
  Q.forEach((q,i)=>{if(q.kind!=='mc')return;const sq=exSeq(A[i]);if(sq.length<2)return;changed++;const f=sq[0]===q.a,l=res[i].ok;if(!f&&l){wr++;gain+=q.pts}else if(f&&!l){rw++;lose+=q.pts}else if(f&&l)rr++;else ww++});
@@ -1797,15 +2011,16 @@ function examReview(E,auto){document.body.classList.remove('exm');clearInterval(
  <div class="pills exfil" id="exFil"><button class="pill on" data-f="all">All questions</button><button class="pill" data-f="miss">Missed</button><button class="pill" data-f="chg">Changed answers</button><button class="pill" data-f="flag">Flagged</button></div>
  <div id="exList">${Q.map((q,i)=>{const r=res[i],a=A[i],sq=exSeq(a),ch=q.kind==='mc'&&sq.length>1,st=r.ok?'ok':r.part?'part':'no';
   let body='';
-  if(q.kind==='mc'){const sel=r.sel;body=`<div class="exans"><div class="exa ${r.ok?'ok':'no'}"><span>Your answer</span>${exOpt(q,sel)}</div>${r.ok?'':`<div class="exa ok"><span>Correct answer</span>${exOpt(q,q.a)}</div>`}</div>`;
+  if(q.kind==='type'){body=`<div class="exans">${q.parts.map((p,k)=>{const v=(r.vals||[])[k]||'',ok=r.res?r.res[k]:true;return`<div class="exa ${ok||r.ovr?'ok':'no'}"><span>${q.parts.length>1?p.l+': ':''}your answer</span>${v?esc(v):'<i class="mut">No answer</i>'}</div>${ok||r.ovr?'':`<div class="exa ok"><span>${q.parts.length>1?p.l+': ':''}answer</span>${p.a}</div>`}`}).join('')}</div>${r.ovr?`<button class="btn exovr" data-ovr="${i}">Counted as correct (undo)</button>`:r.ok?'':`<button class="btn exovr" data-ovr="${i}">I wrote an equivalent answer, count it</button>`}`}
+  else if(q.kind==='mc'){const sel=r.sel;body=`<div class="exans"><div class="exa ${r.ok?'ok':'no'}"><span>Your answer</span>${exOpt(q,sel)}</div>${r.ok?'':`<div class="exa ok"><span>Correct answer</span>${exOpt(q,q.a)}</div>`}</div>`;
    if(ch){const f=sq[0],l=sq[sq.length-1];const verdict=f===q.a&&l!==q.a?'You started with the correct answer and changed away from it.':f!==q.a&&l===q.a?'Your first choice was incorrect; changing to your final answer was the right call.':l===q.a?'You ended on the correct answer after switching around.':'You switched answers, but neither of the ones you settled on was correct.';
     body+=`<div class="exan"><b>Why you changed (${sq.length-1} switch${sq.length>2?'es':''})</b><p>${verdict}</p><div class="exans"><div class="exa ${f===q.a?'ok':'no'}"><span>First choice</span>${exOpt(q,f)}</div><div class="exa ${l===q.a?'ok':'no'}"><span>Final choice</span>${exOpt(q,l)}</div></div><p class="mut">Here is why the correct answer wins over the others:</p></div>`}}
   else{body=`<div class="exans"><div class="exa ${st}"><span>Your drawing</span>${r.has&&r.mol?tile(r.mol.toSmiles(),220,150):'<i class="mut">No drawing</i>'}</div><div class="exa ok"><span>An accepted answer</span>${tile(q.draw.accept[0],220,150)}</div></div>${r.part?'<p class="mut">Right connectivity, but the stereochemistry was off, so you earned half credit.</p>':''}`}
   return`<article class="card exrev ${st}" data-miss="${r.ok?0:1}" data-chg="${ch?1:0}" data-flag="${E.flag?.[i]?1:0}"><div class="qh">${ic(UICON[q.u.id],22)}Question ${i+1} · ${q.sec.l}<span class="expts ${st}">${Math.round(r.earn*10)/10} / ${q.pts}</span></div>${q.q}${body}<div class="why exwhy">${q.why||''}</div></article>`}).join('')}</div>
  <div class="actions" style="margin-top:22px"><button class="btn pri" id="exAgain">${E.form==='R'?'New random exam':'Retake this form'}</button><button class="btn" id="exHub">All exams</button></div>`;
- $('exHub').onclick=examHub;$('exAgain').onclick=()=>examIntro(E.id,E.form);
+ $('exHub').onclick=examHub;$('exList').querySelectorAll('[data-ovr]').forEach(b=>b.onclick=()=>{E.ovr=E.ovr||{};const i=b.dataset.ovr;if(E.ovr[i])delete E.ovr[i];else E.ovr[i]=1;try{saveP()}catch(e){}examReview(E,false,true)});$('exAgain').onclick=()=>examIntro(E.id,E.form);
  $('exFil').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;$('exFil').querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===b));$('exList').querySelectorAll('.exrev').forEach(c=>{c.hidden=!(f==='all'||(f==='miss'&&c.dataset.miss==='1')||(f==='chg'&&c.dataset.chg==='1')||(f==='flag'&&c.dataset.flag==='1'))})};
- window.scrollTo({top:0})}
+ window.scrollTo({top:keep?y0:0})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){const[id,f]=b.dataset.ex.split(':');examIntro(id,f);return}const r=e.target.closest('[data-rv]');if(r)examReviewIdx(+r.dataset.rv)});
 window.addEventListener('beforeunload',e=>{if(EX&&!EX.done&&view==='exam'){e.preventDefault();e.returnValue=''}});
 
@@ -1870,7 +2085,7 @@ const pull=(key,items)=>{let b=BAG[key];if(!b||!b.length)b=BAG[key]=S(items.map(
 function problem(){let u=unit,sec;
  if(skill==='smart'){[u,sec]=weakSec()}else{const ss=secsOf(u);sec=skill==='mixed'?pull('S'+u.id+(UNC?1:0),ss):ss.find(x=>x.id===skill)||ss[0]}
  const key='K'+u.id+sec.id+(UNC?1:0);
- for(let i=0;i<40;i++){const k=pull(key,sec.sk.filter(z=>!(UNC&&z.g)));try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/m\d+/g,''))+'|'+(g.a||g.draw.accept.join())+(g.opts?[...g.opts].sort().join():'');if(HIST.includes(sg)&&i<39)continue;cur={u,s:k,sec,...g};HIST.push(sg);if(HIST.length>200)HIST.shift();break}catch(e){if(i===39){console.error(e);throw e}}}
+ for(let i=0;i<40;i++){const k=pull(key,sec.sk.filter(z=>!(UNC&&z.g)));try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/m\d+/g,''))+'|'+(g.a||(g.draw?g.draw.accept.join():g.parts.map(p=>p.a).join()))+(g.opts?[...g.opts].sort().join():'');if(HIST.includes(sg)&&i<39)continue;cur={u,s:k,sec,...g};HIST.push(sg);if(HIST.length>200)HIST.shift();break}catch(e){if(i===39){console.error(e);throw e}}}
  answered=false;paint();window.scrollTo({top:0})}
 function paint(){const u=unit,m=mastery(cur.u.id);
  const pills=skill==='smart'?'':`<div class="pills"><button class="pill ${skill==='mixed'?'on':''}" data-sk="mixed">All sections</button>${secsOf(u).map(x=>`<button class="pill ${skill===x.id?'on':''}" data-sk="${x.id}">${x.l}<i class="pm" style="--p:${secM(u,x)*100}%"></i></button>`).join('')}</div>`;
@@ -1879,7 +2094,7 @@ function paint(){const u=unit,m=mastery(cur.u.id);
  <div class="card"><span class="ccorner">${ic('cloud',26)}</span><div class="qh">${ic(UICON[cur.u.id],24)}${cur.sec.l} · ${cur.s.l}</div>${cur.q}<div id="ans"></div><div id="fb"></div></div>`;
  const A=$('ans');
  if(cur.kind==='mc'){A.className='opts';cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=cur.mols?tile(o,200,140):o;b.onclick=()=>pick(b,o);b.dataset.o=o;A.append(b)})}
- else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Drag to draw. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
+ else if(cur.kind==='type')typedPaint(A);else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Drag to draw. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
 function finish(ok,msg){if(!answered){answered=true;rec(cur.u.id,cur.sec.id,cur.s.id,ok);chrome();solved++;if(solved%8===0)setTimeout(()=>$('dAd').showModal(),800)}
  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}$('nx').onclick=problem;$('nx').focus({preventScroll:true})}
 function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'Correct.':'Not quite.')}
