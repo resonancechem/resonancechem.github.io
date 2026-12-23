@@ -235,6 +235,17 @@ body.po .sc{border-radius:6px;box-shadow:7px 7px 0 var(--acc2)}
 .a-bison .a-bis{animation:aGlide 7s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.a-bison .a-bis,.a-bison img{animation:none!important}.a-bison .a-b2{display:none}}
 
+.a-pan{position:absolute;inset:0;animation:aPan 70s ease-in-out infinite alternate;will-change:transform}
+@keyframes aPan{from{transform:scale(1.02) translate3d(-.8%,0,0)}to{transform:scale(1.06) translate3d(.8%,-.4%,0)}}
+.a-mist{position:absolute;aspect-ratio:5/1;border-radius:50%;background:radial-gradient(ellipse at center,#ffffffcc 0,#ffffff00 70%);filter:blur(6px);animation:aMist var(--d,100s) linear var(--l,0s) infinite;will-change:transform}
+@keyframes aMist{from{transform:translate3d(-12%,0,0)}to{transform:translate3d(32%,0,0)}}
+.a-win{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffc866cc 0,#ffb34755 35%,#0000 70%);mix-blend-mode:screen;animation:aWin 4s ease-in-out var(--l,0s) infinite}
+@keyframes aWin{0%,100%{transform:translate(-50%,-50%) scale(.9)}50%{transform:translate(-50%,-50%) scale(1.12)}}
+.a-glint{position:absolute;height:1.5px;border-radius:2px;opacity:0;filter:blur(.8px);animation:aGl var(--d,4s) ease-in-out var(--l,0s) infinite}
+@keyframes aGl{0%,100%{opacity:0;transform:scaleX(.5)}50%{opacity:.4;transform:scaleX(1)}}
+.a-bison .a-bis img{animation:none}
+@media (prefers-reduced-motion:reduce){.a-pan,.a-mist,.a-win,.a-glint{animation:none!important}}
+
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
@@ -1486,10 +1497,7 @@ function sceneHtml(){return cfg.style==='elements'?paintingScene():cfg.style==='
 
 
 /* ===== Scroll painting style: illustrated banner with day and night paintings and animated visitors ===== */
-const ARV=[
- {id:'bird',at:10,n:'a songbird'},{id:'frog',at:25,n:'a frog'},{id:'lotus',at:40,n:'a lotus'},{id:'fox',at:60,n:'a fox'},
- {id:'flock',at:80,n:'a flock of birds'},{id:'deer',at:100,n:'a young deer'},{id:'koi',at:120,n:'a koi fish'},
- {id:'person',at:150,n:'a traveler'},{id:'lant',at:180,n:'floating lanterns'}];
+const ARV=[{id:'bird',at:10,n:'a songbird'},{id:'lotus',at:30,n:'a lotus'},{id:'flock',at:60,n:'a flock of birds'},{id:'lant',at:100,n:'floating lanterns'},{id:'ff',at:150,n:'fireflies'}];
 function paintingScene(){const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1,twi=up&&e>.03&&e<.3?1-(e-.03)/.27:0;
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
@@ -1499,19 +1507,18 @@ function paintingScene(){const{h,sv}=sceneInfo();
  const I=(id)=>`<img src="art/s_${id}.png" alt="" style="${fl}">`;
  const sm=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
  const dusk=up?sm(0,.12,e):0,day=up?sm(.15,.45,e):0;
- let o=`<div class="artwrap"><img class="artimg" src="art/night.jpg" alt="A painted mountain valley with a river, pavilions and floating islands"><img class="artimg" src="art/dusk.jpg" alt="" style="opacity:${f1(dusk)}"><img class="artimg" src="art/day.jpg" alt="" style="opacity:${f1(day)}">`;
+ let o=`<div class="artwrap"><div class="a-pan"><img class="artimg" src="art/night.jpg" alt="A painted mountain valley with a river, pavilions and floating islands"><img class="artimg" src="art/dusk.jpg" alt="" style="opacity:${f1(dusk)}"><img class="artimg" src="art/day.jpg" alt="" style="opacity:${f1(day)}"></div>`;
+ const glow=(1-day)*(.35+.65*night);
  o+=`<div class="a-layer">`;
- o+=T('fly',-14,128,24,19,95,-30,`<div class="a-bis"><img class="a-b1" src="art/s_bison1.png" alt="" style="${fl}"><img class="a-b2" src="art/s_bison2.png" alt="" style="${fl}"></div>`,'a-bison');
+ o+=[[10,45,38,.9],[30,32,52,.7],[52,58,34,.8]].map(([x,y,w,op],i)=>`<i class="a-mist" style="left:${x-20}%;top:${y}%;width:${w+20}%;--d:${90+i*40}s;--l:${-i*35}s;opacity:${f1(op*(1-.6*night))}"></i>`).join('');
+ o+=[[53.8,68.7,5],[86.2,44.4,5],[49.6,49.9,3.4],[58.3,23.7,3.4],[66.6,15.8,2.6]].map(([x,y,r],i)=>`<i class="a-win" style="left:${x}%;top:${y}%;width:${r}%;--l:${-i*1.3}s;opacity:${f1(glow)}"></i>`).join('');
+ o+=[[22,86,5],[30,90,4],[40,95,5],[47,92,3],[58,95,4],[66,97,5],[28,97,4],[52,89,3]].map(([x,y,w],i)=>`<i class="a-glint" style="left:${x}%;top:${y}%;width:${w}%;--l:${-i*1.1}s;--d:${3.4+(i%3)*.8}s;background:${night>.5?'#ffe9b0':'#ffffff'}"></i>`).join('');
+ o+=T('fly',-14,128,24,19,140,-35,`<div class="a-bis"><img src="art/s_bison2.png" alt="" style="${fl}"></div>`,'a-bison');
  if(has('bird'))o+=T('fly',-6,114,12,4.6,46,-8,`<img class="a-w1" src="art/s_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.png" alt="" style="${fl}">`,'a-bird');
  if(has('flock'))o+=T('fly',-8,116,40,6,70,-40,I('flock'),'a-bird');
- if(has('frog'))o+=S('a-hop','frog',4.3,'left:12%;top:79%');
  if(has('lotus'))o+=S('a-sway','lotus',4.8,'left:40%;top:94%');
- if(has('fox'))o+=T('walk',22,12,93,7.5,34,0,I('fox'),'a-step');
- if(has('deer'))o+=S('a-breathe','deer',4.2,'left:76%;top:84%');
- if(has('koi'))o+=T('swim',40,20,95,5,42,0,I('koi'),'a-fishw');
- if(has('person'))o+=T('walk',60,7,72.5,3.6,24,0,I('person'),'a-step');
  if(has('lant'))o+=[22,40,56,71].map((x,i)=>S('a-rise','lantern',1.9,`left:${x}%;--d:${34+i*7}s;--l:${-i*9}s`)).join('');
- if(night>.35)o+=Array.from({length:12},(_,i)=>`<i class="a-ff" style="left:${8+i*7.6}%;top:${58+((i*37)%30)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
+ if(night>.35&&has('ff'))o+=Array.from({length:12},(_,i)=>`<i class="a-ff" style="left:${8+i*7.6}%;top:${58+((i*37)%30)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
  o+=`</div><div class="artframe"></div></div>`;
  const have=ARV.filter(a=>sv>=a.at).length,nx=ARV.find(a=>sv<a.at);
  return o+`<p class="life">${phase} · ${sv} correct answers · ${have} of ${ARV.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at})`:' · everyone is here'}</p>`}
