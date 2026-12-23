@@ -576,6 +576,11 @@ body[data-course=ino] label.row:has(#sUnc){display:none}
 #dCal{max-width:620px}#dCal h2{margin-right:40px}.calrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.calrow input[type=text]{flex:1;min-width:180px;margin:0}.calrow input[type=date]{padding:10px 12px;border:1.6px solid var(--line);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:inherit}
 .callist{list-style:none;margin:12px 0 0;padding:0;max-height:46vh;overflow:auto}.callist li{padding:10px 0;border-top:1px dashed var(--line)}.cal1{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.cal1 .btn{margin-left:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 15px var(--serif);cursor:pointer}.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.calsteps{padding-left:1.3em;margin:8px 0}.calsteps>li{margin:0 0 14px}.calsteps .actions{margin:8px 0}
+.calprompt,.calin{width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1.6px solid var(--line);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:14px/1.45 var(--mono,monospace);resize:vertical}
+.calin{font-size:15px}.calmsg{min-height:1.2em;margin:6px 0 0;font-size:15px;color:var(--tacc)}
+.calman{margin:4px 0 8px}.calman summary,.calsteps summary{cursor:pointer;color:var(--tacc);font-weight:600}.calh{margin:14px 0 4px}
+.sem h4{margin:16px 0 6px;font:500 13px var(--mono,monospace);text-transform:uppercase;letter-spacing:.07em;color:var(--tacc)}.lec{padding:8px 0;border-bottom:1px dashed var(--line)}.lec .actions{margin:6px 0 0;display:flex;gap:6px;flex-wrap:wrap}
 
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="ptb" aria-label="Periodic table" title="Periodic table"></button><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
@@ -3129,46 +3134,105 @@ function notebook(){document.body.classList.remove('exm');view='notebook';DAILY=
  <div class="actions"><a class="btn" id="wkMail" href="mailto:?subject=${encodeURIComponent('My Resonance weekly report')}&body=${encodeURIComponent(wkText(r))}">Email this report to myself</a><button class="btn" id="wkIcs" type="button">Add a weekly reminder to my calendar</button></div></section>
  ${L.length?Object.entries(gr).map(([k,v])=>`<h2 class="sec">${v[0].ul}: ${v[0].sl}</h2>${v.map(x=>`<article class="card nbe"><div class="qh">${x.kl} <span class="mut">· ${x.d}</span></div>${x.q}<details><summary>Show the answer and the reasoning</summary><div class="lxl">Answer</div>${x.a}<div class="why">${x.w}</div></details><div class="actions"><button class="btn" data-nbp="${x.u}.${x.s}.${x.k}">Try new ones like this</button><button class="btn" data-nbx="${x.id}">Remove</button></div></article>`).join('')}`).join(''):`<div class="card"><p>Nothing here yet. Missed questions will appear automatically.</p></div>`}`;
  $('wkIcs').onclick=icsWeekly}
-/* ---- calendar ---- */
-const calGuess=t=>/final/i.test(t)?'F':((t.match(/(?:exam|midterm|test|quiz)\s*#?\s*(\d)/i)||[])[1]||null);
+/* ---- semester schedule (imported from an AI-made JSON) ---- */
+const calGuess=t=>/final/i.test(t)?'F':((t.match(/(?:exam|midterm|test)\s*#?\s*(\d)/i)||[])[1]||null);
 const calEx=k=>k==='F'?EXAMS[EXAMS.length-1]:k?EXAMS[+k-1]:null;
-function icsParse(txt){const L=txt.replace(/\r?\n[ \t]/g,'').split(/\r?\n/),ev=[];let c=null;for(const l of L){if(l==='BEGIN:VEVENT')c={};else if(l==='END:VEVENT'){if(c&&c.d&&c.t)ev.push(c);c=null}else if(c){const i=l.indexOf(':'),k=l.slice(0,i).split(';')[0],v=l.slice(i+1);if(k==='SUMMARY')c.t=v.replace(/\\,/g,',').replace(/\\n/g,' ').slice(0,80);if(k==='DTSTART'&&/^\d{8}/.test(v))c.d=v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6,8)}}
- const t0=today(),f=ev.filter(e=>e.d>=t0),k=f.filter(e=>/exam|midterm|test|quiz|final/i.test(e.t));return(k.length?k:f).sort((a,b)=>a.d<b.d?-1:1).slice(0,40)}
-const calList=()=>(P.cal||[]).filter(e=>e.c===crsId()).sort((a,b)=>a.d<b.d?-1:1);
-function nextExam(){const t=today();return calList().filter(e=>e.d>=t&&e.ex&&calEx(e.ex)).sort((a,b)=>a.d<b.d?-1:1)[0]||null}
+const secKeys=()=>UNITS.flatMap(u=>secsOf(u).filter(s=>s.id!=='frq').map(s=>u.id+'.'+s.id));
+const secLabel=k=>{const[u,s]=k.split('.'),U=UNITS.find(x=>x.id===u),S=U&&U.secs.find(x=>x.id===s);return U&&S?S.l:k};
+function calPrompt(){const C=COURSES[crsId()];
+ const list=C.units.map(u=>`${u.id}: ${u.t}\n`+u.secs.filter(s=>s.id!=='frq'&&s.ok()).map(s=>`   ${u.id}.${s.id}: ${s.l}`).join('\n')).join('\n');
+ return`I use a study website that needs my semester schedule in one exact JSON format. I will give you my course syllabus or calendar below (pasted text, a PDF, or a screenshot). Read it and reply with ONLY one JSON object and nothing else. Do not add commentary.
+
+The course is: ${C.t}
+
+Use this shape:
+{"items":[{"date":"YYYY-MM-DD","type":"lecture","title":"short title","topics":["topic one","topic two"],"units":["${C.units[0].id}"],"exam_number":null}]}
+
+Rules:
+- Include every class meeting, exam, quiz and no-class day, in date order.
+- "date" must be YYYY-MM-DD. If the year is not stated, ask me for it before answering.
+- "type" must be one of: lecture, exam, quiz, break.
+- "topics" is 1 to 4 short phrases taken from the schedule. Use [] if none are listed.
+- "units" lists which of my study units each item covers. Use ONLY ids from the list below. You may use a unit id (for example ${C.units[0].id}) or a section id (for example ${C.units[0].id}.${C.units[0].secs[0].id}) when you are confident. Use [] if nothing fits.
+- For an exam, set "exam_number" to 1, 2, 3 or "final" and put every unit it covers in "units". Otherwise use null.
+- If the schedule repeats weekly (for example Monday and Wednesday lectures), expand it into individual dated items for the whole semester.
+
+My study units and sections:
+${list}`}
+function calImport(txt){let o;const m=txt.match(/\{[\s\S]*\}/);if(!m)return{err:'I could not find any JSON in what you pasted. Paste the full reply from the assistant.'};
+ try{o=JSON.parse(m[0])}catch(e){return{err:'That text is not valid JSON yet. Ask the assistant to reply with only the JSON object, then paste it again.'}}
+ const arr=Array.isArray(o)?o:o.items;if(!Array.isArray(arr)||!arr.length)return{err:'The JSON has no "items" list.'};
+ const uid=new Set(UNITS.map(u=>u.id)),sk=new Set(secKeys()),out=[];
+ for(const x of arr){if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||'')))continue;const ty=['lecture','exam','quiz','break'].includes(x.type)?x.type:'lecture',t=String(x.title||x.topics&&x.topics[0]||ty).slice(0,90);
+  const tp=(Array.isArray(x.topics)?x.topics:[]).map(s=>String(s).slice(0,90)).slice(0,6);
+  let un=(Array.isArray(x.units)?x.units:[]).map(String).filter(s=>uid.has(s)||sk.has(s));
+  if(!un.length&&ty!=='break')un=calMap(t+' '+tp.join(' '));
+  let ex=null;if(ty==='exam'){const n=String(x.exam_number==null?'':x.exam_number).toLowerCase();ex=n==='final'?'F':/^[1-9]$/.test(n)?n:calGuess(t)}
+  out.push({id:'a'+hsh(x.date+t+ty)+out.length,c:crsId(),d:x.date,t,ty,tp,un,ex})}
+ if(!out.length)return{err:'No dated items were found. Each item needs a "date" like 2027-01-12.'};
+ return{items:out.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).slice(0,200)}}
+function calMap(text,pre){const tok=s=>(s.toLowerCase().match(/[a-z][a-z0-9]{3,}/g)||[]),W=new Set(tok(text)),sc=[];
+ for(const k of secKeys()){if(pre&&!k.startsWith(pre+'.'))continue;const[u,s]=k.split('.'),U=UNITS.find(x=>x.id===u),S=U.secs.find(x=>x.id===s),bag=new Set([...tok(S.l),...tok(S.d||''),...S.sk.flatMap(z=>tok(z.l))]);let n=0;bag.forEach(w=>{if(W.has(w))n++});if(n)sc.push([n,k])}
+ sc.sort((a,b)=>b[0]-a[0]);return sc.slice(0,2).map(x=>x[1])}
+const calList=()=>(P.cal||[]).filter(e=>e.c===crsId()).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 const dIn=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
+const itemSecs=it=>{const s=new Set(),all=secKeys();(it.un||[]).forEach(x=>{if(x.includes('.'))s.add(x);else{const m=it.ty==='lecture'?calMap((it.t||'')+' '+(it.tp||[]).join(' '),x):[];(m.length?m:all.filter(k=>k.startsWith(x+'.'))).forEach(k=>s.add(k))}});return[...s].filter(k=>all.includes(k))};
+function nextExam(){const t=today();return calList().filter(e=>e.d>=t&&e.ex&&calEx(e.ex)).sort((a,b)=>a.d<b.d?-1:1)[0]||null}
+function pacing(){const t=today(),L=calList().filter(e=>e.ty==='lecture'||!e.ty),cov=L.filter(e=>e.d<=t),
+ recent=[...new Set(cov.filter(e=>dIn(e.d)>=-14).flatMap(itemSecs))],
+ covered=[...new Set(cov.flatMap(itemSecs))],
+ behind=[],seen=new Set();for(const e of cov){for(const k of itemSecs(e)){if(seen.has(k))continue;seen.add(k);const[u,s]=k.split('.'),U=UNITS.find(x=>x.id===u),S=U.secs.find(x=>x.id===s);if(secM(U,S)<.5)behind.push({k,d:e.d,t:e.t})}}
+ const next=calList().filter(e=>e.d>=t&&e.ty!=='break').slice(0,6);
+ return{recent,covered,behind:behind.slice(0,5),next,has:L.length>0}}
+const lrnBtns=ks=>ks.slice(0,2).map(k=>`<button class="btn sm" data-lrn="${k}">Learn: ${esc(secLabel(k))}</button><button class="btn sm" data-pr="${k}">Practice</button>`).join('');
 function calPaint(){const D=$('dCal'),L=calList();
- D.innerHTML=`<button type="button" class="dx" id="calX" aria-label="Close and save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Semester calendar</h2><p class="mut" style="font-size:16px;margin:0 0 12px">Add your exam dates. The daily questions lean toward the units covered by your next exam. Your calendar stays on this device.</p>
- <div class="calrow"><label class="btn" for="calF">Upload a calendar file (.ics)</label><input id="calF" type="file" accept=".ics,text/calendar" hidden></div>
- <div class="calrow"><input type="text" id="calT" placeholder="Event name, for example Exam 1" aria-label="Event name"><input type="date" id="calD" aria-label="Date"><button class="btn" id="calA" type="button">Add</button></div><p class="mut" id="calE" style="font-size:15px;margin:0"></p>
- ${L.length?`<ul class="callist">${L.map((e,i)=>`<li><div class="cal1"><b>${esc(e.t)}</b><span class="mut">${e.d} · ${dIn(e.d)>=0?dIn(e.d)+' days away':'past'}</span><button class="btn sm" data-cdel="${e.id}" aria-label="Remove ${esc(e.t)}">Remove</button></div><div class="chips" role="group" aria-label="Which exam is this?"><button type="button" class="chip${!e.ex?' on':''}" data-cex="${e.id}:" aria-pressed="${!e.ex}">Not an exam</button>${EXAMS.map((x,j)=>{const k=j===EXAMS.length-1&&/final/i.test(x.t)?'F':String(j+1);return`<button type="button" class="chip${e.ex===k?' on':''}" data-cex="${e.id}:${k}" aria-pressed="${e.ex===k}">${x.t}</button>`}).join('')}</div></li>`).join('')}</ul>`:''}`;
+ D.innerHTML=`<button type="button" class="dx" id="calX" aria-label="Close and save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Semester schedule</h2>
+ <p class="mut" style="font-size:16px;margin:0 0 10px">Use any AI assistant to turn your syllabus or calendar into a schedule this site can read. The daily questions and the study plan then follow your lectures and exams. Your schedule stays on this device.</p>
+ <ol class="calsteps"><li><b>Copy the prompt</b> and open an assistant.<div class="actions"><button class="btn" id="calCopy" type="button">Copy the prompt</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a></div><details><summary>Preview the prompt</summary><textarea class="calprompt" readonly rows="8" aria-label="Prompt to copy">${esc(calPrompt())}</textarea></details></li>
+ <li><b>Paste your syllabus or calendar</b> into the assistant, under the prompt, and send it. It will reply with a block of JSON.</li>
+ <li><b>Paste the reply here</b>.<textarea id="calJ" class="calin" rows="5" placeholder="Paste the assistant's reply here" aria-label="Assistant reply"></textarea><div class="actions"><button class="btn pri" id="calImp" type="button">Import schedule</button></div><p class="calmsg" id="calE" role="status"></p></li></ol>
+ <details class="calman"><summary>Or add an exam by hand</summary><div class="calrow"><input type="text" id="calT" placeholder="Event name, for example Exam 1" aria-label="Event name"><input type="date" id="calD" aria-label="Date"><button class="btn" id="calA" type="button">Add</button></div></details>
+ ${L.length?`<h3 class="calh">Your schedule (${L.length})</h3><ul class="callist">${L.map(e=>`<li><div class="cal1"><b>${esc(e.t)}</b><span class="mut">${e.d} · ${e.ty||'exam'}${dIn(e.d)>=0?' · in '+dIn(e.d)+' d':''}</span><button class="btn sm" data-cdel="${e.id}" aria-label="Remove ${esc(e.t)}">Remove</button></div>${(e.tp&&e.tp.length)?`<div class="mut sm">${e.tp.map(esc).join(' · ')}</div>`:''}${(e.ty==='exam'||!e.ty)?`<div class="chips" role="group" aria-label="Which exam is this?"><button type="button" class="chip${!e.ex?' on':''}" data-cex="${e.id}:" aria-pressed="${!e.ex}">Not an exam</button>${EXAMS.map((x,j)=>{const k=j===EXAMS.length-1&&/final/i.test(x.t)?'F':String(j+1);return`<button type="button" class="chip${e.ex===k?' on':''}" data-cex="${e.id}:${k}" aria-pressed="${e.ex===k}">${x.t}</button>`}).join('')}</div>`:''}</li>`).join('')}</ul><div class="actions"><button class="btn" id="calClr" type="button">Clear schedule</button></div>`:''}`;
  $('calX').onclick=()=>{$('dCal').close();if(view==='daily')dailyHub()};
- $('calF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const ev=icsParse(await f.text());P.cal=(P.cal||[]).filter(x=>x.c!==crsId()||x.m);ev.forEach((x,i)=>P.cal.push({id:'i'+hsh(x.d+x.t)+i,c:crsId(),d:x.d,t:x.t,ex:calGuess(x.t)}));saveP();calPaint();if(!ev.length)$('calE').textContent='No upcoming events were found in that file.'};
- $('calA').onclick=()=>{const t=$('calT').value.trim(),d=$('calD').value;if(!t||!d){$('calE').textContent='Add a name and a date.';return}(P.cal=P.cal||[]).push({id:'m'+Date.now(),c:crsId(),d,t,ex:calGuess(t),m:1});saveP();calPaint()}}
+ $('calCopy').onclick=async()=>{try{await navigator.clipboard.writeText(calPrompt());$('calCopy').textContent='Copied'}catch(e){const t=D.querySelector('.calprompt');t.parentElement.open=true;t.select();$('calCopy').textContent='Select and copy the text below'}};
+ $('calImp').onclick=()=>{const r=calImport($('calJ').value);if(r.err){$('calE').textContent=r.err;return}P.cal=(P.cal||[]).filter(x=>x.c!==crsId()||x.m).concat(r.items);saveP();calPaint();$('calE').textContent=`Imported ${r.items.length} items.`};
+ $('calA').onclick=()=>{const t=$('calT').value.trim(),d=$('calD').value;if(!t||!d){$('calE').textContent='Add a name and a date.';return}(P.cal=P.cal||[]).push({id:'m'+Date.now(),c:crsId(),d,t,ty:'exam',tp:[],un:[],ex:calGuess(t),m:1});saveP();calPaint()};
+ const cl=$('calClr');if(cl)cl.onclick=()=>{P.cal=(P.cal||[]).filter(x=>x.c!==crsId());saveP();calPaint()}}
 function calOpen(){calPaint();$('dCal').showModal()}
-document.addEventListener('click',e=>{const x=e.target.closest('[data-cdel]'),y=e.target.closest('[data-cex]'),n=e.target.closest('[data-nbs]'),p=e.target.closest('[data-nbp]'),r=e.target.closest('[data-nbx]'),c=e.target.closest('#calOpen');
+document.addEventListener('click',e=>{const x=e.target.closest('[data-cdel]'),y=e.target.closest('[data-cex]'),n=e.target.closest('[data-nbs]'),p=e.target.closest('[data-nbp]'),r=e.target.closest('[data-nbx]'),c=e.target.closest('#calOpen'),l=e.target.closest('[data-lrn]'),q=e.target.closest('[data-pr]');
  if(x){P.cal=P.cal.filter(z=>z.id!==x.dataset.cdel);saveP();calPaint()}else if(y){const[id,k]=y.dataset.cex.split(':'),ev=P.cal.find(z=>z.id===id);if(ev){ev.ex=k||null;saveP();calPaint()}}
  else if(n){const[u,s]=n.dataset.nbs.split('.');FOCUS=null;openUnit(u,s)}else if(p){const[u,s,k]=p.dataset.nbp.split('.');nbPractice(u,s,k)}
+ else if(l||q){const[u,s]=(l||q).dataset[l?'lrn':'pr'].split('.');FOCUS=null;DAILY=null;LM=!!l;try{localStorage.setItem('rm_mode',LM?'learn':'study')}catch(_){}openUnit(u,s)}
  else if(r){P.nb=P.nb.filter(z=>!(z.id==r.dataset.nbx&&z.c===crsId()));saveP();notebook()}else if(c)calOpen()});
 {const D=document.getElementById('dCal');if(D){D.addEventListener('click',e=>{if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)document.getElementById('calX').click()}});D.addEventListener('cancel',e=>{e.preventDefault();document.getElementById('calX').click()})}}
 /* ---- daily five ---- */
 const mb32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function dailyBuild(){const date=today(),rng=mb32(hsh(date+crsId())>>>0||7),orig=Math.random;Math.random=rng;const out=[];
- try{const ne=nextExam(),foc=ne&&dIn(ne.d)<=21?Object.keys(calEx(ne.ex).units):null;
-  const all=[];for(const u of UNITS)for(const s of secsOf(u))if(!/^frq$/.test(s.id))for(const k of s.sk)if(!(UNC&&k.g))all.push({u,s,k});
-  const pool=foc?all.filter(a=>foc.includes(a.u.id)):all,used=new Set();
-  for(let i=0;out.length<5&&i<120;i++){const src=(foc&&out.length<3&&pool.length)?pool:all,a=src[Math.floor(rng()*src.length)];if(used.has(a.k.id+a.s.id))continue;
+ try{const ne=nextExam(),pc=pacing(),exU=ne&&dIn(ne.d)<=21?Object.keys(calEx(ne.ex).units):null;
+  const every=[];for(const u of UNITS)for(const s of secsOf(u))if(!/^frq$/.test(s.id))for(const k of s.sk)if(!(UNC&&k.g))every.push({u,s,k});
+  const inK=(a,ks)=>ks.includes(a.u.id+'.'+a.s.id),all=pc.covered.length?every.filter(a=>inK(a,pc.covered)):every,
+   foc=pc.recent.length?pc.recent:(exU||null),pool=pc.recent.length?every.filter(a=>inK(a,pc.recent)):(exU?every.filter(a=>exU.includes(a.u.id)):[]),used=new Set();
+  for(let i=0;out.length<5&&i<120;i++){const src=(foc&&out.length<3&&pool.length)?pool:(all.length?all:every),a=src[Math.floor(rng()*src.length)];if(used.has(a.k.id+a.s.id))continue;
    try{const g=a.k.gen();if(!g||g.kind==='draw'||!g.q)continue;used.add(a.k.id+a.s.id);out.push({u:a.u,s:a.k,sec:a.s,...g})}catch(e){}}
  }finally{Math.random=orig}return out}
 function dlKey(){return today()+'|'+crsId()}
 function dlStreak(){const D=P.dl||{};let n=0,d=new Date();if(!D[d.toLocaleDateString('en-CA')+'|'+crsId()])d=new Date(d-864e5);while(D[d.toLocaleDateString('en-CA')+'|'+crsId()]){n++;d=new Date(d-864e5)}return n}
 const dlSq=r=>r.map(v=>v===2?'✓':v===1?'~':'✗').join(' ');
+function semHtml(){const L=calList();if(!L.length)return`<p class="mut">Import your syllabus schedule and this page will show what is being taught, what you are behind on, and what is coming up.</p>`;
+ const pc=pacing(),ne=nextExam(),t=today();let h='';
+ if(ne)h+=`<p><b>${esc(ne.t)}</b> is ${dIn(ne.d)===0?'today':dIn(ne.d)===1?'tomorrow':'in '+dIn(ne.d)+' days'} (${ne.d}). ${dIn(ne.d)<=21?'Daily questions lean toward its units.':'Daily questions follow your recent lectures until then.'}</p>`;
+ const td=L.filter(e=>e.d===t&&e.ty!=='break');
+ if(td.length)h+=`<h4>Today in class</h4>`+td.map(e=>`<div class="lec"><b>${esc(e.t)}</b>${e.tp&&e.tp.length?`<div class="mut sm">${e.tp.map(esc).join(' · ')}</div>`:''}<div class="actions">${lrnBtns(itemSecs(e))}</div></div>`).join('');
+ if(pc.behind.length)h+=`<h4>Catch up</h4><p class="mut sm">Taught already, but your progress on these is still low.</p>`+pc.behind.slice(0,4).map(b=>`<div class="lec"><b>${esc(secLabel(b.k))}</b> <span class="mut sm">taught ${b.d}</span><div class="actions"><button class="btn sm" data-lrn="${b.k}">Learn</button><button class="btn sm" data-pr="${b.k}">Practice</button></div></div>`).join('');
+ const nx=pc.next.filter(e=>e.d>t).slice(0,3);
+ if(nx.length)h+=`<h4>Coming up</h4>`+nx.map(e=>`<div class="lec"><b>${esc(e.t)}</b> <span class="mut sm">${e.d} · ${e.ty||'exam'}</span>${e.tp&&e.tp.length?`<div class="mut sm">${e.tp.map(esc).join(' · ')}</div>`:''}<div class="actions">${e.ty==='lecture'?lrnBtns(itemSecs(e)).replace(/<button class="btn sm" data-pr[^>]*>Practice<\/button>/g,''):''}</div></div>`).join('');
+ return h||`<p class="mut">Nothing scheduled right now.</p>`}
 function dailyHub(){document.body.classList.remove('exm');view='daily';DAILY=null;chrome();const done=(P.dl||{})[dlKey()],ne=nextExam(),st=dlStreak();
  const dt=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  $('main').innerHTML=`<div class="eyebrow">${COURSES[crsId()].t}</div><h1 class="ph">Daily five</h1><p class="lede">${dt}. Five questions, the same for everyone today, with no hints counted as a clean answer and no retries. Come back tomorrow for a new set.</p>
  <section class="card dly">${done?`<h3>Today: ${done.r.filter(v=>v===2).length} of 5 clean</h3><p class="dsq" aria-label="Results by question">${done.r.map((v,i)=>`<span class="dq q${v}" title="Question ${i+1}: ${v===2?'correct':v===1?'correct with hints':'missed'}">${v===2?'✓':v===1?'~':'✗'}</span>`).join('')}</p><p class="mut">Daily streak: ${st} ${st===1?'day':'days'}. Your next set arrives tomorrow.</p><div class="actions"><button class="btn" id="dlCopy" type="button">Copy my result</button><button class="btn" data-go="notebook" type="button">Review mistakes</button></div>`
  :`<h3>Ready when you are</h3><p class="mut">Daily streak: ${st} ${st===1?'day':'days'}.</p><div class="actions"><button class="btn pri" id="dlGo" type="button">Start today&#39;s five</button></div>`}</section>
- <section class="card"><h3>Semester calendar</h3>${ne?`<p><b>${esc(ne.t)}</b> is ${dIn(ne.d)===0?'today':dIn(ne.d)===1?'tomorrow':'in '+dIn(ne.d)+' days'} (${ne.d}). ${dIn(ne.d)<=21?'Daily questions are leaning toward its units.':'Daily questions start leaning toward its units three weeks before.'}</p>`:`<p class="mut">Add your exam dates and the daily questions will focus on what is coming up.</p>`}<div class="actions"><button class="btn" id="calOpen" type="button">${calList().length?'Edit calendar':'Add my calendar'}</button></div></section>`;
+ <section class="card sem"><h3>Your semester</h3>${semHtml()}<div class="actions"><button class="btn" id="calOpen" type="button">${calList().length?'Edit schedule':'Import my schedule'}</button></div></section>`;
  $('dlGo')?.addEventListener('click',()=>{const qs=dailyBuild();if(qs.length<3){$('dlGo').textContent='Could not build today\'s set';return}DAILY={qs,i:0,res:[]};unit=UNITS[0];skill='smart';view='unit';chrome();problem()});
  $('dlCopy')?.addEventListener('click',async()=>{const t=`Resonance Daily ${today()}  ${done.r.filter(v=>v===2).length}/5\n${dlSq(done.r)}`;try{await navigator.clipboard.writeText(t);$('dlCopy').textContent='Copied'}catch(e){$('dlCopy').textContent=t.replace(/\n/g,' ')}})}
 function dailyNext(){if(DAILY.i>=DAILY.qs.length){P.dl=P.dl||{};P.dl[dlKey()]={r:DAILY.res};saveP();DAILY=null;dailyHub();return}
