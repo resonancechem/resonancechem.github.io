@@ -3288,7 +3288,16 @@ function cpTrack(k,n,run,sit,ft,hops,bursts,sitT,pad){const rt=run.length*ft,bur
   x+=`${pc(t)}{transform:translate3d(${d.toFixed(2)}%,0,0)}`;fr+=`${pc(t)}{background-position:${pos(sit)} 0}`}
  x+=`${pc(t+.01)}{transform:translate3d(114%,0,0)}100%{transform:translate3d(114%,0,0)}`;
  const el=document.createElement('style');el.textContent=`@keyframes cp${k}X{${x}}@keyframes cp${k}F{${fr}}`;document.head.appendChild(el);return D}
-const CPD_SQ=cpTrack('Sq',8,[1,2,3,4,5],0,.13,3,5,1.6,12),CPD_RB=cpTrack('Rb',8,[1,2,3,4,5],0,.15,3,4,2,12);
+const CPD_RB=cpTrack('Rb',8,[1,2,3,4,5],0,.15,3,4,2,12);
+/* pacing track: walk right, sit, turn, walk back left, sit, turn. Travel, frames and facing share one timeline. */
+function cpPace(k,n,run,sit,ft,hops,sitT,x0,x1){const rt=run.length*ft,D=2*(sitT+hops*rt),pc=t=>(t/D*100).toFixed(3)+'%',pos=i=>(i/(n-1)*100).toFixed(4)+'%',tr=v=>`transform:translate3d(${v}%,0,0)`;
+ let X='',F='',M='',t=0;const fr=(a,b)=>{for(let h=0;h<hops;h++)run.forEach((r,i)=>{if(h||i)F+=`${pc(a+(h*run.length+i)*ft)}{background-position:${pos(r)} 0}`})};
+ X+=`0%{${tr(x0)}}`;F+=`0%{background-position:${pos(sit)} 0}`;M+=`0%{transform:scaleX(1)}`;
+ t=sitT;X+=`${pc(t)}{${tr(x0)}}`;F+=`${pc(t)}{background-position:${pos(run[0])} 0}`;fr(t,t+hops*rt);t+=hops*rt;X+=`${pc(t)}{${tr(x1)}}`;F+=`${pc(t)}{background-position:${pos(sit)} 0}`;
+ M+=`${pc(t+sitT/2)}{transform:scaleX(-1)}`;t+=sitT;X+=`${pc(t)}{${tr(x1)}}`;F+=`${pc(t)}{background-position:${pos(run[0])} 0}`;fr(t,t+hops*rt);t+=hops*rt;X+=`${pc(t)}{${tr(x0)}}`;F+=`${pc(t)}{background-position:${pos(sit)} 0}`;
+ M+=`${pc(t+sitT/2)}{transform:scaleX(1)}`;X+=`100%{${tr(x0)}}`;
+ const el=document.createElement('style');el.textContent=`@keyframes cp${k}X{${X}}@keyframes cp${k}F{${F}}@keyframes cp${k}M{${M}}`;document.head.appendChild(el);return D}
+const CPD_SQ=cpPace('Sq',8,[1,2,3,4,5],0,.13,4,1.8,22,52);
 const CPD={tree:[-1,74,17],bunt:[28,15.5,20],lamps:[[35.2,80,16],[54.6,77.5,11]]};
 function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
@@ -3313,14 +3322,13 @@ function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv
  /* cardinal crossing the sky, always left to right */
  if(has(5))o+=X(52,-14,'fXa',`<div class="f-s" style="left:0;top:22%;width:6.5%"><div class="f-y" style="animation-name:fYm">${S('235/280','cp_cardinal',8,.8,fl)}</div></div>`);
  /* squirrel running along the lawn */
- if(has(30))o+=`<div class="f-x" style="--d:${CPD_SQ}s;--l:-5s;animation-name:cpSqX"><div class="f-s" style="left:0;top:93%;width:8%"><div class="f-sp" style="aspect-ratio:274/171;background-image:url(art/cp_squirrel.webp);background-size:800% 100%;animation:cpSqF ${CPD_SQ}s step-end -5s infinite;${fl}"></div></div></div>`;
+ if(has(30))o+=`<div class="f-x" style="--d:${CPD_SQ}s;--l:-3s;animation-name:cpSqX"><div class="f-s" style="left:0;top:93%;width:8%"><div style="animation:cpSqM ${CPD_SQ}s step-end -3s infinite"><div class="f-sp" style="aspect-ratio:274/171;background-image:url(art/cp_squirrel.webp);background-size:800% 100%;animation:cpSqF ${CPD_SQ}s step-end -3s infinite;${fl}"></div></div></div></div>`;
  /* swallows */
  if(has(170))[[18,-8,56],[24,-20,64],[13,-32,72]].forEach(([y,l,d],i)=>{o+=X(d,l,i%2?'fXa':'fXb',`<div class="f-s" style="left:0;top:${y}%;width:4%"><div class="f-y" style="animation-name:fYs">${S('212/153','cp_birds',3,.6+i*.07,fl)}</div></div>`)});
  /* fireflies, only when it is not day */
  if(has(120)&&night>.15)o+=Array.from({length:12},(_,i)=>`<i class="cp-ff" style="left:${8+((i*47)%84)}%;top:${58+((i*31)%34)}%;--l:${-(i%5)*.37}s;--d:${1.4+(i%4)*.4}s;opacity:${f1(Math.min(1,night+.2))}"></i>`).join('');
  /* fireworks */
  if(has(230)&&night>.15)[[24,14,7,0],[55,8,9,-.8],[78,20,6,-1.6]].forEach(([x,y,w,l])=>{o+=`<div class="f-s" style="left:${x}%;top:${y}%;width:${w}%;transform:translate(-50%,0)"><div class="f-sp" style="aspect-ratio:188/207;background-image:url(art/cp_boom.webp);background-size:300% 100%;animation:cpS3 1.8s steps(3) ${l}s infinite"></div></div>`});
- o+=wt.map((p,i)=>`<img class="cp-fg" alt="" src="art/cp_fg_${p[0]}.webp" style="opacity:${f1(ops[i])}">`).join('');
  o+=`</div><div class="artframe"></div></div>`;
  return o+`<p class="life">${nm} · ${sv} correct answers · ${have} of ${CPM.length} details have arrived${nx?` · next to arrive: ${nx.n} (${nx.at})`:' · the scene is complete'}</p>`}
 
