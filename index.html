@@ -247,9 +247,9 @@ body.po .sc{border-radius:6px;box-shadow:7px 7px 0 var(--acc2)}
 @media (prefers-reduced-motion:reduce){.a-pan,.a-mist,.a-win,.a-glint{animation:none!important}}
 
 .a-bis{aspect-ratio:300/171;position:relative}
-.a-fr{position:absolute;inset:0;display:block;background:url(art/s_bisonfly12.png) 0 0/1200% 100% no-repeat;opacity:0;animation:aFr 1.8s linear infinite;will-change:opacity}
-@keyframes aFr{0%{opacity:0;z-index:2}8.333%{opacity:1;z-index:2}8.334%{opacity:1;z-index:1}16.667%{opacity:1;z-index:1}16.668%{opacity:0;z-index:0}100%{opacity:0;z-index:0}}
-@media (prefers-reduced-motion:reduce){.a-fr{animation:none}.a-fr:not(:first-child){display:none}.a-fr:first-child{opacity:1}}
+.a-fr{display:block;width:100%;height:100%;background:url(art/s_bisonfly12.png) 0 0/1200% 100% no-repeat;animation:aFr 1.8s steps(12) infinite}
+@keyframes aFr{from{background-position:0 0}to{background-position:109.0909% 0}}
+@media (prefers-reduced-motion:reduce){.a-fr{animation:none}}
 
 /* organic movers */
 .a-c{transform:translate(-50%,-50%)}.a-yw{position:relative;will-change:transform}.a-bird{animation:none}
@@ -1589,7 +1589,7 @@ function paintingScene(){const{h,sv}=sceneInfo();
  o+=[[10,45,38,.9],[30,32,52,.7],[52,58,34,.8]].map(([x,y,w,op],i)=>`<i class="a-mist" style="left:${x-20}%;top:${y}%;width:${w+20}%;--d:${90+i*40}s;--l:${-i*35}s;opacity:${f1(op*(1-.6*night))}"></i>`).join('');
  o+=[[53.8,68.7,5],[86.2,44.4,5],[49.6,49.9,3.4],[58.3,23.7,3.4],[66.6,15.8,2.6]].map(([x,y,r],i)=>`<i class="a-win" style="left:${x}%;top:${y}%;width:${r}%;--l:${-i*1.3}s;opacity:${f1(glow)}"></i>`).join('');
  o+=[[22,86,5],[30,90,4],[40,95,5],[47,92,3],[58,95,4],[66,97,5],[28,97,4],[52,89,3]].map(([x,y,w],i)=>`<i class="a-glint" style="left:${x}%;top:${y}%;width:${w}%;--l:${-i*1.1}s;--d:${3.4+(i%3)*.8}s;background:${night>.5?'#ffe9b0':'#ffffff'}"></i>`).join('');
- o+=M('a','a',-16,132,24,17,150,-40,23,`<div class="a-bis" style="${fl}">${Array.from({length:12},(_,i)=>`<i class="a-fr" style="background-position:${(i*100/11).toFixed(3)}% 0;animation-delay:${((i-12)*.15).toFixed(2)}s"></i>`).join('')}</div>`,'a-bison');
+ o+=M('a','a',-16,132,24,17,150,-40,23,`<div class="a-bis" style="${fl}"><i class="a-fr"></i></div>`,'a-bison');
  if(has('bird'))o+=M('b','b',-8,118,14,4.4,52,-10,13,BIRD,'a-bird');
  if(has('flock'))o+=[[0,40,5,0,17],[-4.5,44,3.9,1.1,19],[-2,36,4.2,2.3,15]].map(([ox,tp,w,dl,yd],i)=>M('c','c',-12+ox,124,tp,w,78,-46+dl,yd,BIRD.replace(/class="a-w1"/,`class="a-w1" style="animation-delay:${-i*.13}s;${fl}"`).replace(/class="a-w2"/,`class="a-w2" style="animation-delay:${-i*.13}s;${fl}"`),'a-bird')).join('');
  if(has('lotus'))o+=`<div class="a-track" style="--dx:15%;--dy:-1.8%;animation-name:aXl;animation-duration:70s"><div class="a-s a-sway" style="left:37%;top:94%;width:4.8%"><img src="art/s_lotus.png" alt="" style="${fl}"></div></div>`;
