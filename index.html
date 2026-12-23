@@ -177,6 +177,8 @@ body.el .sec:after{-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://
 .sc .rib{animation:ribk 4.5s ease-in-out infinite alternate;transform-box:fill-box}@keyframes ribk{to{transform:translate(4px,-5px)}}
 .sc .puff{animation:pfk 8s ease-out var(--l,0s) infinite;transform-box:fill-box;transform-origin:center}@keyframes pfk{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.85}100%{opacity:0;transform:translate(16px,-56px) scale(2)}}
 
+.sc .tail{animation:tlk 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:right center}@keyframes tlk{to{transform:rotate(5deg)}}
+
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
@@ -1308,21 +1310,18 @@ function temple(x,y,s,d){const T='#b4553a';return`<g transform="translate(${x} $
 <path d="M-17-8V-26H17V-8Z" fill="#fff4de" stroke="${TI}" stroke-width="2"/><path d="M-12-8V-26M12-8V-26" stroke="#b4553a" stroke-width="3"/><path d="M-5-8V-18H5V-8Z" fill="#6a3b2a" stroke="${TI}" stroke-width="1.4"/>
 <g transform="translate(0 -26)">${roof(54,15,T)}</g><path d="M-11-41V-52H11V-41Z" fill="#fff4de" stroke="${TI}" stroke-width="1.8"/><g transform="translate(0 -52)">${roof(38,12,T)}</g><path d="M0-64V-74M-3-70H3" stroke="${TI}" stroke-width="2.2"/><circle cx="0" cy="-76" r="2.2" fill="#d9a441" stroke="${TI}" stroke-width="1.2"/></g></g>`}
 function hutS(x,y,s,night){const g=night>.3?'#ffcf66':'#7a5a3a';return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0V-18H16V0Z" fill="#fff4de" stroke="${TI}" stroke-width="2.2"/><path d="M-24-16C-10-18-4-28 0-34C4-28 10-18 24-16C26-14 25-11 22-12C10-10-10-10-22-12C-25-11-26-14-24-16Z" fill="#b4553a" stroke="${TI}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-5 0V-10Q0-15 5-10V0Z" fill="${g}" stroke="${TI}" stroke-width="1.5"/><rect x="7" y="-14" width="6" height="6" fill="${night>.3?'#ffcf66':'#bcd9e0'}" stroke="${TI}" stroke-width="1.3"/></g>`}
-function bison(x,y,s,flip,night){const W=night>.5?'#d9cdb0':'#fbf3e1',W2=night>.5?'#b8ac90':'#e6d8ba',BR='#a8662f',BR2='#8a4f22',
- leg=(lx,f)=>`<path d="M${lx-10} 30C${lx-11} 46 ${lx-13} 58 ${lx-11} 66C${lx-14} 70 ${lx-11} 77 ${lx-5} 76C${lx-2} 79 ${lx+3} 79 ${lx+6} 76C${lx+12} 78 ${lx+15} 71 ${lx+11} 66C${lx+12} 58 ${lx+11} 46 ${lx+10} 30Z" fill="${f}" stroke="${TI}" stroke-width="2.6"/><path d="M${lx-3} 76v-6M${lx+4} 77v-6" stroke="${TI}" stroke-width="1.6"/><path d="M${lx-9} 50c3 1 5 3 6 6M${lx+9} 52c-3 1-5 3-6 6" stroke="${TI}" stroke-width="1.4" fill="none" stroke-opacity=".5"/>`;
-return`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><g class="bisonfly"><g class="bob" style="--d:3.2s">
-<path d="M-66 -4C-84 -26-124 -30-146 -6C-152 12-134 30-108 28C-92 26-76 18-66 8Z" fill="${W}" stroke="${TI}" stroke-width="3"/><path d="M-100 -12C-116 -2-124 10-122 22M-84 -4C-98 6-102 16-98 24" stroke="${TI}" stroke-width="1.5" fill="none" stroke-opacity=".55"/>
-<g class="leg" style="--l:0s">${leg(-34,W2)}</g><g class="leg" style="--l:-.2s">${leg(8,W2)}</g><g class="leg" style="--l:-.4s">${leg(52,W2)}</g>
-<g class="leg" style="--l:-.1s">${leg(-48,W)}</g><g class="leg" style="--l:-.3s">${leg(-6,W)}</g><g class="leg" style="--l:-.5s">${leg(38,W)}</g>
-<path d="M-70 0C-68-30-30-42 14-40C40-40 56-44 70-40C80-56 108-60 122-44C130-34 138-22 152-18C168-14 172 6 158 15C146 22 132 22 122 20C112 34 92 40 78 32C70 40 60 46 46 46Q40 52 34 46Q28 52 22 46Q16 52 10 46Q4 52-2 46Q-8 52-14 46Q-20 52-26 46Q-32 52-38 46Q-44 52-50 46C-62 44-72 24-70 0Z" fill="${W}" stroke="${TI}" stroke-width="3.2"/>
-<path d="M-24 -40C0-43 40-42 70-40C80-56 108-60 122-44C130-34 138-22 152-18C136-14 122-24 108-30C96-36 84-32 74-26C50-30 20-30-2-30C-12-30-20-34-24-40Z" fill="${BR}" stroke="${TI}" stroke-width="2.4"/>
-<path d="M-8-36c6 6 12 6 14 0M20-36c6 6 12 6 14 0M44-34c6 6 10 6 12 0" fill="none" stroke="${BR2}" stroke-width="1.8"/>
-<path d="M88-54C80-72 92-86 108-82C100-76 100-64 102-52Z" fill="#f2e2bc" stroke="${TI}" stroke-width="2.6"/><path d="M106-54C110-72 126-78 136-70C128-68 122-60 120-50Z" fill="#f2e2bc" stroke="${TI}" stroke-width="2.6"/>
-<path d="M84-34C64-48 40-44 30-28C46-28 66-26 84-22Z" fill="${BR}" stroke="${TI}" stroke-width="2.4"/><path d="M70-30C58-34 46-32 40-28" stroke="${TI}" stroke-width="1.4" fill="none" stroke-opacity=".6"/>
-<ellipse cx="124" cy="-24" rx="8.4" ry="7.6" fill="#fff" stroke="${TI}" stroke-width="2.2"/><circle cx="126" cy="-23" r="4.4" fill="${TI}"/><circle cx="127.6" cy="-25" r="1.5" fill="#fff"/><path d="M114-30Q124-36 134-29" stroke="${TI}" stroke-width="2.4" fill="none"/>
-<ellipse cx="162" cy="-2" rx="3" ry="4.4" fill="${TI}"/><path d="M128 14C140 20 152 18 160 12" stroke="${TI}" stroke-width="2.2" fill="none"/>
-<path class="whisk" d="M152 16C130 28 114 32 102 50C98 56 100 62 106 64M156 14C140 34 128 46 126 60" stroke="${TI}" stroke-width="2.2" fill="none"/>
-<path d="M-40 -12c4 3 6 7 6 11M-20 0c4 3 6 7 6 11M0 -6c4 3 6 7 6 11M24 4c4 3 6 7 6 11M-54 14c3 2 5 5 5 9" stroke="${TI}" stroke-width="1.4" fill="none" stroke-opacity=".4"/>
+function bison(x,y,s,flip,night){const W=night>.5?'#e4dac2':'#fffaf0',W2=night>.5?'#c8bda3':'#efe3cc',BR='#c9772f',SK='#a99278',L='#6b5442',
+ paw=(lx,f)=>`<path d="M${lx-10} 26C${lx-12} 38 ${lx-12} 46 ${lx-8} 50C${lx-6} 53 ${lx-2} 51 ${lx} 53C${lx+4} 55 ${lx+10} 52 ${lx+11} 47C${lx+13} 38 ${lx+11} 32 ${lx+10} 26Z" fill="${f}" stroke="${L}" stroke-width="2"/><path d="M${lx-3} 52v-5M${lx+4} 53v-5" stroke="${L}" stroke-width="1.3"/>`;
+return`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><g class="bisonfly"><g class="bob" style="--d:3.6s">
+<g class="tail"><path d="M-62-4C-92-24-128-32-160-20C-180-12-188 6-176 18C-150 28-108 30-76 22C-66 18-62 6-62-4Z" fill="${W}" stroke="${L}" stroke-width="2.2"/><path d="M-150-24C-158-10-158 4-150 18C-142 6-140-10-150-24ZM-124-28C-130-12-130 8-122 22C-114 8-112-12-124-28Z" fill="${BR}" opacity=".9"/><path d="M-100-20C-104-6-102 8-96 20" stroke="${L}" stroke-width="1.3" fill="none" stroke-opacity=".5"/></g>
+<g class="leg" style="--l:0s">${paw(-40,W2)}</g><g class="leg" style="--l:-.3s">${paw(20,W2)}</g><g class="leg" style="--l:-.15s">${paw(-8,W)}</g><g class="leg" style="--l:-.45s">${paw(52,W)}</g>
+<path d="M-70-6C-60-34-6-42 40-34C54-40 70-44 84-38C94-48 108-46 112-34C122-34 126-28 124-20C134-14 132-6 124-2C132 6 128 16 118 18C118 28 106 34 94 32C84 40 66 40 52 38C30 42-8 42-34 40C-50 42-66 32-70 14C-72 6-72 0-70-6Z" fill="${W}" stroke="${L}" stroke-width="2.4"/>
+<g fill="${BR}"><path d="M-44-32C-30-28-26-12-30 6C-40-6-46-20-44-32Z"/><path d="M-12-36C2-30 6-14 2 4C-8-8-14-24-12-36Z"/><path d="M20-36C32-30 36-16 32 0C24-12 18-24 20-36Z"/><path d="M50-38C60-32 62-22 60-12C54-20 50-28 50-38Z"/></g>
+<path d="M-56 12q4 3 4 8M-26 14q4 3 4 8M6 14q4 3 4 8M36 14q4 3 4 8M-60-8q4 3 4 8" stroke="${L}" stroke-width="1.3" fill="none" stroke-opacity=".45"/>
+<path d="M96-8C102-16 118-16 126-8C134 0 132 14 122 20C110 24 96 16 96-8Z" fill="${SK}" stroke="${L}" stroke-width="2.2"/><path d="M100-4C104-8 110-8 114-4" stroke="#3b2c22" stroke-width="2.2" fill="none"/><ellipse cx="128" cy="6" rx="3" ry="3.6" fill="#3b2c22"/><path d="M108 14C116 18 124 16 128 12" stroke="#3b2c22" stroke-width="1.8" fill="none"/>
+<path d="M100-12C90-8 82-10 80-2C90-2 90 4 82 10C92 8 96 14 90 22C100 22 108 18 110 10C104 4 100-4 100-12Z" fill="${W}" stroke="${L}" stroke-width="2"/><path d="M98-42C96-56 104-66 114-66C108-60 108-50 110-40Z" fill="#f2e2bc" stroke="${L}" stroke-width="2.2"/>
+<path d="M82-34C70-40 56-38 50-30C62-28 74-26 84-24Z" fill="${W2}" stroke="${L}" stroke-width="1.8"/>
+<path class="whisk" d="M124 12C118 26 108 34 100 46M126 14C126 28 120 40 114 48" stroke="${L}" stroke-width="1.8" fill="none"/>
 </g></g></g>`}
 function lotus(x,y,s,c){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0q-6-18 4-26q6 12 0 26zM22 0q6-18-4-26q-6 12 0 26zM-12 0q-10-26 12-38q22 12 12 38zM-4 0q-4-20 4-28q8 8 4 28z" fill="${c}" stroke="${TI}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-30 2q30 8 60 0" stroke="${TI}" stroke-width="2.4" fill="none"/></g>`}
 const LOTUS=lotus(300,330,.9,'#ffb3c1')+lotus(372,334,.7,'#fff0f3')+lotus(560,332,.85,'#ffb3c1')+lotus(646,336,.7,'#fff0f3');
@@ -1378,7 +1377,7 @@ function paintedScene(){const{h,sv}=sceneInfo(),pc=curPal(),eff=cfg.cb?{...pc,..
  o+=LOTUS;
  o+=`<g stroke="${TI}" stroke-width="2.2" fill="none" opacity=".8">${fern(744,338,110,12,1)}${fern(694,338,76,-12,.8)}</g>`;
  o+=`<g stroke-linecap="round">`+CRE.filter(c=>sv>=c.at&&!['village','smoke','fireflies'].includes(c.k)&&(dayfolk||!['bird','flock','fly'].includes(c.k))).map((c,i)=>makeCre(c,i+1,night,ink)).join('')+`</g>`;
- o+=`<g class="cross" style="--d:46s;--l:-17s"><g transform="translate(-170 0)">${bison(0,100,.4,false,night)}</g></g><g class="cross" style="--d:70s;--l:-44s"><g transform="translate(-170 0)">${bison(0,186,.25,true,night)}</g></g>`;
+ o+=`<g class="cross" style="--d:46s;--l:-17s"><g transform="translate(-170 0)">${bison(0,100,.42,false,night)}</g></g><g class="cross" style="--d:70s;--l:-44s"><g transform="translate(-170 0)">${bison(0,186,.25,true,night)}</g></g>`;
  o+=`<g>${[0,1,2,3,4].map(i=>`<g class="lant" style="--l:${-i*3.2}s;--x:${i*18}px"><g transform="translate(${664+i*20} 306)"><circle r="13" fill="#ffb347" opacity=".35"/><path d="M-5-7C-8-2-8 4-5 8H5C8 4 8-2 5-7Z" fill="#ff8a3c" stroke="${TI}" stroke-width="1.5"/><path d="M-4-8H4M-3 9H3" stroke="${TI}" stroke-width="1.6"/><path d="M-4 0H4" stroke="#ffd27a" stroke-width="1.4"/></g></g>`).join('')}</g></g>`;
  if(night>.05)o+=`<rect width="800" height="340" fill="#0d1230" opacity="${f1(.42*night)}" style="mix-blend-mode:multiply"/>`;
  if(twi>0)o+=`<rect x="0" y="150" width="800" height="120" fill="url(#pg)" opacity="${f1(twi*.6)}"/>`;
