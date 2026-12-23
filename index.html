@@ -194,6 +194,36 @@ body.po .btn.pri{background:var(--acc);color:#fff}
 body.po .opt{border-radius:4px}
 body.po header{border-bottom:3px solid var(--ink)}
 body.po .sc{border-radius:6px;box-shadow:7px 7px 0 var(--acc2)}
+/* Scroll painting banner */
+.artwrap{position:relative;aspect-ratio:1916/821;border-radius:22px;overflow:hidden;background:#d8cdb0;box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 22%,transparent)}
+.artimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.arttint{position:absolute;inset:0;pointer-events:none}
+.a-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.a-s{position:absolute;transform:translate(-50%,-100%)}
+.a-s img{display:block;width:100%;height:auto}
+.artframe{position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 70%,transparent),inset 0 0 0 5px color-mix(in srgb,#d9a441 80%,transparent)}
+@keyframes aFly{0%{left:-8%;margin-top:0}25%{margin-top:-1.4%}50%{margin-top:.8%}75%{margin-top:-1%}100%{left:108%;margin-top:0}}
+.a-fly{animation:aFly var(--d,50s) linear var(--l,0s) infinite;transform:translate(-50%,-50%)}
+@keyframes aW1{0%,49%{opacity:1}50%,100%{opacity:0}}@keyframes aW2{0%,49%{opacity:0}50%,100%{opacity:1}}
+.a-fly .a-w1{animation:aW1 .5s steps(1) infinite}.a-fly .a-w2{position:absolute;left:0;top:0;animation:aW2 .5s steps(1) infinite}
+@keyframes aWalk{0%{left:var(--x0);opacity:0}8%{opacity:1}92%{opacity:1}100%{left:var(--x1);opacity:0}}
+.a-walk{animation:aWalk var(--d,34s) linear infinite}
+@keyframes aBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
+.a-walk img{animation:aBob .9s ease-in-out infinite}
+@keyframes aSwim{0%{left:var(--x0);opacity:0}10%{opacity:1}90%{opacity:1}100%{left:var(--x1);opacity:0}}
+.a-swim{animation:aSwim var(--d,40s) linear infinite}
+.a-swim img{animation:aSway 3s ease-in-out infinite}
+@keyframes aSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-3%)}}
+.a-sway img{transform-origin:50% 90%;animation:aSway 6s ease-in-out infinite}
+@keyframes aHop{0%,86%,100%{transform:translateY(0)}92%{transform:translateY(-30%)}}
+.a-hop img{animation:aHop 7s ease-in-out infinite}
+@keyframes aBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.03)}}
+.a-breathe img{transform-origin:50% 100%;animation:aBreathe 5s ease-in-out infinite}
+@keyframes aRise{0%{top:96%;opacity:0}12%{opacity:.95}85%{opacity:.8}100%{top:12%;opacity:0}}
+.a-rise{animation:aRise var(--d,40s) linear var(--l,0s) infinite}
+@keyframes aFf{0%,100%{transform:translate(0,0);opacity:.1}50%{transform:translate(14px,-18px);opacity:1}}
+.a-ff{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 8px 3px #ffd36b99;animation:aFf var(--d,6s) ease-in-out var(--l,0s) infinite}
+@media (prefers-reduced-motion:reduce){.a-fly,.a-walk,.a-swim,.a-rise,.a-ff,.a-s img{animation:none!important}.a-w2{display:none}.a-fly{left:60%}.a-walk,.a-swim{left:var(--x0);opacity:1}}
 
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
@@ -204,7 +234,7 @@ body.po .sc{border-radius:6px;box-shadow:7px 7px 0 var(--acc2)}
 <div class="actions"><button class="btn pri" id="aGo">Log in</button><button class="btn" id="aSw">Create account</button><button class="btn" id="aX">Cancel</button></div></dialog>
 <dialog id="dSet"><h2>Appearance and settings</h2>
 
-<h3>Style</h3><div class="sws" id="styl"></div><div class="sws" id="els" style="margin-top:9px"></div>
+<h3>Style</h3><div class="sws" id="styl"></div><div class="sws" id="els" style="margin-top:9px"></div><p class="small" id="artCr" style="margin:6px 0 0;font-size:15px;opacity:.8">Scene artwork was created with an AI image tool and edited for this site.</p>
 <div id="palWrap"><h3>Color palette</h3><div class="sws" id="sws"></div>
 <details id="cust"><summary>Customize every color</summary><div class="pick" id="pick"></div><button class="btn sm" id="pRe">Reset to Hearthside</button></details></div>
 <h3>Accessibility</h3><label class="row"><input type="checkbox" id="sCB"><span><b>Colorblind-friendly colors</b><small>Swaps red and green for blue and orange. Right and wrong answers also get a check or a cross.</small></span></label>
@@ -1442,7 +1472,35 @@ function posterScene(){const{h,sv}=sceneInfo(),c=effPal();
  o+=`</g><rect x="10" y="10" width="780" height="320" rx="6" stroke="${NAVY}" stroke-width="7"/><rect x="20" y="20" width="760" height="300" rx="2" stroke="${CR}" stroke-width="2"/>${[[24,24],[776,24],[24,316],[776,316]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${OR}" stroke="${NAVY}" stroke-width="1.6"/>`).join('')}</svg>`;
  const have=CRE.filter(c2=>sv>=c2.at).length,nx=CRE.find(c2=>sv<c2.at);
  return o+`<p class="life">${phase} · ${ne} electron${ne>1?'s':''} in orbit · ${sv} correct answers${nx?` · next to arrive: ${nx.n} (${nx.at})`:''}</p>`}
-function sceneHtml(){return cfg.style==='elements'?paintedScene():cfg.style==='poster'?posterScene():carvedScene()}
+function sceneHtml(){return cfg.style==='elements'?paintingScene():cfg.style==='poster'?posterScene():carvedScene()}
+
+
+/* ===== Scroll painting style: illustrated banner with day and night paintings and animated visitors ===== */
+const ARV=[
+ {id:'bird',at:10,n:'a songbird'},{id:'frog',at:25,n:'a frog'},{id:'lotus',at:40,n:'a lotus'},{id:'fox',at:60,n:'a fox'},
+ {id:'flock',at:80,n:'a flock of birds'},{id:'deer',at:100,n:'a young deer'},{id:'koi',at:120,n:'a koi fish'},
+ {id:'person',at:150,n:'a traveler'},{id:'lant',at:180,n:'floating lanterns'}];
+function paintingScene(){const{h,sv}=sceneInfo();
+ const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1,twi=up&&e>.03&&e<.3?1-(e-.03)/.27:0;
+ const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
+ const has=id=>sv>=ARV.find(a=>a.id===id).at,fl=`filter:brightness(${f1(1-.45*night)}) saturate(${f1(1-.25*night)})`;
+ const S=(c,id,w,st,inner)=>`<div class="a-s ${c}" style="width:${w}%;${st}"><img src="art/s_${id}.png" alt="" style="${id==='lantern'?`filter:drop-shadow(0 0 ${f1(10*night)}px #ffb347)`:fl}">${inner||''}</div>`;
+ let o=`<div class="artwrap"><img class="artimg" src="art/day.jpg" alt="A painted mountain valley with a river, pavilions, floating islands and a drifting sky bison"><img class="artimg" src="art/night.jpg" alt="" style="opacity:${f1(night)}">`;
+ if(twi>0)o+=`<div class="arttint" style="background:linear-gradient(0deg,#ff9a52,#ffcf8a00);mix-blend-mode:soft-light;opacity:${f1(.8*twi)}"></div>`;
+ o+=`<div class="a-layer">`;
+ if(has('bird'))o+=`<div class="a-s a-fly" style="width:5%;top:16%;--d:46s;--l:-8s"><img class="a-w1" src="art/s_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.png" alt="" style="${fl}"></div>`;
+ if(has('flock'))o+=`<div class="a-s a-fly" style="width:6.5%;top:30%;--d:70s;--l:-40s"><img src="art/s_flock.png" alt="" style="${fl}"></div>`;
+ if(has('frog'))o+=S('a-hop','frog',4.3,'left:18%;top:87%');
+ if(has('lotus'))o+=S('a-sway','lotus',4.8,'left:59%;top:93%');
+ if(has('fox'))o+=S('a-walk','fox',8.5,'--x0:37%;--x1:50%;top:82.5%;--d:34s');
+ if(has('deer'))o+=S('a-breathe','deer',4.2,'left:78%;top:84%');
+ if(has('koi'))o+=S('a-swim','koi',5,'--x0:24%;--x1:48%;top:92%;--d:42s');
+ if(has('person'))o+=S('a-walk a-step','person',3.9,'--x0:67%;--x1:80%;top:73.5%;--d:30s');
+ if(has('lant'))o+=[22,40,56,71].map((x,i)=>S('a-rise','lantern',1.9,`left:${x}%;--d:${34+i*7}s;--l:${-i*9}s`)).join('');
+ if(night>.35)o+=Array.from({length:12},(_,i)=>`<i class="a-ff" style="left:${8+i*7.6}%;top:${58+((i*37)%30)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
+ o+=`</div><div class="artframe"></div></div>`;
+ const have=ARV.filter(a=>sv>=a.at).length,nx=ARV.find(a=>sv<a.at);
+ return o+`<p class="life">${phase} · ${sv} correct answers · ${have} of ${ARV.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at})`:' · everyone is here'}</p>`}
 
 const LOGOS=[{id: 'arrow', n: 'Resonance Arrow', d: 'Two rings joined by a double-headed arrow.', svg: '<svg class="mark" viewBox="0 2 72 40" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1" d="M15.25 11.80Q13.00 10.50 10.75 11.80L5.29 14.95Q3.04 16.25 3.04 18.85L3.04 25.15Q3.04 27.75 5.29 29.05L10.75 32.20Q13.00 33.50 15.25 32.20L20.71 29.05Q22.96 27.75 22.96 25.15L22.96 18.85Q22.96 16.25 20.71 14.95Z"/><path class="a1" d="M6.64 18.85L6.64 25.15M13.45 29.08L18.91 25.93M18.91 18.07L13.45 14.92"/><path class="s1" d="M61.25 11.80Q59.00 10.50 56.75 11.80L51.29 14.95Q49.04 16.25 49.04 18.85L49.04 25.15Q49.04 27.75 51.29 29.05L56.75 32.20Q59.00 33.50 61.25 32.20L66.71 29.05Q68.96 27.75 68.96 25.15L68.96 18.85Q68.96 16.25 66.71 14.95Z"/><path class="a1" d="M58.55 14.92L53.09 18.07M53.09 25.93L58.55 29.08M65.36 25.15L65.36 18.85"/><path class="a2" style="stroke-width:2.2" d="M29.5 22H42.5M29.5 22l3.8-3.2M29.5 22l3.8 3.2M42.5 22l-3.8-3.2M42.5 22l-3.8 3.2"/><path class="fs" stroke="none" d="M36 6l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z"/></svg>'}, {id: 'moon', n: 'Moon Ring', d: 'A benzene ring cradling a crescent moon.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon class="s1" points="24.0,9.0 10.1,17.0 10.1,33.0 24.0,41.0 37.9,33.0 37.9,17.0"/><path class="fb" stroke="none" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="a2" d="M27.6 17.6a8 8 0 1 0 0 14.8 6.2 6.2 0 0 1 0-14.8z"/><path class="fs" d="M39 4.6l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z" stroke="none"/><path class="fs" d="M8 7.2l0.8 2.0 2.0 0.8-2.0 0.8-0.8 2.0-0.8-2.0-2.0-0.8 2.0-0.8z" stroke="none"/></svg>'}, {id: 'wreath', n: 'Leaf Wreath', d: 'Six leaves in a ring, a star at its heart.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(0 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(60 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(120 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(180 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(240 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><g transform="rotate(300 24 24)"><path class="fa a1" d="M24 6.5c3.4 2.6 3.4 6.6 0 10-3.4-3.4-3.4-7.4 0-10z"/></g><path class="fs" d="M24 17.8l1.7 4.5 4.5 1.7-4.5 1.7-1.7 4.5-1.7-4.5-4.5-1.7 4.5-1.7z" stroke="none"/></svg>'}, {id: 'book', n: 'Spellbook', d: 'An open grimoire with a ring and a spark.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1 fa" d="M5 13c6-2.6 13-1.6 19 2.6 6-4.2 13-5.2 19-2.6v24c-6-2.6-13-1.6-19 2.6-6-4.2-13-5.2-19-2.6z"/><path class="s1" d="M24 15.6v24"/><polygon class="a2" points="14.5,20.4 9.7,23.2 9.7,28.8 14.5,31.6 19.3,28.8 19.3,23.2"/><path class="fs" d="M34 19.4l1.3 3.3 3.3 1.3-3.3 1.3-1.3 3.3-1.3-3.3-3.3-1.3 3.3-1.3z" stroke="none"/><path class="fs" d="M24 3.6l1.0 2.4 2.4 1.0-2.4 1.0-1.0 2.4-1.0-2.4-2.4-1.0 2.4-1.0z" stroke="none"/></svg>'}, {id: 'flask', n: 'Toadstool Flask', d: 'A potion flask stoppered with a toadstool.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="s1" d="M20.5 15v6L9.8 37a4 4 0 0 0 3.4 6h21.6a4 4 0 0 0 3.4-6L27.5 21v-6"/><path class="fa" stroke="none" d="M13 33.5h22l3 4.2a3 3 0 0 1-2.5 4.8H12.5A3 3 0 0 1 10 37.7z"/><path class="fb a2" d="M14.5 15c-.5-6 4-10 9.5-10s10 4 9.5 10z"/><circle class="fs" stroke="none" cx="20" cy="10.6" r="1.6"/><circle class="fs" stroke="none" cx="27" cy="9" r="1.2"/><circle class="s1" cx="22.5" cy="31" r="1.2"/><circle class="s1" cx="27.5" cy="26" r="1"/></svg>'}, {id: 'sigil', n: 'Sigil', d: 'A magic circle with a hexagon and runes.', svg: '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="s1" cx="24" cy="24" r="19"/><circle class="a1" cx="24" cy="24" r="16" stroke-dasharray="1.5 3.2"/><polygon class="a2 fb" points="24.0,13.5 14.9,18.8 14.9,29.2 24.0,34.5 33.1,29.3 33.1,18.8"/><circle class="s1" cx="24" cy="24" r="4.2"/><g transform="rotate(0 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(60 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(120 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(180 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(240 24 24)"><path class="s1" d="M24 1.6v2.6"/></g><g transform="rotate(300 24 24)"><path class="s1" d="M24 1.6v2.6"/></g></svg>'}];
 const logoSvg=(id,pal)=>LOGOS.find(l=>l.id===id)||LOGOS[0];
@@ -1553,7 +1611,7 @@ $('user').onclick=()=>{if(ME){if(confirm('Log out of '+(users()[ME]?.name||ME)+'
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
-function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','Four Elements'],['poster','Science poster']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=true;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
+function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','Scroll painting'],['poster','Science poster']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=true;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
 const rescene=()=>{chrome();if(view==='home')home()};
 function settings(){styles();$('sCB').checked=!!cfg.cb;$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';$('dSet').showModal()}
 
@@ -1561,6 +1619,7 @@ $('sws').onclick=e=>{const b=e.target.closest('[data-pal]');if(!b)return;cfg.pal
 $('pick').oninput=e=>{const k=e.target.dataset.k;if(!k)return;cfg.custom={...curPal(),[k]:e.target.value};cfg.pal='custom';saveCfg();swatches()};
 $('pRe').onclick=()=>{cfg.pal='hearth';cfg.custom=null;saveCfg();swatches();pickers()};
 $('styl').onclick=e=>{const b=e.target.closest('[data-style]');if(!b)return;cfg.style=b.dataset.style;saveCfg();styles();rescene()};$('els').onclick=e=>{const b=e.target.closest('[data-el]');if(!b)return;cfg.el=b.dataset.el;saveCfg();styles();rescene()};$('sCB').onchange=()=>{cfg.cb=$('sCB').checked;saveCfg();swatches();rescene()};
+$('els').onclick=e=>{const b=e.target.closest('[data-art]');if(!b)return;cfg.art=b.dataset.art;saveCfg();styles();rescene()};
 $('sUnc').onchange=()=>{cfg.unc=$('sUnc').checked;saveCfg()};$('sQ').onchange=()=>{cfg.quiet=$('sQ').checked;saveCfg();chrome()};
 $('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
 $('adX').onclick=()=>$('dAd').close();$('logo').onclick=home;$('menu').onclick=()=>$('nav').classList.toggle('open');$('gear').onclick=settings;
@@ -1571,3 +1630,5 @@ $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo
 sync();loadP();home();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
 window.__orgo={svg,chainName,genChain,monoProd,enDiag,enSVG,fcount,UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
 </script></body></html>
+
+function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','Scroll painting'],['poster','Science poster']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=true;$('artCr').hidden=!on;$('palWrap').hidden=false}
