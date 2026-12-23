@@ -1405,10 +1405,10 @@ function paintedScene(){const{h,sv}=sceneInfo(),c=effPal(),lt=(a,b,t)=>mixh(a,b,
 
 
 /* ===== Mid-century science poster style ===== */
-function posterScene(){const{h,sv}=sceneInfo(),c=curPal();
+function posterScene(){const{h,sv}=sceneInfo(),c=effPal();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1,twi=up&&e>.03&&e<.3?1-(e-.03)/.27:0;
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
- const NAVY='#1f2d3a',CR='#f6ecd2',OR='#e2572b',MU='#eaa72f',TE='#1d7f86',TL='#8fcfc9',RS='#e98f6a';
+ const dk=lum(c.bg)<.3,NAVY=dk?mixh(c.bg,'#000000',.4):mixh(c.ink,'#000000',.2),CR=dk?mixh(c.ink,'#ffffff',.1):mixh(c.card,'#ffffff',.35),OR=c.acc,MU=mixh(c.acc2,'#eaa72f',.55),TE=c.acc2,TL=dk?mixh(c.acc2,'#000000',.35):mixh(c.acc2,'#ffffff',.6),RS=mixh(c.acc,'#ffffff',.35);
  const sky=night>.5?mixh(TL,NAVY,night):twi>0?mixh(TL,RS,Math.min(1,twi*1.4)):TL;
  const cx=f1(120+560*t),cy=f1(200-110*Math.sin(Math.PI*t));
  const ne=Math.min(6,1+Math.floor(sv/45)),nb=Math.min(5,Math.floor(sv/30)),ns=Math.min(7,Math.floor(sv/25));
@@ -1429,7 +1429,7 @@ function posterScene(){const{h,sv}=sceneInfo(),c=curPal();
  // birds (paper-plane triangles)
  if(night<.6)o+=Array.from({length:nb},(_,i)=>`<g class="fly" style="--d:${30+i*6}s;--l:${-i*7}s"><g transform="translate(0 ${48+i*22})"><path d="M0 0L18 -5L10 5Z" fill="${NAVY}"/><path d="M0 0L10 5L6 1Z" fill="${CR}"/></g></g>`).join('');
  // mountains
- const m1=mixh(TE,NAVY,night*.5),m2=mixh(OR,NAVY,night*.5),m3=mixh(NAVY,'#000',0);
+ const m1=mixh(TE,NAVY,night*.5),m2=mixh(OR,NAVY,night*.5),m3=mixh(NAVY,'#000000',0);
  o+=`<path d="M-10 250L120 150L230 238L330 130L450 250Z" fill="${m1}" stroke="${NAVY}" stroke-width="3.5"/><path d="M330 130L300 162L330 154L350 170L372 158Z" fill="${CR}" stroke="${NAVY}" stroke-width="2.4"/><path d="M60 196L120 150L180 200" stroke="${CR}" stroke-width="2.4" opacity=".6"/>`;
  o+=`<path d="M380 262L540 170L700 262Z" fill="${m2}" stroke="${NAVY}" stroke-width="3.5"/><path d="M540 170l-30 28l22-8l8 14l8-14l22 8z" fill="${CR}" stroke="${NAVY}" stroke-width="2.4"/>`;
  o+=`<g stroke="${NAVY}" stroke-width="2.2" opacity=".55">${[0,1,2,3,4].map(i=>`<path d="M${150+i*14} ${232-i*4}L${164+i*14} ${216-i*3}"/>`).join('')}</g>`;
@@ -1476,7 +1476,7 @@ const onCol=h=>con(h,'#ffffff')>=con(h,'#1f1d1a')?'#ffffff':'#1f1d1a';
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const palKey=()=>cfg.pal==='auto'?(dark()?'garden':'hearth'):(cfg.pal==='custom'&&!cfg.custom?'hearth':cfg.pal);
 const effPal=()=>{const c=curPal();return cfg.cb?{...c,...(lum(c.bg)<.3?CBD:CBL)}:c};
-const curPal=()=>{if(cfg.style==='poster')return POP;const k=palKey();return k==='custom'?{...PAL.hearth.c,...cfg.custom}:PAL[k]?.c||PAL.hearth.c};
+const curPal=()=>{const k=palKey();return k==='custom'?{...PAL.hearth.c,...cfg.custom}:PAL[k]?.c||PAL.hearth.c};
 const onPaper=h=>{let x=h;for(let i=0;i<14&&con(x,'#f7f0e0')<4.5;i++){const c=[1,3,5].map(j=>Math.round(parseInt(x.slice(j,j+2),16)*.9));x='#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}return x};
 function applyPal(){const c=effPal(),st=document.documentElement.style;PK.forEach(k=>st.setProperty('--'+k,c[k]));st.setProperty('--onacc',onCol(c.acc));st.setProperty('--tacc',onPaper(c.acc));{const dk=lum(c.bg)<.3,mx=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');st.setProperty('--blk',dk?mx(c.bg,'#2a1a10',.45):mx(c.ink,'#7a4a2a',.5));st.setProperty('--cut',dk?c.ink:c.card)}st.setProperty('--tacc2',onPaper(c.acc2));st.colorScheme=lum(c.bg)<.3?'dark':'light';document.body.classList.toggle('el',cfg.style==='elements');document.body.classList.toggle('po',cfg.style==='poster');{const AM=cfg.cb?ATCB:AT;Object.keys(AM).forEach(k=>{ALAB[k]=AM[k];st.setProperty('--a-'+k,AM[k])})}if(typeof applyLogo==='function'&&$('logo'))applyLogo()}
 const sync=()=>{UNC=cfg.unc;cfg.logo='arrow';if(cfg.pal!=='auto'&&cfg.pal!=='custom'&&!PAL[cfg.pal])cfg.pal=MIG[cfg.pal]||'hearth';applyPal()};
@@ -1553,7 +1553,7 @@ $('user').onclick=()=>{if(ME){if(confirm('Log out of '+(users()[ME]?.name||ME)+'
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
-function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','Four Elements'],['poster','Science poster']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=true;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=cfg.style==='poster'}
+function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','Four Elements'],['poster','Science poster']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=true;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
 const rescene=()=>{chrome();if(view==='home')home()};
 function settings(){styles();$('sCB').checked=!!cfg.cb;$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';$('dSet').showModal()}
 
