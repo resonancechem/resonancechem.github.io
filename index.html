@@ -379,6 +379,50 @@ i.exc{display:inline-block;width:16px;aspect-ratio:1;vertical-align:middle;margi
 .pkset{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.pkset figure{margin:0;text-align:center}.pkset figcaption{font-size:20px;font-weight:600}
 .reag{display:inline-block;padding:1px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,var(--card));font-weight:600}
 .exovr{margin-top:8px}
+/* Fairy Ring */
+.f-x{position:absolute;inset:0;will-change:transform;animation:linear infinite var(--d,60s) var(--l,0s) both;animation-duration:var(--d);animation-delay:var(--l);animation-iteration-count:infinite;animation-timing-function:linear;pointer-events:none}
+@keyframes fXa{0%{transform:translate3d(-14%,0,0)}18%{transform:translate3d(10%,0,0)}30%{transform:translate3d(22%,0,0)}55%{transform:translate3d(55%,0,0)}70%{transform:translate3d(72%,0,0)}86%{transform:translate3d(100%,0,0)}100%{transform:translate3d(114%,0,0)}}
+@keyframes fXb{0%{transform:translate3d(-14%,0,0)}25%{transform:translate3d(18%,0,0)}34%{transform:translate3d(22%,0,0)}62%{transform:translate3d(66%,0,0)}78%{transform:translate3d(90%,0,0)}100%{transform:translate3d(114%,0,0)}}
+.f-s{position:absolute;transform:translate(-50%,-100%)}
+.f-x .f-s{transform:translate(0,-100%)}
+.f-y{width:100%}
+.f-sp{display:block;width:100%;background-repeat:no-repeat;background-position:0 0}
+@keyframes fYm{0%,100%{transform:translate3d(0,0,0)}20%{transform:translate3d(0,-70%,0)}45%{transform:translate3d(0,30%,0)}70%{transform:translate3d(0,-45%,0)}}
+.f-y[style*=fYm]{animation:fYm 13s ease-in-out infinite}
+@keyframes fYs{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-2.5%,0)}}
+.f-y[style*=fYs]{animation:fYs 1s ease-in-out infinite}
+@keyframes fM12{from{background-position:0 0}to{background-position:109.0909% 0}}
+@keyframes fM8{from{background-position:0 0}to{background-position:114.2857% 0}}
+@keyframes fT2{0%{background-position:0 0}50%{background-position:100% 0}}
+.f-an-hare{animation:fHop 6s ease-in-out infinite}
+@keyframes fHop{0%,60%,100%{transform:translateY(0)}66%{transform:translateY(-14%)}72%{transform:translateY(0)}}
+.f-an-toad{animation:fHop 9s ease-in-out infinite}
+.f-an-fawn,.f-an-fox{animation:fSway 5s ease-in-out infinite}
+@keyframes fSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5%)}}
+.f-fy{cursor:pointer;pointer-events:auto;outline:none}
+.f-fy:focus-visible{outline:2px solid #fff6c9;outline-offset:4px;border-radius:12px}
+.f-aura{position:absolute;left:50%;top:48%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff3b8cc 0,#ffe08a55 32%,#0000 68%);mix-blend-mode:screen;opacity:calc(.35 + var(--gl)*.45);animation:fPulse 3.4s ease-in-out var(--l) infinite;pointer-events:none}
+@keyframes fPulse{0%,100%{transform:translate(-50%,-50%) scale(.85)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+.f-bob{animation:fBob 4.2s ease-in-out var(--l) infinite}
+@keyframes fBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+.f-fsp{animation:fIdle 2.6s steps(1) var(--l) infinite}
+@keyframes fIdle{0%{background-position:0 0}50%{background-position:50% 0}}
+.f-fy:hover .f-aura,.f-fy:focus-visible .f-aura{opacity:1;width:185%}
+.f-fy:hover .f-tw{transform:scale(1.05)}
+.f-glad .f-fy .f-aura{opacity:.95}
+.f-go .f-fsp{animation:fTwSp 1.4s steps(1) 1}
+@keyframes fTwSp{0%,100%{background-position:100% 0}}
+.f-go .f-bob{animation:fHopC 1.4s cubic-bezier(.3,.1,.4,1) 1}
+@keyframes fHopC{0%{transform:translateY(0)}22%{transform:translateY(-22%)}45%{transform:translateY(-8%)}62%{transform:translateY(-15%)}100%{transform:translateY(0)}}
+.f-go .f-tw{animation:fTw 1.2s ease-in-out .1s 1}
+@keyframes fTw{from{transform:rotateY(0)}to{transform:rotateY(720deg)}}
+.f-spk{position:absolute;width:7px;height:7px;margin:-3px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 4px var(--c));animation:fSpk 1s ease-out forwards;pointer-events:none}
+@keyframes fSpk{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.4) rotate(120deg)}}
+.f-rip{position:absolute;left:50%;bottom:0;width:60%;aspect-ratio:4/1;border:2px solid #fff6c9aa;border-radius:50%;transform:translate(-50%,50%) scale(.3);opacity:.9;animation:fRip 1.3s ease-out forwards;pointer-events:none}
+@keyframes fRip{to{transform:translate(-50%,50%) scale(2.8);opacity:0}}
+.f-new{animation:fNew 2.4s ease-out 1}
+@keyframes fNew{0%{opacity:0;filter:brightness(2.2)}60%{opacity:1;filter:brightness(1.6)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.f-x,.f-y,.f-sp,.f-bob,.f-aura,.f-an>.f-y{animation:none!important}.f-x{display:none}}
 
 </style></head><body>
 <header><button class="ib" id="menu" aria-label="Menu"></button><span class="logo" id="logo" title="Resonance"></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="user"></button></header>
@@ -1627,7 +1671,7 @@ function posterScene(){const{h,sv}=sceneInfo(),c=effPal();
  o+=`</g><rect x="10" y="10" width="780" height="320" rx="6" stroke="${NAVY}" stroke-width="7"/><rect x="20" y="20" width="760" height="300" rx="2" stroke="${CR}" stroke-width="2"/>${[[24,24],[776,24],[24,316],[776,316]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${OR}" stroke="${NAVY}" stroke-width="1.6"/>`).join('')}</svg>`;
  const have=CRE.filter(c2=>sv>=c2.at).length,nx=CRE.find(c2=>sv<c2.at);
  return o+`<p class="life">${phase} · ${ne} electron${ne>1?'s':''} in orbit · ${sv} correct answers${nx?` · next to arrive: ${nx.n} (${nx.at})`:''}</p>`}
-function sceneHtml(){if(cfg.style!=='elements')bgSync(false);return cfg.style==='elements'?paintingScene():cfg.style==='poster'?posterScene():carvedPaintScene()}
+function sceneHtml(){if(cfg.style!=='elements')bgSync(false);return cfg.style==='elements'?paintingScene():cfg.style==='poster'?posterScene():fairyScene()}
 
 
 /* ===== Scroll painting style: illustrated banner with day and night paintings and animated visitors ===== */
@@ -1664,44 +1708,44 @@ function paintingScene(){const{h,sv}=sceneInfo();
 
 function bgSync(){const b=document.getElementById('bgart');if(b)b.remove()}
 
-
-/* ===== Carved folk style: block-print paintings with a living valley ===== */
-const ARC=[{id:'bird',at:10,n:'a songbird'},{id:'frog',at:25,n:'a frog'},{id:'rabbit',at:40,n:'a rabbit'},{id:'fox',at:60,n:'a fox'},{id:'fish',at:80,n:'a leaping fish'},{id:'deer',at:100,n:'a deer'},{id:'person',at:150,n:'a traveller'},{id:'lant',at:200,n:'floating lanterns'}];
-function carvedPaintScene(){const{h,sv}=sceneInfo();
+/* ===== Fairy Ring: a clearing that gains a fairy at each milestone ===== */
+const FR=[{at:5,n:'the first fairy'},{at:15,n:'a second fairy'},{at:30,n:'a third fairy'},{at:50,n:'a fourth fairy'},{at:80,n:'a fifth fairy'},{at:120,n:'a sixth fairy'},{at:170,n:'a seventh fairy'},{at:230,n:'the eighth fairy'}];
+const FRW=[[234,331],[251,339],[257,329],[286,353],[248,349],[255,349],[260,338],[285,342]];
+const FRA=[67.5,247.5,157.5,337.5,112.5,292.5,202.5,22.5];
+const FAN=[{k:'hedgehog',at:8,w:149,h:96,x:22,y:93,z:.5},{k:'toad',at:20,w:118,h:133,x:76,y:93,z:.36},{k:'squirrel',at:40,w:127,h:114,x:88,y:80,z:.42},{k:'fox',at:65,w:213,h:152,x:8,y:85,z:.42},{k:'hare',at:100,w:114,h:154,x:93,y:90,z:.4},{k:'fawn',at:145,w:196,h:136,x:66,y:62,z:.3},{k:'owl',at:200,w:140,h:154,x:12,y:27,z:.36},{k:'badger',at:260,w:204,h:134,x:30,y:63,z:.3}];
+function fairyScene(){const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
- const has=id=>sv>=ARC.find(a=>a.id===id).at,fl=`filter:brightness(${f1(1-.42*night)}) saturate(${f1(1-.2*night)})`;
  const sm=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
  const dusk=up?sm(0,.12,e):0,day=up?sm(.15,.45,e):0;
  const wt=[['day',day],['dusk',(1-day)*dusk],['night',(1-day)*(1-dusk)]].sort((p,q)=>q[1]-p[1]);
  const ops=[1,wt[1][1]/Math.max(.001,wt[0][1]+wt[1][1]),wt[2][1]];
- const W={day:day,dusk:(1-day)*dusk,night:(1-day)*(1-dusk)};
- const SUN={day:[15.9,12.4],dusk:[15.7,23],night:[15.2,20]};
- const sx=['day','dusk','night'].reduce((a,k)=>a+W[k]*SUN[k][0],0),sy=['day','dusk','night'].reduce((a,k)=>a+W[k]*SUN[k][1],0);
- const glow=(1-day)*(.35+.65*night);
- const I=(id)=>`<img src="art/s_c_${id}.png" alt="" style="${fl}">`;
- const M=(xk,yk,x0,dx,top,w,d,l,yd,inner,cls,ydelay)=>`<div class="a-track" style="--dx:${dx}%;animation-name:aX${xk};animation-duration:${d}s;animation-delay:${l||0}s"><div class="a-s a-c ${cls||''}" style="left:${x0}%;top:${top}%;width:${w}%"><div class="a-yw" style="animation-name:aY${yk};animation-duration:${yd}s;animation-delay:${ydelay!==undefined?ydelay:-(yd*((x0*7+top)%10)/10).toFixed(1)}s">${inner}</div></div></div>`;
- const BIRD=`<img class="a-w1" src="art/s_c_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_c_bird2.png" alt="" style="${fl}">`;
- const poly={near:'670,819 706,775 777,732 897,701 1017,684 1112,664 1154,655 1196,652 1202,596 1256,562 1328,560 1393,592 1423,646 1421,706 1387,753 1330,795 1313,837 670,837',far:'1304,378 1411,383 1469,399 1473,421 1406,435 1316,441 1208,447 1131,469 1057,493 1019,514 1038,541 1112,521 1196,507 1280,495 1363,481 1435,469 1477,454 1483,419'};
- let o=`<div class="artwrap cv"><div class="a-pan">${wt.map((p,i)=>`<img class="artimg" decoding="sync" src="art/c_${p[0]}.jpg" alt="${i?'':'A block-print valley with cottages, a stone bridge and a winding river'}" style="opacity:${f1(ops[i])}">`).join('')}`;
- o+=`<svg class="a-flow" viewBox="0 0 1914 822" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wvp" width="84" height="56" patternUnits="userSpaceOnUse"><path d="M-21 14q10.5-12 21 0t21 0t21 0t21 0t21 0" fill="none" stroke="#f6ecd2" stroke-width="3.2" stroke-linecap="round"/><path d="M0 42q10.5-12 21 0t21 0t21 0t21 0t21 0" fill="none" stroke="#f6ecd2" stroke-width="3.2" stroke-linecap="round"/></pattern><clipPath id="cn"><polygon points="${poly.near}"/></clipPath><clipPath id="cf"><polygon points="${poly.far}"/></clipPath></defs><g clip-path="url(#cn)"><rect class="a-wv" x="-200" y="-200" width="2400" height="1400" fill="url(#wvp)"/></g><g clip-path="url(#cf)"><rect class="a-wv a-wv2" x="-200" y="-200" width="2400" height="1400" fill="url(#wvp)"/></g></svg>`;
- o+=`</div><div class="a-layer">`;
- o+=`<i class="a-sun" style="left:${f1(sx)}%;top:${f1(sy)}%;opacity:${f1(.35+.4*(1-night))}"></i>`;
- o+=[[11.4,57,1.6],[23.3,42.5,1.4],[29.4,56,1.2]].map(([x,y,r],i)=>`<i class="a-win" style="left:${x}%;top:${y}%;width:${r*2.2}%;--l:${-i*1.3}s;opacity:${f1(glow)}"></i>`).join('');
- const smoke=(x,y,s,i)=>Array.from({length:4},(_,j)=>`<i class="a-smk" style="left:${x}%;top:${y}%;width:${s}%;--l:${-(j*2.4+i)}s"></i>`).join('');
- o+=smoke(10.6,25,1.5,0)+smoke(22.5,30.3,1,1.2);
- if(has('bird'))o+=M('b','b',-8,118,21,6.4,52,-10,13,BIRD,'a-bird');
- if(has('frog'))o+=`<div class="a-track a-hopx" style="--dx:7%;animation-duration:12s"><div class="a-s a-c" style="left:13%;top:70%;width:5%"><div class="a-yw a-hopy">${I('frog')}</div></div></div>`;
- if(has('rabbit'))o+=`<div class="a-track a-hopx" style="--dx:6%;animation-duration:10s;animation-delay:-3s"><div class="a-s a-c" style="left:75%;top:83%;width:5.4%"><div class="a-yw a-hopy" style="animation-duration:10s;animation-delay:-3s">${I('rabbit')}</div></div></div>`;
- if(has('fox'))o+=M('u','z',28,14,62,10,36,0,.9,I('fox'),'a-step',0);
- if(has('fish'))o+=`<div class="a-s a-c" style="left:50%;top:94%;width:6.4%"><div class="a-yw a-fishj">${I('fish')}</div></div>`;
- if(has('deer'))o+=M('u','z',73,10,61,6,40,0,1.1,I('deer'),'a-step',0);
- if(has('person'))o+=`<div class="a-track" style="--dx:30%;animation-name:aXu;animation-duration:30s"><div class="a-s a-c" style="left:52%;top:65.5%;width:5.4%"><div class="a-yw a-arch"><div class="a-yw a-stepi">${I('person')}</div></div></div></div>`;
- if(has('lant'))o+=[20,38,57,76].map((x,i)=>`<div class="a-s a-rise" style="left:${x}%;width:2.6%;--d:${34+i*7}s;--l:${-i*9}s"><div class="a-lsw"><img src="art/s_c_lantern.png" alt="" style="filter:drop-shadow(0 0 ${f1(10*night)}px #ffb347)"></div></div>`).join('');
- if(night>.35)o+=Array.from({length:12},(_,i)=>`<i class="a-ff" style="left:${5+i*8}%;top:${64+((i*37)%30)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
+ const glow=(1-day)*(.35+.65*night),fl=`filter:brightness(${f1(1-.3*night)}) saturate(${f1(1-.12*night)})`;
+ let seen=0;try{seen=+localStorage.getItem('fr_seen')||0}catch(_){}
+ const have=FR.filter(a=>sv>=a.at).length,nx=FR.find(a=>sv>=0&&sv<a.at);
+ let o=`<div class="artwrap fr"><div class="a-pan">${wt.map((p,i)=>`<img class="artimg" decoding="sync" src="art/f_${p[0]}.jpg" alt="${i?'':'A moonlit and sunlit forest clearing ringed with mushrooms'}" style="opacity:${f1(ops[i])}">`).join('')}</div><div class="a-layer">`;
+ /* always moving: luna moth across the sky, white stag along the far meadow */
+ o+=`<div class="f-x" style="--d:46s;--l:-9s;animation-name:fXa"><div class="f-s" style="left:0;top:20%;width:5.6%"><div class="f-y" style="animation-name:fYm"><div class="f-sp" style="aspect-ratio:172/216;background-image:url(art/f_moth.webp);background-size:1200% 100%;animation:fM12 .9s steps(12) infinite;${fl}"></div></div></div></div>`;
+ o+=`<div class="f-x" style="--d:110s;--l:-40s;animation-name:fXb"><div class="f-s" style="left:0;top:64%;width:10.5%"><div class="f-y" style="animation-name:fYs"><div class="f-sp" style="aspect-ratio:224/249;background-image:url(art/f_stag.webp);background-size:800% 100%;animation:fM8 1s steps(8) infinite;${fl}"></div></div></div></div>`;
+ /* milestone animals: two poses, hard toggle */
+ FAN.forEach((a,i)=>{if(sv<a.at)return;const wp=a.w*a.z/1914*100,d=3.2+i*.7;
+  o+=`<div class="f-s f-an" data-an="${a.k}" style="left:${a.x}%;top:${a.y}%;width:${f1(wp)}%"><div class="f-y f-an-${a.k}"><div class="f-sp" style="aspect-ratio:${a.w}/${a.h};background-image:url(art/f_an_${a.k}.webp);background-size:200% 100%;animation:fT2 ${f1(d)}s steps(1) ${-(i*1.3)}s infinite;${fl}"></div></div></div>`});
+ /* fairies on the ring */
+ FRW.forEach((w,i)=>{if(sv<FR[i].at)return;const a=FRA[i]*Math.PI/180,sn=Math.sin(a),cs=Math.cos(a);
+  const x=50+37*cs,y=78+13*sn,dep=.8+.2*(sn+1)/2,Z=.7*dep,wp=w[0]*Z/1914*100,flip=cs>.3?-1:1,isNew=i>=seen;
+  o+=`<div class="f-s f-fy${isNew?' f-new':''}" role="button" tabindex="0" aria-label="Fairy ${i+1}. Press to make her dance" data-f="${i}" style="left:${f1(x)}%;top:${f1(y)}%;width:${f1(wp)}%;z-index:${Math.round(y)};--gl:${f1(glow)};--l:${f1(-i*1.1)}s"><i class="f-aura"></i><div class="f-bob"><div class="f-tw"><div class="f-sp f-fsp" style="aspect-ratio:${w[0]}/${w[1]};background-image:url(art/f_fairy${i+1}.webp);background-size:300% 100%;transform:scaleX(${flip});${fl}"></div></div></div></div>`});
+ if(night>.3)o+=Array.from({length:14},(_,i)=>`<i class="a-ff" style="left:${6+i*6.6}%;top:${62+((i*37)%32)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
  o+=`</div><div class="artframe"></div></div>`;
- const have=ARC.filter(a=>sv>=a.at).length,nx=ARC.find(a=>sv<a.at);
- return o+`<p class="life">${phase} · ${sv} correct answers · ${have} of ${ARC.length} visitors have arrived${nx?` · next to arrive: ${nx.n} (${nx.at})`:' · everyone is here'}</p>`}
+ try{localStorage.setItem('fr_seen',String(have))}catch(_){}
+ return o+`<p class="life">${phase} · ${sv} correct answers · ${have} of ${FR.length} fairies have arrived${nx?` · next to arrive: ${nx.n} (${nx.at})`:' · the ring is complete'}</p>`}
+/* click and keyboard reactions (delegated: the hero is re-rendered) */
+(function(){const react=el=>{if(!el||el.classList.contains('f-go'))return;const ring=el.closest('.a-layer');
+ el.classList.add('f-go');ring.classList.add('f-glad');
+ for(let k=0;k<14;k++){const s=document.createElement('i');s.className='f-spk';const an=Math.random()*6.283,d=30+Math.random()*60;s.style.cssText=`left:50%;top:45%;--sx:${Math.cos(an)*d}px;--sy:${Math.sin(an)*d-20}px;--c:${['#fff6c9','#ffd7f0','#cfe9ff','#e8ffd2'][k%4]}`;el.appendChild(s);setTimeout(()=>s.remove(),1100)}
+ const r=document.createElement('i');r.className='f-rip';el.appendChild(r);setTimeout(()=>r.remove(),1400);
+ setTimeout(()=>{el.classList.remove('f-go');ring.classList.remove('f-glad')},1500)};
+ document.addEventListener('click',e=>react(e.target.closest&&e.target.closest('.f-fy')));
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('f-fy')){e.preventDefault();react(e.target)}})})();
 
 
 /* ===== Free response (typed answers), pKa memorization, SN1/SN2/E1/E2 sorting, reagent memorization ===== */
@@ -2133,7 +2177,7 @@ $('user').onclick=()=>{if(ME){if(confirm('Log out of '+(users()[ME]?.name||ME)+'
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
-function styles(){$('styl').innerHTML=[['carved','Carved folk'],['elements','The Four Elements'],['poster','Science poster']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style==='elements';$('els').hidden=true;$('artCr').hidden=!on;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
+function styles(){$('styl').innerHTML=[['carved','Fairy Ring'],['elements','The Four Elements'],['poster','Science poster']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style!=='poster';$('els').hidden=true;$('artCr').hidden=!on;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
 const rescene=()=>{chrome();if(view==='home')home()};
 function settings(){styles();$('sCB').checked=!!cfg.cb;$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';$('dSet').showModal()}
 
