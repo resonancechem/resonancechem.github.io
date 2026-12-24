@@ -3646,10 +3646,11 @@ function bgSvg(b){if(b.raw)return b.raw;const z=b.z||1;return`<svg xmlns='http:/
 function bgUrl(b){return'url(data:image/svg+xml,'+encodeURIComponent(bgSvg(b)).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())+')'}
 
 /* ===== XP shop, retry and freeze tokens, backgrounds, seasonal effects, which-courses choice ===== */
-function shOwner(){return !!cfg.owner}
-function shInv(){const I=P.inv||(P.inv={h:0,r:0,f:0,bgs:[],ad:0});if(cfg.owner){I.h=Math.max(I.h||0,99);I.r=Math.max(I.r||0,99);I.f=Math.max(I.f||0,99)}return I}
+var OWNH='570ea5a3a4b9cddad44649ab6ff68e99467e157921496e6e2babc852a5acad9c';
+function shOwner(){try{const u=users()[ME];return !!(u&&u.google&&u.own===OWNH)}catch(_){return false}}
+function shInv(){const I=P.inv||(P.inv={h:0,r:0,f:0,bgs:[],ad:0});if(shOwner()){I.h=Math.max(I.h||0,99);I.r=Math.max(I.r||0,99);I.f=Math.max(I.f||0,99)}return I}
 function shXp(){return P.xp||0}
-function shAdFree(){return !!cfg.owner||!!(P.inv&&P.inv.ad>Date.now())}
+function shAdFree(){return shOwner()||!!(P.inv&&P.inv.ad>Date.now())}
 function shItems(){return[
  {k:'h',n:'Free hint',d:'Reveals one hint with no point penalty. Use it from the "I\'m stuck" area on a practice question.',c:40,max:9},
  {k:'r',n:'Retry token',d:'After a miss, wipe it from your record and try the same question again.',c:75,max:5},
@@ -3682,11 +3683,11 @@ function shRetryBtn(ok,msg){const fb=document.getElementById('fb');if(!fb||ok||/
   if(cur.kind==='arrows'){fb.innerHTML='';{const t=document.getElementById('mhint');if(t)t.textContent='Retry token used. Fix your arrows and check again.'}}else{paint();hintInit()}
   shToast('Retry token used. That miss is not on your record.')}}
 /* ---- ad-free ---- */
-function shAdLeft(){if(cfg.owner)return 0;return shAdFree()?Math.ceil((P.inv.ad-Date.now())/6e4):0}
+function shAdLeft(){if(shOwner())return 0;return shAdFree()?Math.ceil((P.inv.ad-Date.now())/6e4):0}
 /* ---- backgrounds ---- */
-function bgOwned(id){const d=bgDef(id);return!!d&&(d.cost===0||!!cfg.owner||(P.inv&&(P.inv.bgs||[]).includes(id)))}
+function bgOwned(id){const d=bgDef(id);return!!d&&(d.cost===0||shOwner()||(P.inv&&(P.inv.bgs||[]).includes(id)))}
 function bgCur(){const a=cfg.bg;if(a&&a!=='auto'&&bgOwned(a))return a;return cfg.style==='poster'?'meadow':null}
-function bgApply(){try{if(location.hash==='#owner'||location.hash==='#owner-off'){cfg.owner=location.hash==='#owner';saveCfg();history.replaceState(null,'',location.pathname+location.search)}}catch(_){}
+function bgApply(){try{if(cfg.owner){delete cfg.owner;saveCfg()}}catch(_){}
  let el=document.getElementById('bgl');const id=bgCur(),d=id&&bgDef(id);document.body.classList.toggle('bgc',!!d);
  if(!d){el&&el.remove();return}
  if(!el){el=document.createElement('div');el.id='bgl';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
@@ -3716,7 +3717,7 @@ function shDraw(){const D=document.getElementById('dSh');if(!D)return;const I=sh
   return`<li class="bgt${on?' on':''}">${bgPrev(d)}<b>${d.n}</b><span class="mut">${d.d}</span>${own?`<button type="button" class="btn sm${on?'':' pri'}" data-bguse="${d.id}" ${on?'disabled':''}>${on?'In use':'Use'}</button>`:`<button type="button" class="btn sm${xp>=d.cost?' pri':''}" data-bgbuy="${d.id}" ${xp<d.cost?'disabled':''}>Buy · ${d.cost} XP</button>`}</li>`};
  const ad=shAdLeft();
  D.innerHTML=`<button type="button" class="dx" id="shX" aria-label="Close the shop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <h2 id="shT">XP shop</h2>${cfg.owner?'<p class="shon">Owner mode is on for this device: every background, helper and the ad-free time are unlocked.</p>':''}<p class="shxp" aria-live="polite"><b>${xp}</b> XP to spend. You earn 10 XP for each correct answer, and a third of that when you used a hint.</p>
+ <h2 id="shT">XP shop</h2>${shOwner()?'<p class="shon">Owner mode is on for this account: every background, helper and the ad-free time are unlocked.</p>':''}<p class="shxp" aria-live="polite"><b>${xp}</b> XP to spend. You earn 10 XP for each correct answer, and a third of that when you used a hint.</p>
  <h3>Study helpers</h3><ul class="shl">${shItems().map(it=>row(it.k,it.n,it.d,it.c,I[it.k]||0,it.max)).join('')}</ul>
  <h3>Backgrounds</h3><p class="mut" style="margin:0 0 8px;font-size:16px">A background stays the same whichever look you pick. The ones that come with each look (Fairy ripples, Four Elements waves, Meadow) are free any time; the rest are unlocked with XP.</p>
  <ul class="bgg"><li class="bgt${!cfg.bg||cfg.bg==='auto'?' on':''}"><span class="bgp none" aria-hidden="true"></span><b>Match the look</b><span class="mut">Each look keeps its own background.</span><button type="button" class="btn sm" data-bguse="auto" ${!cfg.bg||cfg.bg==='auto'?'disabled':''}>${!cfg.bg||cfg.bg==='auto'?'In use':'Use'}</button></li>${bgDefs().map(bgTile).join('')}</ul>
@@ -3743,6 +3744,9 @@ function shBuyBg(id){const d=bgDef(id),I=shInv();if(!d||bgOwned(id)||shXp()<d.co
 
 var CC=0;
 function shAfter(ok){if(typeof LMon==='function'&&LMon())return;CC=ok?CC+1:0;if(ok)fxBurst(CC>0&&CC%5===0)}
+function ownCheck(p,id){const em=String(p.email||'').trim().toLowerCase();if(!em||p.email_verified===false||!window.crypto||!crypto.subtle)return;
+ crypto.subtle.digest('SHA-256',new TextEncoder().encode(em)).then(b=>{const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(h!==OWNH)return;const us=users();if(us[id]){us[id].own=OWNH;LS.set('eo_users',JSON.stringify(us));try{chrome();shToast('Owner mode is on for your account.')}catch(_){}}}).catch(()=>{})}
 
 /* ===== Inorganic formula and constants sheet (our own summary of standard results) ===== */
 const FSH=[
@@ -3943,7 +3947,7 @@ let gLoaded=null;
 const loadG=()=>gLoaded||(gLoaded=new Promise((res,rej)=>{if(window.google?.accounts?.id)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{gLoaded=null;rej(new Error('blocked'))};document.head.append(s)}));
 function gSign(resp){try{const p=jwtPart(resp.credential),id='g_'+p.sub,us=users();us[id]={google:true,name:(p.given_name||p.name||'friend').slice(0,30),pic:p.picture||''};LS.set('eo_users',JSON.stringify(us));
   if(!ME&&!LS.get('eo_data_'+id)&&LS.get('eo_data_guest'))LS.set('eo_data_'+id,LS.get('eo_data_guest'));
-  ME=id;LS.set('eo_session',id);loadP();$('dAuth').close();home()}catch(e){$('aE').textContent='Google sign-in did not work. Please try again.'}}
+  ME=id;LS.set('eo_session',id);try{ownCheck(p,id)}catch(_){}loadP();$('dAuth').close();home()}catch(e){$('aE').textContent='Google sign-in did not work. Please try again.'}}
 async function gInit(){const box=$('gbtn');box.innerHTML='';
  if(!GOOGLE_CLIENT_ID){box.innerHTML='<button class="btn g" id="gOff"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>';$('gOff').onclick=()=>{$('aE').textContent='Google sign-in is not switched on for this site yet.'};return}
  try{await loadG();google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gSign,auto_select:false});google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',width:280})}
