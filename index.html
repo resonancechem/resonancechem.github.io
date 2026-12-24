@@ -2715,7 +2715,7 @@ const LESSON={
 'acid.pkm':['Many of the later reaction questions depend on knowing a handful of pKa values by heart. This section drills that list.',
 ['Strong acids (HCl, H2SO4): below 0. Carboxylic acids: about 5. Ammonium: about 10. Phenols: about 10.','Water and alcohols: about 16 (the UNC table lists water as 14). Alpha C-H of a ketone: about 20. Terminal alkynes: about 25. Amines: 35 to 38. Alkenes: about 44. Alkanes: about 50 (the UNC table uses 60).','A base can only deprotonate an acid when the base is the conjugate base of something with a higher pKa than the acid.'],'Make a ladder in your head from strong acids at the top to alkanes at the bottom.'],
 'acid.eq':['An acid-base reaction goes toward the weaker acid and weaker base. The pKa values tell you how far.',
-['Keq = 10^(pKa of the acid on the product side minus pKa of the acid on the reactant side). Equivalently, log Keq is the pKa difference.','If the reactant acid has the lower pKa, the equilibrium favors products.','A base works to deprotonate something only if its conjugate acid has a higher pKa than that something.'],'Identify the acid on each side of the arrow, compare their pKa values, and the lower pKa is on the side that is disfavored.'],
+['Keq = 10 raised to the power (pKa of the acid on the product side minus pKa of the acid on the reactant side). Equivalently, log Keq is the pKa difference.','If the reactant acid has the lower pKa, the equilibrium favors products.','A base works to deprotonate something only if its conjugate acid has a higher pKa than that something.'],'Identify the acid on each side of the arrow, compare their pKa values, and the lower pKa is on the side that is disfavored.'],
 'acid.conj':['A conjugate pair differs by exactly one proton. Remove H+ from an acid to get its conjugate base; add H+ to a base to get its conjugate acid.',
 ['Removing H+ lowers the charge by one; adding H+ raises it by one.','Keep every lone pair; the charge sits on the atom that lost or gained the proton.','Water gives hydroxide as the conjugate base and hydronium as the conjugate acid, so it can be both.'],'Check by charge: the two partners always differ by +1.'],
 'acid.ario':['Four factors decide how stable a conjugate base is: atom, resonance, induction and orbital. Remember them as ARIO.',
@@ -4615,5 +4615,20 @@ try{const f=new URLSearchParams(location.search).get('f');if(f&&BT_CODE_RE.test(
 
 window.__bt={BT,btOpen,btGen,btPool,btSkills,BT_MOVES,btD,btRoster,btAnswer,btPanel};
 
+
+/* Safety net: turn plain-text subscripts (X_y) and superscripts (X^y) into real <sub>/<sup>, in any rendered text */
+(function(){
+ var SKIP={INPUT:1,TEXTAREA:1,SCRIPT:1,STYLE:1,CODE:1,PRE:1,SELECT:1,OPTION:1,TITLE:1},esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+ var RS=/(^|[^A-Za-z0-9])([A-Za-z\u0394\u03c0]{1,5})_(inf|\{[^}]+\}|\d{1,2}|[A-Za-z]{1,3})(?![A-Za-z0-9])/g,RP=/([A-Za-z0-9)\]])\^(\{[^}]+\}|[-+]?\d+(?:\.\d+)?[+-]?|[a-z](?![a-z])|[+-])/g;
+ function fix(t){if(t.indexOf('_')<0&&t.indexOf('^')<0)return null;var h=esc(t),o=h;
+  h=h.replace(RS,function(m,a,b,c){c=c==='inf'?'\u221e':c.replace(/^\{|\}$/g,'');return a+(b==='Delta'?'\u0394':b)+'<sub>'+c+'</sub>'});
+  h=h.replace(RP,function(m,a,b){return a+'<sup>'+b.replace(/^\{|\}$/g,'')+'</sup>'});
+  return h===o?null:h}
+ function walk(n){if(n.nodeType===3){var h=fix(n.nodeValue);if(h!==null&&n.parentNode){var sp=document.createElement('span');sp.innerHTML=h;n.parentNode.replaceChild(sp,n)}return}
+  if(n.nodeType!==1||SKIP[n.tagName]||n.namespaceURI==='http://www.w3.org/2000/svg'||n.isContentEditable)return;
+  for(var c=n.firstChild,nx;c;c=nx){nx=c.nextSibling;walk(c)}}
+ var q=false;function run(){q=false;try{walk(document.body)}catch(e){}}
+ new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+ run();window.__ssFix=fix})();
 window.__rsReady=true;try{rsyBoot()}catch(_){}window.__orgo={svg,chainName,genChain,monoProd,enDiag,enSVG,fcount,UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
 </script></body></html>
