@@ -701,6 +701,21 @@ body.bgc:before{display:none}
 
 .fxr select,.exlab select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%237d786b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M1.5 1.5L6 6l4.5-4.5'/></svg>");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;background-color:var(--bg)}
 .exlab select{background-color:var(--card)}
+/* Scene thumbnails */
+#styl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#styl .sw.th{display:block;padding:0;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--card);position:relative}
+#styl .sw.th img{display:block;width:100%;height:100%;object-fit:cover}
+#styl .sw.th.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+#styl .sw.th:before,#styl .sw.th:after{display:none}
+#styl .sw.th .nm{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;text-align:center;font-size:18px;line-height:1.1;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#styl .sw.th:hover .nm,#styl .sw.th:focus-visible .nm{opacity:1;transform:none}
+#styl .sw.th[data-style=carved] .nm{font-family:'IM Fell English',Georgia,serif}
+#styl .sw.th[data-style=elements] .nm{font-family:'Marcellus','IM Fell English',Georgia,serif;letter-spacing:.03em}
+#styl .sw.th[data-style=poster] .nm{font-family:'Josefin Sans','Century Gothic',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:15px}
+/* Chapel Hill: lighter type */
+body.po h1,body.po h2,body.po h3{font-weight:400;letter-spacing:.05em}
+body.po .btn{font-weight:600}
+body.po b,body.po strong,body.po .unit b,body.po .fb b{font-weight:600}
 
 </style></head><body><a class="skip" href="#main">Skip to main content</a>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
@@ -4024,7 +4039,7 @@ $('user').onclick=()=>profile();$('logb').onclick=()=>openAuth();
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
-function styles(){$('styl').innerHTML=[['carved','Fairy Ring'],['elements','The Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style!=='poster';$('els').hidden=true;$('artCr').hidden=!on;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
+function styles(){$('styl').innerHTML=[['carved','Fairy Ring'],['elements','The Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<button class="sw th ${(cfg.style||'carved')===k?'on':''}" data-style="${k}" aria-label="${n}" title="${n}"><img src="art/th_${k}.jpg" alt="" loading="lazy"><span class="nm">${n}</span></button>`).join('');const on=cfg.style!=='poster';$('els').hidden=true;$('artCr').hidden=!on;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
 const rescene=()=>{chrome();if(view==='home')home()};
 function settings(){shSettingsInit();styles();$('sCB').checked=!!cfg.cb;$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';window.__snap=JSON.stringify(cfg);$('dSet').showModal()}
 
