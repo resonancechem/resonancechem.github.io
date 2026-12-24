@@ -653,6 +653,45 @@ body.exm #cdbar{display:none}
 .mfig text{user-select:none}
 @media(max-width:600px){.mfig .mh{stroke-width:1}}
 .tile.mech{width:100%;max-width:none;display:block}.tile.mech .mfig{min-height:150px}
+/* ---- backgrounds, shop, effects ---- */
+#bgl{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--bgc,var(--ink));-webkit-mask-image:var(--bgm);mask-image:var(--bgm);-webkit-mask-size:var(--bgs);mask-size:var(--bgs);-webkit-mask-repeat:repeat;mask-repeat:repeat}
+body.bgc,body.po.bgc{background-image:none}
+body.bgc:before{display:none}
+#stats .xpb{font:inherit;color:inherit;background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:5px;min-height:36px}
+#stats .xpb:hover{color:var(--tacc,var(--acc))}
+#stats .xpb:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+#dSh{max-width:780px}
+#dSh h3{margin:18px 0 8px}
+.shxp{margin:2px 0 0;font-size:17px}.shxp b{font-size:1.25em}
+.shl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.shi{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--bg)}
+.shd{display:grid;gap:2px;min-width:0}.shd .mut{font-size:15.5px;line-height:1.35}
+.shr{display:grid;gap:4px;justify-items:end;flex:none}.shown{font-size:14px;opacity:.8}
+.shon{font-size:15px;color:var(--tacc,var(--acc));font-weight:700}
+.bgg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.bgt{display:grid;gap:5px;align-content:start;padding:10px;border:1.5px solid var(--line);border-radius:var(--r2);background:var(--bg)}
+.bgt.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.bgt .mut{font-size:14.5px;line-height:1.3}.bgt .btn{justify-self:start;margin-top:2px}
+.bgp{display:block;position:relative;height:84px;border-radius:8px;background:var(--card);border:1.5px solid var(--line);overflow:hidden}
+.bgp:before{content:"";position:absolute;inset:0;background:var(--bgc,var(--ink));opacity:var(--bgo,.4);-webkit-mask-image:var(--bgm);mask-image:var(--bgm);-webkit-mask-size:var(--bgs);mask-size:var(--bgs);-webkit-mask-repeat:repeat;mask-repeat:repeat}
+.bgp.none:before{display:none}
+.bgp.none:after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 30%,transparent) 1.3px,transparent 1.4px);background-size:16px 16px}
+.fxr{align-items:center}.fxr select{margin-left:auto;font:inherit;font-size:16px;padding:6px 10px;border-radius:var(--r2);border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#myc .row{margin:2px 0}
+#hfree{margin-left:8px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:9999;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:var(--r2);font-size:16.5px;max-width:min(92vw,520px);text-align:center;transition:opacity .25s,transform .25s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.fx{position:absolute;top:0;width:var(--s);height:var(--s);will-change:transform;animation:fxFall var(--d) linear both}
+.fx svg{display:block;width:100%;height:100%}
+.fx.snow svg{filter:drop-shadow(0 0 1.6px rgba(40,60,100,.75))}
+.fx.sparkles{top:auto;bottom:0;animation-name:fxRise}
+@keyframes fxFall{0%{transform:translate(0,-8vh) rotate(0);opacity:0}8%{opacity:1}30%{transform:translate(calc(var(--w)*.8),30vh) rotate(calc(var(--r)*.35))}60%{transform:translate(calc(var(--w)*-.6),66vh) rotate(calc(var(--r)*.75))}92%{opacity:1}100%{transform:translate(calc(var(--w)*.5),108vh) rotate(var(--r));opacity:0}}
+@keyframes fxRise{0%{transform:translate(0,8vh) scale(.4) rotate(0);opacity:0}15%{opacity:1}40%{transform:translate(calc(var(--w)*.8),-30vh) scale(1) rotate(calc(var(--r)*.3))}70%{transform:translate(calc(var(--w)*-.6),-62vh) scale(.8) rotate(calc(var(--r)*.6))}100%{transform:translate(calc(var(--w)*.4),-104vh) scale(.4) rotate(var(--r));opacity:0}}
+@media(max-width:600px){.shi{flex-direction:column;align-items:stretch}.shr{justify-items:start;grid-auto-flow:column;align-items:center;justify-content:space-between}.bgg{grid-template-columns:repeat(2,1fr)}#dSh{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}}
+#stats .xpb{min-height:44px;min-width:44px;justify-content:center}
+.fxr select{min-height:44px}
 
 </style></head><body><a class="skip" href="#main">Skip to main content</a>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
@@ -666,12 +705,15 @@ body.exm #cdbar{display:none}
 <h3>Style</h3><div class="sws" id="styl"></div><div class="sws" id="els" style="margin-top:9px"></div><p class="small" id="artCr" style="margin:6px 0 0;font-size:15px;opacity:.8">Scene artwork was created with an AI image tool and edited for this site.</p>
 <div id="palWrap"><h3>Color palette</h3><div class="sws" id="sws"></div>
 <details id="cust"><summary>Customize every color</summary><div class="pick" id="pick"></div><button class="btn sm" id="pRe">Reset to Hearthside</button></details></div>
+<h3>Background</h3><div class="sws" id="bgsw"></div><p class="small" style="margin:6px 0 0;font-size:15px">A background stays the same whichever look you choose. Unlock more with XP in the shop. <button type="button" class="btn sm" id="shopFromSet">Open the shop</button></p>
 <h3>Accessibility</h3><label class="row"><input type="checkbox" id="sCB"><span><b>Colorblind-friendly colors</b><small>Swaps red and green for blue and orange. Right and wrong answers also get a check or a cross.</small></span></label>
+<h3>My chemistry courses</h3><p class="small" style="margin:0 0 4px;font-size:15px">Pick the chem courses you are taking this term. Only these show in the course menu and the exam countdowns.</p><div id="myc"></div>
+<h3>Seasonal effects</h3><label class="row fxr"><span><b>When you answer correctly</b><small>Falling snow, petals, leaves or sparkles. Automatic follows the time of year.</small></span><select id="sFx" aria-label="Seasonal effect"><option value="auto">Automatic</option><option value="snow">Snow</option><option value="petals">Petals</option><option value="leaves">Leaves</option><option value="sparkles">Sparkles</option><option value="off">Off</option></select></label><div class="actions" style="margin-top:0"><button type="button" class="btn sm" id="fxPrev">Preview</button></div>
 <h3>Preferences</h3>
 <label class="row"><input type="checkbox" id="sUnc"><span><b>UNC Chapel Hill (CHEM 261) mode</b><small>Uses only the reagents and pKa values from your course materials.</small></span></label>
 <label class="row"><input type="checkbox" id="sQ"><span><b>Quiet mode</b><small>Hides streaks, XP and the daily goal.</small></span></label>
 <div class="actions"><button class="btn" id="sRe">Reset my progress</button><button class="btn pri" id="sX">Done</button></div></dialog>
-<dialog id="dPT" aria-labelledby="ptT"><h2 id="ptT">Periodic table</h2><p class="mut ptsub">Select an element, or use the arrow keys. Choose a category below to highlight it.</p><div class="ptwrap"><div id="ptg" class="ptg" role="group" aria-label="Elements"></div></div><div id="ptleg" class="ptleg" role="group" aria-label="Highlight a category"></div><div id="ptinfo" class="ptinfo" aria-live="polite"></div></dialog><dialog id="dCal" aria-label="Semester calendar"></dialog><dialog id="dCd" aria-label="Exam dates"></dialog><dialog id="dFS" aria-labelledby="fsT"></dialog><dialog id="dAd"><div class="ad"><b>Advertisement</b><br>Ad placeholder: swap in your ad network's code here.</div><div class="actions"><button class="btn pri" id="adX">Continue</button></div></dialog>
+<dialog id="dPT" aria-labelledby="ptT"><h2 id="ptT">Periodic table</h2><p class="mut ptsub">Select an element, or use the arrow keys. Choose a category below to highlight it.</p><div class="ptwrap"><div id="ptg" class="ptg" role="group" aria-label="Elements"></div></div><div id="ptleg" class="ptleg" role="group" aria-label="Highlight a category"></div><div id="ptinfo" class="ptinfo" aria-live="polite"></div></dialog><dialog id="dCal" aria-label="Semester calendar"></dialog><dialog id="dCd" aria-label="Exam dates"></dialog><dialog id="dFS" aria-labelledby="fsT"></dialog><dialog id="dSh" aria-labelledby="shT"></dialog><dialog id="dAd"><div class="ad"><b>Advertisement</b><br>Ad placeholder: swap in your ad network's code here.</div><div class="actions"><button class="btn pri" id="adX">Continue</button></div></dialog>
 <script type="module">
 import * as OCL from 'https://cdn.jsdelivr.net/npm/openchemlib@9.26.0/dist/openchemlib.js';
 /* ============ chemistry helpers ============ */
@@ -1650,7 +1692,7 @@ let ME=LS.get('eo_session')||'', P=blank(), cfg={unc:false,pal:'auto',custom:nul
 const dkey=()=>'eo_data_'+(ME||'guest'), loadP=()=>{try{P={...blank(),...JSON.parse(LS.get(dkey())||'{}')}}catch{P=blank()}}, saveP=()=>LS.set(dkey(),JSON.stringify(P));
 const today=()=>new Date().toLocaleDateString('en-CA'), yest=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
 function rec(unit,sec,skill,ok,w){w=ok?(w==null?1:w):0;const u=P.u[unit]||(P.u[unit]={n:0,c:0}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0}),q=P.q[unit+'.'+sec]||(P.q[unit+'.'+sec]={n:0,c:0,r:[]});u.n++;s.n++;q.n++;if(ok){u.c+=w;s.c+=w;q.c+=w;P.xp+=Math.round(10*w)}q.r.push(w);q.r=q.r.slice(-10);
- if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};profRec(ok);saveP()}
+ frzApply();if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};profRec(ok);saveP()}
 const secsOf=u=>u.secs.filter(s=>s.ok()),secM=(u,s)=>{const r=P.q?.[u.id+'.'+s.id]?.r||[];return Math.min(1,r.reduce((a,b)=>a+b,0)/10)};
 const mastery=id=>{const u=UNITS.find(x=>x.id===id),l=secsOf(u);return l.reduce((a,s)=>a+secM(u,s),0)/l.length};
 const level=m=>m<.25?'Getting started':m<.5?'Learning':m<.75?'Proficient':m<.9?'Strong':'Mastered';
@@ -2484,7 +2526,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!
  else if(a==='rng'){LS.set('pf_rng',b.dataset.n);profile()}});
 
 /* I'm stuck: up to 7 hints per practice question; using any hint makes the question worth 1/3 */
-let HN=0,HP=[];
+let HN=0,HP=[],HF=0;
 const HMAX=7;
 function hSents(html){const d=document.createElement('div');d.innerHTML=html||'';const t=(d.textContent||'').replace(/\s+/g,' ').trim();return t?(t.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(x=>x.length>12):[]}
 function hFormula(smi){try{const m=M.fromSmiles(smi),f=m.getMolecularFormula().formula;let c=0,dbl=0,trp=0,rings=m.getRingSet?m.getRingSet().getSize():0;for(let a=0;a<m.getAllAtoms();a++)if(m.getAtomicNo(a)===6)c++;for(let b=0;b<m.getAllBonds();b++){const o=m.getBondOrder(b);if(o===2)dbl++;if(o===3)trp++}return{f,c,dbl,trp,rings}}catch(e){return null}}
@@ -2510,15 +2552,15 @@ function hintPool(){
  }
  return pool.slice(0,HMAX)}
 function hintPaint(){const L=$('hl');if(!L)return;
- L.innerHTML=HP.slice(0,HN).map((h,i)=>`<li><b>Hint ${i+1}</b> ${esc(typeof h==='string'?h:h.t)}</li>`).join('');
+ const SH=HN+HF;L.innerHTML=HP.slice(0,SH).map((h,i)=>`<li><b>Hint ${i+1}</b> ${esc(typeof h==='string'?h:h.t)}</li>`).join('');
  const b=$('stuck');if(!b)return;
- if(answered||HN>=HP.length){b.disabled=true;b.hidden=answered&&!HN}
- b.textContent=HN?`Another hint (${HN} of ${HP.length} used)`:"I'm stuck";
- $('hnote').textContent=(typeof LM!=='undefined'&&LM&&skill!=='smart')?(HN?'Hints are free in Learn mode.':`Up to ${HP.length} hints, and they are free in Learn mode.`):HN?'Hints used: this question is now worth one third of the points.':`Up to ${HP.length} hints. Using any hint makes this question worth one third of the points.`;
- document.querySelectorAll('#ans .opt').forEach(o=>{const g=HP.slice(0,HN).some(h=>typeof h==='object'&&h.gone===o.dataset.o);o.classList.toggle('gone',g);o.disabled=g||answered})}
-function hintInit(){HN=0;HP=[];try{HP=hintPool()}catch(e){console.error(e);HP=[]}
+ if(answered||SH>=HP.length){b.disabled=true;b.hidden=answered&&!SH}
+ b.textContent=SH?`Another hint (${SH} of ${HP.length} used)`:"I'm stuck";
+ $('hnote').textContent=(typeof LM!=='undefined'&&LM&&skill!=='smart')?(SH?'Hints are free in Learn mode.':`Up to ${HP.length} hints, and they are free in Learn mode.`):HN?'Hints used: this question is now worth one third of the points.':HF?'Free hint used: no penalty.':`Up to ${HP.length} hints. Using any hint makes this question worth one third of the points.`;
+ document.querySelectorAll('#ans .opt').forEach(o=>{const g=HP.slice(0,SH).some(h=>typeof h==='object'&&h.gone===o.dataset.o);o.classList.toggle('gone',g);o.disabled=g||answered});try{shFreeBtn()}catch(e){}}
+function hintInit(){HN=0;HF=0;HP=[];try{HP=hintPool()}catch(e){console.error(e);HP=[]}
  const s=$('stuck');if(!s)return;if(!HP.length){$('hbox').hidden=true;return}
- s.onclick=()=>{if(answered||HN>=HP.length)return;HN++;hintPaint();const li=$('hl').lastElementChild;li&&li.classList.add('new')};hintPaint()}
+ s.onclick=()=>{if(answered||HN+HF>=HP.length)return;HN++;hintPaint();const li=$('hl').lastElementChild;li&&li.classList.add('new')};hintPaint()}
 
 /* ===== Learn mode: short original lessons, one per section (key: unit.section) ===== */
 const LESSON={
@@ -3135,10 +3177,10 @@ const INOEX=[
  {id:'ie3',t:'Exam 3',sub:'Ligand field theory, spectroscopy and complex reactions',units:{i7:10,i8:8},frq:{}},
  {id:'ifin',t:'Final exam',sub:'Every unit, cumulative',units:{i1:3,i2:3,i3:2,i4:3,i5:3,i6:3,i7:4,i8:3,i9:4},frq:{}}];
 const COURSES={orgo:{t:'Organic Chemistry I',units:UNITS,exams:EXAMS,eyebrow:()=>cfg.unc?'UNC CHEM 261 mode':'General organic chemistry I'},ino:{t:'Inorganic Chemistry',units:INO,exams:INOEX,eyebrow:()=>'Inorganic chemistry (CHEM 251 topics)'}};
-function applyCourse(){const id=COURSES[cfg.course]?cfg.course:'orgo';UNITS=COURSES[id].units;EXAMS=COURSES[id].exams;document.body.dataset.course=id;const l=document.getElementById('crsl');if(l){const t=COURSES[id].t;l.textContent=matchMedia('(max-width:600px)').matches?t.replace('Organic Chemistry','Orgo').replace('Inorganic Chemistry','Inorganic').replace('General ','Gen. '):t}document.querySelectorAll('#crsm [role=option]').forEach(o=>o.setAttribute('aria-selected',o.dataset.id===id))}
+function applyCourse(){const id=myC().includes(cfg.course)?cfg.course:myC()[0];UNITS=COURSES[id].units;EXAMS=COURSES[id].exams;document.body.dataset.course=id;const l=document.getElementById('crsl');if(l){const t=COURSES[id].t;l.textContent=matchMedia('(max-width:600px)').matches?t.replace('Organic Chemistry','Orgo').replace('Inorganic Chemistry','Inorganic').replace('General ','Gen. '):t}document.querySelectorAll('#crsm [role=option]').forEach(o=>o.setAttribute('aria-selected',o.dataset.id===id))}
 function setCourse(id){if(!COURSES[id]||cfg.course===id)return;clearInterval(exTick);cfg.course=id;saveCfg();applyCourse();unit=null;skill='mixed';try{applyLogo()}catch(e){}home()}
 function crsInit(){const b=document.getElementById('crs'),m=document.getElementById('crsm');if(!b||!m)return;
- m.innerHTML=Object.entries(COURSES).map(([k,v])=>`<li role="option" tabindex="-1" data-id="${k}" aria-selected="false"><span class="cn">${v.t}</span><span class="cd">${v.units.length} units</span></li>`).join('');
+ m.innerHTML=Object.entries(COURSES).filter(([k])=>myC().includes(k)).map(([k,v])=>`<li role="option" tabindex="-1" data-id="${k}" aria-selected="false"><span class="cn">${v.t}</span><span class="cd">${v.units.length} units</span></li>`).join('');
  const open=v=>{m.hidden=!v;b.setAttribute('aria-expanded',v)},opts=()=>[...m.querySelectorAll('[role=option]')];
  b.onclick=()=>{open(m.hidden);if(!m.hidden)(m.querySelector('[aria-selected=true]')||opts()[0]).focus()};
  b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open(true);(m.querySelector('[aria-selected=true]')||opts()[0]).focus()}};
@@ -3174,7 +3216,7 @@ document.getElementById('ptb')?.addEventListener('click',ptOpen);
 
 /* ===== Mistake notebook, Daily five, semester calendar ===== */
 let FOCUS=null,DAILY=null;
-const crsId=()=>COURSES[cfg.course]?cfg.course:'orgo';
+const crsId=()=>myC().includes(cfg.course)?cfg.course:myC()[0];
 const NB=()=>(P.nb=P.nb||[]).filter(x=>x.c===crsId());
 function nbTrack(ok){try{
  try{srTrack(ok)}catch(e){console.error(e)}
@@ -3321,12 +3363,12 @@ const cdIc={pt:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stro
  fs:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 11h8M8 14h8M8 17h5"/></svg>',
  sc:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>'};
 function cdRender(){const el=document.getElementById('cdbar');if(!el)return;
- const chips=Object.keys(COURSES).map(c=>{const n=cdNext(c),cur=c===crsId();
+ const chips=myC().map(c=>{const n=cdNext(c),cur=c===crsId();
   return`<button type="button" class="cdc${cur?' cur':''}${n&&n.left<=7?' soon':''}" data-cd="${c}" aria-label="${cdShort(c)}: ${n?n.n+' '+(n.left===0?'is today':n.left===1?'is tomorrow':'is in '+n.left+' days'):'no exam date yet. Add one'}"><b>${cdShort(c)}</b>${n?`<span><em>${n.left}</em> ${n.left===1?'day':'days'} · ${n.n}</span>`:'<span class="add">Add exam date</span>'}</button>`}).join('');
- el.innerHTML=`<div class="cdw">${chips}</div><div class="cdt"><button type="button" class="cdb" data-tool="sc">${cdIc.sc}<span>Schedule</span></button>${crsId()==='ino'?`<button type="button" class="cdb" data-tool="fs">${cdIc.fs}<span>Formulas</span></button>`:''}<button type="button" class="cdb" data-tool="pt">${cdIc.pt}<span>Periodic table</span></button></div>`}
+ el.innerHTML=`<div class="cdw">${chips}</div><div class="cdt"><button type="button" class="cdb" data-tool="sc">${cdIc.sc}<span>Schedule</span></button>${crsId()==='ino'?`<button type="button" class="cdb" data-tool="fs">${cdIc.fs}<span>Formulas</span></button>`:''}<button type="button" class="cdb" data-tool="pt">${cdIc.pt}<span>Periodic table</span></button>${cfg.quiet?'':`<button type="button" class="cdb" data-tool="shop">${ic('spark',17)}<span>Shop</span></button>`}</div>`}
 function cdOpen(){const D=document.getElementById('dCd');
  D.innerHTML=`<button type="button" class="dx" id="cdX" aria-label="Close and save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Exam dates</h2><p class="mut" style="font-size:16px;margin:0 0 12px">Every course you study is listed, so no exam gets forgotten. Dates are saved as you type them. You can also import a whole semester schedule with an AI assistant, which fills these in for you.</p>`+
- Object.keys(COURSES).map(c=>{const ex=COURSES[c].exams,own=(P.cal||[]).filter(e=>e.c===c&&e.ex);
+ myC().map(c=>{const ex=COURSES[c].exams,own=(P.cal||[]).filter(e=>e.c===c&&e.ex);
   return`<section class="cdsec"><h3>${COURSES[c].t}</h3><ul class="cdl">${ex.map((x,j)=>{const k=cdKeyOf(ex,j),it=own.find(e=>e.ex===k),v=it?it.d:'';
    return`<li><label for="cdd_${c}_${k}"><b>${x.t}</b><span class="mut">${x.sub||''}</span></label><input type="date" id="cdd_${c}_${k}" data-c="${c}" data-k="${k}" value="${v}" aria-label="${COURSES[c].t}, ${x.t}, date">${v&&dIn(v)>=0?`<span class="cdn">${dIn(v)===0?'today':dIn(v)+' d'}</span>`:v?'<span class="cdn mut">past</span>':''}</li>`}).join('')}</ul><div class="actions"><button type="button" class="btn sm" data-cdimp="${c}">Import the ${cdShort(c)} schedule with AI</button></div></section>`}).join('');
  D.showModal();
@@ -3337,7 +3379,7 @@ function cdOpen(){const D=document.getElementById('dCd');
   if(!t){const d=D();if(d&&e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}return}
   if(t.dataset.cd){cdOpen();return}
   if(t.dataset.cdimp){const c=t.dataset.cdimp;D().close();if(c!==crsId())setCourse(c);calOpen();return}
-  const k=t.dataset.tool;if(k==='pt')ptOpen();else if(k==='fs')fsOpen();else if(k==='sc')calOpen()})})();
+  const k=t.dataset.tool;if(k==='pt')ptOpen();else if(k==='fs')fsOpen();else if(k==='sc')calOpen();else if(k==='shop')shOpen()})})();
 function cdSet(c,key,val){P.cal=P.cal||[];const i=P.cal.findIndex(e=>e.c===c&&e.ex===key&&(e.ty==='exam'||!e.ty)),ex=COURSES[c].exams,j=key==='F'?ex.length-1:+key-1;
  if(!val){if(i>=0)P.cal.splice(i,1)}else if(i>=0)P.cal[i].d=val;else P.cal.push({id:'x'+c+key,c,d:val,t:ex[j].t,ty:'exam',tp:[],un:[],ex:key,m:1});saveP()}
 
@@ -3474,8 +3516,8 @@ function arrowPaint(A){const g=cur,L=mLayout(g.spec.sp);ARR={L,arrs:[],pend:null
   if(ok){ARR.done=true;ARR.pend=null;draw();finish(true,answered?'Correct, after a retry.':'Correct.');return}
   const best=g.spec.sols.reduce((b,s)=>hit(s)>hit(b)?s:b),n=best.length,h=hit(best);U.forEach(u=>u.bad=!best.some(a=>a[0]===u[0]&&a[1]===u[1]));
   let t=h===U.length&&U.length<n?`So far so good, but this step needs ${n} arrows and you have ${U.length}.`:U.length>n?`This step needs ${n} arrows, and you have ${U.length}.`:h===0?'None of these arrows are in the right place. Think about where the electrons come from, then where they go.':`${h} of your ${U.length} arrows match. The red ones need another look.`;
-  if(!answered){answered=true;if(!LMon()){rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);chrome();solved++}}
-  draw();$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Not quite.</b><div class="why">${t} Edit your arrows and check again, or show the answer.</div></div></div>`};
+  if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);chrome();solved++}}
+  draw();$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Not quite.</b><div class="why">${t} Edit your arrows and check again, or show the answer.</div></div></div><div class="actions"></div>`;shRetryBtn(false,'Not quite.')};
  draw()}
 /* ---- templates ---- */
 const mPick=a=>a[Math.random()*a.length|0];
@@ -3511,16 +3553,177 @@ function mEpo(){const ep=[['C1CO1',[[0,2],[1,2]],'ethylene oxide'],['CC1CO1',[[2
 function mRes(cat){const an=[['CC(=O)[O-]',[[mLid(0,3),mBid(0,1,3)],[mBid(0,1,2),mAid(0,2)]],'acetate ion'],['C=C[O-]',[[mLid(0,2),mBid(0,1,2)],[mBid(0,0,1),mAid(0,0)]],'enolate'],['C=C[CH2-]',[[mLid(0,2),mBid(0,1,2)],[mBid(0,0,1),mAid(0,0)]],'allyl anion'],['CC(=O)N',[[mLid(0,3),mBid(0,1,3)],[mBid(0,1,2),mAid(0,2)]],'acetamide']],
   cat_=[['C=C[CH2+]',[[mBid(0,0,1),mBid(0,1,2)]],'allyl cation'],['C=CC=O',[[mBid(0,0,1),mBid(0,1,2)],[mBid(0,2,3),mAid(0,3)]],'methyl vinyl ketone (an enone)']],r=mPick(cat==='c'?cat_:an);
  return mQ(`Draw the curved arrows that convert the structure of the <b>${r[2]}</b> into its other main resonance form.`,{sp:[{smi:r[0],name:r[2]}],sols:[r[1]]},'Resonance arrows move electrons without moving atoms. A lone pair or pi bond next to a pi bond slides over to make a new pi bond, and the old pi bond moves onto the end atom, so the charge or the partial charge is shared across the system.',['The atoms stay where they are; only electrons move.','An arrow that ends on a bond between two atoms turns that bond into a pi bond.'])}
-(function(){const o=UNITS.find(u=>u.id==='found');if(!o||UNITS.some(u=>u.id==='mech'))return;
- const U={id:'mech',t:'Curved Arrows',l:'Mechanism practice',d:'Push electrons with curved arrows: proton transfers, substitution, elimination, additions and resonance',secs:[
-  gsec('pt','Proton transfers','Arrows for acid–base steps.',[{id:'pt1',l:'Draw the arrows',gen:mPT}]),
-  gsec('sb','Substitution','SN2, SN1 ionization and carbocation capture.',[{id:'sn2',l:'SN2 step',gen:mSN2},{id:'sn1a',l:'Ionization (SN1 and E1)',gen:mIon},{id:'sn1b',l:'Capture of a carbocation',gen:mCap}]),
-  gsec('el','Elimination','E2 and the E1 deprotonation step.',[{id:'e2',l:'E2 step',gen:mE2},{id:'e1',l:'E1 deprotonation',gen:mE1}]),
-  gsec('ad','Additions','Protonation of alkenes, carbonyl addition and epoxide opening.',[{id:'hx',l:'Protonate an alkene',gen:mHXq},{id:'cad',l:'Add to a carbonyl',gen:mCAdd},{id:'epo',l:'Open an epoxide',gen:mEpo}]),
-  gsec('rs','Resonance arrows','Move electrons between resonance forms.',[{id:'res1',l:'Anions and lone pairs',gen:()=>mRes('a')},{id:'res2',l:'Cations and pi systems',gen:()=>mRes('c')}])]};
- U.sk=[];U.secs.forEach(s=>{s.u='mech';s.ok=()=>true;s.sk.forEach(k=>U.sk.push(k))});UNITS.push(U);try{UICON.mech='arrow'}catch(e){}
- try{Object.assign(LESSON,{'mech.pt':['A curved arrow shows where a pair of electrons goes. In a proton transfer the base uses a lone pair to take a hydrogen, and the acid\'s H–A bond breaks.',['Tail of the arrow: the electrons (a lone pair or a bond).','Head of the arrow: where they end up (an atom or a new bond).','Count the arrows: a proton transfer needs two.'],'Draw the arrow from the base to the hydrogen first, then from the H–A bond to A.'],'mech.sb':['In substitution a nucleophile replaces a leaving group. In SN2 this happens in one step with two arrows; in SN1 the leaving group leaves first and the nucleophile attacks the carbocation afterwards.',['SN2: lone pair to carbon, C–LG bond to the leaving group.','SN1 step 1: only the C–LG bond breaks.','SN1 step 2: lone pair of the nucleophile to the carbocation.'],'Arrows always start at electrons, never at atoms.'],'mech.el':['In E2 the base, the C–H bond and the C–LG bond all move at once, giving three arrows. In E1 the leaving group leaves first, and a weak base then removes a hydrogen.',['E2: base to H, C–H bond to the C–C bond, C–LG bond to the leaving group.','E1 step 2: base to H, C–H bond to the C–C bond.'],'The arrow that forms the new double bond ends on the bond between the two carbons.'],'mech.ad':['Electron-rich groups attack electron-poor ones. A pi bond can be the nucleophile, and a carbonyl carbon is an electrophile because the C=O pi bond is polarized toward oxygen.',['Alkene + HX: pi bond to H, H–X bond to X.','Carbonyl addition: nucleophile to carbon, C=O pi bond to oxygen.','Epoxide opening: nucleophile to carbon, C–O bond to oxygen.'],'Check that each arrow starts at electrons and that the number of arrows matches the number of bonds that change.'],'mech.rs':['Resonance arrows move pi electrons and lone pairs without moving any atoms.',['A lone pair next to a pi bond can become a new pi bond.','The old pi bond moves onto the neighboring atom as a lone pair.'],'The two forms must have the same atoms in the same places.']})}catch(e){}})();
+function mAttach(uid,sec,lesson){const u=UNITS.find(x=>x.id===uid);if(!u||u.secs.some(x=>x.id===sec.id))return;sec.u=uid;sec.ok=()=>true;
+ const k=u.secs.findIndex(x=>x.id==='frq');if(k>=0)u.secs.splice(k,0,sec);else u.secs.push(sec);sec.sk.forEach(z=>u.sk.push(z));
+ try{LESSON[uid+'.'+sec.id]=lesson}catch(e){}}
+(function(){
+ mAttach('acid',gsec('arw','Curved arrows','Draw the arrows for proton transfers and resonance.',[{id:'pt1',l:'Proton transfer arrows',gen:mPT},{id:'res1',l:'Resonance arrows: anions and lone pairs',gen:()=>mRes('a')},{id:'res2',l:'Resonance arrows: cations and pi systems',gen:()=>mRes('c')}]),
+  ['A curved arrow shows where a pair of electrons goes. The tail starts at the electrons (a lone pair or a bond) and the head points to where they end up (an atom or a new bond).',['Proton transfer: the base uses a lone pair to take the hydrogen, and the H–A bond breaks onto A. That is two arrows.','Resonance: a lone pair or pi bond slides over to make a new pi bond, and the old pi bond moves onto the end atom. No atom moves.','Arrows always start at electrons, never at an atom.'],'Draw the arrow from the base to the hydrogen first, then from the H–A bond to A.']);
+ mAttach('alkene',gsec('arw','Curved arrows','Push the electrons for the first step of an alkene addition.',[{id:'hx',l:'Protonate an alkene',gen:mHXq}]),
+  ['In an addition to an alkene the pi bond is the nucleophile. Its electrons reach out to the electrophile, which here is the hydrogen of H–X.',['Arrow 1 starts at the pi bond and ends on the hydrogen.','Arrow 2 starts at the H–X bond and ends on X.','The carbon that does not get the hydrogen becomes the carbocation.'],'Count the arrows: two bonds change, so two arrows.']);
+ mAttach('subst',gsec('arw','Curved arrows','Show the electrons in SN2, SN1, E2 and E1 steps.',[{id:'sn2',l:'SN2 arrows',gen:mSN2},{id:'sn1a',l:'Ionization (SN1 and E1 step 1)',gen:mIon},{id:'sn1b',l:'Capture of a carbocation',gen:mCap},{id:'e2',l:'E2 arrows',gen:mE2},{id:'e1',l:'E1 deprotonation arrows',gen:mE1}]),
+  ['Each mechanism is a short list of arrows. Learn the pattern for each one and you can draw any of them.',['SN2: lone pair to carbon, C–LG bond to the leaving group (two arrows, one step).','SN1 step 1: only the C–LG bond breaks onto the leaving group. Step 2: lone pair to the carbocation.','E2: base to H, C–H bond to the C–C bond, C–LG bond to the leaving group (three arrows, one step).','E1 step 2: base to H, C–H bond to the C–C bond.'],'The arrow that forms a new double bond ends on the bond between the two carbons.']);
+ mAttach('oxy',gsec('arw','Curved arrows','Push the electrons for carbonyl additions and epoxide openings.',[{id:'cad',l:'Nucleophile adds to a carbonyl',gen:mCAdd},{id:'epo',l:'Epoxide ring opening',gen:mEpo}]),
+  ['Electron-rich groups attack electron-poor ones. A carbonyl carbon is electron poor because the C=O pi bond is pulled toward oxygen, and an epoxide carbon is electron poor because the strained C–O bond is polarized.',['Carbonyl addition: nucleophile to the carbon, C=O pi bond to the oxygen.','Epoxide opening: nucleophile to a ring carbon, that carbon\'s C–O bond to the oxygen.','With an unsymmetrical epoxide under basic conditions the nucleophile attacks the less hindered carbon.'],'Check that every arrow starts at electrons and that the number of arrows matches the number of bonds that change.'])})();
 window.__mech={cur:()=>cur,arr:()=>ARR,gens:{mPT,mSN2,mE2,mIon,mCap,mE1,mHXq,mCAdd,mEpo,mRes},mLayout,mFig};
+
+/* ===== Backgrounds: original pattern tiles drawn as one-color masks, so they follow the palette ===== */
+function bgG(x,y,r,s,inner){return`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''}${s&&s!==1?` scale(${s})`:''}">${inner}</g>`}
+function bgP(){
+ const leaf="<path d='M0 13C-1 9-1.5 7-2.5 5.5C-6.5 6.5-8.5 3.5-6.8.8C-9.6-.2-9.4-4.2-5.6-4.2C-7.4-7-4.8-9.6-2-8C-1.2-11.2 2-11.2 2.6-8.2C5.2-10 8.2-7.4 6.6-4.4C9.4-4 9.6-.2 6.6.8C8.4 3.6 6.4 6.6 2.8 5.6C1.8 7.2 1.6 9.4 0 13Z'/><path d='M0 13V-6M0 6L-4 3M0 6L4 3M0 1L-4-2M0 1L4-2'/>";
+ const acorn="<path d='M-6.5-1.5C-6.5-9 6.5-9 6.5-1.5Z'/><path d='M-3.2-6.6L-4.6-2.6M0-7.8V-2.2M3.2-6.6L4.6-2.6'/><path d='M0-8.6V-12'/><path d='M-5.2-1.5C-5.2 5-2 9.5 0 11C2 9.5 5.2 5 5.2-1.5'/>";
+ let dz='';for(let a=0;a<8;a++)dz+=`<ellipse cx='0' cy='-7.4' rx='2.7' ry='5' transform='rotate(${a*45})'/>`;
+ const daisy=dz+"<circle r='2.7' fill='#000'/>";
+ const sprig="<path d='M0 13C0 5 0 -2 1 -10'/><path d='M0 6C-7 5-9 0-9 0C-3-1 0 2 0 6Z'/><path d='M0 0C6-1 8-6 8-6C2-7-1-4 0 0Z'/><path d='M0 9C6 9 9 5 9 5C3 4 0 6 0 9Z'/><circle cx='1' cy='-11.5' r='1.6' fill='#000'/>";
+ const bird="<ellipse cx='0' cy='0' rx='10' ry='7.5'/><circle cx='-9' cy='-6' r='5'/><path d='M-13.6-7.4L-18.4-5.8L-13.6-4.2'/><circle cx='-10.6' cy='-6.8' r='1' fill='#000'/><path d='M-3-1C2-3.4 7-2.4 9 .8C5 4 0 4-3-1Z'/><path d='M9-2L18-5.5M9 1L19.5 1.5'/><path d='M-2 7.5V11M3 7.5V11M-4 11H-.4M1 11H4.6'/>";
+ const clov="<circle cx='-2.8' cy='0' r='1.9'/><circle cx='2.8' cy='0' r='1.9'/><circle cx='0' cy='-2.8' r='1.9'/><circle cx='0' cy='2.8' r='1.9'/><circle r='1.1' fill='#000'/>";
+ const shroom="<path d='M-12 0C-12-14 12-14 12 0Z'/><circle cx='-4.5' cy='-6.5' r='1.9' fill='#000'/><circle cx='3.5' cy='-8.5' r='1.5' fill='#000'/><circle cx='6' cy='-3.4' r='1.3' fill='#000'/><path d='M-4 0C-4 6-5 9-6 12H6C5 9 4 6 4 0'/><path d='M-4.4 3.5H4.4'/>";
+ const shroom2="<path d='M-7 0C-7-8 7-8 7 0Z'/><circle cx='-2' cy='-4' r='1.2' fill='#000'/><circle cx='2.6' cy='-3' r='1' fill='#000'/><path d='M-2.4 0C-2.4 3-3 5-3.6 7H3.6C3 5 2.4 3 2.4 0'/>";
+ const tuft="<path d='M0 0C-1-5-3-8-6-9M0 0V-9M0 0C1-5 3-8 6-9'/>";
+ const star4="<path d='M0-9C1-3 3-1 9 0C3 1 1 3 0 9C-1 3-3 1-9 0C-3-1-1-3 0-9Z' fill='#000'/>";
+ const pl="<path d='M0 0C-7-6-7-22 0-24C7-22 7-6 0 0Z'/><path d='M0 0C-7 6-7 22 0 24C7 22 7 6 0 0Z'/><circle r='2' fill='#000'/>";
+ const flake=(R)=>{let t='';for(let k=0;k<6;k++)t+=`<g transform='rotate(${k*60})'><path d='M0 0V-${R}M0-${R*.55}L-${R*.2} -${R*.78}M0-${R*.55}L${R*.2} -${R*.78}M0-${R*.82}L-${R*.14} -${R*.98}M0-${R*.82}L${R*.14} -${R*.98}'/></g>`;return t+`<circle r='${R*.16}' fill='#000'/>`};
+ const frond=(n,L)=>{let t=`<path d='M0 0C-4-${L*.3} -3-${L*.7} 4-${L}'/>`;for(let i=1;i<=n;i++){const f=i/(n+1),y=-L*f,x=(f<.5?-4*f/.5*.5:-3+7*(f-.5)/.5*0)*0,l=(L*.34)*Math.pow(1-f,.8)+3,cx=-2.6*Math.sin(f*3.1);t+=`<path d='M${cx.toFixed(1)} ${y.toFixed(1)}Q${(cx-l*.55).toFixed(1)} ${(y-l*.2-2).toFixed(1)} ${(cx-l).toFixed(1)} ${(y-l*.55-3).toFixed(1)}Q${(cx-l*.4).toFixed(1)} ${(y+1).toFixed(1)} ${cx.toFixed(1)} ${y.toFixed(1)}Z'/><path d='M${cx.toFixed(1)} ${y.toFixed(1)}Q${(cx+l*.55).toFixed(1)} ${(y-l*.2-2).toFixed(1)} ${(cx+l).toFixed(1)} ${(y-l*.55-3).toFixed(1)}Q${(cx+l*.4).toFixed(1)} ${(y+1).toFixed(1)} ${cx.toFixed(1)} ${y.toFixed(1)}Z'/>`}return t};
+ const hexp=(cx,cy,R)=>{const p=[];for(let k=0;k<6;k++){const a=(30+60*k)*Math.PI/180;p.push((cx+R*Math.cos(a)).toFixed(2)+','+(cy+R*Math.sin(a)).toFixed(2))}return`<polygon points='${p.join(' ')}'/>`};
+ const hexDots=(cx,cy,R)=>{let t='';for(let k=0;k<6;k++){const a=(30+60*k)*Math.PI/180;t+=`<circle cx='${(cx+R*Math.cos(a)).toFixed(2)}' cy='${(cy+R*Math.sin(a)).toFixed(2)}' r='1.7' fill='#000'/>`}return t};
+ const flask="<path d='M-4-12V-4L-12 10C-13 12-12 13-10 13H10C12 13 13 12 12 10L4-4V-12M-6-12H6'/><path d='M-8.5 5H8.5'/>";
+ const beaker="<path d='M-9-12V12H9V-12M-11-12H11'/><path d='M-9-4H-4.5M-9 2H-4.5M-9 8H-4.5'/><path d='M-9 3Q-4.5 0 0 3T9 3'/>";
+ const rb="<circle cx='0' cy='4' r='9'/><path d='M-3-4.6V-13M3-4.6V-13M-4.6-13H4.6'/><path d='M-6 6H6'/>";
+ const tube="<path d='M-4-14V10A4 4 0 0 0 4 10V-14M-5.6-14H5.6'/><path d='M-4 2H4'/><circle cx='0' cy='-4' r='1.2'/>";
+ const bub="<circle r='2.2'/>";
+ const star8=(()=>{const pts=[];for(let k=0;k<16;k++){const a=k*22.5*Math.PI/180,r=k%2?22.96:30;pts.push((40+r*Math.cos(a)).toFixed(2)+','+(40+r*Math.sin(a)).toFixed(2))}return`<polygon points='${pts.join(' ')}'/><circle cx='40' cy='40' r='7'/><path d='M40 33L47 40L40 47L33 40Z'/>`})();
+ const dia="<path d='M0-12L12 0L0 12L-12 0Z'/><path d='M0-5L5 0L0 5L-5 0Z' fill='#000'/>";
+ const E=[];const add=(id,n,w,h,col,op,body,d,cost)=>E.push({id,n,w,h,col,op,body,d,cost});
+ add('meadow','Meadow',160,160,'acc',.19,
+  bgG(27,27,-20,1,leaf)+bgG(80,22,0,1,daisy)+bgG(133,30,14,1,acorn)+bgG(24,82,-8,1,sprig)+bgG(82,80,0,1,bird)+bgG(134,84,150,.9,leaf)+bgG(28,136,0,.9,daisy)+bgG(82,134,-12,1,acorn)+bgG(136,136,12,1,sprig)+bgG(54,52,0,1,clov)+bgG(108,52,0,1,clov)+bgG(54,108,0,1,clov)+bgG(112,108,0,1,clov),
+  'Oak leaves, acorns, daisies and a little bird.',0);
+ add('benzene','Benzene lattice',69.28,60,'ink',.12,
+  [[0,0],[34.64,0],[69.28,0],[17.32,30],[51.96,30],[-17.32,30],[86.6,30],[0,60],[34.64,60],[69.28,60]].map(([x,y])=>hexp(x,y,20)).join('')+[[0,0],[69.28,0],[0,60],[69.28,60],[51.96,30],[-17.32,30],[86.6,30]].map(([x,y])=>`<circle cx='${x}' cy='${y}' r='11'/>`).join('')+[[0,0],[34.64,0],[17.32,30],[51.96,30]].map(([x,y])=>hexDots(x,y,20)).join(''),
+  'A honeycomb of rings, with atoms at the corners.',0);
+ add('orbitals','Orbital garden',120,120,'acc2',.2,
+  bgG(30,30,0,1,pl)+bgG(90,90,90,1,pl)+bgG(90,30,0,1,"<circle r='10'/><circle r='5'/><circle r='1.6' fill='#000'/>")+bgG(30,90,0,1,"<circle r='10'/><circle r='5'/><circle r='1.6' fill='#000'/>")+bgG(60,60,45,.62,"<path d='M0 0C-7-6-7-22 0-24C7-22 7-6 0 0Z'/><path d='M0 0C-7 6-7 22 0 24C7 22 7 6 0 0Z'/><g transform='rotate(90)'><path d='M0 0C-7-6-7-22 0-24C7-22 7-6 0 0Z'/><path d='M0 0C-7 6-7 22 0 24C7 22 7 6 0 0Z'/></g>")+[[60,8],[8,60],[112,60],[60,112]].map(([x,y])=>`<circle cx='${x}' cy='${y}' r='1.6' fill='#000'/>`).join(''),
+  'The shapes of s, p and d orbitals, repeated.',180);
+ add('glass','Glassware',150,150,'acc',.2,
+  bgG(28,30,-10,1,flask)+bgG(86,26,0,1,tube)+bgG(128,34,12,1,beaker)+bgG(26,92,0,1,rb)+bgG(80,88,8,1,beaker)+bgG(128,96,-12,1,flask)+bgG(40,138,0,1,tube)+bgG(100,136,6,1,rb)+[[56,56],[108,66],[56,118],[8,64],[142,138],[70,8],[136,8]].map(([x,y])=>bgG(x,y,0,.6,bub)).join(''),
+  'Flasks, beakers and test tubes.',180);
+ add('ferns','Ferns',120,120,'acc',.17,
+  bgG(34,104,22,1,frond(8,70))+bgG(96,40,200,1,frond(7,60))+bgG(100,100,-24,.55,frond(6,50))+bgG(20,26,-28,.5,frond(5,40))+[[62,64],[10,66],[84,8],[112,66]].map(([x,y])=>`<circle cx='${x}' cy='${y}' r='1.6' fill='#000'/>`).join(''),
+  'Feathered fern fronds on the diagonal.',220);
+ add('grove','Toadstool grove',140,140,'acc2',.22,
+  bgG(30,36,-6,1,shroom)+bgG(100,28,8,.7,shroom)+bgG(70,84,0,1,shroom2)+bgG(116,96,10,1.1,shroom)+bgG(28,102,0,.8,shroom2)+bgG(60,128,0,1,tuft)+bgG(14,64,0,1,tuft)+bgG(110,136,0,.9,tuft)+bgG(76,36,0,1,tuft)+[[52,56],[98,60],[48,106],[136,62],[8,8],[56,10]].map(([x,y])=>bgG(x,y,0,.6,clov)).join(''),
+  'Toadstools, grass tufts and clover.',250);
+ add('mosaic','Tile mosaic',80,80,'ink',.13,
+  star8+bgG(0,0,0,1,dia)+bgG(80,0,0,1,dia)+bgG(0,80,0,1,dia)+bgG(80,80,0,1,dia)+"<path d='M70 40H80M0 40H10M40 0V10M40 70V80'/>",
+  'An eight-pointed star tessellation.',300);
+ add('night','Night sky',140,140,'acc',.22,
+  bgG(24,24,0,1,star4)+bgG(84,18,0,.6,star4)+bgG(120,60,0,.8,star4)+bgG(50,70,0,.7,star4)+bgG(112,120,0,1,star4)+bgG(20,112,0,.6,star4)+"<path d='M24 24L50 70L84 18M50 70L20 112M112 120L120 60' stroke-width='.9' stroke-dasharray='2 3'/><path d='M74 92A11 11 0 1 0 82 111A8.5 8.5 0 0 1 74 92Z'/>"+[[8,70],[96,64],[66,128],[132,22],[40,10],[100,96],[64,50]].map(([x,y])=>`<circle cx='${x}' cy='${y}' r='1.3' fill='#000'/>`).join(''),
+  'Stars, a crescent and a few constellations.',350);
+ add('snow','Snowfall',130,130,'acc2',.22,
+  bgG(30,30,10,1,flake(14))+bgG(98,40,0,1,flake(9))+bgG(62,96,24,1,flake(12))+bgG(116,112,0,1,flake(6.5))+bgG(12,104,0,1,flake(6))+[[70,14],[8,62],[122,76],[90,70],[40,64],[104,10],[60,128]].map(([x,y])=>`<circle cx='${x}' cy='${y}' r='1.5' fill='#000'/>`).join(''),
+  'Crisp snowflakes, a winter favorite.',400);
+ return E}
+var BGL=null;
+function bgDefs(){return BGL||(BGL=bgP())}
+function bgDef(id){return bgDefs().find(b=>b.id===id)}
+function bgSvg(b){return`<svg xmlns='http://www.w3.org/2000/svg' width='${b.w}' height='${b.h}' viewBox='0 0 ${b.w} ${b.h}' fill='none' stroke='#000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>${b.body}</svg>`}
+function bgUrl(b){return'url(data:image/svg+xml,'+encodeURIComponent(bgSvg(b)).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())+')'}
+
+/* ===== XP shop, retry and freeze tokens, backgrounds, seasonal effects, which-courses choice ===== */
+function shInv(){return P.inv||(P.inv={h:0,r:0,f:0,bgs:[],ad:0})}
+function shXp(){return P.xp||0}
+function shAdFree(){return !!(P.inv&&P.inv.ad>Date.now())}
+function shItems(){return[
+ {k:'h',n:'Free hint',d:'Reveals one hint with no point penalty. Use it from the "I\'m stuck" area on a practice question.',c:40,max:9},
+ {k:'r',n:'Retry token',d:'After a miss, wipe it from your record and try the same question again.',c:75,max:5},
+ {k:'f',n:'Streak freeze',d:'Protects your streak automatically if you miss a day. One freeze covers one missed day.',c:150,max:2}]}
+function shAdCost(){return 2500}
+function shToast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.setAttribute('aria-live','polite');document.body.append(e)}
+ e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3600)}
+/* ---- courses the user is taking ---- */
+function myC(){const h=cfg.hide||[],a=Object.keys(COURSES).filter(c=>!h.includes(c));return a.length?a:Object.keys(COURSES)}
+function crsMenu(){const m=document.getElementById('crsm');if(!m)return;m.innerHTML=myC().map(k=>`<li role="option" tabindex="-1" data-id="${k}" aria-selected="false"><span class="cn">${COURSES[k].t}</span><span class="cd">${COURSES[k].units.length} units</span></li>`).join('');applyCourse()}
+function mycRender(){const el=document.getElementById('myc');if(!el)return;const mine=myC();
+ el.innerHTML=Object.keys(COURSES).map(k=>`<label class="row"><input type="checkbox" data-myc="${k}" ${mine.includes(k)?'checked':''}><span><b>${COURSES[k].t}</b><small>${COURSES[k].units.length} units</small></span></label>`).join('')}
+/* ---- streak freeze ---- */
+function shDd(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function frzApply(){const s=P.st;if(!s||!s.d||!(s.n>0))return;const missed=shDd(s.d,today())-1;if(missed<1)return;const I=P.inv;if(!I||(I.f||0)<missed)return;
+ I.f-=missed;s.d=yest();saveP();setTimeout(()=>shToast(`A streak freeze covered ${missed===1?'yesterday':missed+' missed days'}. Your ${s.n} day streak is safe.`),700)}
+/* ---- free hint button ---- */
+function shFreeBtn(){const b=document.getElementById('stuck');if(!b)return;let f=document.getElementById('hfree');
+ const ok=!answered&&view==='unit'&&!DAILY&&!LMon()&&shInv().h>0&&(HN+HF)<HP.length;
+ if(!ok){f&&f.remove();return}
+ if(!f){f=document.createElement('button');f.type='button';f.id='hfree';f.className='btn sm';b.after(f);
+  f.onclick=()=>{if(answered||shInv().h<1||HN+HF>=HP.length)return;shInv().h--;HF++;saveP();hintPaint();const li=document.getElementById('hl').lastElementChild;li&&li.classList.add('new');chrome()}}
+ f.textContent=`Use a free hint (${shInv().h} left)`}
+/* ---- retry token ---- */
+var RB=null;
+function shRetryBtn(ok,msg){const fb=document.getElementById('fb');if(!fb||ok||/^Here/.test(msg||''))return;
+ if(DAILY||view!=='unit'||LMon()||document.body.classList.contains('exm')||shInv().r<1||!RB)return;const a=fb.querySelector('.actions');if(!a||document.getElementById('rtk'))return;
+ const b=document.createElement('button');b.type='button';b.className='btn';b.id='rtk';b.textContent=`Use a retry token (${shInv().r} left)`;a.append(b);
+ b.onclick=()=>{try{P=JSON.parse(RB)}catch(e){return}shInv().r--;saveP();answered=false;if(solved>0)solved--;chrome();
+  if(cur.kind==='arrows'){fb.innerHTML='';{const t=document.getElementById('mhint');if(t)t.textContent='Retry token used. Fix your arrows and check again.'}}else{paint();hintInit()}
+  shToast('Retry token used. That miss is not on your record.')}}
+/* ---- ad-free ---- */
+function shAdLeft(){return shAdFree()?Math.ceil((P.inv.ad-Date.now())/6e4):0}
+/* ---- backgrounds ---- */
+function bgOwned(id){const d=bgDef(id);return!!d&&(d.cost===0||(P.inv&&(P.inv.bgs||[]).includes(id)))}
+function bgCur(){const a=cfg.bg;if(a&&a!=='auto'&&bgOwned(a))return a;return cfg.style==='poster'?'meadow':null}
+function bgApply(){let el=document.getElementById('bgl');const id=bgCur(),d=id&&bgDef(id);document.body.classList.toggle('bgc',!!d);
+ if(!d){el&&el.remove();return}
+ if(!el){el=document.createElement('div');el.id='bgl';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
+ const k=d.id;if(el.dataset.k!==k){el.dataset.k=k;el.style.cssText=`--bgm:${bgUrl(d)};--bgs:${d.w}px ${d.h}px;--bgc:var(--${d.col});opacity:${d.op}`}}
+function bgPrev(d){return`<span class="bgp" style="--bgm:${bgUrl(d)};--bgs:${d.w}px ${d.h}px;--bgc:var(--${d.col});--bgo:${Math.min(1,d.op*2.6)}" aria-hidden="true"></span>`}
+function bgsRender(){const el=document.getElementById('bgsw');if(!el)return;const cur=cfg.bg&&cfg.bg!=='auto'&&bgOwned(cfg.bg)?cfg.bg:'auto';
+ el.innerHTML=[`<button type="button" class="sw ${cur==='auto'?'on':''}" data-bguse="auto">Match the look</button>`,...bgDefs().filter(d=>bgOwned(d.id)).map(d=>`<button type="button" class="sw ${cur===d.id?'on':''}" data-bguse="${d.id}">${d.n}</button>`)].join('')}
+function shSettingsInit(){mycRender();bgsRender();const f=document.getElementById('sFx');if(f)f.value=cfg.fx||'auto'}
+/* ---- seasonal effects ---- */
+function fxKind(){const f=cfg.fx||'auto';if(f==='off')return null;if(f!=='auto')return f;const m=new Date().getMonth();return m>=11||m<=1?'snow':m<=4?'petals':m<=7?'sparkles':'leaves'}
+function fxShape(k,col){const S={
+ snow:"<svg viewBox='-10 -10 20 20' fill='none' stroke='#fff' stroke-width='1.5' stroke-linecap='round'><path d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5M-2-7.4L0-5.4L2-7.4M-2 7.4L0 5.4L2 7.4'/></svg>",
+ petals:"<svg viewBox='-10 -10 20 20'><path d='M0-9C7-6 8 3 0 9C-8 3-7-6 0-9Z' fill='#f6bfd0' stroke='#d98aa3' stroke-width='1'/><path d='M0-7V6' stroke='#d98aa3' stroke-width='.8' fill='none'/></svg>",
+ leaves:`<svg viewBox='-10 -10 20 20'><path d='M0-9C7-5 8 3 0 9C-8 3-7-5 0-9Z' fill='${col}' stroke='#7a3b17' stroke-width='1'/><path d='M0-9V12M0 2L-3 -1M0 2L3 -1' stroke='#7a3b17' stroke-width='.9' fill='none'/></svg>`,
+ sparkles:"<svg viewBox='-10 -10 20 20'><path d='M0-9L2.2-2.2L9 0L2.2 2.2L0 9L-2.2 2.2L-9 0L-2.2-2.2Z' fill='#f6d35a' stroke='#c9981c' stroke-width='.9'/></svg>"};return S[k]}
+function fxBurst(big){if(cfg.quiet||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const k=fxKind();if(!k)return;
+ let box=document.getElementById('fx');if(!box){box=document.createElement('div');box.id='fx';box.setAttribute('aria-hidden','true');document.body.append(box)}
+ const n=big?44:24,cols=['#d9863a','#c0502f','#e0a93c','#a85a2a'];
+ for(let i=0;i<n;i++){const e=document.createElement('i');e.className='fx '+k;const s=(k==='sparkles'?9:12)+Math.random()*(big?18:12);
+  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(1)}px;--d:${(2.8+Math.random()*2.4).toFixed(2)}s;--w:${(Math.random()*90-45).toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;animation-delay:${(Math.random()*.9).toFixed(2)}s`;
+  e.innerHTML=fxShape(k,cols[i%4]);e.addEventListener('animationend',()=>e.remove());box.append(e)}}
+/* ---- shop dialog ---- */
+function shOpen(){const D=document.getElementById('dSh');if(!D)return;shDraw();if(!D.open)D.showModal()}
+function shDraw(){const D=document.getElementById('dSh');if(!D)return;const I=shInv(),xp=shXp();
+ const row=(k,n,d,c,own,max,extra)=>{const full=max!=null&&own>=max;return`<li class="shi"><div class="shd"><b>${n}</b><span class="mut">${d}</span>${extra||''}</div><div class="shr">${own!=null?`<span class="shown">You have ${own}</span>`:''}<button type="button" class="btn sm${xp>=c&&!full?' pri':''}" data-buy="${k}" ${xp<c||full?'disabled':''}>${full?'Full':`Buy · ${c} XP`}</button></div></li>`};
+ const bgTile=d=>{const own=bgOwned(d.id),on=cfg.bg===d.id||(d.id==='meadow'&&(!cfg.bg||cfg.bg==='auto')&&cfg.style==='poster');
+  return`<li class="bgt${on?' on':''}">${bgPrev(d)}<b>${d.n}</b><span class="mut">${d.d}</span>${own?`<button type="button" class="btn sm${on?'':' pri'}" data-bguse="${d.id}" ${on?'disabled':''}>${on?'In use':'Use'}</button>`:`<button type="button" class="btn sm${xp>=d.cost?' pri':''}" data-bgbuy="${d.id}" ${xp<d.cost?'disabled':''}>Buy · ${d.cost} XP</button>`}</li>`};
+ const ad=shAdLeft();
+ D.innerHTML=`<button type="button" class="dx" id="shX" aria-label="Close the shop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <h2 id="shT">XP shop</h2><p class="shxp" aria-live="polite"><b>${xp}</b> XP to spend. You earn 10 XP for each correct answer, and a third of that when you used a hint.</p>
+ <h3>Study helpers</h3><ul class="shl">${shItems().map(it=>row(it.k,it.n,it.d,it.c,I[it.k]||0,it.max)).join('')}</ul>
+ <h3>Backgrounds</h3><p class="mut" style="margin:0 0 8px;font-size:16px">A background stays the same whichever look you pick. Chapel Hill uses Meadow unless you choose another.</p>
+ <ul class="bgg"><li class="bgt${!cfg.bg||cfg.bg==='auto'?' on':''}"><span class="bgp none" aria-hidden="true"></span><b>Match the look</b><span class="mut">Each look keeps its own background. Chapel Hill uses Meadow.</span><button type="button" class="btn sm" data-bguse="auto" ${!cfg.bg||cfg.bg==='auto'?'disabled':''}>${!cfg.bg||cfg.bg==='auto'?'In use':'Use'}</button></li>${bgDefs().map(bgTile).join('')}</ul>
+ <h3>Time</h3><ul class="shl">${row('ad','One hour with no ads','The ad break between questions is skipped for an hour. Buying again while it is running adds another hour.',shAdCost(),null,null,ad?`<span class="shon">Ad-free for ${ad>=60?Math.floor(ad/60)+' h '+(ad%60)+' min':ad+' min'} more</span>`:'')}</ul>
+ <p class="mut" style="font-size:15px;margin-top:10px">Seasonal effects (snow, petals, leaves or sparkles when you answer correctly) are free. Change them in Settings.</p>`;
+ D.querySelector('#shX').onclick=()=>D.close()}
+function shBuy(k){const xp=shXp(),I=shInv();
+ if(k==='ad'){const c=shAdCost();if(xp<c)return;P.xp-=c;I.ad=Math.max(Date.now(),I.ad||0)+36e5}
+ else{const it=shItems().find(x=>x.k===k);if(!it||xp<it.c||(I[k]||0)>=it.max)return;P.xp-=it.c;I[k]=(I[k]||0)+1}
+ saveP();chrome();shDraw()}
+function shBuyBg(id){const d=bgDef(id),I=shInv();if(!d||bgOwned(id)||shXp()<d.cost)return;P.xp-=d.cost;(I.bgs=I.bgs||[]).push(id);cfg.bg=id;saveCfg();saveP();chrome();shDraw();shToast(d.n+' is yours and now in use.')}
+(function(){
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-buy],[data-bguse],[data-bgbuy],#shopFromSet,#fxPrev');if(!t){const d=document.getElementById('dSh');if(d&&d.open&&e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}return}
+  if(t.dataset.buy){shBuy(t.dataset.buy);return}
+  if(t.dataset.bgbuy){shBuyBg(t.dataset.bgbuy);return}
+  if(t.dataset.bguse){cfg.bg=t.dataset.bguse;saveCfg();bgApply();bgsRender();if(document.getElementById('dSh').open)shDraw();return}
+  if(t.id==='shopFromSet'){document.getElementById('dSet').close();shOpen();return}
+  if(t.id==='fxPrev'){fxBurst(true)}});
+ document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-myc]');
+  if(c){const id=c.dataset.myc,h=new Set(cfg.hide||[]);if(c.checked)h.delete(id);else h.add(id);
+   if(Object.keys(COURSES).every(k=>h.has(k))){h.delete(id);c.checked=true;shToast('Keep at least one course selected.')}
+   cfg.hide=[...h];saveCfg();crsMenu();if(!myC().includes(cfg.course))setCourse(myC()[0]);else{try{cdRender()}catch(_){}}return}
+  if(e.target.id==='sFx'){cfg.fx=e.target.value;saveCfg();if(cfg.fx!=='off')fxBurst(false)}})})();
+
+var CC=0;
+function shAfter(ok){if(typeof LMon==='function'&&LMon())return;CC=ok?CC+1:0;if(ok)fxBurst(CC>0&&CC%5===0)}
 
 /* ===== Inorganic formula and constants sheet (our own summary of standard results) ===== */
 const FSH=[
@@ -3670,8 +3873,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>cfg.p
 
 /* ============ app UI ============ */
 const $=id=>document.getElementById(id);let view='home',unit=null,skill='mixed',cur=null,answered=false,solved=0,ed=null;
-function chrome(){const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
- $('stats').innerHTML=cfg.quiet?'':`<span>${ic('leaf',19)}${streak} day streak</span><span>${ic('spark',19)}${P.xp} XP</span>`;
+function chrome(){try{frzApply();bgApply()}catch(e){console.error(e)}const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
+ $('stats').innerHTML=cfg.quiet?'':`<span>${ic('leaf',19)}${streak} day streak</span><button type="button" class="xpb" data-tool="shop" aria-label="Open the XP shop. You have ${P.xp} XP">${ic('spark',19)}${P.xp} XP</button>`;
  $('user').innerHTML=pfAv(32);$('user').setAttribute('aria-label',ME?'Your profile, '+NAME():'Your profile');$('user').classList.toggle('on',view==='profile');$('logb').hidden=!!ME;try{applyLogo()}catch(e){};
  $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review${srN()?' <small>('+srN()+' due)</small>':''}</div></button><button class="ni ${view==='exams'||view==='exam'?'on':''}" data-go="exams">${ic('exam',19)}<div>Practice exams</div></button><button class="ni ${view==='daily'?'on':''}" data-go="daily">${ic('spark',19)}<div>Daily five</div></button><button class="ni ${view==='notebook'?'on':''}" data-go="notebook">${ic('flag',19)}<div>Mistake notebook${NB().length?' <small>('+NB().length+')</small>':''}</div></button><h4>Units</h4>`+
   UNITS.map(u=>{const on=view==='unit'&&skill!=='smart'&&unit.id===u.id;return`<button class="ni ${on?'on':''}" data-go="${u.id}">${ic(UICON[u.id],19)}<div>${u.t}<div class="bar"><i style="width:${mastery(u.id)*100}%"></i></div></div></button>`+(on?secsOf(u).map(s=>`<button class="sub ${skill===s.id?'on':''}" data-go="${u.id}" data-skill="${s.id}"><span>${s.l}</span><i style="--p:${secM(u,s)*100}%"></i></button>`).join(''):'')}).join('');
@@ -3700,8 +3903,8 @@ function paint(){const u=unit,m=mastery(cur.u.id);
  const A=$('ans');
  if(cur.kind==='mc'){A.className='opts';cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=cur.mols?tile(o,200,140):o;b.onclick=()=>pick(b,o);b.dataset.o=o;A.append(b)})}
  else if(cur.kind==='type')typedPaint(A);else if(cur.kind==='arrows')arrowPaint(A);else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Press and drag to draw, and keep dragging to add more carbons. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
-function finish(ok,msg){if(!answered){answered=true;if(!LMon()){rec(cur.u.id,cur.sec.id,cur.s.id,ok,ok&&HN>0?1/3:1);nbTrack(ok)}if(ok&&HN>0&&!LMon())msg=msg+' Hint credit: one third of the points.';chrome();if(!LMon())solved++;if(!LMon()&&solved%8===0)setTimeout(()=>$('dAd').showModal(),800)}
- $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}hintPaint();$('nx').onclick=problem;$('nx').focus({preventScroll:true})}
+function finish(ok,msg){if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,ok,ok&&HN>0?1/3:1);nbTrack(ok)}if(ok&&HN>0&&!LMon())msg=msg+' Hint credit: one third of the points.';chrome();shAfter(ok);if(!LMon())solved++;if(!LMon()&&solved%8===0&&!shAdFree())setTimeout(()=>$('dAd').showModal(),800)}
+ $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}hintPaint();$('nx').onclick=problem;shRetryBtn(ok,msg);$('nx').focus({preventScroll:true})}
 function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'Correct.':'Not quite.')}
 function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Draw a structure first.</b></div></div>`;return}
  let g;try{g=grade(ed.toMol(),cur.draw)}catch(e){console.error(e);g=0}
@@ -3740,7 +3943,7 @@ function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],.
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
 function styles(){$('styl').innerHTML=[['carved','Fairy Ring'],['elements','The Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<button class="sw ${(cfg.style||'carved')===k?'on':''}" data-style="${k}">${n}</button>`).join('');const on=cfg.style!=='poster';$('els').hidden=true;$('artCr').hidden=!on;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
 const rescene=()=>{chrome();if(view==='home')home()};
-function settings(){styles();$('sCB').checked=!!cfg.cb;$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';window.__snap=JSON.stringify(cfg);$('dSet').showModal()}
+function settings(){shSettingsInit();styles();$('sCB').checked=!!cfg.cb;$('sUnc').checked=cfg.unc;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';window.__snap=JSON.stringify(cfg);$('dSet').showModal()}
 
 $('sws').onclick=e=>{const b=e.target.closest('[data-pal]');if(!b)return;cfg.pal=b.dataset.pal;saveCfg();swatches();pickers()};
 $('pick').oninput=e=>{const k=e.target.dataset.k;if(!k)return;cfg.custom={...curPal(),[k]:e.target.value};cfg.pal='custom';saveCfg();swatches()};
