@@ -99,7 +99,7 @@ main{padding:30px 34px 90px;min-width:0;max-width:940px}
 .tb button:hover{background:color-mix(in srgb,var(--acc) 16%,transparent)}.tb button.on{background:color-mix(in srgb,var(--acc) 9%,var(--paper));border-color:var(--tacc);color:color-mix(in srgb,var(--tacc) 70%,#000);font-weight:700}
 .tb .sep{width:1.5px;height:22px;background:color-mix(in srgb,#7b6a52 45%,transparent);margin:0 6px}.tb .tl{margin-left:auto;font:italic 15px var(--body);color:#5a4a38;padding-right:6px}
 canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
-.hint{font-size:16.5px;color:var(--mut);margin:10px 2px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hint{font-size:16.5px;color:var(--mut);margin:10px 2px 0}.ed+.hint,.mech+.hint,.tile+.hint{margin-top:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 dialog{border:0;border-radius:var(--r1);padding:28px;background:var(--card);color:var(--ink);max-width:500px;width:92%;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}dialog::backdrop{background:rgba(22,16,26,.58);backdrop-filter:blur(2px)}
 dialog h2{margin-bottom:4px}
 dialog input[type=text],dialog input[type=password]{width:100%;padding:11px 14px;border:1.6px solid var(--line);border-radius:var(--r2);background:var(--bg);margin:7px 0;outline-color:var(--acc);font-size:18px}
@@ -367,7 +367,7 @@ i.exc{display:inline-block;width:16px;aspect-ratio:1;vertical-align:middle;margi
 @media (prefers-reduced-motion:reduce){.extimer.crit{animation:none}}
 
 /* ===== free response, pKa and reagent study ===== */
-.frqb{display:inline-block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:1px 10px;border-radius:999px;border:1.5px solid var(--acc2);color:color-mix(in srgb,var(--acc2) 45%,var(--ink));margin-bottom:8px}
+.frqb{display:block;width:fit-content;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:1px 10px;border-radius:999px;border:1.5px solid var(--acc2);color:color-mix(in srgb,var(--acc2) 45%,var(--ink));margin:0 0 12px}
 .tparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
 .tp{display:grid;gap:4px}.tp.wide{grid-column:1/-1}.tp span{font-size:15px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .tin{font:inherit;font-size:20px;padding:10px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
@@ -4093,8 +4093,61 @@ function chrome(){try{frzApply();bgApply()}catch(e){console.error(e)}const strea
  $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review${srN()?' <small>('+srN()+' due)</small>':''}</div></button><button class="ni ${view==='exams'||view==='exam'?'on':''}" data-go="exams">${ic('exam',19)}<div>Practice exams</div></button><button class="ni ${view==='daily'?'on':''}" data-go="daily">${ic('spark',19)}<div>Daily five</div></button><button class="ni ${view==='battle'?'on':''}" data-go="battle">${ic('swords',19)}<div>Friend battle</div></button><button class="ni ${view==='notebook'?'on':''}" data-go="notebook">${ic('flag',19)}<div>Mistake notebook${NB().length?' <small>('+NB().length+')</small>':''}</div></button><h4>Units</h4>`+
   UNITS.map(u=>{const on=view==='unit'&&skill!=='smart'&&unit.id===u.id;return`<button class="ni ${on?'on':''}" data-go="${u.id}">${ic(UICON[u.id],19)}<div>${u.t}<div class="bar"><i style="width:${mastery(u.id)*100}%"></i></div></div></button>`+(on?secsOf(u).map(s=>`<button class="sub ${skill===s.id?'on':''}" data-go="${u.id}" data-skill="${s.id}"><span>${s.l}</span><i style="--p:${secM(u,s)*100}%"></i></button>`).join(''):'')}).join('');
  $('nav').classList.remove('open');cdRender()}
-function home(){document.body.classList.remove('exm');view='home';chrome();const dn=P.day.d===today()?P.day.n:0,h=new Date().getHours(),gr=h<12?'Good morning':h<18?'Good afternoon':'Good evening',lu=P.last&&UNITS.find(u=>u.id===P.last.u);
- $('main').innerHTML=`<section class="welcome"><div class="hero" id="hero">${sceneHtml()}</div><div class="eyebrow">${COURSES[cfg.course||'orgo'].eyebrow()}</div><h1>${gr}${ME?', '+NAME():''}.</h1><p class="lede">Pick a unit and work at your own pace, or let Smart review choose what needs the most attention.</p>
+var GSEED=Math.random();
+function greetList(){
+ var d=new Date(),h=d.getHours(),wd=d.getDay(),mo=d.getMonth()+1,dm=d.getDate(),L=[],C=[];
+ var dn=P.day&&P.day.d===today()?P.day.n:0,st=P.st&&(P.st.d===today()||P.st.d===yest())?P.st.n:0;
+ var nb=0,sr=0,ex=null,first=!(P.xp>0)&&!Object.keys(P.u||{}).length;
+ try{nb=NB().length}catch(e){} try{sr=srN()}catch(e){} try{ex=cdNext(cfg.course||'orgo')}catch(e){}
+ var add=function(a,w){for(var i=0;i<(w||1);i++)L.push(a)},ctx=function(a,w){for(var i=0;i<(w||3);i++)C.push(a)};
+ // time of day
+ if(h<5){add(['Still up','.']);add(['Orgo after midnight. Bold choice','.']);add(['The night shift begins','.']);add(['Go to sleep soon, and good luck first','.'])}
+ else if(h<12){add(['Good morning','.'],3);add(['Rise and resonate','.']);add(['Morning','. Coffee first, carbocations second']);add(['Early start','. Respect'])}
+ else if(h<18){add(['Good afternoon','.'],3);add(['Hello there','.']);add(['Afternoon','. Prime time for a few problems']);add(['Welcome back','.'])}
+ else{add(['Good evening','.'],3);add(['Evening','. The electrons are tired too']);add(['Hello again','.']);add(['Late-day study session','. Nice'])}
+ // day of week
+ var dw=[['Sunday study session','. Quiet and productive'],['Monday','. Fresh week, fresh problems'],['Tuesday','. Keep it moving'],['Midweek check-in','.'],['Thursday','. Almost there'],['Happy Friday','. One more set before the weekend?'],['Saturday','. Studying on a Saturday takes dedication']];
+ add(dw[wd],2);
+ // funny and unique
+ add(['Hello, future chemist','.']);add(['Welcome back, nucleophile','.']);add(['Another day, another resonance structure','.']);
+ add(['Look who is back','.']);add(['Ready to push some electrons','?']);add(['Good news: every stereocenter has an answer','.']);
+ add(['This is not a drill, it is a practice set','.']);add(['The reaction mixture is ready','.']);add(['Hydrogens present and accounted for','.']);
+ add(['Let us make something stable today','.']);add(['Bonjour, bonds','.']);add(['Salutations, and no rearrangements today','.']);
+ add(['Ready when you are','.']);add(['Hi there','. Pick a unit or let us pick one']);
+ // holidays and seasons
+ var hol=null;
+ if(mo===12&&dm===24)hol=['Happy Christmas Eve','. A few problems before the holiday?'];
+ else if(mo===12&&dm===25)hol=['Merry Christmas','. Studying today is optional, and appreciated'];
+ else if(mo===12&&dm===31)hol=['Last day of the year','. End it with a solved problem'];
+ else if(mo===1&&dm===1)hol=['Happy New Year','. A fresh start for your streak'];
+ else if(mo===10&&dm===31)hol=['Happy Halloween','. The scariest thing here is an SN1 versus SN2 call'];
+ else if(mo===2&&dm===14)hol=['Happy Valentine\'s Day','. Bonds are in the air'];
+ else if(mo===3&&dm===14)hol=['Happy Pi Day','. Wrong constant, same energy'];
+ else if(mo===10&&dm===23)hol=['Happy Mole Day','. 6.02 times 10 to the 23rd wishes'];
+ else if(mo===11&&dm===27)hol=null;
+ if(hol)ctx(hol,6);
+ else if(mo===12||mo===1||mo===2)add(['Cold outside, warm reaction conditions in here','.']);
+ else if(mo>=3&&mo<=5)add(['Spring semester, spring into action','.']);
+ else if(mo>=6&&mo<=8)add(['Summer study session','. Nice commitment']);
+ else add(['Fall semester energy','.']);
+ // contextual
+ if(first)ctx(['Welcome to Resonance','. Start anywhere, you cannot break it'],8);
+ if(st>=30)ctx(['A '+st+' day streak','. That is remarkable'],4);
+ else if(st>=7)ctx([st+' days in a row','. Keep the streak going'],4);
+ else if(st>=2)ctx([st+' days in a row','. Nice rhythm'],3);
+ if(dn===0&&h>=17)ctx(['Your daily five is still waiting','.'],3);
+ if(dn>=10)ctx(['Daily goal complete','. Everything from here is a bonus'],4);
+ if(nb>0)ctx(['Your mistake notebook has '+nb+' question'+(nb===1?'':'s'),'. A second look could help'],2);
+ if(sr>0)ctx([sr+' review'+(sr===1?' is':'s are')+' due','. Smart review will sort them'],3);
+ if(ex&&ex.left===0)ctx(['It is exam day','. You have prepared for this'],10);
+ else if(ex&&ex.left===1)ctx(['Your exam is tomorrow','. Review the weak spots, then rest'],10);
+ else if(ex&&ex.left>1&&ex.left<=7)ctx([ex.n+' is in '+ex.left+' days','. Smart review is a good place to start'],6);
+ else if(ex&&ex.left>7&&ex.left<=21)ctx([ex.n+' is '+ex.left+' days away','. Plenty of time to be steady'],2);
+ var all=L.concat(C);window.__greetAll=all;
+ return all}
+function greeting(){var a=greetList(),g=a[Math.floor(GSEED*a.length)];return g}
+function home(){document.body.classList.remove('exm');view='home';chrome();const dn=P.day.d===today()?P.day.n:0,h=new Date().getHours(),gr=greeting(),lu=P.last&&UNITS.find(u=>u.id===P.last.u);
+ $('main').innerHTML=`<section class="welcome"><div class="hero" id="hero">${sceneHtml()}</div><div class="eyebrow">${COURSES[cfg.course||'orgo'].eyebrow()}</div><h1>${gr[0]}${ME?', '+NAME():''}${gr[1]}${/[.?!]$/.test(gr[1])?'':'.'}</h1><p class="lede">Pick a unit and work at your own pace, or let Smart review choose what needs the most attention.</p>
  <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',17)}Smart review</button><button class="btn" data-go="daily">${ic('spark',17)}Daily five</button><button class="btn" data-go="battle">${ic('swords',17)}Battle a friend</button></div>
  ${cfg.quiet?'':`<div class="goal"><span class="mono">Today: ${Math.min(dn,10)} of 10</span><div class="bar"><i style="width:${Math.min(dn,10)*10}%"></i></div></div>`}</section>
  ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name. Signing in with Google also lets you sync across devices (Settings).</p>'}
