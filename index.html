@@ -1994,8 +1994,8 @@ function bgSync(){const b=document.getElementById('bgart');if(b)b.remove()}
 /* ===== Fairy Ring: a clearing that gains a fairy at each milestone ===== */
 const FR=[{at:5,n:'the first fairy'},{at:15,n:'a second fairy'},{at:30,n:'a third fairy'},{at:50,n:'a fourth fairy'},{at:80,n:'a fifth fairy'},{at:120,n:'a sixth fairy'},{at:170,n:'a seventh fairy'},{at:230,n:'the eighth fairy'}];
 const FRW=[[234,331],[251,339],[257,329],[286,353],[248,349],[255,349],[260,338],[285,342]];
-const FRA=[67.5,247.5,157.5,337.5,112.5,292.5,202.5,22.5];
-const FAN=[{k:'hedgehog',at:8,w:149,h:96,x:22,y:93,z:.5},{k:'toad',at:20,w:118,h:133,x:76,y:93,z:.36},{k:'squirrel',at:40,w:127,h:114,x:88,y:80,z:.42},{k:'fox',at:65,w:213,h:152,x:8,y:85,z:.42},{k:'hare',at:100,w:114,h:154,x:93,y:90,z:.4},{k:'fawn',at:145,w:196,h:136,x:66,y:62,z:.3},{k:'owl',at:200,w:140,h:154,x:12,y:27,z:.36},{k:'badger',at:260,w:204,h:134,x:30,y:63,z:.3}];
+const FRA=[63.5, 243.5, 131.8, 311.8, 96.5, 276.5, 196.9, 16.9];
+const FAN=[{k:'hedgehog',at:8,w:149,h:96,x:22,y:94,z:.5},{k:'toad',at:20,w:118,h:133,x:76,y:92,z:.36},{k:'squirrel',at:40,w:127,h:114,x:92,y:80,z:.42},{k:'fox',at:65,w:213,h:152,x:8,y:84,z:.42},{k:'hare',at:100,w:114,h:154,x:92,y:90,z:.4},{k:'fawn',at:145,w:196,h:136,x:66,y:62,z:.3},{k:'owl',at:200,w:140,h:154,x:12,y:27,z:.36},{k:'badger',at:260,w:204,h:134,x:40,y:70,z:.3}];
 function fairyScene(){const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1;
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
