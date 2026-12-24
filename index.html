@@ -624,6 +624,41 @@ dialog{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contai
 .cp-fg{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;pointer-events:none}
 
 /* dialogs: draw the ink border with an outline so it stays put while the content scrolls */
+/* Welcome guide (first visit) */
+#dWel{max-width:560px}
+#dWel .wmark{display:flex;justify-content:center;margin:2px 0 8px}
+#dWel h2{text-align:center;font-size:clamp(26px,5vw,32px);margin:0 0 6px;outline:0}
+#dWel .wsub{text-align:center;color:var(--mut);margin:0 auto 14px;max-width:44ch;font-size:19px}
+#dWel .wdots{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+#dWel .wdots i{width:10px;height:10px;border-radius:50%;border:1.6px solid var(--ink);background:transparent}
+#dWel .wdots i.on{background:var(--acc);border-color:var(--acc)}
+#dWel .wlist{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:9px}
+#dWel .wlist li{padding:10px 14px;border:1.6px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:var(--r2);background:var(--bg);line-height:1.3}
+#dWel .wlist li b{display:block;font-size:19px}
+#dWel .wlist li span{color:var(--mut);font-size:17px}
+#dWel .wopts{display:grid;gap:10px;margin:0 0 10px}
+#dWel .wopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+#dWel .wopt b{font-size:20px}#dWel .wopt span{color:var(--mut);font-size:17px}
+#dWel .wopt.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+#dWel .wopt:focus-visible,#dWel .wth:focus-visible,#dWel .sw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#dWel .wchk{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.3;margin:4px 0 8px}
+#dWel .wchk input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+#dWel .wchk small{display:block;color:var(--mut);font-size:15.5px}
+#dWel h3{font-size:19px;margin:12px 0 6px}
+#dWel .wths{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 6px}
+#dWel .wthw{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+#dWel .wth{display:block;padding:0;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--card);cursor:pointer}
+#dWel .wth img{display:block;width:100%;height:100%;object-fit:cover}
+#dWel .wth.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+#dWel .wthn{text-align:center;font-size:16px;line-height:1.1}
+#dWel .sws{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+#dWel .wnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+#dWel .wnav .r{display:flex;gap:8px;margin-left:auto}
+#dWel .wnote{color:var(--mut);font-size:16px;margin:8px 0 0;text-align:center}
+#dWel .wacts{display:grid;gap:10px}
+#dWel .wacts .btn{justify-content:center;width:100%}
+#dWel label.btn input{display:none}
+@media(max-width:480px){#dWel .wths{grid-template-columns:1fr 1fr 1fr;gap:6px}#dWel .wthn{font-size:14.5px}#dWel .sws{grid-template-columns:1fr 1fr}}
 dialog:not(#x):before{display:none}
 dialog{outline:1.7px solid var(--bd,var(--line));outline-offset:-4px}
 body.po dialog{outline:2.5px solid var(--ink)}
@@ -782,7 +817,9 @@ body.po b,body.po strong,body.po .unit b,body.po .fb b{font-weight:600}
 <input type="text" id="aU" placeholder="Username" autocomplete="username"><input type="password" id="aP" placeholder="Password (6+ characters)" autocomplete="current-password"><div id="aE" style="color:var(--no);min-height:22px;font-size:14px"></div>
 <div class="actions"><button class="btn pri" id="aGo">Log in</button></div><div class="or">or</div><div class="gbtn" id="gbtn"></div>
 <div class="actions sec"><button class="btn" id="aSw">Create account</button><button class="btn" id="aX">Cancel</button></div></dialog>
+<dialog id="dWel" aria-label="Welcome to Resonance"><button type="button" class="dx" id="welX" aria-label="Close the welcome guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="welB"></div></dialog>
 <dialog id="dSet"><h2>Appearance and settings</h2>
+<p class="small" style="margin:2px 0 10px;font-size:15.5px"><button type="button" class="btn sm" id="welAgain">Show the welcome guide again</button></p>
 
 <h3>Style</h3><div class="sws" id="styl"></div><div class="sws" id="els" style="margin-top:9px"></div><p class="small" id="artCr" style="margin:6px 0 0;font-size:15px;opacity:.8">Scene artwork was created with an AI image tool and edited for this site.</p>
 <div id="palWrap"><h3>Color palette</h3><div class="sws" id="sws"></div>
@@ -4393,7 +4430,59 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.
  if(g){document.body.classList.remove('exm');FOCUS=null;DAILY=null;const id=g.dataset.go;id==='home'?home():id==='profile'?profile():id==='exams'?examHub():id==='daily'?dailyHub():id==='ptable'?ptOpen():id==='notebook'?notebook():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){FOCUS=null;skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
 $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo();
-crsInit();sync();loadP();home();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
+/* ===== Welcome guide: shown once to a new visitor, reopen from Settings ===== */
+const WEL_KEY='rs_welcomed';
+let welS=0;
+const WEL_N=5;
+function welHtml(){
+ const c=effPal(),dots=`<div class="wdots" aria-hidden="true">${Array.from({length:WEL_N},(_,i)=>`<i class="${i===welS?'on':''}"></i>`).join('')}</div>`;
+ let h='';
+ if(welS===0){
+  h=`<div class="wmark">${resMark(c,64,resUnits().filter(Boolean).length,null)}</div><h2 tabindex="-1" id="welH">Welcome to Resonance</h2><p class="wsub">Free chemistry practice with questions written for this site. No account needed to start.</p>
+  <ul class="wlist"><li><b>Learn, then practice</b><span>Short lessons first, then problems with hints and worked answers.</span></li><li><b>Two courses</b><span>Organic Chemistry I and Inorganic Chemistry (CHEM 251 topics).</span></li><li><b>Draw your answers</b><span>Sketch molecules and curved arrows right on the page.</span></li><li><b>Your progress stays with you</b><span>It is saved in this browser, and you can back it up or sync it.</span></li></ul>`}
+ else if(welS===1){
+  const cur=cfg.course||'orgo';
+  h=`<h2 tabindex="-1" id="welH">Choose a course</h2><p class="wsub">You can switch any time from the menu at the top.</p>
+  <div class="wopts" role="group" aria-label="Course">${Object.entries(COURSES).map(([id,co])=>`<button type="button" class="wopt ${cur===id?'on':''}" data-wc="${id}" aria-pressed="${cur===id}"><b>${co.t}</b><span>${id==='orgo'?'Reactions, mechanisms, stereochemistry, spectroscopy and more.':'Atomic structure, bonding, symmetry, coordination chemistry and more.'}</span></button>`).join('')}</div>
+  <label class="wchk"><input type="checkbox" id="wUnc" ${cfg.unc?'checked':''}><span>UNC Chapel Hill (CHEM 261) mode<small>Uses only the reagents and pKa values from that course. Leave it off if you are not in the class.</small></span></label>`}
+ else if(welS===2){
+  const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL)];
+  h=`<h2 tabindex="-1" id="welH">Pick a look</h2><p class="wsub">Each look has its own scene artwork. Colors are separate, so mix them freely.</p>
+  <h3>Scene</h3><div class="wths">${[['carved','Fairy Ring'],['elements','Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<div class="wthw"><button type="button" class="wth ${(cfg.style||'carved')===k?'on':''}" data-ws="${k}" aria-label="${n}" aria-pressed="${(cfg.style||'carved')===k}"><img src="art/th_${k}.jpg" alt=""></button><div class="wthn">${n}</div></div>`).join('')}</div>
+  <h3>Colors</h3><div class="sws" role="group" aria-label="Colors">${list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button type="button" class="sw ${key===k?'on':''}" data-wp="${k}" aria-pressed="${key===k}"><span class="dots">${d.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${v.n}</button>`}).join('')}</div>`}
+ else if(welS===3){
+  h=`<h2 tabindex="-1" id="welH">A quick tour</h2><p class="wsub">Here is what you will find once you start.</p>
+  <ul class="wlist"><li><b>Learn</b><span>Plain language lessons for each topic, with a worked example. No background needed.</span></li><li><b>Practice</b><span>Problems by unit and skill, with hints, answers and explanations.</span></li><li><b>Daily five</b><span>Five new questions every day to keep a streak going.</span></li><li><b>Mistake notebook and review</b><span>Missed questions come back later so they stick.</span></li><li><b>Exams and calendar</b><span>Timed practice exams and a countdown to your real ones.</span></li><li><b>XP and the shop</b><span>Earn XP as you practice and spend it on backgrounds and effects.</span></li><li><b>Friend battle</b><span>Play a friend live, turn by turn, in your browsers.</span></li></ul>`}
+ else{
+  h=`<h2 tabindex="-1" id="welH">Keep your progress</h2><p class="wsub">Everything is saved in this browser. These options protect it or move it.</p>
+  <div class="wacts"><button type="button" class="btn pri" data-wa="auth">Log in or create an account</button><label class="btn" style="cursor:pointer">Restore from a backup file<input type="file" class="wImp" accept=".json,application/json"></label><button type="button" class="btn" data-wa="guest">Continue without an account</button></div>
+  <p class="wnote">An account keeps progress under your name, and Google sign-in can sync through your own Google Drive. Progress belongs to the web address you use, so a backup file is the way to move it. You can find all of this later in Settings.</p>`}
+ const last=welS===WEL_N-1;
+ return dots+h+`<div class="wnav">${welS>0?'<button type="button" class="btn" data-wn="-1">Back</button>':'<span></span>'}<div class="r">${last?'<button type="button" class="btn pri" data-wn="done">Start practicing</button>':'<button type="button" class="btn pri" data-wn="1">'+(welS===0?'Get started':'Next')+'</button>'}</div></div>`}
+function welDraw(focus){$('welB').innerHTML=welHtml();if(focus!==false){const h=$('welH');if(h)h.focus({preventScroll:true})}$('dWel').scrollTop=0}
+function welOpen(){welS=0;welDraw(false);if(!$('dWel').open)$('dWel').showModal()}
+function welSeen(){LS.set(WEL_KEY,'1')}
+function welMaybe(){try{const q=new URLSearchParams(location.search).get('welcome');if(q==='1'){welOpen();return}if(q==='0'||navigator.webdriver)return;if(!LS.get(WEL_KEY)&&!ME)welOpen()}catch(_){}}
+(function(){
+ const D=$('dWel');
+ D.addEventListener('close',welSeen);
+ D.addEventListener('click',e=>{if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()}});
+ $('welX').onclick=()=>D.close();
+ D.addEventListener('click',e=>{
+  const n=e.target.closest('[data-wn]');if(n){const v=n.dataset.wn;if(v==='done'){D.close();return}welS=Math.max(0,Math.min(WEL_N-1,welS+ +v));welDraw();return}
+  const c=e.target.closest('[data-wc]');if(c){setCourse(c.dataset.wc);welDraw(false);const b=D.querySelector('[data-wc="'+c.dataset.wc+'"]');if(b)b.focus();return}
+  const s=e.target.closest('[data-ws]');if(s){cfg.style=s.dataset.ws;saveCfg();try{rescene()}catch(_){}welDraw(false);const b=D.querySelector('[data-ws="'+s.dataset.ws+'"]');if(b)b.focus();return}
+  const p=e.target.closest('[data-wp]');if(p){cfg.pal=p.dataset.wp;saveCfg();welDraw(false);const b=D.querySelector('[data-wp="'+p.dataset.wp+'"]');if(b)b.focus();return}
+  const a=e.target.closest('[data-wa]');if(a){if(a.dataset.wa==='auth'){D.close();openAuth()}else D.close()}
+ });
+ D.addEventListener('change',e=>{
+  if(e.target.id==='wUnc'){cfg.unc=e.target.checked;saveCfg()}
+  if(e.target.classList&&e.target.classList.contains('wImp')&&e.target.files&&e.target.files[0]){rsyImport(e.target.files[0]);e.target.value=''}
+ });
+ document.addEventListener('click',e=>{if(e.target&&e.target.id==='welAgain'){const s=$('dSet');if(s.open)s.close();welOpen()}});
+ window.__wel={open:welOpen,step:n=>{welS=n;welDraw(false)},N:WEL_N};
+})();
+crsInit();sync();loadP();home();welMaybe();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
 /* ===== Friend battle: live, turn based, peer to peer (PeerJS) ===== */
 var BT_MOVES={
  quick:{n:'Quick Strike',diff:'easy',dmg:10,d:'One easy question. Small damage.'},
