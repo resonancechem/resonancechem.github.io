@@ -1039,9 +1039,9 @@ function pDraw(ss){const t=pickRx(ss);return{kind:'draw',q:'<p>Draw the major or
 function pReact(ss){const t=pickRx(ss,e=>!e.nr),acc=all().filter(e=>e.c===t.c&&e.kp===t.kp).map(e=>e.r);
  return{kind:'draw',q:`<p>Draw the starting material. Its formula is <b>${fkey(t.r)}</b>.</p>`+rx(QB,t.c,tile(t.p)),draw:{accept:acc,mode:'none'},why:rx(tile(t.r),t.c,tile(t.p))}}
 function pReag(ss,near){let t,tries=0;do{t=pickRx(ss);tries++}while(near&&all().filter(e=>e.kr===t.kr&&e.kp!==t.kp&&!works(t.r,e.c,t.p)).length<3&&tries<80);
- const alt=[...new Set(all().filter(e=>e.kr===t.kr&&e.kp!==t.kp).map(e=>e.c))].filter(c=>!works(t.r,c,t.p)),
-  pool=[...new Set(all().filter(e=>ss.includes(e.sec)||e.sec===t.sec).map(e=>e.c))].filter(c=>!works(t.r,c,t.p)&&!alt.includes(c)),
-  more=[...new Set(all().map(e=>e.c))].filter(c=>!works(t.r,c,t.p)&&!alt.includes(c)&&!pool.includes(c));
+ const alt=[...new Set(all().filter(e=>e.kr===t.kr&&e.kp!==t.kp).map(e=>e.c))].filter(c=>!(works(t.r,c,t.p)||eqvOf(t).includes(c))),
+  pool=[...new Set(all().filter(e=>ss.includes(e.sec)||e.sec===t.sec).map(e=>e.c))].filter(c=>!(works(t.r,c,t.p)||eqvOf(t).includes(c))&&!alt.includes(c)),
+  more=[...new Set(all().map(e=>e.c))].filter(c=>!(works(t.r,c,t.p)||eqvOf(t).includes(c))&&!alt.includes(c)&&!pool.includes(c));
  return mc('<p>Which reagents carry out this reaction?</p>'+rx(tile(t.r),'?',tile(t.p)),t.c,[...S(alt),...S(pool),...S(more)],rx(tile(t.r),t.c,tile(t.p)))}
 const rs=ss=>[{id:'prod',l:'Predict the product',gen:()=>pProduct(ss)},{id:'draw',l:'Draw the product',gen:()=>pDraw(ss)},{id:'reag',l:'Choose the reagents',gen:()=>pReag(ss)},{id:'react',l:'Draw the starting material',gen:()=>pReact(ss)}];
 let _idx={};const idxOf=()=>{const k=UNC?1:0;if(_idx[k])return _idx[k];const m=new Map();all().forEach(e=>(m.get(e.kr)||m.set(e.kr,[]).get(e.kr)).push(e));return _idx[k]=m};
@@ -1659,7 +1659,7 @@ class Editor{
    const s=si!=null?si:this.add(d.p,'C'),ti=t.atom!=null?t.atom:this.add(t,this.el);this.link(s,ti)}
   this.draw()}
  cap(a){const V=VAL[a.el],c=a.ch||0;return c>0?(a.el==='C'?V-c:V+c):V+c}
- tidy(){if(!this.s.a.length)return;if(this.s.b.some(b=>b.st)){this.flash('Remove wedges first, tidy, then add them back');return}this.save();const m=this.toMol();m.inventCoordinates();const n=this.s.a.length;let cx=0,cy=0;for(let i=0;i<n;i++){cx+=m.getAtomX(i);cy+=m.getAtomY(i)}cx/=n;cy/=n;const k=BL/(m.getAverageBondLength(false)||1);this.s.a.forEach((a,i)=>{a.x=this.w/2+(m.getAtomX(i)-cx)*k;a.y=this.h/2-(m.getAtomY(i)-cy)*k});this.draw()}
+ tidy(){if(!this.s.a.length)return;if(this.s.b.some(b=>b.st)){this.flash('Remove wedges first, tidy, then add them back');return}this.save();const m=this.toMol();m.inventCoordinates();const n=this.s.a.length;let cx=0,cy=0;for(let i=0;i<n;i++){cx+=m.getAtomX(i);cy+=m.getAtomY(i)}cx/=n;cy/=n;const k=BL/(m.getAverageBondLength(false)||1);this.s.a.forEach((a,i)=>{a.x=this.w/2+(m.getAtomX(i)-cx)*k;a.y=this.h/2+(m.getAtomY(i)-cy)*k});this.draw()}
  click(p,a){const T=this.tool;this.save();
   if(T==='erase'){const b=a==null?this.bondAt(p):null;if(a!=null){this.s.b=this.s.b.filter(q=>q.a!==a&&q.b!==a).map(q=>({...q,a:q.a>a?q.a-1:q.a,b:q.b>a?q.b-1:q.b}));this.s.a.splice(a,1)}else if(b!=null)this.s.b.splice(b,1)}
   else if(T==='charge'&&a!=null){const x=this.s.a[a],old=x.ch;x.ch=x.ch===0?1:x.ch===1?-1:0;let bs=0;for(const q of this.s.b)if(q.a===a||q.b===a)bs+=q.o;if(bs>this.cap(x)){x.ch=old;this.hist.pop();this.flash('That charge would exceed the valence of '+x.el)}}
@@ -1683,7 +1683,7 @@ class Editor{
   if(this.drag&&this.drag.moved&&!this.drag.stop){const d=this.drag,li=d.last!=null?d.last:d.a,s=li!=null?A[li]:d.p,t=this.end(li!=null?A[li]:{x:s.x,y:s.y},d.cur);x.strokeStyle=acc;x.globalAlpha=.8;x.setLineDash([5,4]);x.beginPath();x.moveTo(s.x,s.y);x.lineTo(t.atom!=null?A[t.atom].x:t.x,t.atom!=null?A[t.atom].y:t.y);x.stroke();x.setLineDash([]);x.globalAlpha=1}
   if(!A.length){x.fillStyle='#a39a8a';x.font='15px "DM Sans",system-ui,sans-serif';x.fillText('Press and drag to draw a chain',this.w/2,this.h/2)}}
  empty(){return!this.s.a.length}
- toMol(){const m=new M(0,0),id=this.s.a.map(a=>{const i=m.addAtom(ANO[a.el]);m.setAtomX(i,a.x/BL);m.setAtomY(i,-a.y/BL);if(a.ch)m.setAtomCharge(i,a.ch);return i});
+ toMol(){const m=new M(0,0),id=this.s.a.map(a=>{const i=m.addAtom(ANO[a.el]);m.setAtomX(i,a.x/BL);m.setAtomY(i,a.y/BL);if(a.ch)m.setAtomCharge(i,a.ch);return i});
   for(const b of this.s.b){const j=m.addBond(id[b.a],id[b.b]);m.setBondOrder(j,b.o);if(b.st===1)m.setBondType(j,M.cBondTypeUp);if(b.st===2)m.setBondType(j,M.cBondTypeDown)}return m}
 }
 function grade(m,d){const kn=kN(m),accN=d.accept.map(kN);if(d.mode==='none')return accN.includes(kn)?1:0;
@@ -2081,7 +2081,7 @@ const TOKX={
 };
 const TOKB={'H2, Pd/C':['lindlar','baso4','caco3','quinoline','pb'],'H2, Pt':['lindlar','baso4','caco3','quinoline','pb'],'H2, Ni':['lindlar','baso4','caco3','quinoline','pb'],
  'HBr (1 equiv)':['excess','2'],'HCl (1 equiv)':['excess','2'],'cold, dilute KMnO4, NaOH':['hot','h3o','h2so4'],'Br2':['hv','light'],'Cl2':['hv','light']};
-const EQV=[{s:['mk','anti','hal','ox','ar'],g:['H2, Pd/C','H2, Pt','H2, Ni']},{s:['ox'],g:['1) OsO4 2) NaHSO3','cold, dilute KMnO4, NaOH']},{s:['anti'],g:['1) BH3 2) H2O2, NaOH','1) 9-BBN 2) H2O2, NaOH']},{s:['ad'],g:['H2O, H2SO4, HgSO4','H2O, LAuX (gold catalyst)','H2O, H2SO4']}];
+const EQV=[{s:['mk','anti','hal','ox','ar'],g:['H2, Pd/C','H2, Pt','H2, Ni']},{s:['ox'],g:['1) OsO4 2) NaHSO3','cold, dilute KMnO4, NaOH']},{s:['anti'],g:['1) BH3 2) H2O2, NaOH','1) 9-BBN 2) H2O2, NaOH']},{s:['e1'],g:['H2O, heat','CH3OH, heat','CH3CH2OH, heat']},{s:['e2'],g:['NaOCH2CH3, heat','NaOH, heat','NaOCH3, heat']},{s:['ad'],g:['H2O, H2SO4, HgSO4','H2O, LAuX (gold catalyst)','H2O, H2SO4']}];
 const FAMS={alkene:['mk','anti','hal','ox'],alkyne:['ad','ar','ac'],oxy:['alc','eth','epx','org']};
 const rAlts=c=>{const b=[...new Set(rtok(c))];return[b,...(TOKX[c]||[])]};
 const eqvOf=t=>{for(const e of EQV)if(e.s.includes(t.sec)&&e.g.includes(t.c))return e.g;return[t.c]};
