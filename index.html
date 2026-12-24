@@ -812,10 +812,9 @@ body.po b,body.po strong,body.po .unit b,body.po .fb b{font-weight:600}
 </style></head><body><a class="skip" href="#main">Skip to main content</a>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
 <div id="cdbar" role="region" aria-label="Exam countdowns and tools"></div><div class="layout"><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main></div>
-<dialog id="dAuth"><div id="aMark" style="display:flex;justify-content:center;margin-bottom:8px"></div><h2 id="aT">Log in</h2><p class="mut" style="margin:8px 0 12px">Your progress is saved on this device. Sign in so it stays under your name.</p>
-<input type="text" id="aU" placeholder="Username" autocomplete="username"><input type="password" id="aP" placeholder="Password (6+ characters)" autocomplete="current-password"><div id="aE" style="color:var(--no);min-height:22px;font-size:14px"></div>
-<div class="actions"><button class="btn pri" id="aGo">Log in</button></div><div class="or">or</div><div class="gbtn" id="gbtn"></div>
-<div class="actions sec"><button class="btn" id="aSw">Create account</button><button class="btn" id="aX">Cancel</button></div></dialog>
+<dialog id="dAuth"><div id="aMark" style="display:flex;justify-content:center;margin-bottom:8px"></div><h2 id="aT">Sign in</h2><p class="mut" style="margin:8px 0 14px">Sign in with Google to keep your progress under your name. It syncs to your own Google Drive, so it follows you to every device. Resonance never sees your Google password.</p>
+<div id="aE" style="color:var(--no);min-height:22px;font-size:14px" role="alert"></div><div class="gbtn" id="gbtn"></div>
+<div class="actions sec"><button class="btn" id="aX">Cancel</button></div></dialog>
 <dialog id="dWel" aria-label="Welcome to Resonance"><button type="button" class="dx" id="welX" aria-label="Close the welcome guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="welB"></div></dialog>
 <dialog id="dSet"><h2>Appearance and settings</h2>
 <p class="small" style="margin:2px 0 10px;font-size:15.5px"><button type="button" class="btn sm" id="welAgain">Show the welcome guide again</button></p>
@@ -4349,7 +4348,7 @@ function home(){document.body.classList.remove('exm');view='home';chrome();const
  $('main').innerHTML=`<section class="welcome"><div class="hero" id="hero">${sceneHtml()}</div><div class="eyebrow">${COURSES[cfg.course||'orgo'].eyebrow()}</div><h1>${gr[0]}${ME?', '+NAME():''}${gr[1]}${/[.?!]$/.test(gr[1])?'':'.'}</h1><p class="lede">Pick a unit and work at your own pace, or let Smart review choose what needs the most attention.</p>
  <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',17)}Smart review</button><button class="btn" data-go="daily">${ic('spark',17)}Daily five</button><button class="btn" data-go="battle">${ic('swords',17)}Battle a friend</button></div>
  ${cfg.quiet?'':`<div class="goal"><span class="mono">Today: ${Math.min(dn,10)} of 10</span><div class="bar"><i style="width:${Math.min(dn,10)*10}%"></i></div></div>`}</section>
- ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name. Signing in with Google also syncs your progress across devices automatically.</p>'}
+ ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Sign in with Google</a> to keep your progress under your name. It syncs across your devices automatically.</p>'}
  <h2 class="sec">Units</h2><div class="shelf">${UNITS.map(u=>{const m=mastery(u.id),n=P.u[u.id]?.n||0,l=secsOf(u),st=l.filter(s=>(P.q?.[u.id+'.'+s.id]?.n||0)>0).length;return`<button class="unit" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],28)}</span><b>${u.t}</b><span class="d">${u.d}</span><div><div class="bar"><i style="width:${m*100}%"></i></div><div class="lv">${level(m)} · ${Math.round(m*100)}% · ${st} of ${l.length} sections · ${n} solved</div></div></button>`}).join('')}</div>`;
  $('lg')?.addEventListener('click',e=>{e.preventDefault();openAuth()})}
 function weakSec(){const _d=srPick();if(_d)return _d;const c=[];for(const u of UNITS)for(const sc of secsOf(u)){const x=P.q?.[u.id+'.'+sc.id],acc=x&&x.r.length?x.r.reduce((a,b)=>a+b,0)/x.r.length:.2;c.push([u,sc,1.3-acc+(x&&x.r.length?0:.4)])}let r=Math.random()*c.reduce((a,b)=>a+b[2],0);for(const q of c){r-=q[2];if(r<=0)return q}return c[0]}
@@ -4380,7 +4379,7 @@ function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',2
 
 /* dialogs & events */
 let authMode='in';
-function openAuth(){authMode='in';authUi();gInit();$('aU').value=$('aP').value='';$('aE').textContent='';$('dAuth').showModal()}
+function openAuth(){gInit();$('aE').textContent='';$('dAuth').showModal()}
 
 /* ---- Google sign-in (Google Identity Services) ----
    Paste your OAuth "Web application" client ID here (see the setup steps in the README). Leave empty to keep the button inactive. */
@@ -4395,14 +4394,7 @@ async function gInit(){const box=$('gbtn');box.innerHTML='';
  if(!GOOGLE_CLIENT_ID){box.innerHTML='<button class="btn g" id="gOff"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>';$('gOff').onclick=()=>{$('aE').textContent='Google sign-in is not switched on for this site yet.'};return}
  try{await loadG();google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gSign,auto_select:false});google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',width:280})}
  catch(e){box.innerHTML='<span class="mut" style="font-size:16px">Google sign-in could not load. Check your connection or ad blocker.</span>'}}
-function authUi(){$('aT').textContent=authMode==='in'?'Log in':'Create account';$('aGo').textContent=authMode==='in'?'Log in':'Sign up';$('aSw').textContent=authMode==='in'?'Create account':'I have an account'}
-$('aSw').onclick=()=>{authMode=authMode==='in'?'up':'in';authUi()};$('aX').onclick=()=>$('dAuth').close();
-$('aGo').onclick=async()=>{const n=$('aU').value.trim().toLowerCase(),pw=$('aP').value,us=users();$('aE').textContent='';
- if(!/^[a-z0-9_]{3,20}$/.test(n))return $('aE').textContent='Username: 3-20 letters, numbers or underscores.';if(pw.length<6)return $('aE').textContent='Password must be 6+ characters.';
- if(authMode==='up'){if(us[n])return $('aE').textContent='That username is taken.';const salt=crypto?.getRandomValues?[...crypto.getRandomValues(new Uint8Array(8))].join(''):''+Math.random();us[n]={salt,h:await hash(pw,salt)};LS.set('eo_users',JSON.stringify(us));
-  if(!ME&&LS.get('eo_data_guest'))LS.set('eo_data_'+n,LS.get('eo_data_guest'))}
- else if(!us[n]||us[n].google||us[n].h!==await hash(pw,us[n].salt))return $('aE').textContent='Wrong username or password.';
- ME=n;LS.set('eo_session',n);loadP();$('dAuth').close();home()};
+$('aX').onclick=()=>$('dAuth').close();
 $('user').onclick=()=>profile();$('logb').onclick=()=>openAuth();
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
@@ -4423,7 +4415,7 @@ $('sQ').onchange=()=>{cfg.quiet=$('sQ').checked;saveCfg();chrome()};
  const redo=()=>{view==='unit'?openUnit(unit.id,skill):home()};
  const discard=()=>{try{const o=JSON.parse(window.__snap||'null');if(o){Object.keys(cfg).forEach(k=>delete cfg[k]);Object.assign(cfg,o);saveCfg()}}catch(_){}$('dSet').close();rescene();redo()};
  addX($('dSet'),()=>$('sX').click());$('dSet').addEventListener('click',e=>{if(outside($('dSet'),e))$('sX').click()});$('dSet').addEventListener('cancel',e=>{e.preventDefault();$('sX').click()});
- addX($('dAuth'),()=>{$('aU').value='';$('aP').value='';$('aE').textContent='';$('dAuth').close()});
+ addX($('dAuth'),()=>{$('aE').textContent='';$('dAuth').close()});
  $('dAuth').addEventListener('click',e=>{if(outside($('dAuth'),e))$('dAuth').close()})})();
 $('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
 $('adX').onclick=()=>$('dAd').close();$('logo').onclick=home;$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');$('menu').focus()}});$('gear').onclick=settings;
@@ -4455,8 +4447,8 @@ function welHtml(){
   <ul class="wlist"><li><b>Learn</b><span>Plain language lessons for each topic, with a worked example. No background needed.</span></li><li><b>Practice</b><span>Problems by unit and skill, with hints, answers and explanations.</span></li><li><b>Daily five</b><span>Five new questions every day to keep a streak going.</span></li><li><b>Mistake notebook and review</b><span>Missed questions come back later so they stick.</span></li><li><b>Exams and calendar</b><span>Timed practice exams and a countdown to your real ones.</span></li><li><b>XP and the shop</b><span>Earn XP as you practice and spend it on backgrounds and effects.</span></li><li><b>Friend battle</b><span>Play a friend live, turn by turn, in your browsers.</span></li></ul>`}
  else{
   h=`<h2 tabindex="-1" id="welH">Keep your progress</h2><p class="wsub">Everything is saved in this browser. These options protect it or move it.</p>
-  <div class="wacts"><button type="button" class="btn pri" data-wa="auth">Log in or create an account</button><label class="btn" style="cursor:pointer">Restore from a backup file<input type="file" class="wImp" accept=".json,application/json"></label><button type="button" class="btn" data-wa="guest">Continue without an account</button></div>
-  <p class="wnote">Signing in with Google turns on sync automatically: your progress is kept in your own Google Drive and follows you to every device. A username and password account only stays in this browser, so it will not follow you. Progress also belongs to the web address, so a new address starts empty. All of this is in Settings later.</p>`}
+  <div class="wacts"><button type="button" class="btn pri" data-wa="auth">Sign in with Google</button><label class="btn" style="cursor:pointer">Restore from a backup file<input type="file" class="wImp" accept=".json,application/json"></label><button type="button" class="btn" data-wa="guest">Continue without an account</button></div>
+  <p class="wnote">Signing in with Google keeps your progress under your name and syncs it automatically through your own Google Drive, so it follows you to every device. As a guest, progress stays in this browser only. Progress also belongs to the web address, so a new address starts empty. All of this is in Settings later.</p>`}
  const last=welS===WEL_N-1;
  return dots+h+`<div class="wnav">${welS>0?'<button type="button" class="btn" data-wn="-1">Back</button>':'<span></span>'}<div class="r">${last?'<button type="button" class="btn pri" data-wn="done">Start practicing</button>':'<button type="button" class="btn pri" data-wn="1">'+(welS===0?'Get started':'Next')+'</button>'}</div></div>`}
 function welDraw(focus){$('welB').innerHTML=welHtml();if(focus!==false){const h=$('welH');if(h)h.focus({preventScroll:true})}$('dWel').scrollTop=0}
