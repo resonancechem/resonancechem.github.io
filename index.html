@@ -3750,7 +3750,7 @@ function shBuyBg(id){const d=bgDef(id),I=shInv();if(!d||bgOwned(id)||shXp()<d.co
  document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-myc]');
   if(c){const id=c.dataset.myc,h=new Set(cfg.hide||[]);if(c.checked)h.delete(id);else h.add(id);
    if(Object.keys(COURSES).every(k=>h.has(k))){h.delete(id);c.checked=true;shToast('Keep at least one course selected.')}
-   cfg.hide=[...h];saveCfg();crsMenu();if(!myC().includes(cfg.course))setCourse(myC()[0]);else{try{cdRender()}catch(_){}}return}
+   cfg.hide=[...h];saveCfg();crsMenu();try{applyLogo()}catch(_){}if(!myC().includes(cfg.course))setCourse(myC()[0]);else{try{cdRender()}catch(_){}}return}
   if(e.target.id==='sFx'){cfg.fx=e.target.value;saveCfg();if(cfg.fx!=='off')fxBurst(false)}})})();
 
 var CC=0;
@@ -3907,16 +3907,16 @@ function applyLogo(){return applyLogo2();const l=LOGOS.find(x=>x.id===cfg.logo)|
  const f=l.svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" ').replace('0 0 48 48','-6 -6 60 60').replace('>','><style>'+css+'</style><rect x="-40" y="-40" width="160" height="160" fill="'+c.bg+'" stroke="none"/>');
  $('fav').href='data:image/svg+xml,'+encodeURIComponent(f)}
 
-function resUnits(){try{return UNITS.map(u=>mastery(u.id)>=.75)}catch(e){return UNITS.map(()=>false)}}
+function resUnits(){try{const ids=(typeof myC==='function'?myC():[cfg.course||'orgo']),out=[];for(const id of ids){const co=COURSES[id];if(!co)continue;for(const u of co.units){const l=secsOf(u);out.push(l.length&&l.reduce((a,s)=>a+secM(u,s),0)/l.length>=.75)}}return out.length?out:UNITS.map(()=>false)}catch(e){return UNITS.map(()=>false)}}
 function resMark(c,px,done,fresh){
- const N=36,per=N/done.length,P2=Math.PI*2;let t='';
+ const per=Math.max(1,Math.round(36/done.length)),N=per*done.length,P2=Math.PI*2;let t='';
  for(let i=0;i<N;i++){const a=-Math.PI/2+P2*(i+.5)/N,on=done[Math.floor(i/per)],nw=on&&fresh&&Math.floor(i/per)===fresh.u;
   t+=`<path class="${on?'rt on':'rt'}${nw?' nw':''}" style="${nw?'animation-delay:'+(i%per)*.12+'s':''}" d="M${(32+24.6*Math.cos(a)).toFixed(2)} ${(32+24.6*Math.sin(a)).toFixed(2)}L${(32+28.2*Math.cos(a)).toFixed(2)} ${(32+28.2*Math.sin(a)).toFixed(2)}" stroke="${c.acc}" stroke-width="2" stroke-opacity="${on?1:.22}"/>`}
  const lobe=(ang,col)=>`<g transform="translate(32 32) rotate(${ang})"><path d="M0 0C4.2 -10.5 16 -7.7 16 0C16 7.7 4.2 10.5 0 0Z" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2.2"/></g>`;
  const star=(x,y,r)=>`<path class="rs" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c.acc2}"/>`;
  return `<svg class="mark" width="${px}" height="${px}" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="29.4" stroke="${c.acc}" stroke-width="2.6"/><circle cx="32" cy="32" r="23.6" stroke="${c.acc}" stroke-width="1.6"/>${t}${lobe(-18,c.acc)}${lobe(162,c.acc2)}${star(32,13.5,3)}${star(32,50.5,3)}<circle cx="32" cy="32" r="1.8" fill="${c.acc}" stroke="none"/></svg>`}
 function applyLogo2(){const c=(typeof effPal==="function"?effPal():curPal()),d=resUnits(),n=d.filter(Boolean).length;let fresh=null;
- try{const old=+(LS.get('rm_n_'+(ME||'guest'))||0);if(n>old){fresh={u:d.lastIndexOf(true)}}if(n!==old)LS.set('rm_n_'+(ME||'guest'),String(n))}catch(e){}
+ try{const old=+(LS.get('rm_n_'+(ME||'guest')+'_'+(typeof myC==='function'?myC().join('+'):''))||0);if(n>old){fresh={u:d.lastIndexOf(true)}}if(n!==old)LS.set('rm_n_'+(ME||'guest')+'_'+(typeof myC==='function'?myC().join('+'):''),String(n))}catch(e){}
  $('logo').innerHTML=resMark(c,46,d,fresh)+'<span class="wm">Resonance</span>';
  if($('aMark'))$('aMark').innerHTML=resMark(c,56,d,null);
  const f=resMark(c,64,d,null).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('viewBox="0 0 64 64"','viewBox="-4 -4 72 72"').replace('>','><rect x="-10" y="-10" width="84" height="84" rx="16" fill="'+c.bg+'" stroke="none"/>');
