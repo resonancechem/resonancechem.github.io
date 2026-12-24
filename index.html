@@ -722,6 +722,58 @@ body.po b,body.po strong,body.po .unit b,body.po .fb b{font-weight:600}
 .cp-card.loop{animation:cpLoop 1.2s cubic-bezier(.45,.05,.55,.95) 1}
 @keyframes cpLoop{0.00%{transform:translate(calc(var(--k,1)*0.0%),calc(var(--k,1)*-0.0%)) rotate(-0.0deg)}4.17%{transform:translate(calc(var(--k,1)*29.3%),calc(var(--k,1)*-3.2%)) rotate(-15.0deg)}8.33%{transform:translate(calc(var(--k,1)*56.5%),calc(var(--k,1)*-12.7%)) rotate(-30.0deg)}12.50%{transform:translate(calc(var(--k,1)*79.9%),calc(var(--k,1)*-27.8%)) rotate(-45.0deg)}16.67%{transform:translate(calc(var(--k,1)*97.9%),calc(var(--k,1)*-47.5%)) rotate(-60.0deg)}20.83%{transform:translate(calc(var(--k,1)*109.2%),calc(var(--k,1)*-70.4%)) rotate(-75.0deg)}25.00%{transform:translate(calc(var(--k,1)*113.0%),calc(var(--k,1)*-95.0%)) rotate(-90.0deg)}29.17%{transform:translate(calc(var(--k,1)*109.2%),calc(var(--k,1)*-119.6%)) rotate(-105.0deg)}33.33%{transform:translate(calc(var(--k,1)*97.9%),calc(var(--k,1)*-142.5%)) rotate(-120.0deg)}37.50%{transform:translate(calc(var(--k,1)*79.9%),calc(var(--k,1)*-162.2%)) rotate(-135.0deg)}41.67%{transform:translate(calc(var(--k,1)*56.5%),calc(var(--k,1)*-177.3%)) rotate(-150.0deg)}45.83%{transform:translate(calc(var(--k,1)*29.3%),calc(var(--k,1)*-186.8%)) rotate(-165.0deg)}50.00%{transform:translate(calc(var(--k,1)*0.0%),calc(var(--k,1)*-190.0%)) rotate(-180.0deg)}54.17%{transform:translate(calc(var(--k,1)*-29.3%),calc(var(--k,1)*-186.8%)) rotate(-195.0deg)}58.33%{transform:translate(calc(var(--k,1)*-56.5%),calc(var(--k,1)*-177.3%)) rotate(-210.0deg)}62.50%{transform:translate(calc(var(--k,1)*-79.9%),calc(var(--k,1)*-162.2%)) rotate(-225.0deg)}66.67%{transform:translate(calc(var(--k,1)*-97.9%),calc(var(--k,1)*-142.5%)) rotate(-240.0deg)}70.83%{transform:translate(calc(var(--k,1)*-109.2%),calc(var(--k,1)*-119.6%)) rotate(-255.0deg)}75.00%{transform:translate(calc(var(--k,1)*-113.0%),calc(var(--k,1)*-95.0%)) rotate(-270.0deg)}79.17%{transform:translate(calc(var(--k,1)*-109.2%),calc(var(--k,1)*-70.4%)) rotate(-285.0deg)}83.33%{transform:translate(calc(var(--k,1)*-97.9%),calc(var(--k,1)*-47.5%)) rotate(-300.0deg)}87.50%{transform:translate(calc(var(--k,1)*-79.9%),calc(var(--k,1)*-27.8%)) rotate(-315.0deg)}91.67%{transform:translate(calc(var(--k,1)*-56.5%),calc(var(--k,1)*-12.7%)) rotate(-330.0deg)}95.83%{transform:translate(calc(var(--k,1)*-29.3%),calc(var(--k,1)*-3.2%)) rotate(-345.0deg)}100.00%{transform:translate(calc(var(--k,1)*-0.0%),calc(var(--k,1)*-0.0%)) rotate(-360.0deg)}}
 
+/* Friend battle */
+.bt{max-width:920px}
+.bt-c{margin-top:18px}.bt-c h3,.bt-pnl h3{font:400 24px/1.2 var(--serif);margin:0 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bt-chip{font:500 14px var(--sc);letter-spacing:.06em;padding:3px 11px;border-radius:99px;background:var(--faint);color:var(--ink)}.bt-chip.on{background:var(--okbg)}.bt-chip.off{background:color-mix(in srgb,var(--no) 16%,var(--card))}
+.bt-pick{display:flex;flex-wrap:wrap;gap:8px}.bt-p{display:flex;align-items:flex-end;justify-content:center;min-width:86px;height:92px;padding:8px;border-radius:12px;border:2px solid transparent;background:var(--faint);cursor:pointer}.bt-p:hover{background:color-mix(in srgb,var(--acc) 12%,var(--faint))}.bt-p.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.bsp{display:block;flex:none}
+.bt-code{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}.bt-code code{font:600 26px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;padding:4px 12px;border-radius:10px;background:var(--faint)}
+.bt-err{color:var(--no);font-size:17px;min-height:0;margin-top:6px}.bt-err:empty{display:none}
+.bt-frs{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}.bt-fr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--faint)}.bt-fn{display:grid}.bt-fn small{font-size:14px}.bt-fa{display:flex;gap:8px}
+.bt-add{display:flex;gap:8px;flex-wrap:wrap}.bt-add input{flex:1 1 170px;min-width:0;padding:9px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.bt-ban{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-radius:12px;background:var(--okbg);margin-top:16px;font-size:19px}.bt-ba{display:flex;gap:8px}
+.bt-how{padding-left:20px;margin:0 0 10px;display:grid;gap:8px}
+.bt-tag{display:inline-block;font:500 13px var(--sc);letter-spacing:.06em;padding:1px 10px;border-radius:99px;color:#2a2326;vertical-align:middle}.bt-tag.easy{background:#cfe8c8}.bt-tag.medium{background:#f3e3b3}.bt-tag.hard{background:#f0c3b8}
+.bt-top{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}.bt-vs{font:400 22px var(--serif);color:var(--mut)}
+.bt-hp .bar{height:14px}.bt-hp .bar i{display:block;height:100%;background:#4f9a5f;transition:width .5s steps(10)}.bt-hp .bar.low i{background:#c9483e}
+.bt-nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px;font-size:18px}.bt-nm span{font-size:15px;color:var(--mut)}
+.bt-arena{position:relative;height:320px;margin-top:12px;border-radius:var(--r1);background-size:cover;background-position:center 70%;overflow:hidden;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 40%,transparent)}
+.bt-arena.over{filter:saturate(.7)}
+.bf{position:absolute;bottom:24px}.bf.me{left:9%}.bf.op{right:9%}
+.bf:after{content:'';position:absolute;left:6%;right:6%;bottom:-8px;height:12px;border-radius:50%;background:rgba(20,16,26,.28);z-index:-1}
+.bf.op .bsp{transform:scaleX(-1)}
+.bsh{position:absolute;inset:-16% -22%;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle,rgba(255,255,255,.04),rgba(150,205,255,.38));animation:btsh .7s steps(2) infinite;pointer-events:none}.bsh[hidden]{display:none}
+@keyframes btsh{50%{transform:scale(1.04);border-color:#cfe6ff}}
+.bfn{position:absolute;left:50%;top:-4px;font:700 30px var(--sc);color:#fff;white-space:nowrap;pointer-events:none;text-shadow:-2px -2px 0 #2a2326,2px -2px 0 #2a2326,-2px 2px 0 #2a2326,2px 2px 0 #2a2326;z-index:3}.bfn.dmg{color:#ff6b5a}.bfn.heal{color:#8cf09a}.bfn.miss{color:#efe6cc;font-size:23px}
+.bpl{position:absolute;bottom:35%;width:16px;height:16px;background:linear-gradient(#8cf09a,#8cf09a) center/100% 4px no-repeat,linear-gradient(#8cf09a,#8cf09a) center/4px 100% no-repeat;pointer-events:none}
+.bt-turn{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:4px 16px;border-radius:99px;background:rgba(20,16,26,.74);color:#fff;font:500 16px var(--sc);letter-spacing:.06em;white-space:nowrap}.bt-turn:empty{display:none}
+.bt-end{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.bt-end:empty{display:none}
+.bt-res{display:grid;gap:4px;text-align:center;padding:18px 40px;border-radius:16px;background:rgba(20,16,26,.8);color:#fff}.bt-res b{font:400 42px var(--serif)}.bt-res span{font-size:18px}
+.bt-log{min-height:28px;margin:10px 2px 6px;font-size:19px}
+.bt-pnl{margin-top:6px}
+.bt-mvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bt-mv{display:grid;gap:5px;text-align:left;padding:13px 16px;border-radius:14px;border:2px solid color-mix(in srgb,var(--ink) 38%,transparent);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .12s,background .12s}.bt-mv b{font:400 22px/1.1 var(--serif)}.bt-mv small{font-size:16px;color:var(--mut)}.bt-mv .bt-tag{justify-self:start}.bt-mv:hover:not(:disabled){background:var(--faint);transform:translateY(-2px)}.bt-mv:disabled{opacity:.45;cursor:not-allowed}
+.bt-topic{font-size:15px!important;color:var(--ink)!important}
+.bt-qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.bt-qh>b{font:400 24px var(--serif)}.bt-qh .bt-topic{font-size:16px;color:var(--mut)}.bt-tm{margin-left:auto;display:flex;align-items:center;gap:8px}.bt-tb{display:inline-block;width:120px;height:8px;border-radius:8px;background:var(--faint);overflow:hidden}.bt-tb i{display:block;height:100%;background:var(--acc);transition:width .5s linear}
+@media(max-width:600px){.bt-arena{height:230px}.bt-mvs{gap:8px}.bt-mv{padding:10px 12px}.bt-mv b{font-size:19px}.bt-top{grid-template-columns:1fr 1fr}.bt-vs{display:none}.bt-code code{font-size:21px}.bt-tm{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.bsh{animation:none}}
+.bt-fn small,.bt-code code{text-transform:none}
+
+.bt-arena{isolation:isolate;height:340px}
+.bt-hp .bar{height:18px;box-shadow:inset 0 0 0 2px var(--ink)}.bt-nm{font-size:19px}.bt-nm span{font-size:16px;font-weight:600;color:var(--ink)}
+.bf:after{left:2%;right:2%;bottom:-10px;height:14px;background:rgba(20,16,26,.34)}
+.bfn{font-size:42px;top:-14px}.bfn.miss{font-size:28px}
+.bt-turn{background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--ink);font-size:17px;top:12px}
+.bt-arena.mine .bf.me .bsw,.bt-arena:not(.mine):not(.over) .bf.op .bsw{animation:btbob .9s steps(2) infinite}
+@keyframes btbob{50%{transform:translateY(-5px)}}
+.bt-arena.over .bsw{animation:none!important}
+.bf.lose{filter:grayscale(1);opacity:.75;transform:translateY(8px)}
+.bsw.alt .bsp{filter:hue-rotate(160deg) saturate(1.1)}
+.bt-res{background:var(--card);color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 14px 0 -4px rgba(20,16,26,.25);transform:rotate(-1.2deg)}.bt-res.win{background:var(--okbg)}
+.bt-mv{border-left-width:9px}.bt-mv.easy{border-left-color:#7fbf7b}.bt-mv.medium{border-left-color:#e0b84a}.bt-mv.hard{border-left-color:#d9705c}
+.bt-tag{font-size:14px;padding:1px 11px}
+@media(max-width:600px){.bt-arena{height:250px}.bf.me{left:3%}.bf.op{right:3%}.bfn{font-size:32px}}
 </style></head><body><a class="skip" href="#main">Skip to main content</a>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
 <div id="cdbar" role="region" aria-label="Exam countdowns and tools"></div><div class="layout"><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main></div>
@@ -1678,7 +1730,7 @@ const IC={home:'<path d="M4 11l8-6.5L20 11v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 
  flask:'<path d="M9.5 3.5h5M10.5 3.5v5.8L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3l-5.3-8.7V3.5"/><path d="M8 15h8"/>',drop:'<path d="M12 3.5s6 6.2 6 10.7a6 6 0 0 1-12 0c0-4.5 6-10.7 6-10.7z"/>',mirror:'<path d="M9.5 6L4 12l5.5 6zM14.5 6L20 12l-5.5 6z"/><path d="M12 3v18" stroke-dasharray="2 2.5"/>',alkene:'<circle cx="5.5" cy="12" r="2"/><circle cx="18.5" cy="12" r="2"/><path d="M7.5 10.6h9M7.5 13.4h9"/>',alkyne:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 9.8h10M7 12h10M7 14.2h10"/>',swap:'<path d="M4 8h13l-3-3.2M20 16H7l3 3.2"/>',epoxide:'<path d="M12 5l8 13.5H4z"/><circle cx="12" cy="14" r="1.2"/>',radical:'<circle cx="12" cy="12" r="2.4"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18M18 6l-2.1 2.1M8.1 15.9L6 18"/>',route:'<path d="M4 18l5-6 4 3.5L20 7"/><path d="M15 7h5v5"/>',
  bond:'<path d="M5 19L19 5"/>',wedge:'<path d="M5 19L18.5 7.5L20 15z" fill="currentColor"/>',hash:'<path d="M6.6 16.7L7.6 18M8.85 13.8L10.95 16.5M11.1 10.9L14.3 15M13.3 8L17.7 13.5M15.6 5.1L21 12"/>',erase:'<path d="M4.5 15l9-9.2a2 2 0 0 1 2.8 0l2.9 2.9a2 2 0 0 1 0 2.8L11.5 19H7.5z"/><path d="M11.5 19H20"/>',hex:'<path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/>',pent:'<path d="M12 3.5l8 5.8-3 9.4H7l-3-9.4z"/>',sq:'<rect x="5" y="5" width="14" height="14" rx="1.2"/>',tri:'<path d="M12 5l8 14H4z"/>',tidy:'<path d="M4 20L14 10M14 5.5l1.2-2.5M18.5 9l2.5-1.2M19 4.5l-1.2 1.2M10 4v2.2M21 13.5h-2.2"/>',undo:'<path d="M9 6L4 11l5 5"/><path d="M4 11h9a5.5 5.5 0 0 1 0 11h-3"/>',trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7"/>'};
 Object.assign(IC,{home:'<path d="M3.5 11.5L12 4.2l8.5 7.3"/><path class="f" d="M6 10.4V20h12v-9.6L12 5z"/><path d="M6 10.4V20h12v-9.6"/><path class="g" d="M10 20v-4.6a2 2 0 0 1 4 0V20z"/><path d="M10 20v-4.6a2 2 0 0 1 4 0V20"/><path d="M16.4 5.6V8"/>',target:'<circle class="f" cx="12" cy="10.2" r="6.4"/><circle cx="12" cy="10.2" r="6.4"/><path d="M7.4 19.2h9.2l-1.5 2h-6.2z"/><path d="M8.7 8.2c.5-1.4 1.5-2.2 2.9-2.5"/><path d="M12 8.2l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z"/>',leaf:'<path class="f" d="M12 3c1.2 3.8 5.2 5.6 5.2 10.2a5.2 5.2 0 0 1-10.4 0C6.8 11 8 9.6 9 8.6c.3 1.5 1 2.3 1.9 2.5C10.3 7.9 11 5.4 12 3z"/><path d="M12 3c1.2 3.8 5.2 5.6 5.2 10.2a5.2 5.2 0 0 1-10.4 0C6.8 11 8 9.6 9 8.6c.3 1.5 1 2.3 1.9 2.5C10.3 7.9 11 5.4 12 3z"/><path d="M12 14.2c1 1 1.3 1.8 1.3 2.5"/>',spark:'<path class="f" d="M12 3.2l2 6.1 6.1 2-6.1 2-2 6.1-2-6.1-6.1-2 6.1-2z"/><path d="M12 3.2l2 6.1 6.1 2-6.1 2-2 6.1-2-6.1-6.1-2 6.1-2z"/>',check:'<path class="f" d="M12 3.4l1.9 5.2 5.4.2-4.3 3.4 1.5 5.3L12 14.4 7.5 17.5 9 12.2 4.7 8.8l5.4-.2z"/><path d="M12 3.4l1.9 5.2 5.4.2-4.3 3.4 1.5 5.3L12 14.4 7.5 17.5 9 12.2 4.7 8.8l5.4-.2z"/>',x:'<path class="f" d="M12 4c4.4 0 8 3.4 8 7.6 0 3.6-3 7.2-6.6 8.2-3.8 1-8-1.6-8.7-5.6C4 10 7.4 4 12 4z"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle class="f" cx="15" cy="7" r="2"/><circle cx="15" cy="7" r="2"/><circle class="f" cx="9" cy="17" r="2"/><circle cx="9" cy="17" r="2"/>',cloud:'<path class="f" d="M5 15.5c-2.6 0-3-3.8-.5-4.4C4 8 7.5 6.6 9.7 8.6 10.6 5.4 15 5 16.2 8c2.8-.7 4.8 2.4 3.4 4.6 2 .4 2.2 2.9.3 2.9z"/><path d="M5 15.5c-2.6 0-3-3.8-.5-4.4C4 8 7.5 6.6 9.7 8.6 10.6 5.4 15 5 16.2 8c2.8-.7 4.8 2.4 3.4 4.6 2 .4 2.2 2.9.3 2.9z"/><path d="M8.5 12c0-1.3 1.8-1.5 2-.3M13.2 11.4c.3-1.4 2.4-1.3 2.4 0"/><path d="M4 19c3 .6 5-.4 8 0s5 .6 8 0"/>',user:'<path class="f" d="M5 20.5c.9-3.8 3.7-5.8 7-5.8s6.1 2 7 5.8z"/><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20.5c.9-3.8 3.7-5.8 7-5.8s6.1 2 7 5.8z"/>',flask:'<path class="f" d="M12 3c1 3.6 5 5.4 5 9.6a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.6 1 2.4 1.8 2.6C10.2 7.8 11 5.4 12 3z"/><path d="M12 3c1 3.6 5 5.4 5 9.6a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.6 1 2.4 1.8 2.6C10.2 7.8 11 5.4 12 3z"/><path d="M4.5 20.5l15-2.2M4.5 18.4l15 2.2"/>',drop:'<path d="M9.8 3h4.4M10.6 3v4.6L6.4 16a3.6 3.6 0 0 0 3.3 5h4.6a3.6 3.6 0 0 0 3.3-5l-4.2-8.4V3"/><path class="f" d="M7.9 14.6h8.2l1.2 2.4a2.5 2.5 0 0 1-2.3 3.5H9a2.5 2.5 0 0 1-2.3-3.5z"/><circle cx="11" cy="17.2" r=".7"/><circle cx="13.6" cy="18.6" r=".6"/><path d="M13 5.2c.9-.4 1.4-1.2 1.2-2"/>',mirror:'<ellipse class="f" cx="12" cy="9" rx="5.8" ry="6.6"/><ellipse cx="12" cy="9" rx="5.8" ry="6.6"/><path d="M12 15.6v5.4M9.8 21h4.4"/><path d="M8.6 7.2c.4-1.2 1.4-2 2.6-2.2"/><path d="M16.8 2.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/>',alkene:'<path d="M12 21v-9.5"/><path class="g" d="M12 13.4C12 9 8.6 6.3 4.4 6.8c0 4.2 3.2 7 7.6 6.6z"/><path d="M12 13.4C12 9 8.6 6.3 4.4 6.8c0 4.2 3.2 7 7.6 6.6z"/><path class="f" d="M12 11.2c0-4 2.9-6.6 7.6-6.6 0 4-3 6.6-7.6 6.6z"/><path d="M12 11.2c0-4 2.9-6.6 7.6-6.6 0 4-3 6.6-7.6 6.6z"/><path d="M7.5 21h9"/>',alkyne:'<circle class="f" cx="9.1" cy="12" r="5.8"/><circle cx="9.1" cy="12" r="5.8"/><circle cx="9.1" cy="12" r="1.2"/><path d="M9.1 6.2v11.6M3.3 12h11.6M5 7.9l8.2 8.2M13.2 7.9L5 16.1"/><path d="M14.9 12H21M19 10.2l2 1.8-2 1.8"/>',swap:'<path d="M12 3.5v17.5M9 21h6"/><path class="f" d="M12 5.2h6.2l2 2.1-2 2.1H12z"/><path d="M12 5.2h6.2l2 2.1-2 2.1H12z"/><path class="g" d="M12 11.2H5.8l-2 2.1 2 2.1H12z"/><path d="M12 11.2H5.8l-2 2.1 2 2.1H12z"/>',epoxide:'<path d="M8 3.8h8M9 3.8V7M15 3.8V7"/><path class="f" d="M7 7h10v1.6a2.2 2.2 0 0 1 .5 1.4v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9A2.2 2.2 0 0 1 7 8.6z"/><path d="M7 7h10v1.6a2.2 2.2 0 0 1 .5 1.4v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-9A2.2 2.2 0 0 1 7 8.6z"/><rect x="9.2" y="12" width="5.6" height="4" rx=".8" fill="var(--card)"/>',radical:'<path d="M12 2.6v2M9.2 4.6h5.6M8 7h8l1.1 10.2H6.9z"/><path class="f" d="M8 7h8l1.1 10.2H6.9z"/><path d="M8.2 20.2h7.6"/><path class="s" d="M12 9.6c1.3 1.7 2.1 2.6 2.1 4.2a2.1 2.1 0 0 1-4.2 0c0-1.6.8-2.5 2.1-4.2z" fill="var(--acc2)"/><path d="M3.3 6.5l1 1M20.7 6.5l-1 1M3 12h1.6M21 12h-1.6"/>',route:'<path class="f" d="M5 4.4h11.2a2.3 2.3 0 0 1 2.3 2.3V19H7.3A2.3 2.3 0 0 1 5 16.7z"/><path d="M5 4.4h11.2a2.3 2.3 0 0 1 2.3 2.3V19H7.3A2.3 2.3 0 0 1 5 16.7z"/><path d="M5 16.7a2.3 2.3 0 0 1 2.3-2.3h11.2"/><path d="M11.8 6.8l.9 2 2.1.3-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.3z" fill="var(--card)"/>'});
-Object.assign(IC,{exam:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',flag:'<path d="M6 20V4M6 5h11l-2.5 3.5L17 12H6"/>'});const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${((window.ICS||{})[(typeof cfg!=='undefined'&&cfg.style)||'carved']||{})[n]||IC[n]}</svg>`;
+Object.assign(IC,{swords:'<path d="M5 19L17 7M14 5.5L19 5l-.5 4.5"/><path d="M19 19L7 7M10 5.5L5 5l.5 4.5"/><path d="M4 16.5l3.5 3.5M20 16.5L16.5 20"/>',exam:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',flag:'<path d="M6 20V4M6 5h11l-2.5 3.5L17 12H6"/>'});const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${((window.ICS||{})[(typeof cfg!=='undefined'&&cfg.style)||'carved']||{})[n]||IC[n]}</svg>`;
 const RING='<svg class="rg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const UICON={found:'flask',acid:'drop',stereo:'mirror',alkene:'alkene',alkyne:'alkyne',subst:'swap',oxy:'epoxide',rad:'radical',synth:'route'};
 
@@ -4038,12 +4090,12 @@ const $=id=>document.getElementById(id);let view='home',unit=null,skill='mixed',
 function chrome(){try{frzApply();bgApply()}catch(e){console.error(e)}const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
  $('stats').innerHTML=cfg.quiet?'':`<span>${ic('leaf',19)}${streak} day streak</span><button type="button" class="xpb" data-tool="shop" aria-label="Open the XP shop. You have ${P.xp} XP">${ic('spark',19)}${P.xp} XP</button>`;
  $('user').innerHTML=pfAv(32);$('user').setAttribute('aria-label',ME?'Your profile, '+NAME():'Your profile');$('user').classList.toggle('on',view==='profile');$('logb').hidden=!!ME;try{applyLogo()}catch(e){};
- $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review${srN()?' <small>('+srN()+' due)</small>':''}</div></button><button class="ni ${view==='exams'||view==='exam'?'on':''}" data-go="exams">${ic('exam',19)}<div>Practice exams</div></button><button class="ni ${view==='daily'?'on':''}" data-go="daily">${ic('spark',19)}<div>Daily five</div></button><button class="ni ${view==='notebook'?'on':''}" data-go="notebook">${ic('flag',19)}<div>Mistake notebook${NB().length?' <small>('+NB().length+')</small>':''}</div></button><h4>Units</h4>`+
+ $('nav').innerHTML=`<button class="ni ${view==='home'?'on':''}" data-go="home">${ic('home',19)}<div>Home</div></button><button class="ni ${skill==='smart'&&view==='unit'?'on':''}" data-go="smart">${ic('target',19)}<div>Smart review${srN()?' <small>('+srN()+' due)</small>':''}</div></button><button class="ni ${view==='exams'||view==='exam'?'on':''}" data-go="exams">${ic('exam',19)}<div>Practice exams</div></button><button class="ni ${view==='daily'?'on':''}" data-go="daily">${ic('spark',19)}<div>Daily five</div></button><button class="ni ${view==='battle'?'on':''}" data-go="battle">${ic('swords',19)}<div>Friend battle</div></button><button class="ni ${view==='notebook'?'on':''}" data-go="notebook">${ic('flag',19)}<div>Mistake notebook${NB().length?' <small>('+NB().length+')</small>':''}</div></button><h4>Units</h4>`+
   UNITS.map(u=>{const on=view==='unit'&&skill!=='smart'&&unit.id===u.id;return`<button class="ni ${on?'on':''}" data-go="${u.id}">${ic(UICON[u.id],19)}<div>${u.t}<div class="bar"><i style="width:${mastery(u.id)*100}%"></i></div></div></button>`+(on?secsOf(u).map(s=>`<button class="sub ${skill===s.id?'on':''}" data-go="${u.id}" data-skill="${s.id}"><span>${s.l}</span><i style="--p:${secM(u,s)*100}%"></i></button>`).join(''):'')}).join('');
  $('nav').classList.remove('open');cdRender()}
 function home(){document.body.classList.remove('exm');view='home';chrome();const dn=P.day.d===today()?P.day.n:0,h=new Date().getHours(),gr=h<12?'Good morning':h<18?'Good afternoon':'Good evening',lu=P.last&&UNITS.find(u=>u.id===P.last.u);
  $('main').innerHTML=`<section class="welcome"><div class="hero" id="hero">${sceneHtml()}</div><div class="eyebrow">${COURSES[cfg.course||'orgo'].eyebrow()}</div><h1>${gr}${ME?', '+NAME():''}.</h1><p class="lede">Pick a unit and work at your own pace, or let Smart review choose what needs the most attention.</p>
- <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',17)}Smart review</button><button class="btn" data-go="daily">${ic('spark',17)}Daily five</button></div>
+ <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',17)}Smart review</button><button class="btn" data-go="daily">${ic('spark',17)}Daily five</button><button class="btn" data-go="battle">${ic('swords',17)}Battle a friend</button></div>
  ${cfg.quiet?'':`<div class="goal"><span class="mono">Today: ${Math.min(dn,10)} of 10</span><div class="bar"><i style="width:${Math.min(dn,10)*10}%"></i></div></div>`}</section>
  ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name. Signing in with Google also lets you sync across devices (Settings).</p>'}
  <h2 class="sec">Units</h2><div class="shelf">${UNITS.map(u=>{const m=mastery(u.id),n=P.u[u.id]?.n||0,l=secsOf(u),st=l.filter(s=>(P.q?.[u.id+'.'+s.id]?.n||0)>0).length;return`<button class="unit" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],28)}</span><b>${u.t}</b><span class="d">${u.d}</span><div><div class="bar"><i style="width:${m*100}%"></i></div><div class="lv">${level(m)} · ${Math.round(m*100)}% · ${st} of ${l.length} sections · ${n} solved</div></div></button>`}).join('')}</div>`;
@@ -4128,5 +4180,226 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
 $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo();
 crsInit();sync();loadP();home();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
+/* ===== Friend battle: live, turn based, peer to peer (PeerJS) ===== */
+var BT_MOVES={
+ quick:{n:'Quick Strike',diff:'easy',dmg:10,d:'One easy question. Small damage.'},
+ big:{n:'Big Strike',diff:'hard',dmg:25,d:'One hard question from a topic you find difficult. Big damage.'},
+ guard:{n:'Guard',diff:'medium',d:'One medium question. Halves the next hit you take.'},
+ mend:{n:'Mend',diff:'medium',heal:15,uses:3,d:'One medium question. Restores 15 HP. Three uses per battle.'}
+};
+var BT_HP=60,BT_SECS=90,BT_CODE_RE=/^RSN-[A-HJ-NP-Z2-9]{8}$/;
+var BT={peer:null,st:'off',err:'',conn:null,pend:null,inc:null,B:null,fr:[],tick:null,lib:null,pickKey:{}};
+function btD(){const b=P.bt||(P.bt={});if(!b.fr)b.fr=[];if(!b.w)b.w=0;if(!b.l)b.l=0;if(!b.id||!BT_CODE_RE.test(b.id)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(8);crypto.getRandomValues(r);b.id='RSN-'+[...r].map(x=>A[x%A.length]).join('');saveP()}return b}
+function btCfg(){return window.__peerCfg||{}}
+function btRoster(){const sv=pfSv();return[...pfCat().filter(x=>sv>=x.at),{k:'cardinal',g:'Birds',l:'Cardinal',at:0,src:'art/cp_cardinal.webp',n:8,w:235,h:280},{k:'bison',g:'Animals',l:'Sky bison',at:0,src:'art/s_bisonfly12r.png',n:12,w:300,h:219}]}
+function btFighter(k){const r=btRoster();return r.find(x=>x.k===k)||r.find(x=>x.k==='an_fox')||r[0]}
+function btMine(){const b=btD();if(b.f&&btRoster().some(x=>x.k===b.f))return b.f;const a=P.av&&P.av.k;if(btRoster().some(x=>x.k===a))return a;const ro=btRoster().filter(x=>x.g!=='Fairies'),h=[...b.id].reduce((q,c)=>q+c.charCodeAt(0),0);return ro[h%ro.length].k}
+function btSpr(it,h){const w=Math.round(h*it.w/it.h);return`<i class="bsp" data-n="${it.n}" style="width:${w}px;height:${h}px;background:url(${it.src}) 0 0/${it.n*100}% 100% no-repeat"></i>`}
+function btName(){return ME?(String(pfName()).replace(/[<>&"']/g,'').slice(0,16)||'Player'):'Guest '+btD().id.slice(-3)}
+function btClean(s,d){return String(s==null?d:s).replace(/[\u0000-\u001f<>&"'`]/g,'').trim().slice(0,16)||d}
+function btLib(){if(window.Peer)return Promise.resolve();if(BT.lib)return BT.lib;return BT.lib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='lib/peerjs.min.js';s.onload=()=>window.Peer?res():rej(new Error('PeerJS missing'));s.onerror=()=>{BT.lib=null;rej(new Error('Could not load the connection library'))};document.head.appendChild(s)})}
+
+/* ---------- connection ---------- */
+function btOnline(){const b=btD();if(BT.peer&&!BT.peer.destroyed&&BT.peer.id===b.id&&BT.st!=='off')return;BT.st='connecting';BT.err='';btLobbyUpdate();
+ btLib().then(()=>{if(view!=='battle')return;try{BT.peer&&BT.peer.destroy()}catch(_){}const p=new Peer(b.id,{debug:0,...btCfg()});BT.peer=p;
+  p.on('open',()=>{BT.st='on';BT.err='';btLobbyUpdate()});
+  p.on('connection',c=>btIncoming(c));
+  p.on('disconnected',()=>{if(BT.peer===p&&!p.destroyed){BT.st='connecting';btLobbyUpdate();setTimeout(()=>{try{p.reconnect()}catch(_){}},1500)}});
+  p.on('error',e=>{const t=e&&e.type;
+   if(t==='unavailable-id'){BT.st='off';BT.err='This friend code is already open in another tab or on another device. Close it there, then press Try again.';btLobbyUpdate();return}
+   if(t==='peer-unavailable'){if(BT.pend){const n=BT.pend.nick;btPendEnd();BT.err=n+' is not online right now. They need to open Friend battle first.';btLobbyUpdate()}return}
+   if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){BT.st='off';BT.err='Could not reach the connection service. Check your internet and press Try again.';btLobbyUpdate();return}
+   console.warn('peer',e)})
+ }).catch(e=>{BT.st='off';BT.err=e.message||'Could not start.';btLobbyUpdate()})}
+function btOffline(){try{BT.conn&&BT.conn.close()}catch(_){}try{BT.peer&&BT.peer.destroy()}catch(_){}BT.peer=null;BT.conn=null;BT.pend=null;BT.inc=null;BT.st='off'}
+function btPendEnd(){if(BT.pend){clearTimeout(BT.pend.to);try{BT.pend.c&&BT.pend.c.close()}catch(_){}}BT.pend=null}
+function btSend(o){try{BT.conn&&BT.conn.open&&BT.conn.send(JSON.stringify(o))}catch(e){console.warn(e)}}
+function btParse(d){try{const o=typeof d==='string'?JSON.parse(d):d;return o&&typeof o==='object'&&typeof o.t==='string'?o:null}catch(_){return null}}
+function btChallenge(code,nick){if(BT.st!=='on'||BT.B||BT.pend||BT.inc)return;BT.err='';
+ const c=BT.peer.connect(code,{reliable:true,serialization:'json'});BT.pend={c,code,nick,to:setTimeout(()=>{if(BT.pend&&BT.pend.c===c){btPendEnd();BT.err=nick+' did not answer.';btLobbyUpdate()}},30000)};
+ c.on('open',()=>{try{c.send(JSON.stringify({t:'ch',n:btName(),f:btMine(),v:1}))}catch(_){}});
+ c.on('data',d=>btPendMsg(c,btParse(d)));c.on('close',()=>{if(BT.pend&&BT.pend.c===c){btPendEnd();if(!BT.B){BT.err=nick+' closed the connection.';btLobbyUpdate()}}});c.on('error',()=>{});btLobbyUpdate()}
+function btPendMsg(c,m){if(!m||!BT.pend||BT.pend.c!==c)return;
+ if(m.t==='ok'){const p=BT.pend;clearTimeout(p.to);BT.pend=null;BT.conn=c;c.removeAllListeners&&c.removeAllListeners('data');c.on('data',d=>btMsg(btParse(d)));c.on('close',()=>btLost(c));const first=Math.random()<.5?'me':'op';btSend({t:'go',first:first==='me'?'me':'you'});btStart({name:p.nick,f:m.f,code:p.code},first)}
+ else if(m.t==='no'||m.t==='busy'){const n=BT.pend.nick;btPendEnd();BT.err=m.t==='no'?n+' declined.':n+' is busy right now.';btLobbyUpdate()}}
+function btIncoming(c){
+ c.on('data',d=>{const m=btParse(d);if(!m)return;
+  if(BT.conn===c){btMsg(m);return}
+  if(m.t!=='ch'||m.v!==1){try{c.close()}catch(_){}return}
+  if(BT.B||BT.inc||BT.pend||BT.st!=='on'){try{c.send(JSON.stringify({t:'busy'}))}catch(_){}setTimeout(()=>{try{c.close()}catch(_){}},400);return}
+  const fr=btD().fr.find(x=>x.c===c.peer);BT.inc={c,name:btClean(m.n,'A friend'),f:String(m.f||''),code:c.peer,known:!!fr,nick:fr?fr.n:null,to:setTimeout(()=>btDecline(),30000)};btLobbyUpdate()});
+ c.on('close',()=>{if(BT.inc&&BT.inc.c===c){clearTimeout(BT.inc.to);BT.inc=null;btLobbyUpdate()}else if(BT.conn===c)btLost(c)});c.on('error',()=>{})}
+function btAccept(){const i=BT.inc;if(!i)return;clearTimeout(i.to);BT.inc=null;BT.conn=i.c;try{i.c.send(JSON.stringify({t:'ok',n:btName(),f:btMine()}))}catch(_){}BT.waitGo={name:i.nick||i.name,f:i.f,code:i.code};btLobbyUpdate()}
+function btDecline(){const i=BT.inc;if(!i)return;clearTimeout(i.to);BT.inc=null;try{i.c.send(JSON.stringify({t:'no'}))}catch(_){}setTimeout(()=>{try{i.c.close()}catch(_){}},400);btLobbyUpdate()}
+
+/* ---------- question choice ---------- */
+function btKinds(){return['mc','type','draw']}
+function btSkills(){const out=[];for(const id of myC()){const co=COURSES[id];if(!co)continue;for(const u of co.units)for(const sec of secsOf(u))for(const k of sec.sk){if(UNC&&k.g)continue;const s=P.s?.[u.id+'.'+k.id],n=s?s.n:0;out.push({u,sec,k,n,acc:n?Math.min(1,s.c/n):null})}}return out}
+function btPool(diff){const all=btSkills(),tried=all.filter(x=>x.n>=2);
+ if(diff==='hard'){const w=tried.filter(x=>x.acc<.7).sort((a,b)=>a.acc-b.acc||b.n-a.n);if(w.length)return w.slice(0,Math.max(3,Math.ceil(w.length*.35)));
+  const t=tried.slice().sort((a,b)=>a.acc-b.acc);if(t.length>=4)return t.slice(0,Math.max(3,Math.ceil(t.length*.3)));return all.filter(x=>!x.n)}
+ if(diff==='easy'){const e=tried.filter(x=>x.acc>=.75).sort((a,b)=>b.acc-a.acc||b.n-a.n);if(e.length>=3)return e.slice(0,Math.max(6,Math.ceil(e.length*.6)));return all}
+ return tried.length>=3?tried:all}
+function btPickSkill(diff){const p=btPool(diff);return p[Math.floor(Math.random()*p.length)]}
+function btGen(diff,pre){let last=null;for(let i=0;i<40;i++){const s=(i===0&&pre)?pre:btPickSkill(diff);if(!s)continue;try{const g=s.k.gen();if(!btKinds().includes(g.kind))continue;if(diff==='easy'&&g.kind==='draw'&&i<30)continue;return{...g,u:s.u,sec:s.sec,s:s.k}}catch(e){last=e}}throw last||new Error('No question')}
+
+/* ---------- battle state ---------- */
+function btStart(opp,first){BT.waitGo=null;BT.B={opp,me:{hp:BT_HP,mend:BT_MOVES.mend.uses,guard:false},op:{hp:BT_HP,guard:false},turn:first,phase:first==='me'?'moves':'wait',log:[],q:null,hard:null,rm:{me:false,op:false},over:null,ts:Date.now()};
+ BT.pend&&btPendEnd();const B_=BT.B;B_.lastRx=Date.now();clearInterval(BT.hb);BT.hb=setInterval(()=>{const B=BT.B;if(!B||B.phase==='over'){clearInterval(BT.hb);return}btSend({t:'ping'});if(Date.now()-B.lastRx>(window.__btHb||45000)){B.noRec=true;B.gone=true;btOver('win',B.opp.name+' lost connection.')}},5000);btRender();btLog(first==='me'?'You go first.':opp.name+' goes first.')}
+function btLost(c){if(BT.conn!==c)return;BT.conn=null;const B=BT.B;if(B&&B.phase!=='over'){B.noRec=true;B.gone=true;btOver('win',B.opp.name+' left the battle.')}else if(B){B.gone=true;btPanel()}
+ else if(BT.waitGo){BT.waitGo=null;BT.err='The connection dropped before the battle started.';btLobbyUpdate()}}
+function btMsg(m){if(!m)return;const B=BT.B;if(B)B.lastRx=Date.now();if(m.t==='ping')return;
+ if(m.t==='go'&&!B&&BT.waitGo){const w=BT.waitGo;btStart(w,m.first==='you'?'me':'op');return}
+ if(!B)return;
+ if(m.t==='bye'){if(B.phase!=='over'){B.noRec=true;B.gone=true;btOver('win',B.opp.name+' left the battle.')}return}
+ if(m.t==='rm'){B.rm.op=true;btMaybeRematch();btPanel();return}
+ if(B.phase==='over')return;
+ if(m.t==='mv'&&B.turn==='op')btOppMove(m);
+ else if(m.t==='st'&&B.sentMv)btStMsg(m)}
+function btLog(t){const B=BT.B;if(!B)return;B.log.push(t);const e=document.getElementById('btLog');if(e)e.textContent=t}
+function btClamp(n,a,b){n=+n;return isFinite(n)?Math.max(a,Math.min(b,Math.round(n))):a}
+function btOppMove(m){const B=BT.B;let key=BT_MOVES[m.m]?m.m:'skip';const mv=BT_MOVES[key],ok=key!=='skip'&&!!m.ok;let hit=0;
+ if(key==='skip'){btLog(B.opp.name+' ran out of time.')}
+ else if(!ok){btLog(B.opp.name+' tried '+mv.n+' and missed.');btFx('op','miss')}
+ else{btFx('op','act',key);
+  if(mv.dmg){hit=mv.dmg;const g=B.me.guard;if(g)hit=Math.ceil(hit/2);B.me.hp=Math.max(0,B.me.hp-hit);btLog(B.opp.name+' used '+mv.n+(g?'. Your guard softened it. ':'. ')+'You lost '+hit+' HP.')}
+  else if(key==='guard'){B.op.guard=true;btLog(B.opp.name+' raised a guard.')}
+  else{const h=Math.min(BT_HP-B.op.hp,mv.heal);B.op.hp+=h;btLog(B.opp.name+' mended and recovered '+h+' HP.');btFx('op','heal')}}
+ B.me.guard=false;btSend({t:'st',hp:B.me.hp});
+ if(hit)setTimeout(()=>btFx('me','hurt',hit),420);
+ btHud();
+ if(B.me.hp<=0){btOver('lose');return}
+ B.turn='me';B.sentMv=false;if(B.phase!=='review')B.phase='moves';btPanel()}
+function btStMsg(m){const B=BT.B;B.sentMv=false;const hp=btClamp(m.hp,0,BT_HP);
+ if(B.lastMove==='quick'||B.lastMove==='big'){const d=B.op.hp-hp;if(d>0){B.op.hp=hp;setTimeout(()=>btFx('op','hurt',d),420);btLog(B.lastLog+' '+B.opp.name+' lost '+d+' HP.')}else btLog(B.lastLog+' '+B.opp.name+' took no damage.')}
+ btHud();if(B.op.hp<=0)btOver('win')}
+function btOver(r,why){const B=BT.B;if(!B||B.phase==='over')return;B.phase='over';B.over=r;B.why=why||'';clearInterval(B.timer);
+ if(!B.noRec){const b=btD();if(r==='win')b.w++;else b.l++;saveP()}
+ const msg=r==='win'?'Victory':'Defeat';btLog(why||(r==='win'?'You won the battle.':'You lost the battle.'));btHud();btPanel();
+ const a=document.getElementById('btArena');if(a){a.classList.add('over');const l=a.querySelector('.bf.'+(r==='lose'?'me':'op'));l&&l.classList.add('lose')}}
+function btMaybeRematch(){const B=BT.B;if(B&&B.rm.me&&B.rm.op){const first=B.over==='lose'?'me':'op';const o=B.opp;B.noRec=false;btStart(o,first)}}
+function btQuit(){const B=BT.B;if(B&&B.phase!=='over'){const b=btD();b.l++;saveP();btSend({t:'bye'})}try{BT.conn&&BT.conn.close()}catch(_){}BT.conn=null;BT.B=null;BT.waitGo=null;btStopTimer()}
+
+/* ---------- my moves ---------- */
+function btUse(m){const B=BT.B;if(!B||B.turn!=='me'||B.phase!=='moves')return;const mv=BT_MOVES[m];if(m==='mend'&&B.me.mend<=0)return;if(m==='mend'&&B.me.hp>=BT_HP)return;if(m==='guard'&&B.me.guard)return;
+ let g;try{g=btGen(mv.diff,m==='big'?B.hard:null)}catch(e){console.error(e);btLog('Could not make a question. Try another move.');return}
+ B.q={m,g,t0:Date.now(),left:BT_SECS};B.phase='q';btPanel();btStartTimer()}
+function btStopTimer(){const B=BT.B;if(B&&B.timer){clearInterval(B.timer);B.timer=null}}
+function btStartTimer(){const B=BT.B;btStopTimer();B.timer=setInterval(()=>{if(!B.q||B.q.done){btStopTimer();return}B.q.left=Math.max(0,BT_SECS-Math.floor((Date.now()-B.q.t0)/1000));const t=document.getElementById('btTm'),f=document.getElementById('btTf');if(t)t.textContent=B.q.left+'s';if(f)f.style.width=(B.q.left/BT_SECS*100)+'%';if(B.q.left<=0)btAnswer(false,true)},500)}
+function btAnswer(ok,timeout){const B=BT.B;if(!B||!B.q||B.q.done)return;B.q.done=true;btStopTimer();const q=B.q,mv=BT_MOVES[q.m];
+ const old=cur;try{cur={u:q.g.u,sec:q.g.sec,s:q.g.s,...q.g};rec(q.g.u.id,q.g.sec.id,q.g.s.id,ok);nbTrack(ok);chrome()}catch(e){console.error(e)}finally{cur=old}
+ q.ok=ok;q.timeout=!!timeout;B.turn='op';B.op.guard=false;B.sentMv=true;B.lastMove=q.m;B.hard=null;
+ if(!ok){btSend({t:'mv',m:timeout?'skip':q.m,ok:false});B.lastLog='You used '+mv.n+(timeout?' but time ran out.':' and missed.');btLog(B.lastLog);btFx('me','miss');B.sentMv=false;B.lastMove='miss'}
+ else{btSend({t:'mv',m:q.m,ok:true});btFx('me','act',q.m);
+  if(q.m==='guard'){B.me.guard=true;B.lastLog='You raised a guard.'}
+  else if(q.m==='mend'){const h=Math.min(BT_HP-B.me.hp,mv.heal);B.me.hp+=h;B.me.mend--;B.lastLog='You mended and recovered '+h+' HP.';btFx('me','heal')}
+  else B.lastLog='You used '+mv.n+'.';
+  btLog(B.lastLog);if(q.m==='guard'||q.m==='mend')B.sentMv=false}
+ B.phase='review';btHud();btPanel()}
+function btContinue(){const B=BT.B;if(!B)return;B.phase=B.turn==='me'?'moves':'wait';B.q=null;btPanel()}
+
+/* ---------- effects ---------- */
+function btFx(side,kind,arg){const a=document.getElementById('btArena');if(!a)return;const f=a.querySelector('.bf.'+(side==='me'?'me':'op')),sp=f&&f.querySelector('.bsw');if(!f)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,dir=side==='me'?1:-1;
+ const pop=(txt,cls)=>{const e=document.createElement('b');e.className='bfn '+cls;e.textContent=txt;f.appendChild(e);if(!rm)e.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-46px)',opacity:1,offset:.7},{transform:'translate(-50%,-58px)',opacity:0}],{duration:1100,easing:'steps(8)'});setTimeout(()=>e.remove(),1100)};
+ if(kind==='act'&&(arg==='quick'||arg==='big')&&!rm){f.animate([{transform:'translateX(0)'},{transform:`translateX(${dir*(arg==='big'?110:70)}px)`,offset:.45},{transform:'translateX(0)'}],{duration:arg==='big'?650:480,easing:'steps(7)'});if(arg==='big'){a.animate([{transform:'translate(0,0)'},{transform:'translate(-3px,2px)'},{transform:'translate(3px,-2px)'},{transform:'translate(0,0)'}],{duration:260,delay:330,easing:'steps(4)'})}}
+ if(kind==='act'&&arg==='guard'){const s=f.querySelector('.bsh');s&&(s.hidden=false)}
+ if(kind==='hurt'){pop('-'+arg,'dmg');if(!rm){sp.animate([{filter:'none',transform:'translateX(0)'},{filter:'brightness(2.4) saturate(0)',transform:`translateX(${-dir*8}px)`},{filter:'none',transform:'translateX(0)'},{filter:'brightness(2.4) saturate(0)',transform:`translateX(${-dir*5}px)`},{filter:'none',transform:'translateX(0)'}],{duration:420,easing:'steps(5)'})}
+  const s=f.querySelector('.bsh');if(s&&!(side==='me'?BT.B.me.guard:BT.B.op.guard))s.hidden=true}
+ if(kind==='heal'){pop('+'+BT_MOVES.mend.heal,'heal');if(!rm)for(let i=0;i<6;i++){const e=document.createElement('i');e.className='bpl';e.style.left=(20+i*12)+'%';f.appendChild(e);e.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-60px)',opacity:0}],{duration:900,delay:i*70,easing:'steps(6)',fill:'both'});setTimeout(()=>e.remove(),1500)}}
+ if(kind==='miss')pop('Miss','miss')}
+
+/* ---------- rendering ---------- */
+function btOpen(){view='battle';document.body.classList.remove('exm');btD();chrome();btTickStart();if(BT.B)btRender();else btLobby();btOnline()}
+function btTickStart(){if(BT.tick)return;let i=0;BT.tick=setInterval(()=>{if(view!=='battle'){clearInterval(BT.tick);BT.tick=null;return}i++;document.querySelectorAll('.bsp').forEach(e=>{const n=+e.dataset.n,slow=n<=3?4:1,fr=Math.floor(i/slow)%n;e.style.backgroundPosition=(n>1?fr/(n-1)*100:0)+'% 0'})},130)}
+function btStat(){const s=BT.st;return s==='on'?'<span class="bt-chip on">Online</span>':s==='connecting'?'<span class="bt-chip">Connecting...</span>':'<span class="bt-chip off">Offline</span>'}
+function btFrRow(f){return`<li class="bt-fr"><span class="bt-fn"><b>${esc(f.n)}</b><small class="mut mono">${esc(f.c)}</small></span><span class="bt-fa"><button class="btn sm pri" data-btch="${esc(f.c)}" ${BT.st==='on'&&!BT.pend&&!BT.inc?'':'disabled'}>Challenge</button><button class="btn sm" data-btrm="${esc(f.c)}" aria-label="Remove ${esc(f.n)}">Remove</button></span></li>`}
+function btLobby(){const b=btD(),ros=btRoster(),me=btMine(),link=location.origin+location.pathname+'?f='+b.id;
+ $('main').innerHTML=`<section class="bt">
+ <div class="eyebrow">Friend battle</div><h1 class="ph">Battle a friend</h1>
+ <p class="lede">Take turns with a friend. Every move needs a correct answer to land, and your big attack comes from a topic you find hard. Both of you need this page open.</p>
+ <div id="btNote"></div>
+ <div class="card bt-c"><h3>Your fighter</h3><div class="bt-pick" id="btPick">${ros.map(x=>`<button type="button" class="bt-p ${x.k===me?'on':''}" data-btf="${x.k}" aria-pressed="${x.k===me}" title="${esc(x.l)}" aria-label="${esc(x.l)}">${btSpr(x,64)}</button>`).join('')}</div><p class="mut sm" id="btPn">${esc(btFighter(me).l)}. Fighters only change how you look; everyone has the same moves.</p></div>
+ <div class="card bt-c"><h3>Your friend code ${btStat()}</h3><div class="bt-code"><code id="btCode">${esc(b.id)}</code><button class="btn sm" id="btCp">Copy code</button><button class="btn sm" id="btCl">Copy invite link</button></div><p class="mut sm">Send this to a friend. They add it below and challenge you. Anyone with your code can send a challenge, but you choose whether to accept. Battles connect your two browsers directly, so your friend can see your network address.</p><div id="btErr" class="bt-err" role="alert"></div><div class="actions" id="btRetry"></div></div>
+ <div class="card bt-c"><h3>Friends</h3><ul class="bt-frs" id="btFrs"></ul><form class="bt-add" id="btAdd"><input type="text" id="btAc" placeholder="Friend code (RSN-XXXXXXXX)" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Friend code"><input type="text" id="btAn" placeholder="Nickname" maxlength="16" autocomplete="off" aria-label="Nickname"><button class="btn pri" type="submit">Add friend</button></form><div id="btAe" class="bt-err" role="alert"></div></div>
+ <div class="card bt-c"><h3>How a battle works</h3><ul class="bt-how">${Object.entries(BT_MOVES).map(([k,m])=>`<li><b>${m.n}</b> <span class="bt-tag ${m.diff}">${m.diff}</span> ${m.d}</li>`).join('')}</ul><p class="mut sm">Each fighter has ${BT_HP} HP. A wrong answer or running out of time (${BT_SECS} seconds) means the move fails and you lose the turn. Your answers still count toward your progress and XP. Your record: ${b.w} won, ${b.l} lost.</p></div></section>`;
+ btLobbyUpdate();const q=new URLSearchParams(location.search).get('f');if(q&&BT_CODE_RE.test(q.toUpperCase())&&q.toUpperCase()!==b.id){$('btAc').value=q.toUpperCase();$('btAn').focus();history.replaceState(null,'',location.pathname)}}
+function btLobbyUpdate(){if(view!=='battle'||BT.B)return;const b=btD();
+ if(BT.waitGo&&BT.conn){const e=document.getElementById('btNote');if(e)e.innerHTML=`<div class="bt-ban">Starting the battle with ${esc(BT.waitGo.name)}...</div>`;return}
+ const frs=document.getElementById('btFrs');if(!frs)return;
+ const note=document.getElementById('btNote');
+ if(note)note.innerHTML=(BT.inc?`<div class="bt-ban"><b>${esc(BT.inc.nick||BT.inc.name)}</b> ${BT.inc.known?'':`(not in your friends list, code ${esc(BT.inc.code)}) `}wants to battle.<span class="bt-ba"><button class="btn pri sm" id="btYes">Accept</button><button class="btn sm" id="btNo">Decline</button></span></div>`:'')+(BT.pend?`<div class="bt-ban">Waiting for ${esc(BT.pend.nick)} to answer...<span class="bt-ba"><button class="btn sm" id="btCan">Cancel</button></span></div>`:'');
+ frs.innerHTML=b.fr.length?b.fr.map(btFrRow).join(''):'<li class="mut">No friends yet. Add a code below.</li>';
+ const st=document.querySelector('.bt-c h3 .bt-chip');if(st)st.outerHTML=btStat();
+ const er=document.getElementById('btErr');if(er)er.textContent=BT.err||'';
+ const rt=document.getElementById('btRetry');if(rt)rt.innerHTML=BT.st==='off'?'<button class="btn sm pri" id="btTry">Try again</button>':''}
+function btHud(){const B=BT.B;if(!B)return;const set=(id,hp)=>{const e=document.getElementById(id);if(e){e.style.width=(hp/BT_HP*100)+'%';e.parentNode.classList.toggle('low',hp<=BT_HP*.3)}const t=document.getElementById(id+'T');if(t)t.textContent=hp+' / '+BT_HP};set('btHm',B.me.hp);set('btHo',B.op.hp);
+ const g1=document.querySelector('.bf.me .bsh'),g2=document.querySelector('.bf.op .bsh');if(g1)g1.hidden=!B.me.guard;if(g2)g2.hidden=!B.op.guard;
+ const a=document.getElementById('btArena');if(a&&B.phase!=='over'){a.classList.toggle('mine',B.turn==='me')}}
+function btPlate(){const s=cfg.style||'carved';return s==='poster'?'art/cp_day.jpg':s==='elements'?'art/day.jpg':'art/f_day.jpg'}
+function btRender(){const SZ=innerWidth<600?112:205,B=BT.B,me=btFighter(btMine()),op=btFighter(B.opp.f),aw=Math.min(innerWidth-32,760),fh=it=>Math.round(Math.min(SZ,it.h*.85,aw*.4*it.h/it.w)),same=me.k===op.k;
+ $('main').innerHTML=`<section class="bt bt-live"><div class="bt-top"><div class="bt-hp me"><div class="bt-nm"><b>${esc(btName())}</b><span id="btHmT" class="mono"></span></div><div class="bar"><i id="btHm"></i></div></div><div class="bt-vs">VS</div><div class="bt-hp op"><div class="bt-nm"><b>${esc(B.opp.name)}</b><span id="btHoT" class="mono"></span></div><div class="bar"><i id="btHo"></i></div></div></div>
+ <div class="bt-arena" id="btArena" style="background-image:linear-gradient(rgba(20,16,26,.18),rgba(20,16,26,.18)),url(${btPlate()})"><div class="bf me"><i class="bsh" hidden></i><div class="bsw">${btSpr(me,fh(me))}</div></div><div class="bf op"><i class="bsh" hidden></i><div class="bsw ${same?'alt':''}">${btSpr(op,fh(op))}</div></div><div class="bt-turn" id="btTurn"></div><div class="bt-end" id="btEnd"></div></div>
+ <p class="bt-log" id="btLog" role="status" aria-live="polite"></p><div class="card bt-pnl" id="btPnl"></div></section>`;
+ btHud();btPanel();const e=document.getElementById('btLog');if(e&&B.log.length)e.textContent=B.log[B.log.length-1];btTickStart()}
+function btMvBtn(k){const B=BT.B,m=BT_MOVES[k];let dis='',sub=m.diff;if(k==='mend'){sub+=' · '+B.me.mend+' left';if(!B.me.mend||B.me.hp>=BT_HP)dis='disabled'}if(k==='guard'&&B.me.guard)dis='disabled';
+ const hint=k==='big'&&B.hard?`<small class="bt-topic">Topic: ${esc(B.hard.u.t)}</small>`:'';
+ return`<button class="bt-mv ${m.diff}" data-btm="${k}" ${dis}><b>${m.n}</b><span class="bt-tag ${m.diff}">${sub}</span><small>${m.dmg?m.dmg+' damage':m.heal?'+'+m.heal+' HP':'Halve next hit'}</small>${hint}</button>`}
+function btPanel(){const B=BT.B,P_=document.getElementById('btPnl');if(!B||!P_)return;const tn=document.getElementById('btTurn');if(tn)tn.textContent=B.phase==='over'?'':B.turn==='me'?'Your turn':B.opp.name+"'s turn";
+ const en=document.getElementById('btEnd');if(en)en.innerHTML=B.phase==='over'?`<div class="bt-res ${B.over}"><b>${B.over==='win'?'Victory':'Defeat'}</b><span>${B.why?esc(B.why):B.over==='win'?'You won the battle.':'You lost the battle.'}</span></div>`:'';
+ if(B.phase==='moves'){if(!B.hard){const s=btPickSkill('hard');B.hard=s?{u:s.u,sec:s.sec,k:s.k,...s}:null}
+  P_.innerHTML=`<h3>Choose a move</h3><div class="bt-mvs">${['quick','big','guard','mend'].map(btMvBtn).join('')}</div><div class="actions"><button class="btn sm" id="btFf">Forfeit</button></div>`}
+ else if(B.phase==='wait'){P_.innerHTML=`<h3>${esc(B.opp.name)} is choosing a move...</h3><p class="mut">Waiting for their turn to finish.</p><div class="actions"><button class="btn sm" id="btFf">Forfeit</button></div>`}
+ else if(B.phase==='q')btQPanel(P_);
+ else if(B.phase==='review'){const q=B.q;P_.innerHTML=`<div class="fb ${q.ok?'ok':'no'}">${ic(q.ok?'check':'x',22)}<div><b>${q.ok?'Correct. '+BT_MOVES[q.m].n+' lands.':q.timeout?'Out of time.':'Not quite. The move missed.'}</b><div class="why">${q.g.why||''}</div></div></div><div class="actions"><button class="btn pri" id="btCont">Continue${ic('arrow',18)}</button></div>`}
+ else if(B.phase==='over'){const rm=B.rm.me,go=B.gone;P_.innerHTML=`<h3>${B.gone?'The battle is over.':'Play again?'}</h3><div class="actions">${go?'':`<button class="btn pri" id="btRm" ${rm?'disabled':''}>${rm?'Waiting for '+esc(B.opp.name)+'...':'Rematch'}</button>`}<button class="btn" id="btBack">Back to lobby</button></div>`}}
+function btQPanel(P_){const B=BT.B,q=B.q,g=q.g,mv=BT_MOVES[q.m];
+ const topic=q.m==='big'?`<span class="bt-topic">Hard topic: ${esc(g.u.t)} · ${esc(g.sec.l)}</span>`:'';
+ P_.innerHTML=`<div class="bt-qh"><b>${mv.n}</b><span class="bt-tag ${mv.diff}">${mv.diff}</span>${topic}<span class="bt-tm"><span class="mono" id="btTm">${q.left}s</span><span class="bt-tb"><i id="btTf" style="width:100%"></i></span></span></div>${g.q}<div id="btAns"></div>`;
+ const A=document.getElementById('btAns');
+ if(g.kind==='mc'){A.className='opts';g.opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=g.mols?tile(o,200,140):o;b.onclick=()=>{if(q.done)return;const ok=o===g.a;b.classList.add(ok?'ok':'no');A.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===g.a)x.classList.add('ok')});btAnswer(ok)};b.dataset.o=o;A.append(b)})}
+ else if(g.kind==='type'){A.innerHTML=`<div class="tparts">${g.parts.map((p,i)=>`<label class="tp ${p.wide?'wide':''}"><span>${p.l}</span><input class="tin" data-i="${i}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(p.ph||'')}" ${p.num?'inputmode="decimal"':''}></label>`).join('')}</div><div class="actions"><button class="btn pri" id="btTc" type="button">Submit answer</button></div>`;
+  const ins=[...A.querySelectorAll('.tin')],go=()=>{if(q.done)return;const vals=ins.map(x=>x.value);if(!vals.some(v=>v.trim()))return;const r=typedOk(g.parts,vals);ins.forEach((x,i)=>{x.disabled=true;x.classList.toggle('ok',r[i]);x.classList.toggle('no',!r[i])});try{q.g={...g,why:typedAnsHtmlFor(g)+(g.why||'')}}catch(_){}btAnswer(r.every(Boolean))};
+  ins[0]&&ins[0].focus({preventScroll:true});ins.forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}}));document.getElementById('btTc').onclick=go}
+ else{A.innerHTML=`<div id="btEd" class="ed"></div><p class="hint">Press and drag to draw, and keep dragging to add more carbons. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="btDc" type="button">Submit drawing</button></div>`;
+  const E=new Editor(document.getElementById('btEd'));document.getElementById('btDc').onclick=()=>{if(q.done)return;if(E.empty())return;let r=0;try{r=grade(E.toMol(),g.draw)}catch(e){console.error(e)}btAnswer(r===1)}}}
+function typedAnsHtmlFor(g){const old=cur;try{cur=g;return typedAnsHtml()}finally{cur=old}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const go=t.closest('[data-go]');if(go&&go.dataset.go==='battle'&&!go.dataset.btgo){e.preventDefault();e.stopPropagation();btOpen();return}
+ if(view!=='battle')return;
+ let x;
+ if(x=t.closest('[data-btf]')){btD().f=x.dataset.btf;saveP();document.querySelectorAll('.bt-p').forEach(b=>{const on=b===x;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});const n=document.getElementById('btPn');if(n)n.textContent=btFighter(x.dataset.btf).l+'. Fighters only change how you look; everyone has the same moves.';return}
+ if(x=t.closest('[data-btch]')){const f=btD().fr.find(y=>y.c===x.dataset.btch);if(f)btChallenge(f.c,f.n);return}
+ if(x=t.closest('[data-btrm]')){const b=btD();b.fr=b.fr.filter(y=>y.c!==x.dataset.btrm);saveP();btLobbyUpdate();return}
+ if(x=t.closest('[data-btm]')){btUse(x.dataset.btm);return}
+ const id=t.closest('button')&&t.closest('button').id;
+ if(id==='btCp'){navigator.clipboard&&navigator.clipboard.writeText(btD().id).then(()=>{t.textContent='Copied'}).catch(()=>{});return}
+ if(id==='btCl'){navigator.clipboard&&navigator.clipboard.writeText(location.origin+location.pathname+'?f='+btD().id).then(()=>{t.textContent='Copied'}).catch(()=>{});return}
+ if(id==='btTry'){BT.err='';BT.st='off';btOnline();return}
+ if(id==='btYes'){btAccept();return}if(id==='btNo'){btDecline();return}if(id==='btCan'){btPendEnd();btLobbyUpdate();return}
+ if(id==='btCont'){btContinue();return}
+ if(id==='btFf'){if(confirm('Forfeit this battle? It counts as a loss.')){btQuit();btLobby();btLobbyUpdate()}return}
+ if(id==='btRm'){const B=BT.B;if(B){B.rm.me=true;btSend({t:'rm'});btMaybeRematch();if(BT.B===B)btPanel()}return}
+ if(id==='btBack'){btQuit();btLobby();btLobbyUpdate();return}},true);
+document.addEventListener('submit',e=>{if(e.target.id!=='btAdd')return;e.preventDefault();const c=document.getElementById('btAc').value.trim().toUpperCase().replace(/\s+/g,''),n=btClean(document.getElementById('btAn').value,''),er=document.getElementById('btAe'),b=btD();
+ if(!BT_CODE_RE.test(c)){er.textContent='That does not look like a friend code. It starts with RSN- and has 8 more characters.';return}
+ if(c===b.id){er.textContent='That is your own code.';return}
+ if(b.fr.some(f=>f.c===c)){er.textContent='That friend is already in your list.';return}
+ if(!n){er.textContent='Give your friend a nickname.';return}
+ if(b.fr.length>=30){er.textContent='Your list is full (30 friends).';return}
+ b.fr.push({c,n});saveP();er.textContent='';document.getElementById('btAc').value='';document.getElementById('btAn').value='';btLobbyUpdate()});
+/* leaving mid-battle */
+document.addEventListener('click',e=>{const B=BT.B;if(!B||B.phase==='over'||view!=='battle')return;const g=e.target.closest&&e.target.closest('[data-go]');if(!g||g.dataset.go==='battle'||g.dataset.btgo)return;
+ e.preventDefault();e.stopImmediatePropagation();if(confirm('Leave this battle? It counts as a loss.')){btQuit();g.dataset.btgo='1';g.click();delete g.dataset.btgo}},true);
+window.addEventListener('pagehide',()=>{const B=BT.B;if(B&&B.phase!=='over')btSend({t:'bye'})});
+window.addEventListener('beforeunload',e=>{const B=BT.B;if(B&&B.phase!=='over'){e.preventDefault();e.returnValue=''}});
+/* leaving the page view stops listening for challenges */
+setInterval(()=>{if(view!=='battle'&&(BT.peer||BT.conn)&&!BT.B){btOffline()}},4000);
+/* invite link */
+try{const f=new URLSearchParams(location.search).get('f');if(f&&BT_CODE_RE.test(f.toUpperCase()))setTimeout(()=>{try{btOpen()}catch(e){console.error(e)}},900)}catch(_){}
+
+window.__bt={BT,btOpen,btGen,btPool,btSkills,BT_MOVES,btD,btRoster,btAnswer,btPanel};
+
 window.__rsReady=true;try{rsyBoot()}catch(_){}window.__orgo={svg,chainName,genChain,monoProd,enDiag,enSVG,fcount,UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
 </script></body></html>
