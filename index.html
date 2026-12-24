@@ -711,7 +711,7 @@ body.bgc:before{display:none}
 <h3>Style</h3><div class="sws" id="styl"></div><div class="sws" id="els" style="margin-top:9px"></div><p class="small" id="artCr" style="margin:6px 0 0;font-size:15px;opacity:.8">Scene artwork was created with an AI image tool and edited for this site.</p>
 <div id="palWrap"><h3>Color palette</h3><div class="sws" id="sws"></div>
 <details id="cust"><summary>Customize every color</summary><div class="pick" id="pick"></div><button class="btn sm" id="pRe">Reset to Hearthside</button></details></div>
-<h3>Background</h3><div class="sws" id="bgsw"></div><p class="small" style="margin:6px 0 0;font-size:15px">A background stays the same whichever look you choose. The backgrounds that come with each look are always free; unlock the rest with XP in the shop. <button type="button" class="btn sm" id="shopFromSet">Open the shop</button></p>
+<h3>Progress backup and sync</h3><div id="rsy"></div><h3>Background</h3><div class="sws" id="bgsw"></div><p class="small" style="margin:6px 0 0;font-size:15px">A background stays the same whichever look you choose. The backgrounds that come with each look are always free; unlock the rest with XP in the shop. <button type="button" class="btn sm" id="shopFromSet">Open the shop</button></p>
 <h3>Accessibility</h3><label class="row"><input type="checkbox" id="sCB"><span><b>Colorblind-friendly colors</b><small>Swaps red and green for blue and orange. Right and wrong answers also get a check or a cross.</small></span></label>
 <h3>My chemistry courses</h3><p class="small" style="margin:0 0 4px;font-size:15px">Pick the chem courses you are taking this term. Only these show in the course menu and the exam countdowns.</p><div id="myc"></div>
 <h3>Seasonal effects</h3><label class="row fxr"><span><b>When you answer correctly</b><small>Falling snow, petals, leaves or sparkles. Automatic follows the time of year.</small></span><select id="sFx" aria-label="Seasonal effect"><option value="auto">Automatic</option><option value="snow">Snow</option><option value="petals">Petals</option><option value="leaves">Leaves</option><option value="sparkles">Sparkles</option><option value="off">Off</option></select></label><div class="actions" style="margin-top:0"><button type="button" class="btn sm" id="fxPrev">Preview</button></div>
@@ -720,7 +720,7 @@ body.bgc:before{display:none}
 <label class="row"><input type="checkbox" id="sQ"><span><b>Quiet mode</b><small>Hides streaks, XP and the daily goal.</small></span></label>
 <div class="actions"><button class="btn" id="sRe">Reset my progress</button><button class="btn pri" id="sX">Done</button></div></dialog>
 <dialog id="dPT" aria-labelledby="ptT"><h2 id="ptT">Periodic table</h2><p class="mut ptsub">Select an element, or use the arrow keys. Choose a category below to highlight it.</p><div class="ptwrap"><div id="ptg" class="ptg" role="group" aria-label="Elements"></div></div><div id="ptleg" class="ptleg" role="group" aria-label="Highlight a category"></div><div id="ptinfo" class="ptinfo" aria-live="polite"></div></dialog><dialog id="dCal" aria-label="Semester calendar"></dialog><dialog id="dCd" aria-label="Exam dates"></dialog><dialog id="dFS" aria-labelledby="fsT"></dialog><dialog id="dSh" aria-labelledby="shT"></dialog><dialog id="dAd"><div class="ad"><b>Advertisement</b><br>Ad placeholder: swap in your ad network's code here.</div><div class="actions"><button class="btn pri" id="adX">Continue</button></div></dialog>
-<script type="module">
+<script>(function(){var t0=Date.now(),iv=setInterval(function(){var b=document.getElementById("rsLoadErr");if(window.__rsReady){if(b)b.remove();clearInterval(iv);return}if(Date.now()-t0<9000||b)return;b=document.createElement("div");b.id="rsLoadErr";b.setAttribute("role","alert");b.style.cssText="position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99999;max-width:min(560px,92vw);background:#fff8e8;color:#2b2a2f;border:2px solid #8a5a1f;border-radius:12px;padding:16px 18px;font:17px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)";b.innerHTML="<b>Resonance could not finish loading.</b><br>Its chemistry tools come from cdn.jsdelivr.net, which looks blocked or unreachable (a school network, ad blocker or weak connection can do this). Check your connection, turn off any blocker for this site, then reload. <br><br><button type=\"button\" style=\"font:inherit;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid #8a5a1f;background:#fff;cursor:pointer\" onclick=\"location.reload()\">Reload</button>";document.body.appendChild(b)},1000)})()</script><script type="module">
 import * as OCL from 'https://cdn.jsdelivr.net/npm/openchemlib@9.26.0/dist/openchemlib.js';
 /* ============ chemistry helpers ============ */
 const R=a=>a[Math.random()*a.length|0], S=a=>[...a].map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -1695,7 +1695,7 @@ const mem={},LS={get:k=>{try{return localStorage.getItem(k)}catch{return mem[k]?
 const users=()=>JSON.parse(LS.get('eo_users')||'{}'), blank=()=>({u:{},s:{},q:{},xp:0,st:{d:'',n:0},day:{d:'',n:0}});
 async function hash(pw,salt){if(crypto?.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=2166136261;for(const c of salt+pw){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return'f'+(h>>>0)}
 let ME=LS.get('eo_session')||'', P=blank(), cfg={unc:false,pal:'auto',custom:null,quiet:false,style:'carved',el:'air',cb:false,logo:'moon',...JSON.parse(LS.get('eo_cfg')||'{}')};
-const dkey=()=>'eo_data_'+(ME||'guest'), loadP=()=>{try{P={...blank(),...JSON.parse(LS.get(dkey())||'{}')}}catch{P=blank()}}, saveP=()=>LS.set(dkey(),JSON.stringify(P));
+const dkey=()=>'eo_data_'+(ME||'guest'), loadP=()=>{try{P={...blank(),...JSON.parse(LS.get(dkey())||'{}')}}catch{P=blank()}}, saveP=()=>{P.ts=Date.now();LS.set(dkey(),JSON.stringify(P));try{rsyQueue()}catch(_){}};
 const today=()=>new Date().toLocaleDateString('en-CA'), yest=()=>new Date(Date.now()-864e5).toLocaleDateString('en-CA');
 function rec(unit,sec,skill,ok,w){w=ok?(w==null?1:w):0;const u=P.u[unit]||(P.u[unit]={n:0,c:0}),s=P.s[unit+'.'+skill]||(P.s[unit+'.'+skill]={n:0,c:0}),q=P.q[unit+'.'+sec]||(P.q[unit+'.'+sec]={n:0,c:0,r:[]});u.n++;s.n++;q.n++;if(ok){u.c+=w;s.c+=w;q.c+=w;P.xp+=Math.round(10*w)}q.r.push(w);q.r=q.r.slice(-10);
  frzApply();if(P.day.d!==today())P.day={d:today(),n:0};P.day.n++;if(P.st.d!==today())P.st={d:today(),n:P.st.d===yest()?P.st.n+1:1};profRec(ok);saveP()}
@@ -2470,7 +2470,7 @@ function profile(){document.body.classList.remove('exm');view='profile';chrome()
  const weak=[];for(const u of UNITS)for(const sc of secsOf(u)){const x=P.q?.[u.id+'.'+sc.id];if(x&&x.r.length>=3)weak.push([u,sc,x.r.reduce((a,b)=>a+b,0)/x.r.length,x.n])}weak.sort((a,b)=>a[2]-b[2]);
  const hasHist=act>=2;
  $('main').innerHTML=`<section class="pf"><div class="card pfhead">${pfAv(112)}<div class="pfwho"><div class="eyebrow">${ME?'Your profile':'Guest profile'}</div><h1>${esc(pfName())}</h1><p class="mut">${P.joined?'Practicing since '+pfFmt(P.joined)+' · ':''}${act} active ${act===1?'day':'days'}${ME&&us.google?' · Signed in with Google':''}</p>
- <div class="actions"><button class="btn pri" data-pf="edit">Edit profile</button>${ME?'<button class="btn" data-pf="out">Log out</button>':'<button class="btn" data-pf="in">Log in to keep your progress</button>'}</div></div></div>
+ <div class="actions"><button class="btn pri" data-pf="edit">Edit profile</button>${ME?'<button class="btn" data-pf="out">Log out</button>':'<button class="btn" data-pf="in">Log in</button>'}</div></div></div>
  <div class="pfstats"><div class="card"><b>${tot}</b><span>questions answered</span></div><div class="card"><b>${acc}%</b><span>answered correctly</span></div><div class="card"><b>${cur}</b><span>day streak (best ${best})</span></div><div class="card"><b>${P.xp||0}</b><span>XP</span></div><div class="card"><b>${have} of ${tg}</b><span>Fairy Ring friends</span></div></div>
  <h2 class="sec">Progress over time</h2><div class="card pfcard"><div class="pfrng" role="group" aria-label="Time range">${[14,30,90].map(n=>`<button class="pill ${rng===n?'on':''}" data-pf="rng" data-n="${n}" aria-pressed="${rng===n}">${n} days</button>`).join('')}</div>
  ${hasHist?'':'<p class="note" style="margin:6px 0 14px">Your history starts from the day you began using this version, so these charts fill in as you keep practicing.</p>'}
@@ -3695,7 +3695,7 @@ function bgApply(){try{if(cfg.owner){delete cfg.owner;saveCfg()}}catch(_){}
 function bgPrev(d){return`<span class="bgp" style="--bgm:${bgUrl(d)};--bgs:${bgSz(d)};--bgc:var(--${d.col});--bgo:${Math.min(1,d.op*2.6)}" aria-hidden="true"></span>`}
 function bgsRender(){const el=document.getElementById('bgsw');if(!el)return;const cur=cfg.bg&&cfg.bg!=='auto'&&bgOwned(cfg.bg)?cfg.bg:'auto';
  el.innerHTML=[`<button type="button" class="sw ${cur==='auto'?'on':''}" data-bguse="auto">Match the look</button>`,...bgDefs().filter(d=>bgOwned(d.id)).map(d=>`<button type="button" class="sw ${cur===d.id?'on':''}" data-bguse="${d.id}">${d.n}</button>`)].join('')}
-function shSettingsInit(){mycRender();bgsRender();const f=document.getElementById('sFx');if(f)f.value=cfg.fx||'auto'}
+function shSettingsInit(){try{rsyRender()}catch(_){}mycRender();bgsRender();const f=document.getElementById('sFx');if(f)f.value=cfg.fx||'auto'}
 /* ---- seasonal effects ---- */
 function fxKind(){const f=cfg.fx||'auto';if(f==='off')return null;if(f!=='auto')return f;const m=new Date().getMonth();return m>=11||m<=1?'snow':m<=4?'petals':m<=7?'sparkles':'leaves'}
 function fxShape(k,col){const S={
@@ -3721,7 +3721,7 @@ function shDraw(){const D=document.getElementById('dSh');if(!D)return;const I=sh
  <h3>Study helpers</h3><ul class="shl">${shItems().map(it=>row(it.k,it.n,it.d,it.c,I[it.k]||0,it.max)).join('')}</ul>
  <h3>Backgrounds</h3><p class="mut" style="margin:0 0 8px;font-size:16px">A background stays the same whichever look you pick. The ones that come with each look (Fairy ripples, Four Elements waves, Meadow) are free any time; the rest are unlocked with XP.</p>
  <ul class="bgg"><li class="bgt${!cfg.bg||cfg.bg==='auto'?' on':''}"><span class="bgp none" aria-hidden="true"></span><b>Match the look</b><span class="mut">Each look keeps its own background.</span><button type="button" class="btn sm" data-bguse="auto" ${!cfg.bg||cfg.bg==='auto'?'disabled':''}>${!cfg.bg||cfg.bg==='auto'?'In use':'Use'}</button></li>${bgDefs().map(bgTile).join('')}</ul>
- <h3>Time</h3><ul class="shl">${row('ad','One hour with no ads','The ad break between questions is skipped for an hour. Buying again while it is running adds another hour.',shAdCost(),null,null,ad?`<span class="shon">Ad-free for ${ad>=60?Math.floor(ad/60)+' h '+(ad%60)+' min':ad+' min'} more</span>`:'')}</ul>
+ ${ADS_LIVE?`<h3>Time</h3><ul class="shl">${row('ad','One hour with no ads','The ad break between questions is skipped for an hour. Buying again while it is running adds another hour.',shAdCost(),null,null,ad?`<span class="shon">Ad-free for ${ad>=60?Math.floor(ad/60)+' h '+(ad%60)+' min':ad+' min'} more</span>`:'')}</ul>`:''}
  <p class="mut" style="font-size:15px;margin-top:10px">Seasonal effects (snow, petals, leaves or sparkles when you answer correctly) are free. Change them in Settings.</p>`;
  D.querySelector('#shX').onclick=()=>D.close()}
 function shBuy(k){const xp=shXp(),I=shInv();
@@ -3747,6 +3747,55 @@ function shAfter(ok){if(typeof LMon==='function'&&LMon())return;CC=ok?CC+1:0;if(
 function ownCheck(p,id){const em=String(p.email||'').trim().toLowerCase();if(!em||p.email_verified===false||!window.crypto||!crypto.subtle)return;
  crypto.subtle.digest('SHA-256',new TextEncoder().encode(em)).then(b=>{const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
   if(h!==OWNH)return;const us=users();if(us[id]){us[id].own=OWNH;LS.set('eo_users',JSON.stringify(us));try{chrome();shToast('Owner mode is on for your account.')}catch(_){}}}).catch(()=>{})}
+
+/* progress backup file + optional Google Drive sync (hidden app folder, drive.appdata scope only) */
+var ADS_LIVE=false;
+var RSY={tok:null,exp:0,fid:null,t:null,st:'',dirty:false};
+function rsyGoogle(){return !!ME&&ME.indexOf('g_')===0}
+function rsyOn(){try{const u=users()[ME];return !!(u&&u.sync)}catch(_){return false}}
+function rsyFlag(v){try{const us=users();if(us[ME]){us[ME].sync=v;LS.set('eo_users',JSON.stringify(us))}}catch(_){}}
+function rsyBackupLocal(){try{LS.set('eo_backup_'+(ME||'guest'),JSON.stringify({ts:Date.now(),P}))}catch(_){}}
+function rsyEmpty(p){return !p||((+p.xp||0)===0&&!Object.keys(p.q||{}).length&&!Object.keys(p.u||{}).length)}
+function rsyApply(rp,ts){rsyBackupLocal();P={...blank(),...rp};P.ts=ts||Date.now();try{LS.set(dkey(),JSON.stringify(P))}catch(_){}try{chrome();home()}catch(_){}}
+function rsyTok(interactive){return new Promise((res,rej)=>{if(RSY.tok&&Date.now()<RSY.exp-60000)return res(RSY.tok);
+ loadG().then(()=>{if(!window.google||!google.accounts||!google.accounts.oauth2)return rej(new Error('nogis'));
+  const c=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.appdata',
+   callback:r=>{if(r&&r.access_token){RSY.tok=r.access_token;RSY.exp=Date.now()+(+r.expires_in||3600)*1000;res(RSY.tok)}else rej(new Error((r&&r.error)||'denied'))},
+   error_callback:e=>rej(new Error((e&&e.type)||'popup'))});
+  c.requestAccessToken({prompt:interactive?'':'none'})}).catch(rej)})}
+function rsyApi(url,opt){return fetch(url,{...opt,headers:{...(opt&&opt.headers),Authorization:'Bearer '+RSY.tok}}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r})}
+const RSYF='resonance-progress.json',RSYU='https://www.googleapis.com/';
+function rsyFind(){return rsyApi(RSYU+'drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+encodeURIComponent("name='"+RSYF+"'")).then(r=>r.json()).then(j=>{RSY.fid=(j.files&&j.files[0]&&j.files[0].id)||null;return RSY.fid})}
+function rsyPull(){return rsyApi(RSYU+'drive/v3/files/'+RSY.fid+'?alt=media').then(r=>r.json())}
+function rsyPush(){const body=JSON.stringify({app:'resonance',v:1,ts:P.ts||Date.now(),P});
+ if(RSY.fid)return rsyApi(RSYU+'upload/drive/v3/files/'+RSY.fid+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
+ const bd='rsbnd'+Math.random().toString(36).slice(2);const mp='--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify({name:RSYF,parents:['appDataFolder']})+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+bd+'--';
+ return rsyApi(RSYU+'upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:mp}).then(r=>r.json()).then(j=>{RSY.fid=j.id})}
+/* reconcile: newest copy wins; the older local copy is kept as a backup on this device */
+function rsyReconcile(){return rsyFind().then(fid=>{if(!fid)return rsyPush().then(()=>'pushed');
+ return rsyPull().then(rm=>{const rp=rm&&rm.P,rt=+(rm&&rm.ts)||0,lt=+P.ts||0;
+  if(rp&&(rsyEmpty(P)||rt>lt)){rsyApply(rp,rt);return 'pulled'}
+  if(lt>rt||!rp){return rsyPush().then(()=>'pushed')}return 'same'})})}
+function rsySetSt(s){RSY.st=s;try{rsyRender()}catch(_){}}
+function rsyConnect(){rsySetSt('Connecting...');return rsyTok(true).then(rsyReconcile).then(r=>{rsyFlag(true);RSY.dirty=false;rsySetSt(r==='pulled'?'Loaded your saved progress from Google Drive.':'Synced.');shToast(r==='pulled'?'Loaded your progress from Google Drive.':'Google Drive sync is on.')})
+ .catch(e=>{rsySetSt('Could not connect ('+(e&&e.message||'error')+'). Check that Google Drive access was allowed, then try again.')})}
+function rsyQueue(){if(!rsyGoogle()||!rsyOn())return;RSY.dirty=true;clearTimeout(RSY.t);RSY.t=setTimeout(rsyFlush,4000)}
+function rsyFlush(){if(!RSY.dirty||!rsyGoogle()||!rsyOn())return;if(!RSY.tok||Date.now()>RSY.exp-60000){rsySetSt('Paused: open Settings and press Reconnect to keep syncing.');return}
+ rsyPush().then(()=>{RSY.dirty=false;rsySetSt('Synced.')}).catch(()=>{rsySetSt('Paused: could not reach Google Drive. It will try again.');RSY.t=setTimeout(rsyFlush,30000)})}
+function rsyBoot(){if(!rsyGoogle()||!rsyOn())return;rsyTok(false).then(rsyReconcile).then(()=>{RSY.dirty=false;rsySetSt('Synced.')}).catch(()=>{rsySetSt('Paused: open Settings and press Reconnect to keep syncing.')})}
+function rsyExport(){const blob=new Blob([JSON.stringify({app:'resonance',v:1,ts:P.ts||Date.now(),P})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Resonance progress '+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);shToast('Backup file saved.')}
+function rsyImport(file){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||j.app!=='resonance'||!j.P||typeof j.P!=='object')throw 0;
+  if(!confirm('Replace the progress on this device with the progress in this file? The current progress is kept as a backup on this device.'))return;
+  rsyApply(j.P,Date.now());rsyQueue();shToast('Progress restored from the file.')}catch(_){shToast('That file is not a Resonance backup.')}};fr.readAsText(file)}
+function rsyRender(){const el=document.getElementById('rsy');if(!el)return;const g=rsyGoogle(),on=rsyOn();
+ el.innerHTML='<p class="small" style="margin:0 0 8px;font-size:15px">Your progress is saved in this browser. '+(g?'Turn on sync to also keep it in your own Google Drive (a hidden app folder only Resonance can use), so it follows you to other devices.':'Save a backup file to move it to another device. Signing in with Google also lets you sync through your own Google Drive.')+'</p>'+
+ '<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="rsyExp">Save a backup file</button><label class="btn sm" style="cursor:pointer">Restore from a file<input type="file" id="rsyImp" accept=".json,application/json" hidden></label>'+
+ (g?(on?'<button type="button" class="btn sm" id="rsyGo">Sync now / reconnect</button><button type="button" class="btn sm" id="rsyOff">Turn off sync</button>':'<button type="button" class="btn sm pri" id="rsyGo">Turn on Google Drive sync</button>'):'')+'</div>'+
+ '<p class="small" id="rsySt" role="status" style="margin:8px 0 0;font-size:15px">'+(RSY.st||(g&&on?'Sync is on.':''))+'</p>'}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#rsyExp,#rsyGo,#rsyOff');if(!t)return;
+ if(t.id==='rsyExp')rsyExport();else if(t.id==='rsyGo')rsyConnect();else{rsyFlag(false);RSY.tok=null;RSY.st='Sync is off. Your progress stays on this device.';rsyRender()}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='rsyImp'&&e.target.files&&e.target.files[0]){rsyImport(e.target.files[0]);e.target.value=''}});
+window.addEventListener('pagehide',()=>{try{if(RSY.dirty)rsyFlush()}catch(_){}});
 
 /* ===== Inorganic formula and constants sheet (our own summary of standard results) ===== */
 const FSH=[
@@ -3906,7 +3955,7 @@ function home(){document.body.classList.remove('exm');view='home';chrome();const
  $('main').innerHTML=`<section class="welcome"><div class="hero" id="hero">${sceneHtml()}</div><div class="eyebrow">${COURSES[cfg.course||'orgo'].eyebrow()}</div><h1>${gr}${ME?', '+NAME():''}.</h1><p class="lede">Pick a unit and work at your own pace, or let Smart review choose what needs the most attention.</p>
  <div class="actions">${lu?`<button class="btn pri" data-go="${lu.id}" data-skill="${P.last.s}">Continue: ${lu.t}${ic('arrow',17)}</button>`:''}<button class="btn ${lu?'':'pri'}" data-go="smart">${ic('target',17)}Smart review</button><button class="btn" data-go="daily">${ic('spark',17)}Daily five</button></div>
  ${cfg.quiet?'':`<div class="goal"><span class="mono">Today: ${Math.min(dn,10)} of 10</span><div class="bar"><i style="width:${Math.min(dn,10)*10}%"></i></div></div>`}</section>
- ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name.</p>'}
+ ${ME?'':'<p class="note">You are practicing as a guest. <a href="#" id="lg">Log in or create an account</a> to keep your progress under your name. Signing in with Google also lets you sync across devices (Settings).</p>'}
  <h2 class="sec">Units</h2><div class="shelf">${UNITS.map(u=>{const m=mastery(u.id),n=P.u[u.id]?.n||0,l=secsOf(u),st=l.filter(s=>(P.q?.[u.id+'.'+s.id]?.n||0)>0).length;return`<button class="unit" data-go="${u.id}"><span class="ico">${ic(UICON[u.id],28)}</span><b>${u.t}</b><span class="d">${u.d}</span><div><div class="bar"><i style="width:${m*100}%"></i></div><div class="lv">${level(m)} · ${Math.round(m*100)}% · ${st} of ${l.length} sections · ${n} solved</div></div></button>`}).join('')}</div>`;
  $('lg')?.addEventListener('click',e=>{e.preventDefault();openAuth()})}
 function weakSec(){const _d=srPick();if(_d)return _d;const c=[];for(const u of UNITS)for(const sc of secsOf(u)){const x=P.q?.[u.id+'.'+sc.id],acc=x&&x.r.length?x.r.reduce((a,b)=>a+b,0)/x.r.length:.2;c.push([u,sc,1.3-acc+(x&&x.r.length?0:.4)])}let r=Math.random()*c.reduce((a,b)=>a+b[2],0);for(const q of c){r-=q[2];if(r<=0)return q}return c[0]}
@@ -3926,7 +3975,7 @@ function paint(){const u=unit,m=mastery(cur.u.id);
  const A=$('ans');
  if(cur.kind==='mc'){A.className='opts';cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=cur.mols?tile(o,200,140):o;b.onclick=()=>pick(b,o);b.dataset.o=o;A.append(b)})}
  else if(cur.kind==='type')typedPaint(A);else if(cur.kind==='arrows')arrowPaint(A);else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Press and drag to draw, and keep dragging to add more carbons. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
-function finish(ok,msg){if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,ok,ok&&HN>0?1/3:1);nbTrack(ok)}if(ok&&HN>0&&!LMon())msg=msg+' Hint credit: one third of the points.';chrome();shAfter(ok);if(!LMon())solved++;if(!LMon()&&solved%8===0&&!shAdFree())setTimeout(()=>$('dAd').showModal(),800)}
+function finish(ok,msg){if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,ok,ok&&HN>0?1/3:1);nbTrack(ok)}if(ok&&HN>0&&!LMon())msg=msg+' Hint credit: one third of the points.';chrome();shAfter(ok);if(!LMon())solved++;if(!LMon()&&solved%8===0&&ADS_LIVE&&!shAdFree())setTimeout(()=>$('dAd').showModal(),800)}
  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}hintPaint();$('nx').onclick=problem;shRetryBtn(ok,msg);$('nx').focus({preventScroll:true})}
 function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'Correct.':'Not quite.')}
 function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Draw a structure first.</b></div></div>`;return}
@@ -3989,5 +4038,5 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
 $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo();
 crsInit();sync();loadP();home();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
-window.__orgo={svg,chainName,genChain,monoProd,enDiag,enSVG,fcount,UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
+window.__rsReady=true;try{rsyBoot()}catch(_){}window.__orgo={svg,chainName,genChain,monoProd,enDiag,enSVG,fcount,UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
 </script></body></html>
