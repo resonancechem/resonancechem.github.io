@@ -682,15 +682,15 @@ dialog:not(#x):before{display:none}
 dialog{outline:1.7px solid var(--bd,var(--line));outline-offset:-4px}
 body.po dialog{outline:2.5px solid var(--ink)}
 /* countdown and tools bar */
-#cdbar{display:flex;align-items:center;gap:12px;padding:8px 18px;border-bottom:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg));overflow-x:auto;scrollbar-width:thin}
+#cdbar{display:flex;align-items:center;gap:12px;padding:17px 18px 10px;border-bottom:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg));overflow-x:auto;scrollbar-width:thin}
 body.exm #cdbar{display:none}
 .cdw,.cdt{display:flex;gap:8px;align-items:center;flex:none}.cdt{margin-left:auto}
 .cdc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:5px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 14px var(--body);line-height:1.25;min-height:44px;text-align:left}
 .cdc b{font-weight:700;font-size:14px}.cdc span{font-size:13px;color:var(--mut)}.cdc em{font-style:normal;font-weight:700;color:var(--ink);font-size:15px}
 .cdc.cur{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.cdc.soon em{color:#b8452f}.cdc .add{text-decoration:underline;text-underline-offset:2px}
-.cdc:hover,.cdb:hover{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.cdc:focus-visible,.cdb:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}.cdc:hover,.cdb:hover{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 .cdb{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;min-height:44px;border:1.5px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:600 14px var(--body)}
-@media(max-width:600px){#cdbar{padding:6px 10px;gap:8px}.cdb{min-width:44px;justify-content:center;padding:6px}.cdb span{font-size:15px}}
+@media(max-width:600px){#cdbar{padding:15px 10px 8px;gap:8px}.cdb{min-width:44px;justify-content:center;padding:6px}.cdb span{font-size:15px}}
 .cdsec{margin:14px 0}.cdsec h3{margin:0 0 6px}.cdl{list-style:none;margin:0;padding:0}
 .cdl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}.cdl label{flex:1 1 200px;display:flex;flex-direction:column;font-size:16px}.cdl label .mut{font-size:13px}
 .cdl input[type=date]{font:500 16px var(--body);padding:7px 10px;border:1.6px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}.cdn{font-weight:700;min-width:48px}
