@@ -1,0 +1,23 @@
+name: Site checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install a browser
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.0 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Serve the site and run the checks
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          node tests/smoke.mjs
