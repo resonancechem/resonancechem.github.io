@@ -624,41 +624,6 @@ dialog{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contai
 .cp-fg{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;pointer-events:none}
 
 /* dialogs: draw the ink border with an outline so it stays put while the content scrolls */
-/* Welcome guide (first visit) */
-#dWel{max-width:560px}
-#dWel .wmark{display:flex;justify-content:center;margin:2px 0 8px}
-#dWel h2{text-align:center;font-size:clamp(26px,5vw,32px);margin:0 0 6px;outline:0}
-#dWel .wsub{text-align:center;color:var(--mut);margin:0 auto 14px;max-width:44ch;font-size:19px}
-#dWel .wdots{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
-#dWel .wdots i{width:10px;height:10px;border-radius:50%;border:1.6px solid var(--ink);background:transparent}
-#dWel .wdots i.on{background:var(--acc);border-color:var(--acc)}
-#dWel .wlist{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:9px}
-#dWel .wlist li{padding:10px 14px;border:1.6px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:var(--r2);background:var(--bg);line-height:1.3}
-#dWel .wlist li b{display:block;font-size:19px}
-#dWel .wlist li span{color:var(--mut);font-size:17px}
-#dWel .wopts{display:grid;gap:10px;margin:0 0 10px}
-#dWel .wopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
-#dWel .wopt b{font-size:20px}#dWel .wopt span{color:var(--mut);font-size:17px}
-#dWel .wopt.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-#dWel .wopt:focus-visible,#dWel .wth:focus-visible,#dWel .sw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#dWel .wchk{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.3;margin:4px 0 8px}
-#dWel .wchk input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
-#dWel .wchk small{display:block;color:var(--mut);font-size:15.5px}
-#dWel h3{font-size:19px;margin:12px 0 6px}
-#dWel .wths{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 6px}
-#dWel .wthw{display:flex;flex-direction:column;gap:5px;align-items:stretch}
-#dWel .wth{display:block;padding:0;border:2px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--card);cursor:pointer}
-#dWel .wth img{display:block;width:100%;height:100%;object-fit:cover}
-#dWel .wth.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
-#dWel .wthn{text-align:center;font-size:16px;line-height:1.1}
-#dWel .sws{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-#dWel .wnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
-#dWel .wnav .r{display:flex;gap:8px;margin-left:auto}
-#dWel .wnote{color:var(--mut);font-size:16px;margin:8px 0 0;text-align:center}
-#dWel .wacts{display:grid;gap:10px}
-#dWel .wacts .btn{justify-content:center;width:100%}
-#dWel label.btn input{display:none}
-@media(max-width:480px){#dWel .wths{grid-template-columns:1fr 1fr 1fr;gap:6px}#dWel .wthn{font-size:14.5px}#dWel .sws{grid-template-columns:1fr 1fr}}
 /* Study tools */
 #prt{display:none}
 @media print{body.printing>*:not(#prt){display:none!important}body.printing{background:#fff!important}body.printing #prt{display:block;color:#000;background:#fff;font:12pt/1.45 Georgia,serif}#prt h1{font-size:20pt;margin:0 0 10pt}#prt h3{font-size:13pt;margin:12pt 0 4pt}#prt .nbe{break-inside:avoid;border:1px solid #888;padding:8pt;margin:0 0 10pt}#prt svg{max-width:100%;height:auto}#prt table{border-collapse:collapse;width:100%}#prt th,#prt td{border-bottom:1px solid #ccc;padding:3pt 6pt;text-align:left;vertical-align:top;font-size:11pt}#prt th{width:32%}#prt li{margin:0 0 6pt}}
@@ -829,16 +794,52 @@ body.po b,body.po strong,body.po .unit b,body.po .fb b{font-weight:600}
 .bt-mv{border-left-width:9px}.bt-mv.easy{border-left-color:#7fbf7b}.bt-mv.medium{border-left-color:#e0b84a}.bt-mv.hard{border-left-color:#d9705c}
 .bt-tag{font-size:14px;padding:1px 11px}
 @media(max-width:600px){.bt-arena{height:250px}.bf.me{left:3%}.bf.op{right:3%}.bfn{font-size:32px}}
-</style></head><body><a class="skip" href="#main">Skip to main content</a>
+
+/* Start page and tour */
+body.gated{overflow:hidden}
+body.gated header,body.gated #cdbar,body.gated .layout,body.gated .skip{display:none!important}
+#gate{position:fixed;inset:0;z-index:500;background:var(--bg);color:var(--ink);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+#gate[hidden]{display:none}
+#gate .gcol{display:flex;flex-direction:column;min-height:100%;padding:clamp(18px,4vw,40px) clamp(20px,5vw,64px)}
+#gate .gtop{display:flex;align-items:center;gap:10px}
+#gate .gname{font-size:26px;letter-spacing:.01em}
+#gate .gmid{margin:auto 0;padding:28px 0;max-width:520px;width:100%}
+#gate h1{font-size:clamp(36px,6vw,54px);line-height:1.04;margin:2px 0 12px;outline:0;text-wrap:balance}#gate .eyebrow{font-size:14px;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+#gate .glede{font-size:20px;color:color-mix(in srgb,var(--ink) 80%,transparent);margin:0 0 26px;line-height:1.35}
+#gate .gbtns{display:grid;gap:12px;max-width:340px}
+#gate .gg{min-height:44px;display:flex;justify-content:flex-start}
+#gate .gor{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:16px}
+#gate .gor:before,#gate .gor:after{content:"";flex:1;height:1.6px;background:color-mix(in srgb,var(--ink) 25%,transparent)}
+#gate .gbtn2{justify-content:center;width:100%;min-height:48px;font-size:19px}
+#gate .gsub{margin:7px 2px 0;font-size:15.5px;line-height:1.3;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+#gate .gbtns>div,#gate .gbtns>button{min-width:0}
+#gate .gfoot{font-size:16px;color:var(--mut);display:flex;gap:16px}
+#gate .gfoot a{color:inherit}
+#gate .gart{position:relative;margin:14px 14px 14px 0;border:3px solid var(--ink);border-radius:var(--r2);overflow:hidden;background:var(--card);box-shadow:7px 7px 0 color-mix(in srgb,var(--ink) 38%,transparent)}
+#gate .gart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){#gate{grid-template-columns:1fr;grid-template-rows:auto 1fr}#gate .gart{order:-1;margin:12px 14px 0 12px;height:clamp(130px,min(46vh,56vw),520px)}#gate .gcol{padding-top:14px;justify-content:center}#gate .gtop{display:none}#gate .gmid{margin:0;padding:18px 0 10px}#gate h1{font-size:34px}#gate .glede{font-size:18px;margin-bottom:18px}}
+#tour{position:fixed;inset:0;z-index:1000}
+#tour .tshield{position:absolute;inset:0}
+#tour .tspot{position:fixed;border-radius:14px;background:transparent;box-shadow:0 0 0 3px var(--acc),0 0 0 9999px rgba(20,16,26,.58);pointer-events:none;transition:top .22s,left .22s,width .22s,height .22s}
+#tour .tspot.none{box-shadow:0 0 0 9999px rgba(20,16,26,.62);width:0;height:0}
+#tour .tpop{position:fixed;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r2);padding:16px 18px 14px;box-shadow:0 10px 0 -3px rgba(20,16,26,.3);box-sizing:border-box;max-height:calc(100vh - 24px);overflow:auto}
+#tour .tpop h2{font-size:25px;margin:2px 0 6px;outline:0;line-height:1.1}
+#tour .tpop p{margin:0 0 14px;font-size:18.5px;line-height:1.35}
+#tour .tcnt{font-size:14.5px;color:var(--mut);margin:0}
+#tour .tnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tour .tnav .sp{flex:1}
+#tour .tnav.fin{flex-direction:column;align-items:stretch}#tour .tnav.fin .btn{width:100%;justify-content:center}#tour .tl2{display:flex;justify-content:center;gap:14px}
+#tour .tskip{background:none;border:0;color:var(--mut);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer;padding:8px 4px;min-height:44px}
+@media(prefers-reduced-motion:reduce){#tour .tspot{transition:none}}
+</style></head><body><a class="skip" href="#main">Skip to main content</a><div id="gate" hidden></div>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="srchb" aria-label="Search (press /)" title="Search (press /)"></button><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
 <div id="cdbar" role="region" aria-label="Exam countdowns and tools"></div><div class="layout"><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main></div>
 <dialog id="dAuth"><div id="aMark" style="display:flex;justify-content:center;margin-bottom:8px"></div><h2 id="aT">Sign in</h2><p class="mut" style="margin:8px 0 14px">Sign in with Google to keep your progress under your name. It syncs to your own Google Drive, so it follows you to every device. Resonance never sees your Google password.</p>
 <div id="aE" style="color:var(--no);min-height:22px;font-size:14px" role="alert"></div><div class="gbtn" id="gbtn"></div>
 <div class="actions sec"><button class="btn" id="aX">Cancel</button></div></dialog>
 <dialog id="dSrch" aria-label="Search"><input id="srchq" type="search" role="combobox" aria-expanded="true" aria-controls="srchl" aria-autocomplete="list" autocomplete="off" placeholder="Search units, lessons and tools" aria-label="Search"><ul id="srchl" role="listbox"></ul><p class="srchk">Keys: / opens search. In practice, 1 to 4 pick an answer, H gives a hint, N or Enter goes to the next question.</p></dialog>
-<dialog id="dWel" aria-label="Welcome to Resonance"><button type="button" class="dx" id="welX" aria-label="Close the welcome guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="welB"></div></dialog>
 <dialog id="dSet"><h2>Appearance and settings</h2>
-<p class="small" style="margin:2px 0 10px;font-size:15.5px"><button type="button" class="btn sm" id="welAgain">Show the welcome guide again</button></p>
+<p class="small" style="margin:2px 0 10px;font-size:15.5px"><button type="button" class="btn sm" id="welAgain">Take the tour again</button></p>
 
 <h3>Style</h3><div class="sws" id="styl"></div><div class="sws" id="els" style="margin-top:9px"></div><p class="small" id="artCr" style="margin:6px 0 0;font-size:15px;opacity:.8">Scene artwork was created with an AI image tool and edited for this site.</p>
 <div id="palWrap"><h3>Color palette</h3><div class="sws" id="sws"></div>
@@ -2714,7 +2715,7 @@ const pfUp=e=>{pfPtr.delete(e.pointerId)};pfD.addEventListener('pointerup',pfUp)
 pfD.addEventListener('wheel',e=>{if(!pfCr||!e.target.closest('.pfcrop'))return;e.preventDefault();pfCr.z=Math.max(1,Math.min(4,pfCr.z*(e.deltaY<0?1.08:1/1.08)));pfCropUpd()},{passive:false});
 pfD.addEventListener('keydown',e=>{if(!pfCr||!e.target.closest('.pfcrop'))return;const k=e.key,st=10;if(k==='ArrowLeft')pfCr.ox+=st;else if(k==='ArrowRight')pfCr.ox-=st;else if(k==='ArrowUp')pfCr.oy+=st;else if(k==='ArrowDown')pfCr.oy-=st;else if(k==='+'||k==='=')pfCr.z=Math.min(4,pfCr.z*1.1);else if(k==='-')pfCr.z=Math.max(1,pfCr.z/1.1);else return;e.preventDefault();pfCropUpd()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const a=b.dataset.pf;
- if(a==='edit')pfOpen();else if(a==='in')openAuth();else if(a==='out'){if(confirm('Log out of '+pfName()+'?')){ME='';LS.set('eo_session','');loadP();home()}}
+ if(a==='edit')pfOpen();else if(a==='in')openAuth();else if(a==='out'){if(confirm('Log out of '+pfName()+'?')){ME='';LS.set('eo_session','');LS.set(GUEST_KEY,'');loadP();home();gateShow()}}
  else if(a==='rng'){LS.set('pf_rng',b.dataset.n);profile()}});
 
 /* I'm stuck: up to 7 hints per practice question; using any hint makes the question worth 1/3 */
@@ -4418,10 +4419,10 @@ let gLoaded=null;
 const loadG=()=>gLoaded||(gLoaded=new Promise((res,rej)=>{if(window.google?.accounts?.id)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{gLoaded=null;rej(new Error('blocked'))};document.head.append(s)}));
 function gSign(resp){try{const p=jwtPart(resp.credential),id='g_'+p.sub,us=users();const was=us[id]||{};us[id]={...was,google:true,name:(p.given_name||p.name||'friend').slice(0,30),pic:p.picture||''};LS.set('eo_users',JSON.stringify(us));
   if(!ME&&!LS.get('eo_data_'+id)&&LS.get('eo_data_guest'))LS.set('eo_data_'+id,LS.get('eo_data_guest'));
-  ME=id;LS.set('eo_session',id);try{ownCheck(p,id)}catch(_){}loadP();$('dAuth').close();home();try{if(users()[id].sync!==false)rsyAuto()}catch(_){}}catch(e){$('aE').textContent='Google sign-in did not work. Please try again.'}}
-async function gInit(){const box=$('gbtn');box.innerHTML='';
+  ME=id;LS.set('eo_session',id);try{ownCheck(p,id)}catch(_){}loadP();$('dAuth').close();try{gateClose()}catch(_){}home();try{tourMaybe()}catch(_){}try{if(users()[id].sync!==false)rsyAuto()}catch(_){}}catch(e){$('aE').textContent='Google sign-in did not work. Please try again.'}}
+async function gInit(id,wd){const box=$(id||'gbtn');box.innerHTML='';
  if(!GOOGLE_CLIENT_ID){box.innerHTML='<button class="btn g" id="gOff"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>';$('gOff').onclick=()=>{$('aE').textContent='Google sign-in is not switched on for this site yet.'};return}
- try{await loadG();google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gSign,auto_select:false});google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',width:280})}
+ try{await loadG();google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gSign,auto_select:false});google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',shape:'pill',width:wd||280})}
  catch(e){box.innerHTML='<span class="mut" style="font-size:16px">Google sign-in could not load. Check your connection or ad blocker.</span>'}}
 $('aX').onclick=()=>$('dAuth').close();
 $('user').onclick=()=>profile();$('logb').onclick=()=>openAuth();
@@ -4489,7 +4490,7 @@ function srchItems(){const L=[],pg=(l,go,kw)=>L.push({l,go,kw:kw||'',sub:'Go to'
  pg('Home','home');pg('Quick session (10 questions)','session','practice review short');pg('Smart review','smart','review');pg('Weak spots','weak','mistakes weakest worst');pg('Study plan','plan','exam schedule prepare');pg('Practice exams','exams','test timed');pg('Daily five','daily','streak');pg('Friend battle','battle','multiplayer play');pg('Mistake notebook','notebook','wrong missed print');pg('Profile','profile','account stats');
  L.push({l:'Periodic table',tool:'pt',sub:'Tool'},{l:'XP shop',tool:'shop',sub:'Tool',kw:'backgrounds effects'},{l:'Semester schedule',tool:'sc',sub:'Tool',kw:'calendar exam dates import'});
  if(crsId()==='ino')L.push({l:'Formula sheet',tool:'fs',sub:'Tool',kw:'constants equations'});
- L.push({l:'Settings and appearance',fn:'settings',sub:'Go to',kw:'theme colors palette scene backup sync'},{l:'Welcome guide',fn:'wel',sub:'Go to',kw:'help tour'});
+ L.push({l:'Settings and appearance',fn:'settings',sub:'Go to',kw:'theme colors palette scene backup sync'},{l:'Take the tour',fn:'tour',sub:'Go to',kw:'help tour welcome guide walkthrough'});
  for(const u of UNITS){L.push({l:u.t,sub:'Unit',go:u.id,kw:u.d||''});for(const s of secsOf(u)){const kw=(s.d||'')+' '+s.sk.map(z=>z.l).join(' ');L.push({l:s.l,sub:u.t+' · Practice',pr:u.id+'.'+s.id,kw});L.push({l:'Learn: '+s.l,sub:u.t+' · Lesson',lrn:u.id+'.'+s.id,kw:kw+' lesson explain'})}}
  return L}
 let SRI_L=[],SRI_A=0;
@@ -4498,7 +4499,7 @@ function srchFilter(q){const t=q.toLowerCase().split(/\s+/).filter(Boolean),L=sr
  return sc.sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1])}
 function srchDraw(){const q=$('srchq').value;SRI_L=srchFilter(q);SRI_A=0;$('srchl').innerHTML=SRI_L.length?SRI_L.map((it,i)=>`<li role="option" id="so${i}" data-i="${i}" aria-selected="${i===0}"><b>${esc(it.l)}</b><small>${esc(it.sub||'')}</small></li>`).join(''):'<li class="none">Nothing matches. Try another word.</li>';$('srchq').setAttribute('aria-activedescendant',SRI_L.length?'so0':'')}
 function srchMove(d){if(!SRI_L.length)return;SRI_A=(SRI_A+d+SRI_L.length)%SRI_L.length;$('srchl').querySelectorAll('li').forEach((li,i)=>li.setAttribute('aria-selected',i===SRI_A));const a=$('so'+SRI_A);$('srchq').setAttribute('aria-activedescendant','so'+SRI_A);a&&a.scrollIntoView({block:'nearest'})}
-function srchGo(it){if(!it)return;$('dSrch').close();if(it.go)tmpClick('data-go',it.go);else if(it.pr)tmpClick('data-pr',it.pr);else if(it.lrn)tmpClick('data-lrn',it.lrn);else if(it.tool)tmpClick('data-tool',it.tool);else if(it.fn==='settings')settings();else if(it.fn==='wel')welOpen()}
+function srchGo(it){if(!it)return;$('dSrch').close();if(it.go)tmpClick('data-go',it.go);else if(it.pr)tmpClick('data-pr',it.pr);else if(it.lrn)tmpClick('data-lrn',it.lrn);else if(it.tool)tmpClick('data-tool',it.tool);else if(it.fn==='settings')settings();else if(it.fn==='tour')tourStart(true)}
 function srchOpen(){const D=$('dSrch');if(D.open)return;$('srchq').value='';srchDraw();D.showModal();$('srchq').focus()}
 {const D=$('dSrch');$('srchb').innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';$('srchb').onclick=srchOpen;
  $('srchq').addEventListener('input',srchDraw);
@@ -4548,57 +4549,75 @@ function planView(){document.body.classList.remove('exm');view='plan';DAILY=null
 /* print or save as PDF */
 function printHtml(title,html){let d=document.getElementById('prt');if(!d){d=document.createElement('div');d.id='prt';document.body.append(d)}d.innerHTML=`<h1>${title}</h1>${html}`;document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
 function nbPrint(){const L=NB();printHtml('Mistake notebook',L.length?L.map(x=>`<div class="nbe"><div class="qh"><b>${esc(x.ul)}: ${esc(x.sl)}</b> (${esc(x.kl)}) <small>${esc(x.d)}</small></div>${x.q}<p><b>Answer:</b> ${x.a}</p><div>${x.w||''}</div></div>`).join(''):'<p>Nothing here yet.</p>')}
-/* ===== Welcome guide: shown once to a new visitor, reopen from Settings ===== */
-const WEL_KEY='rs_welcomed';
-let welS=0;
-const WEL_N=5;
-function welHtml(){
- const c=effPal(),dots=`<div class="wdots" aria-hidden="true">${Array.from({length:WEL_N},(_,i)=>`<i class="${i===welS?'on':''}"></i>`).join('')}</div>`;
- let h='';
- if(welS===0){
-  h=`<div class="wmark">${resMark(c,64,resUnits().filter(Boolean).length,null)}</div><h2 tabindex="-1" id="welH">Welcome to Resonance</h2><p class="wsub">Free chemistry practice with questions written for this site. No account needed to start.</p>
-  <ul class="wlist"><li><b>Learn, then practice</b><span>Short lessons first, then problems with hints and worked answers.</span></li><li><b>Two courses</b><span>Organic Chemistry I and Inorganic Chemistry.</span></li><li><b>Draw your answers</b><span>Sketch molecules and curved arrows right on the page.</span></li><li><b>Your progress stays with you</b><span>It is saved in this browser, and you can back it up or sync it.</span></li></ul>`}
- else if(welS===1){
-  const cur=cfg.course||'orgo';
-  h=`<h2 tabindex="-1" id="welH">Choose a course</h2><p class="wsub">You can switch any time from the menu at the top.</p>
-  <div class="wopts" role="group" aria-label="Course">${Object.entries(COURSES).map(([id,co])=>`<button type="button" class="wopt ${cur===id?'on':''}" data-wc="${id}" aria-pressed="${cur===id}"><b>${co.t}</b><span>${id==='orgo'?'Reactions, mechanisms, stereochemistry, spectroscopy and more.':'Atomic structure, bonding, symmetry, coordination chemistry and more.'}</span></button>`).join('')}</div>`}
- else if(welS===2){
-  const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL)];
-  h=`<h2 tabindex="-1" id="welH">Pick a look</h2><p class="wsub">Each look has its own scene artwork. Colors are separate, so mix them freely.</p>
-  <h3>Scene</h3><div class="wths">${[['carved','Fairy Ring'],['elements','Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<div class="wthw"><button type="button" class="wth ${(cfg.style||'carved')===k?'on':''}" data-ws="${k}" aria-label="${n}" aria-pressed="${(cfg.style||'carved')===k}"><img src="art/th_${k}.webp" alt=""></button><div class="wthn">${n}</div></div>`).join('')}</div>
-  <h3>Colors</h3><div class="sws" role="group" aria-label="Colors">${list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button type="button" class="sw ${key===k?'on':''}" data-wp="${k}" aria-pressed="${key===k}"><span class="dots">${d.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${v.n}</button>`}).join('')}</div>`}
- else if(welS===3){
-  h=`<h2 tabindex="-1" id="welH">A quick tour</h2><p class="wsub">Here is what you will find once you start.</p>
-  <ul class="wlist"><li><b>Learn</b><span>Plain language lessons for each topic, with a worked example. No background needed.</span></li><li><b>Practice</b><span>Problems by unit and skill, with hints, answers and explanations.</span></li><li><b>Daily five</b><span>Five new questions every day to keep a streak going.</span></li><li><b>Mistake notebook and review</b><span>Missed questions come back later so they stick.</span></li><li><b>Exams and calendar</b><span>Timed practice exams and a countdown to your real ones.</span></li><li><b>XP and the shop</b><span>Earn XP as you practice and spend it on backgrounds and effects.</span></li><li><b>Friend battle</b><span>Play a friend live, turn by turn, in your browsers.</span></li></ul>`}
- else{
-  h=`<h2 tabindex="-1" id="welH">Keep your progress</h2><p class="wsub">Everything is saved in this browser. These options protect it or move it.</p>
-  <div class="wacts"><button type="button" class="btn pri" data-wa="auth">Sign in with Google</button><label class="btn" style="cursor:pointer">Restore from a backup file<input type="file" class="wImp" accept=".json,application/json"></label><button type="button" class="btn" data-wa="guest">Continue without an account</button></div>
-  <p class="wnote">Signing in with Google keeps your progress under your name and syncs it automatically through your own Google Drive, so it follows you to every device. As a guest, progress stays in this browser only. Progress also belongs to the web address, so a new address starts empty. All of this is in Settings later.</p>`}
- const last=welS===WEL_N-1;
- return dots+h+`<div class="wnav">${welS>0?'<button type="button" class="btn" data-wn="-1">Back</button>':'<span></span>'}<div class="r">${last?'<button type="button" class="btn pri" data-wn="done">Start practicing</button>':'<button type="button" class="btn pri" data-wn="1">'+(welS===0?'Get started':'Next')+'</button>'}</div></div>`}
-function welDraw(focus){$('welB').innerHTML=welHtml();if(focus!==false){const h=$('welH');if(h)h.focus({preventScroll:true})}$('dWel').scrollTop=0}
-function welOpen(){welS=0;welDraw(false);if(!$('dWel').open)$('dWel').showModal()}
-function welSeen(){LS.set(WEL_KEY,'1')}
-function welMaybe(){try{const q=new URLSearchParams(location.search).get('welcome');if(q==='1'){welOpen();return}if(q==='0'||navigator.webdriver)return;if(!LS.get(WEL_KEY)&&!ME)welOpen()}catch(_){}}
-(function(){
- const D=$('dWel');
- D.addEventListener('close',welSeen);
- D.addEventListener('click',e=>{if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()}});
- $('welX').onclick=()=>D.close();
- D.addEventListener('click',e=>{
-  const n=e.target.closest('[data-wn]');if(n){const v=n.dataset.wn;if(v==='done'){D.close();return}welS=Math.max(0,Math.min(WEL_N-1,welS+ +v));welDraw();return}
-  const c=e.target.closest('[data-wc]');if(c){setCourse(c.dataset.wc);welDraw(false);const b=D.querySelector('[data-wc="'+c.dataset.wc+'"]');if(b)b.focus();return}
-  const s=e.target.closest('[data-ws]');if(s){cfg.style=s.dataset.ws;saveCfg();try{rescene()}catch(_){}welDraw(false);const b=D.querySelector('[data-ws="'+s.dataset.ws+'"]');if(b)b.focus();return}
-  const p=e.target.closest('[data-wp]');if(p){cfg.pal=p.dataset.wp;saveCfg();welDraw(false);const b=D.querySelector('[data-wp="'+p.dataset.wp+'"]');if(b)b.focus();return}
-  const a=e.target.closest('[data-wa]');if(a){if(a.dataset.wa==='auth'){D.close();openAuth()}else D.close()}
- });
- D.addEventListener('change',e=>{
-  if(e.target.classList&&e.target.classList.contains('wImp')&&e.target.files&&e.target.files[0]){rsyImport(e.target.files[0]);e.target.value=''}
- });
- document.addEventListener('click',e=>{if(e.target&&e.target.id==='welAgain'){const s=$('dSet');if(s.open)s.close();welOpen()}});
- window.__wel={open:welOpen,step:n=>{welS=n;welDraw(false)},N:WEL_N};
-})();
-crsInit();sync();loadP();home();welMaybe();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
+/* ===== Start page (gate) and guided tour ===== */
+const GUEST_KEY='rs_guest',TOUR_KEY='rs_toured';
+const qp=k=>{try{return new URLSearchParams(location.search).get(k)}catch(_){return null}};
+function gateNeeded(){const f=qp('gate');if(f==='1')return true;if(f==='0'||navigator.webdriver)return false;return !ME&&!LS.get(GUEST_KEY)}
+function gateArt(){const h=new Date().getHours(),t=h>=19||h<6?'night':h>=17?'dusk':'day',p=cfg.style==='poster'?'cp_':cfg.style==='elements'?'':'f_';return'art/'+p+t+'.webp'}
+function gateList(){const a=Object.values(COURSES).map(x=>x.t);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function gateHtml(){const c=effPal();
+ return`<div class="gcol"><div class="gtop"><span aria-hidden="true">${resMark(c,40,0,null)}</span><span class="gname">Resonance</span></div>
+ <div class="gmid"><div class="eyebrow">Free chemistry practice</div><h1 id="gH" tabindex="-1">Practice until it clicks.</h1>
+ <p class="glede">Short lessons, hints and worked answers for ${gateList()}. Every question is written for this site.</p>
+ <div class="gbtns"><div><div id="gGbtn" class="gg"></div><p class="gsub">Saves your progress to your own Google Drive, on every device.</p></div><div class="gor"><span>or</span></div><div><button type="button" class="btn gbtn2" id="gGuest">Continue as guest</button><p class="gsub">Start right away. Progress stays in this browser, and you can sign in later to keep it.</p></div></div></div>
+ <div class="gfoot"><a href="privacy.html">Privacy</a></div></div><div class="gart" aria-hidden="true"><img src="${gateArt()}" alt=""></div>`}
+function gateShow(){const g=$('gate');g.innerHTML=gateHtml();g.hidden=false;document.body.classList.add('gated');gInit('gGbtn',300);$('gGuest').onclick=gateGuest;setTimeout(()=>{const h=$('gH');if(h&&!$('gate').hidden)h.focus({preventScroll:true})},30)}
+function gateClose(){const g=$('gate');if(!g||g.hidden)return;g.hidden=true;g.innerHTML='';document.body.classList.remove('gated')}
+function gateGuest(){LS.set(GUEST_KEY,'1');gateClose();home();tourMaybe()}
+function gateBoot(){if(gateNeeded())gateShow();else if(qp('tour')==='1')tourStart(true)}
+/* while the start page or the tour is open, keep keyboard shortcuts away from the page behind */
+document.addEventListener('keydown',e=>{const t=document.getElementById('tour');if(!t&&!document.body.classList.contains('gated'))return;
+ if(t){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();tourEnd();return}
+  if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();tourShow(TS+1);return}
+  if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(TS>0)tourShow(TS-1);return}
+  if(e.key==='Enter'&&e.target.closest&&e.target.closest('#tour button')){e.preventDefault();e.stopPropagation();e.target.click();return}}
+ if(e.key==='Tab'||e.key==='Enter'||e.key===' ')return;e.stopPropagation()},true);
+
+let TS=-1,TL=[];
+function tourWanted(){const f=qp('tour');if(f==='1')return true;if(f==='0'||navigator.webdriver)return false;return !LS.get(TOUR_KEY)}
+function tourMaybe(){if(tourWanted())tourStart()}
+function tourSteps(){const first=UNITS[0].id,home_=()=>{if(view!=='home')home()},unit_=()=>{if(view!=='unit'||skill==='smart')openUnit(first)},phone=()=>{const m=$('menu');return m&&m.getClientRects().length>0};
+ return[
+ {t:'Welcome to Resonance',x:'Here is a short walk around the site, using the real buttons. It takes about a minute, and you can leave at any time.',c:1,pre:home_},
+ {sel:'#crs',t:'Choose your course',x:'Everything on the site follows the course shown here. Tap it any time to switch.',pre:home_},
+ {all:['.welcome .actions .btn'],t:'Quick ways in',x:'Continue picks up where you stopped. Quick session gives you ten mixed questions, and Daily five is a fresh set every day. Below these are the units, one card per topic. Open one to see how practice works.',pre:home_},
+ {sel:'.modesw',t:'Study or Learn',x:'Study records your progress. Learn shows a short lesson and worked examples first, and nothing is recorded.',pre:unit_},
+ {sel:'#ans',t:'A question',x:'Questions are generated fresh, so you can keep practicing the same skill. Pick an answer, type one, or draw it, then read the explanation.',pre:unit_},
+ {sel:'#hbox',t:'Stuck? Ask for a hint',x:'Hints arrive one step at a time. If you use one, a correct answer earns a third of the points, so try first.',pre:unit_},
+ {sel:'#nav',t:'Practice and review',x:'Smart review aims at what you miss most. Weak spots, the Mistake notebook and the Study plan help you decide what to do next.',pre:()=>{if(phone())$('nav').classList.add('open')},post:()=>$('nav').classList.remove('open')},
+ {sel:'#cdbar',t:'Exams and tools',x:'Add your exam dates here for a countdown. The periodic table, formula sheet and schedule are one tap away.'},
+ {all:['#srchb','#gear','#user'],t:'Search, settings and your profile',x:ME?'Search finds any topic (press / on a keyboard). The sliders icon changes the scene and colors, and your profile holds your name, avatar and sync.':'Search finds any topic (press / on a keyboard). The sliders icon changes the scene and colors. You are a guest, so progress stays in this browser: open your profile and sign in with Google to keep it on every device.'},
+ {t:'You are ready',x:'Start with a quick session, or look around on your own. You can take this tour again from Settings.',c:1,end:1}]}
+function tourStart(force){if($('tour'))return;try{document.querySelectorAll('dialog[open]').forEach(d=>d.close())}catch(_){}
+ TL=tourSteps();const d=document.createElement('div');d.id='tour';d.innerHTML='<div class="tshield"></div><div class="tspot none" id="tSpot"></div><div class="tpop" id="tPop" role="dialog" aria-modal="true" aria-labelledby="tH"></div>';document.body.append(d);
+ document.querySelectorAll('header,#cdbar,.layout').forEach(e=>e.inert=true);
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-tn]');if(!b)return;const v=b.dataset.tn;if(v==='next')tourShow(TS+1);else if(v==='back')tourShow(TS-1);else if(v==='end')tourEnd();else if(v==='quick'){tourEnd();tmpClick('data-go','session')}});
+ TS=-1;tourShow(0)}
+function tourShow(i){const prev=TL[TS];if(i>=TL.length){tourEnd();return}if(i<0)i=0;if(prev&&prev.post){try{prev.post()}catch(_){}}
+ TS=i;const s=TL[i];if(s.pre){try{s.pre()}catch(e){console.error(e)}}tourDraw();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(TS===i&&$('tour'))tourDraw()}))}
+function tourDraw(){const s=TL[TS],pop=$('tPop'),sp=$('tSpot');if(!s||!pop)return;
+ const q=s.all||(s.sel?[s.sel]:[]);let els=q.flatMap(z=>[...document.querySelectorAll(z)]).filter(e=>e.getClientRects().length);
+ const last=TS===TL.length-1;
+ pop.innerHTML=`<p class="tcnt mono">${TS+1} of ${TL.length}</p><h2 id="tH" tabindex="-1">${esc(s.t)}</h2><p>${esc(s.x)}</p><div class="tnav${last?' fin':''}">${last?'<button type="button" class="btn pri" data-tn="quick">Start a quick session</button><div class="tl2">'+(TS>0?'<button type="button" class="tskip" data-tn="back">Back</button>':'')+'<button type="button" class="tskip" data-tn="end">Explore on my own</button></div>':(TS>0?'<button type="button" class="btn" data-tn="back">Back</button>':'')+'<span class="sp"></span><button type="button" class="tskip" data-tn="end">Skip tour</button><button type="button" class="btn pri" data-tn="next">'+(TS===0?'Show me around':'Next')+'</button>'}</div>`;
+ const vw=innerWidth,vh=innerHeight,sheet=vw<=600,W=sheet?vw-24:Math.min(360,vw-24);pop.style.width=W+'px';pop.style.left=pop.style.top=pop.style.bottom=pop.style.right='auto';
+ if(els.length){const f=els[0];
+  if(f.closest('header,#cdbar'))scrollTo(0,0);else if(f.id==='nav')f.scrollTop=0;else{const r0=f.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r0.top-(sheet?vh*.2:vh*.3)),behavior:'instant'})}
+  let l=1e9,t=1e9,rr=-1e9,b=-1e9;for(const e of els){const r=e.getBoundingClientRect();l=Math.min(l,r.left);t=Math.min(t,r.top);rr=Math.max(rr,r.right);b=Math.max(b,r.bottom)}
+  const pd=10,tall=(b-t)>vh*.4,side=!sheet&&tall&&vw-rr>=W+36;l=Math.max(l-pd,6);t=Math.max(t-pd,6);rr=Math.min(rr+pd,vw-6);b=Math.min(b+pd,vh-6);if(tall&&!side)b=Math.min(b,t+vh*.42);
+  sp.className='tspot';sp.style.cssText=`top:${t}px;left:${l}px;width:${rr-l}px;height:${b-t}px`;
+  const ph=pop.offsetHeight;
+  if(sheet){pop.style.left='12px';pop.style.top=Math.max(12,vh-ph-12)+'px'}
+  else if(side){pop.style.left=(rr+16)+'px';pop.style.top=Math.max(12,Math.min(t,vh-ph-12))+'px'}
+  else{let top=b+14;if(top+ph>vh-12)top=t-14-ph;if(top<12)top=Math.max(12,Math.min(vh-ph-12,(vh-ph)/2));pop.style.top=top+'px';pop.style.left=Math.max(12,Math.min(l,vw-W-12))+'px'}}
+ else{sp.className='tspot none';sp.style.cssText='top:50%;left:50%';const ph=pop.offsetHeight;pop.style.left=((vw-W)/2)+'px';pop.style.top=Math.max(12,(vh-ph)/2)+'px'}
+ const h=$('tH');if(h)h.focus({preventScroll:true})}
+function tourEnd(){const d=$('tour');if(!d)return;const s=TL[TS];if(s&&s.post){try{s.post()}catch(_){}}d.remove();document.querySelectorAll('header,#cdbar,.layout').forEach(e=>e.inert=false);TS=-1;LS.set(TOUR_KEY,'1');home();const m=$('main');if(m)m.focus({preventScroll:true})}
+addEventListener('resize',()=>{if($('tour')&&TS>=0)tourDraw()});
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='welAgain'){const s=$('dSet');if(s.open)s.close();tourStart(true)}});
+window.__tour={start:tourStart,go:i=>tourShow(i),get n(){return TL.length},get i(){return TS}};
+window.__gate={show:gateShow,close:gateClose};
+
+crsInit();sync();loadP();home();gateBoot();setInterval(()=>{if(view==='home'&&$('hero')){const h=sceneHtml();if(h!==$('hero').innerHTML)$('hero').innerHTML=h}},60000);
 /* ===== Friend battle: live, turn based, peer to peer (PeerJS) ===== */
 var BT_MOVES={
  quick:{n:'Quick Strike',diff:'easy',dmg:10,d:'One easy question. Small damage.'},

@@ -31,9 +31,16 @@ for (const [name, vp] of [['desktop', { width: 1100, height: 900 }], ['phone', {
   await pg.click('#srchb'); await pg.keyboard.type('sn2'); await pg.waitForTimeout(300);
   ok(await pg.locator('#srchl li').count() > 0, `${name}: search finds results`);
   await pg.keyboard.press('Escape');
-  await pg.evaluate(() => window.__wel && window.__wel.open()); await pg.waitForTimeout(300);
-  ok(await pg.locator('#dWel[open]').count() === 1, `${name}: welcome guide opens`);
-  await pg.keyboard.press('Escape');
+  await pg.goto(BASE + PAGE + '?gate=1&tour=1'); await pg.waitForTimeout(1500);
+  ok(await pg.locator('#gate').isVisible() && !(await pg.locator('header').isVisible()), `${name}: start page shows alone`);
+  ok(await pg.locator('#gGuest').isVisible(), `${name}: guest button present`);
+  await pg.click('#gGuest'); await pg.waitForTimeout(500);
+  ok(await pg.locator('#gate').isHidden() && await pg.locator('#tour').count() === 1, `${name}: guest enters and the tour starts`);
+  const n = await pg.evaluate(() => window.__tour.n);
+  for (let i = 0; i < n - 1; i++) { await pg.click('[data-tn=next]'); await pg.waitForTimeout(80); }
+  ok(await pg.locator('[data-tn=quick]').count() === 1, `${name}: tour reaches the last step`);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+  ok(await pg.locator('#tour').count() === 0 && await pg.locator('.welcome').count() === 1, `${name}: tour closes back on home`);
   ok(errs.length === 0, `${name}: no script errors ${errs.slice(0, 2).join(' | ')}`);
   ok(bad.length === 0, `${name}: no missing files ${bad.slice(0, 3).join(' | ')}`);
   await ctx.close();
