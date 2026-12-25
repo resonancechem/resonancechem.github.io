@@ -659,6 +659,24 @@ dialog{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contai
 #dWel .wacts .btn{justify-content:center;width:100%}
 #dWel label.btn input{display:none}
 @media(max-width:480px){#dWel .wths{grid-template-columns:1fr 1fr 1fr;gap:6px}#dWel .wthn{font-size:14.5px}#dWel .sws{grid-template-columns:1fr 1fr}}
+/* Study tools */
+#prt{display:none}
+@media print{body.printing>*:not(#prt){display:none!important}body.printing{background:#fff!important}body.printing #prt{display:block;color:#000;background:#fff;font:12pt/1.45 Georgia,serif}#prt h1{font-size:20pt;margin:0 0 10pt}#prt h3{font-size:13pt;margin:12pt 0 4pt}#prt .nbe{break-inside:avoid;border:1px solid #888;padding:8pt;margin:0 0 10pt}#prt svg{max-width:100%;height:auto}#prt table{border-collapse:collapse;width:100%}#prt th,#prt td{border-bottom:1px solid #ccc;padding:3pt 6pt;text-align:left;vertical-align:top;font-size:11pt}#prt th{width:32%}#prt li{margin:0 0 6pt}}
+#dSrch{max-width:560px;width:calc(100% - 24px);padding:14px;top:12vh;margin:0 auto;align-self:start}
+#dSrch input{width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:10px 14px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--bg);color:var(--ink)}
+#dSrch[open]{display:flex;flex-direction:column;max-height:78vh;overflow:hidden}#srchl{list-style:none;margin:10px 0 0;padding:0;flex:1 1 auto;min-height:0;overflow:auto;display:grid;gap:4px;align-content:start}
+#srchl li{display:flex;flex-direction:column;padding:8px 12px;border-radius:var(--r2);cursor:pointer;border:2px solid transparent}
+#srchl li[aria-selected=true]{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:var(--acc)}
+#srchl li small{color:var(--mut);font-size:15px}#srchl li.none{cursor:default;color:var(--mut)}
+.srchk{color:var(--mut);font-size:15px;margin:10px 0 0;flex:none}@media(hover:none){.srchk{display:none}}
+.conf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:17px;color:var(--mut)}.conf .cfm{flex-basis:100%;min-height:20px;font-size:16px}.conf button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.wlist2{list-style:none;margin:0;padding:0;display:grid;gap:10px}.wrow,.pit li{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.wrow .wmain{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:3px}.wrow small,.pit small,.pdh small{color:var(--mut);font-size:15.5px}.wb{display:flex;gap:8px;flex-wrap:wrap}
+.plan{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.pday{border:1.6px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:var(--r2);padding:10px 14px;background:var(--card)}.pday.today{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.pdh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 6px}.pit{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.calrow select{font:inherit;padding:8px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--bg);color:var(--ink)}
+#fsPrint{margin-left:8px}
+@media(max-width:600px){#srchb{display:inline-grid}}
 dialog:not(#x):before{display:none}
 dialog{outline:1.7px solid var(--bd,var(--line));outline-offset:-4px}
 body.po dialog{outline:2.5px solid var(--ink)}
@@ -811,11 +829,12 @@ body.po b,body.po strong,body.po .unit b,body.po .fb b{font-weight:600}
 .bt-tag{font-size:14px;padding:1px 11px}
 @media(max-width:600px){.bt-arena{height:250px}.bf.me{left:3%}.bf.op{right:3%}.bfn{font-size:32px}}
 </style></head><body><a class="skip" href="#main">Skip to main content</a>
-<header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
+<header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="srchb" aria-label="Search (press /)" title="Search (press /)"></button><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
 <div id="cdbar" role="region" aria-label="Exam countdowns and tools"></div><div class="layout"><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main></div>
 <dialog id="dAuth"><div id="aMark" style="display:flex;justify-content:center;margin-bottom:8px"></div><h2 id="aT">Sign in</h2><p class="mut" style="margin:8px 0 14px">Sign in with Google to keep your progress under your name. It syncs to your own Google Drive, so it follows you to every device. Resonance never sees your Google password.</p>
 <div id="aE" style="color:var(--no);min-height:22px;font-size:14px" role="alert"></div><div class="gbtn" id="gbtn"></div>
 <div class="actions sec"><button class="btn" id="aX">Cancel</button></div></dialog>
+<dialog id="dSrch" aria-label="Search"><input id="srchq" type="search" role="combobox" aria-expanded="true" aria-controls="srchl" aria-autocomplete="list" autocomplete="off" placeholder="Search units, lessons and tools" aria-label="Search"><ul id="srchl" role="listbox"></ul><p class="srchk">Keys: / opens search. In practice, 1 to 4 pick an answer, H gives a hint, N or Enter goes to the next question.</p></dialog>
 <dialog id="dWel" aria-label="Welcome to Resonance"><button type="button" class="dx" id="welX" aria-label="Close the welcome guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="welB"></div></dialog>
 <dialog id="dSet"><h2>Appearance and settings</h2>
 <p class="small" style="margin:2px 0 10px;font-size:15.5px"><button type="button" class="btn sm" id="welAgain">Show the welcome guide again</button></p>
@@ -2379,7 +2398,7 @@ function typedCheck(){const ins=[...document.querySelectorAll('.tin')],vals=ins.
  if(!vals.some(v=>v.trim())){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Type an answer first.</b></div></div>`;return}
  const res=typedOk(cur.parts,vals);ins.forEach((x,i)=>{x.classList.toggle('ok',res[i]);x.classList.toggle('no',!res[i])});
  if(res.every(Boolean)){ins.forEach(x=>x.disabled=true);cur.why=typedAnsHtml()+(cur.why||'');finish(true,answered?'Correct, after a retry.':'Correct.')}
- else{if(!answered){answered=true;if(!LMon()){rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);chrome();solved++}}
+ else{if(!answered){answered=true;if(!LMon()){rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);sessRec(false);chrome();solved++}}
   $('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>${cur.parts.length>1?`${res.filter(Boolean).length} of ${cur.parts.length} parts correct.`:'Not quite.'}</b><div class="why">Check spelling and notation, then try again, or show the answer.</div></div></div>`}}
 
 window.__frq={rgOk,typedOk,rtok,tf};
@@ -3580,9 +3599,9 @@ function notebook(){document.body.classList.remove('exm');view='notebook';DAILY=
  <p class="lede">Questions you missed in practice are saved here with the answer and the reasoning. Retry a skill with new questions; each correct retry without hints clears one from the list.</p>
  <section class="card wkr"><h3>This week</h3><div class="wkn"><div><b>${r.n}</b><span>answered</span></div><div><b>${r.n?r.acc+'%':'-'}</b><span>correct</span></div><div><b>${r.active}/7</b><span>days practiced</span></div></div>
  ${r.rows.length?`<p class="mut">Where you slipped most:</p><ul class="wkl">${r.rows.map(x=>`<li><span>${x.t} <small>(${x.n} missed)</small></span><button class="btn sm" data-nbs="${x.u}.${x.s}">Practice</button></li>`).join('')}</ul>`:`<p class="mut">No misses logged this week.</p>`}
- <div class="actions"><a class="btn" id="wkMail" href="mailto:?subject=${encodeURIComponent('My Resonance weekly report')}&body=${encodeURIComponent(wkText(r))}">Email this report to myself</a><button class="btn" id="wkIcs" type="button">Add a weekly reminder to my calendar</button></div></section>
+ <div class="actions"><a class="btn" id="wkMail" href="mailto:?subject=${encodeURIComponent('My Resonance weekly report')}&body=${encodeURIComponent(wkText(r))}">Email this report to myself</a><button class="btn" id="wkIcs" type="button">Add a weekly reminder to my calendar</button>${L.length?'<button class="btn" id="nbPrint" type="button">Print or save as PDF</button>':''}</div></section>
  ${L.length?Object.entries(gr).map(([k,v])=>`<h2 class="sec">${v[0].ul}: ${v[0].sl}</h2>${v.map(x=>`<article class="card nbe"><div class="qh">${x.kl} <span class="mut">· ${x.d}</span></div>${x.q}<details><summary>Show the answer and the reasoning</summary><div class="lxl">Answer</div>${x.a}<div class="why">${x.w}</div></details><div class="actions"><button class="btn" data-nbp="${x.u}.${x.s}.${x.k}">Try new ones like this</button><button class="btn" data-nbx="${x.id}">Remove</button></div></article>`).join('')}`).join(''):`<div class="card"><p>Nothing here yet. Missed questions will appear automatically.</p></div>`}`;
- $('wkIcs').onclick=icsWeekly}
+ $('wkIcs').onclick=icsWeekly;const np=$('nbPrint');if(np)np.onclick=nbPrint}
 /* ---- semester schedule (imported from an AI-made JSON) ---- */
 const calGuess=t=>/final/i.test(t)?'F':((t.match(/(?:exam|midterm|test)\s*#?\s*(\d)/i)||[])[1]||null);
 const calEx=k=>k==='F'?EXAMS[EXAMS.length-1]:k?EXAMS[+k-1]:null;
@@ -3780,7 +3799,7 @@ function srTrack(ok){const key=crsId()+'|'+cur.u.id+'.'+cur.sec.id+'.'+cur.s.id,
  if(!ok)P.sr[key]={c:crsId(),u:cur.u.id,s:cur.sec.id,k:cur.s.id,box:0,due:srAdd(t,SRI[0])};
  else if(x&&x.due<=t&&HN===0){x.box++;if(x.box>=SRI.length)delete P.sr[key];else x.due=srAdd(t,SRI[x.box])}
  const ks=Object.keys(P.sr);if(ks.length>150)ks.sort((a,b)=>P.sr[a].due<P.sr[b].due?-1:1).slice(0,ks.length-150).forEach(k=>delete P.sr[k])}
-function srPick(){SRK=null;const d=srDueL();if(!d.length||Math.random()>.65)return null;
+function srPick(){SRK=null;const d=srDueL();if(!d.length||(!SESS&&Math.random()>.65))return null;
  for(const it of d.slice(0,6).sort(()=>Math.random()-.5)){const u=UNITS.find(x=>x.id===it.u),sc=u&&secsOf(u).find(x=>x.id===it.s);if(u&&sc&&sc.sk.some(z=>z.id===it.k)){SRK=it;return[u,sc,1]}}return null}
 window.__sr={P:()=>P,srPick,srDueL,cur:()=>cur,srTrack,SRK:()=>SRK};
 
@@ -3850,7 +3869,7 @@ function arrowPaint(A){const g=cur,L=mLayout(g.spec.sp);ARR={L,arrs:[],pend:null
   if(ok){ARR.done=true;ARR.pend=null;draw();finish(true,answered?'Correct, after a retry.':'Correct.');return}
   const best=g.spec.sols.reduce((b,s)=>hit(s)>hit(b)?s:b),n=best.length,h=hit(best);U.forEach(u=>u.bad=!best.some(a=>a[0]===u[0]&&a[1]===u[1]));
   let t=h===U.length&&U.length<n?`So far so good, but this step needs ${n} arrows and you have ${U.length}.`:U.length>n?`This step needs ${n} arrows, and you have ${U.length}.`:h===0?'None of these arrows are in the right place. Think about where the electrons come from, then where they go.':`${h} of your ${U.length} arrows match. The red ones need another look.`;
-  if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);chrome();solved++}}
+  if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);sessRec(false);chrome();solved++}}
   draw();$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Not quite.</b><div class="why">${t} Edit your arrows and check again, or show the answer.</div></div></div><div class="actions"></div>`;shRetryBtn(false,'Not quite.')};
  draw()}
 /* ---- templates ---- */
@@ -4172,7 +4191,7 @@ function fsOpen(){fsEl=document.getElementById('dFS');if(!fsEl.dataset.ready){fs
   fsEl.innerHTML=`<button type="button" class="dx" aria-label="Close formula sheet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="fsT">Inorganic formulas and constants</h2><p class="mut" style="font-size:16px;margin:0 0 10px">A quick reference for the topics practiced here. Always check which formulas your own exam provides.</p><input type="search" class="fsq" placeholder="Search, for example Slater or trans effect" aria-label="Search the formula sheet"><div class="fsbody"></div>`;
   fsEl.querySelector('.dx').onclick=()=>fsEl.close();fsEl.querySelector('.fsq').addEventListener('input',e=>fsDraw(e.target.value));
   fsEl.addEventListener('click',e=>{if(e.target===fsEl){const r=fsEl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)fsEl.close()}})}
- fsDraw('');fsEl.showModal()}
+ if(!fsEl.querySelector('#fsPrint')){fsEl.querySelector('.fsq').insertAdjacentHTML('afterend','<button type="button" class="btn sm" id="fsPrint">Print</button>');$('fsPrint').onclick=()=>printHtml('Inorganic formula sheet',FSH.map(([t,rows])=>`<h3>${t}</h3><table>${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`).join(''))}fsDraw('');fsEl.showModal()}
 
 /* ===== Chapel Hill: screenprint landscape from generated plates and sprite sheets ===== */
 const CPM=[{at:5,n:'a cardinal'},{at:15,n:'a picnic on the lawn'},{at:30,n:'a squirrel on the lawn'},{at:50,n:'the bell tower rings'},{at:80,n:'the bunting goes up'},{at:120,n:'the fireflies come out'},{at:170,n:'a rabbit and a flock of swallows'},{at:230,n:'the fireworks'}];
@@ -4356,27 +4375,27 @@ function weakSec(){const _d=srPick();if(_d)return _d;const c=[];for(const u of U
 function openUnit(id,sk='mixed'){view='unit';unit=UNITS.find(u=>u.id===id);if(sk!=='mixed'&&!unit.secs.some(x=>x.id===sk))sk='mixed';if(LM&&sk==='mixed')sk=unit.secs[0].id;skill=sk;P.last={u:id,s:sk};saveP();chrome();problem()}
 const HIST=[],BAG={};
 const pull=(key,items)=>{let b=BAG[key];if(!b||!b.length)b=BAG[key]=S(items.map((_,i)=>i));return items[b.pop()]};
-function problem(){if(DAILY&&skill==='smart'){dailyNext();return}let u=unit,sec;
+function problem(){if(SESS&&SESS.n>=SESS.N){sessDone();return}if(DAILY&&skill==='smart'){dailyNext();return}let u=unit,sec;
  if(skill==='smart'){[u,sec]=weakSec()}else{const ss=secsOf(u);sec=skill==='mixed'?pull('S'+u.id+(UNC?1:0),ss):ss.find(x=>x.id===skill)||ss[0]}
  const key='K'+u.id+sec.id+(UNC?1:0);
  for(let i=0;i<40;i++){const k=(SRK&&skill==='smart'&&!DAILY&&SRK.u===u.id&&SRK.s===sec.id&&sec.sk.find(z=>z.id===SRK.k))||(FOCUS&&FOCUS.u===u.id&&FOCUS.sec===sec.id&&sec.sk.find(z=>z.id===FOCUS.sk))||pull(key,sec.sk.filter(z=>!(UNC&&z.g)));try{const g=k.gen(),sg=k.id+'|'+hsh(g.q.replace(/m\d+/g,''))+'|'+(g.a||(g.draw?g.draw.accept.join():g.parts.map(p=>p.a).join()))+(g.opts?[...g.opts].sort().join():'');if(HIST.includes(sg)&&i<39)continue;cur={u,s:k,sec,...g};HIST.push(sg);if(HIST.length>200)HIST.shift();break}catch(e){if(i===39){console.error(e);throw e}}}
  answered=false;paint();hintInit();window.scrollTo({top:0})}
 function paint(){const u=unit,m=mastery(cur.u.id);
  const pills=skill==='smart'?'':`<div class="pills">${LM?'':`<button class="pill ${skill==='mixed'?'on':''}" data-sk="mixed">All sections</button>`}${secsOf(u).map(x=>`<button class="pill ${skill===x.id?'on':''}" data-sk="${x.id}">${x.l}<i class="pm" style="--p:${secM(u,x)*100}%"></i></button>`).join('')}</div>`;
- $('main').innerHTML=`<div class="eyebrow">${skill==='smart'?(DAILY?'Daily five · question '+(DAILY.i+1)+' of '+DAILY.qs.length:'Smart review · '+cur.u.t+(SRK&&SRK.k===cur.s.id&&SRK.s===cur.sec.id?' · spaced review':'')):u.l}</div><h1 class="ph">${skill==='smart'?(DAILY?'Daily five':'Smart review'):u.t}</h1>
+ $('main').innerHTML=`<div class="eyebrow">${skill==='smart'?(DAILY?'Daily five · question '+(DAILY.i+1)+' of '+DAILY.qs.length:SESS?'Quick session · question '+(SESS.n+1)+' of '+SESS.N+' · '+cur.u.t:'Smart review · '+cur.u.t+(SRK&&SRK.k===cur.s.id&&SRK.s===cur.sec.id?' · spaced review':'')):u.l}</div><h1 class="ph">${skill==='smart'?(DAILY?'Daily five':SESS?'Quick session':'Smart review'):u.t}</h1>
  ${skill==='smart'?'':modeSw()}<div class="prog"><div class="bar"><i style="width:${m*100}%"></i></div><span>${level(m)} · ${Math.round(m*100)}%</span></div>${pills}
  ${LMon()?learnHtml():''}<div class="card"><span class="ccorner">${ic('cloud',26)}</span><div class="qh">${ic(UICON[cur.u.id],24)}${cur.sec.l} · ${cur.s.l}</div>${cur.q}<div id="ans"></div><div class="hbox" id="hbox"><button class="btn" id="stuck" type="button">I'm stuck</button><span class="hnote" id="hnote"></span><ol id="hl"></ol></div><div id="fb" role="status" aria-live="polite"></div></div>`;
  const A=$('ans');
  if(cur.kind==='mc'){A.className='opts';cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=cur.mols?tile(o,200,140):o;b.onclick=()=>pick(b,o);b.dataset.o=o;A.append(b)})}
  else if(cur.kind==='type')typedPaint(A);else if(cur.kind==='arrows')arrowPaint(A);else{A.innerHTML=`<div id="edh" class="ed"></div><p class="hint">Press and drag to draw, and keep dragging to add more carbons. Click a bond to cycle single, double and triple. Pick an element first to place other atoms. Wedges and alkene geometry are read from your drawing.</p><div class="actions"><button class="btn pri" id="chk">Check answer</button><button class="btn" id="giv">Show answer</button></div>`;ed=new Editor($('edh'));$('chk').onclick=check;$('giv').onclick=()=>finish(false,'Here is the answer.')}}
-function finish(ok,msg){if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,ok,ok&&HN>0?1/3:1);nbTrack(ok)}if(ok&&HN>0&&!LMon())msg=msg+' Hint credit: one third of the points.';chrome();shAfter(ok);if(!LMon())solved++;if(!LMon()&&solved%8===0&&ADS_LIVE&&!shAdFree())setTimeout(()=>$('dAd').showModal(),800)}
- $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div><div class="actions"><button class="btn pri" id="nx">Turn the page${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}hintPaint();$('nx').onclick=problem;shRetryBtn(ok,msg);$('nx').focus({preventScroll:true})}
+function finish(ok,msg){if(!answered){answered=true;if(!LMon()){RB=JSON.stringify(P);rec(cur.u.id,cur.sec.id,cur.s.id,ok,ok&&HN>0?1/3:1);nbTrack(ok);sessRec(ok)}if(ok&&HN>0&&!LMon())msg=msg+' Hint credit: one third of the points.';chrome();shAfter(ok);if(!LMon())solved++;if(!LMon()&&solved%8===0&&ADS_LIVE&&!shAdFree())setTimeout(()=>$('dAd').showModal(),800)}
+ $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ic(ok?'check':'x',22)}<div><b>${msg}</b><div class="why">${cur.why||''}</div></div></div>${LMon()?'':confHtml()}<div class="actions"><button class="btn pri" id="nx">${SESS&&SESS.n>=SESS.N?'See your summary':'Turn the page'}${ic('arrow',18)}</button></div>`;if(ok&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cd=document.querySelector('.card');if(cd){const bs=document.createElement('div');bs.className='burst';{const q=cd.querySelector('.qh svg'),cr=cd.getBoundingClientRect();if(q){const r=q.getBoundingClientRect();bs.style.left=(r.left-cr.left+r.width/2)+'px';bs.style.top=(r.top-cr.top+r.height/2)+'px'}}bs.innerHTML=Array.from({length:9},(_,i)=>{const a=i/9*6.283;return`<i style="--x:${Math.cos(a)*(34+i%3*12)}px;--y:${Math.sin(a)*(34+i%3*12)}px;animation-delay:${i*20}ms"></i>`}).join('');cd.append(bs);setTimeout(()=>bs.remove(),1300)}}hintPaint();$('nx').onclick=problem;shRetryBtn(ok,msg);$('nx').focus({preventScroll:true})}
 function pick(b,o){if(answered)return;const ok=o===cur.a;b.classList.add(ok?'ok':'no');$('ans').querySelectorAll('.opt').forEach(x=>{if(x.dataset.o===cur.a)x.classList.add('ok')});finish(ok,ok?'Correct.':'Not quite.')}
 function check(){if(ed.empty()){$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>Draw a structure first.</b></div></div>`;return}
  let g;try{g=grade(ed.toMol(),cur.draw)}catch(e){console.error(e);g=0}
  if(g===1)finish(true,answered?'Correct, after a retry.':'Correct.');
  else{const msg=g===2?'Right connectivity, but the stereochemistry is off. Check wedges and alkene geometry, then try again.':'Not quite. Edit your drawing and check again, or show the answer.';
-  if(!answered){answered=true;if(!LMon()){rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);chrome();solved++}}$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>${msg}</b></div></div>`}}
+  if(!answered){answered=true;if(!LMon()){rec(cur.u.id,cur.sec.id,cur.s.id,false);nbTrack(false);sessRec(false);chrome();solved++}}$('fb').innerHTML=`<div class="fb no">${ic('x',22)}<div><b>${msg}</b></div></div>`}}
 
 /* dialogs & events */
 let authMode='in';
@@ -4421,10 +4440,105 @@ $('sQ').onchange=()=>{cfg.quiet=$('sQ').checked;saveCfg();chrome()};
 $('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
 $('adX').onclick=()=>$('dAd').close();$('logo').onclick=home;$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');$('menu').focus()}});$('gear').onclick=settings;
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.target.closest('[data-sk]')?.dataset.sk;
- if(g){document.body.classList.remove('exm');FOCUS=null;DAILY=null;const id=g.dataset.go;id==='home'?home():id==='profile'?profile():id==='exams'?examHub():id==='daily'?dailyHub():id==='ptable'?ptOpen():id==='notebook'?notebook():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){FOCUS=null;skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
+ if(g){document.body.classList.remove('exm');FOCUS=null;DAILY=null;SESS=null;const id=g.dataset.go;id==='session'?sessStart():id==='weak'?weakView():id==='plan'?planView():id==='home'?home():id==='profile'?profile():id==='exams'?examHub():id==='daily'?dailyHub():id==='ptable'?ptOpen():id==='notebook'?notebook():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){FOCUS=null;skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
 $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo();
 const artPre=pre=>{try{(window.requestIdleCallback||setTimeout)(()=>['day','dusk','night'].forEach(k=>{const m=new Image();m.src='art/'+pre+k+'.webp'}))}catch(_){}};
+/* ===== Study tools: quick session, weak spots, confidence, search, shortcuts, study plan, print ===== */
+let SESS=null;const SESS_N=10;
+const tmpClick=(attr,val)=>{const b=document.createElement('button');b.setAttribute(attr,val);b.hidden=true;document.body.append(b);b.click();b.remove()};
+function sessStart(){SESS={n:0,ok:0,t0:Date.now(),by:{},N:SESS_N};DAILY=null;FOCUS=null;unit=UNITS[0];view='unit';skill='smart';chrome();problem()}
+function sessRec(ok){if(!SESS)return;SESS.n++;if(ok)SESS.ok++;const k=cur.u.id+'.'+cur.sec.id,b=SESS.by[k]||(SESS.by[k]={n:0,c:0,u:cur.u.t,s:cur.sec.l});b.n++;if(ok)b.c++}
+function sessDone(){const S=SESS;SESS=null;view='session';chrome();const min=Math.max(1,Math.round((Date.now()-S.t0)/60000));
+ P.ses=(P.ses||[]).concat([{d:today(),c:crsId(),n:S.n,ok:S.ok,m:min}]).slice(-30);saveP();
+ const rows=Object.entries(S.by).map(([k,b])=>({k,...b,a:b.c/b.n})).sort((a,b)=>a.a-b.a||b.n-a.n),weak=rows.filter(r=>r.a<1).slice(0,3);
+ const msg=S.ok===S.n?'A clean run. Nice work.':S.ok>=S.n*.7?'A solid session.':'These are the questions worth another look.';
+ $('main').innerHTML=`<div class="eyebrow">Quick session</div><h1 class="ph">${S.ok} of ${S.n} correct</h1><p class="lede">About ${min} minute${min===1?'':'s'}. ${msg}</p>
+ ${weak.length?`<section class="card"><h3>Worth another look</h3><ul class="wkl">${weak.map(r=>`<li><span>${esc(r.s)} <small>(${esc(r.u)}, ${r.c} of ${r.n})</small></span><span class="wb"><button class="btn sm" data-lrn="${r.k}">Learn</button><button class="btn sm pri" data-pr="${r.k}">Practice</button></span></li>`).join('')}</ul></section>`:''}
+ <div class="actions"><button class="btn pri" data-go="session">Another session</button><button class="btn" data-go="weak">See my weak spots</button><button class="btn" data-go="home">Home</button></div>`;window.scrollTo({top:0})}
+/* weak spots */
+function weakRows(){const out=[];for(const u of UNITS)for(const s of secsOf(u)){if(s.id==='frq')continue;const k=u.id+'.'+s.id,x=P.q&&P.q[k],r=(x&&x.r)||[],cf=(P.cf||{})[k]||{};out.push({k,u,s,n:x?x.n:0,acc:r.length?r.reduce((a,b)=>a+b,0)/r.length:null,sw:cf.sw||0,g:cf.g||0})}return out}
+function weakView(){document.body.classList.remove('exm');view='weak';DAILY=null;SESS=null;chrome();const R=weakRows();
+ const needs=R.filter(r=>r.n>0&&r.acc<.7).sort((a,b)=>a.acc-b.acc).slice(0,8),sure=R.filter(r=>r.sw>=2).sort((a,b)=>b.sw-a.sw).slice(0,5),lucky=R.filter(r=>r.g>=2).sort((a,b)=>b.g-a.g).slice(0,5),fresh=R.filter(r=>r.n===0).slice(0,6);
+ const row=r=>`<li class="wrow"><div class="wmain"><b>${esc(r.s.l)}</b><small>${esc(r.u.t)}${r.n?' · '+r.n+' answered':''}</small>${r.acc==null?'':`<div class="bar" aria-hidden="true"><i style="width:${Math.round(r.acc*100)}%"></i></div><small>${Math.round(r.acc*100)}% of your recent answers</small>`}</div><div class="wb"><button class="btn sm" data-lrn="${r.k}">Learn</button><button class="btn sm pri" data-pr="${r.k}">Practice</button></div></li>`;
+ const grp=(t,note,l)=>l.length?`<section class="card"><h3>${t}</h3><p class="mut">${note}</p><ul class="wlist2">${l.map(row).join('')}</ul></section>`:'';
+ const any=needs.length||sure.length||lucky.length;
+ $('main').innerHTML=`<div class="eyebrow">${COURSES[crsId()].t}</div><h1 class="ph">Weak spots</h1><p class="lede">Based on your recent answers. Practice a section, or start a quick session that leans on these.</p>
+ <div class="actions"><button class="btn pri" data-go="session">Quick session</button></div>
+ ${any?'':'<div class="card"><p>Nothing stands out yet. Answer some questions and your weak spots will appear here.</p></div>'}
+ ${grp('Needs work','Sections where recent answers were mostly wrong.',needs)}${grp('Sure but wrong','You marked these as sure and missed them. Those are the surprises worth fixing.',sure)}${grp('Lucky guesses','You got these right but marked them as a guess. They will come back in review.',lucky)}${grp('Not started','Sections you have not tried yet.',fresh)}`}
+/* confidence rating after each answer */
+const confHtml=()=>`<div class="conf" role="group" aria-label="How sure were you?"><span>How sure were you?</span><button type="button" class="btn sm" data-cf="g">Guessed</button><button type="button" class="btn sm" data-cf="u">Not sure</button><button type="button" class="btn sm" data-cf="s">Sure</button><span class="cfm" role="status"></span></div>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cf]');if(!b||!cur)return;const v=b.dataset.cf,wrap=b.parentElement,ok=!!document.querySelector('#fb .fb.ok');if(wrap.dataset.done)return;wrap.dataset.done='1';
+ wrap.querySelectorAll('button').forEach(z=>{z.disabled=true;z.setAttribute('aria-pressed',z===b?'true':'false')});
+ P.cf=P.cf||{};const k=cur.u.id+'.'+cur.sec.id,x=P.cf[k]||(P.cf[k]={g:0,sw:0,ss:0});let m='';
+ if(v==='g'&&ok){x.g++;const sk=crsId()+'|'+cur.u.id+'.'+cur.sec.id+'.'+cur.s.id;P.sr=P.sr||{};if(!P.sr[sk]){P.sr[sk]={c:crsId(),u:cur.u.id,s:cur.sec.id,k:cur.s.id,box:0,due:srAdd(today(),SRI[0])};m='Saved. This one comes back tomorrow.'}}
+ else if(v==='s'){if(ok)x.ss++;else{x.sw++;m='Noted. This will show under Weak spots.'}}
+ wrap.querySelector('.cfm').textContent=m;saveP();try{chrome()}catch(_){}});
+/* search */
+function srchItems(){const L=[],pg=(l,go,kw)=>L.push({l,go,kw:kw||'',sub:'Go to'});
+ pg('Home','home');pg('Quick session (10 questions)','session','practice review short');pg('Smart review','smart','review');pg('Weak spots','weak','mistakes weakest worst');pg('Study plan','plan','exam schedule prepare');pg('Practice exams','exams','test timed');pg('Daily five','daily','streak');pg('Friend battle','battle','multiplayer play');pg('Mistake notebook','notebook','wrong missed print');pg('Profile','profile','account stats');
+ L.push({l:'Periodic table',tool:'pt',sub:'Tool'},{l:'XP shop',tool:'shop',sub:'Tool',kw:'backgrounds effects'},{l:'Semester schedule',tool:'sc',sub:'Tool',kw:'calendar exam dates import'});
+ if(crsId()==='ino')L.push({l:'Formula sheet',tool:'fs',sub:'Tool',kw:'constants equations'});
+ L.push({l:'Settings and appearance',fn:'settings',sub:'Go to',kw:'theme colors palette scene backup sync'},{l:'Welcome guide',fn:'wel',sub:'Go to',kw:'help tour'});
+ for(const u of UNITS){L.push({l:u.t,sub:'Unit',go:u.id,kw:u.d||''});for(const s of secsOf(u)){const kw=(s.d||'')+' '+s.sk.map(z=>z.l).join(' ');L.push({l:s.l,sub:u.t+' · Practice',pr:u.id+'.'+s.id,kw});L.push({l:'Learn: '+s.l,sub:u.t+' · Lesson',lrn:u.id+'.'+s.id,kw:kw+' lesson explain'})}}
+ return L}
+let SRI_L=[],SRI_A=0;
+function srchFilter(q){const t=q.toLowerCase().split(/\s+/).filter(Boolean),L=srchItems();if(!t.length)return L.slice(0,9);
+ const sc=[];for(const it of L){const lab=it.l.toLowerCase(),all=(lab+' '+(it.sub||'').toLowerCase()+' '+(it.kw||'').toLowerCase());if(!t.every(w=>all.includes(w)))continue;sc.push([(t.every(w=>lab.includes(w))?0:1)+(lab.startsWith(t[0])?-1:0)+(it.pr||it.lrn?.2:0),it])}
+ return sc.sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1])}
+function srchDraw(){const q=$('srchq').value;SRI_L=srchFilter(q);SRI_A=0;$('srchl').innerHTML=SRI_L.length?SRI_L.map((it,i)=>`<li role="option" id="so${i}" data-i="${i}" aria-selected="${i===0}"><b>${esc(it.l)}</b><small>${esc(it.sub||'')}</small></li>`).join(''):'<li class="none">Nothing matches. Try another word.</li>';$('srchq').setAttribute('aria-activedescendant',SRI_L.length?'so0':'')}
+function srchMove(d){if(!SRI_L.length)return;SRI_A=(SRI_A+d+SRI_L.length)%SRI_L.length;$('srchl').querySelectorAll('li').forEach((li,i)=>li.setAttribute('aria-selected',i===SRI_A));const a=$('so'+SRI_A);$('srchq').setAttribute('aria-activedescendant','so'+SRI_A);a&&a.scrollIntoView({block:'nearest'})}
+function srchGo(it){if(!it)return;$('dSrch').close();if(it.go)tmpClick('data-go',it.go);else if(it.pr)tmpClick('data-pr',it.pr);else if(it.lrn)tmpClick('data-lrn',it.lrn);else if(it.tool)tmpClick('data-tool',it.tool);else if(it.fn==='settings')settings();else if(it.fn==='wel')welOpen()}
+function srchOpen(){const D=$('dSrch');if(D.open)return;$('srchq').value='';srchDraw();D.showModal();$('srchq').focus()}
+{const D=$('dSrch');$('srchb').innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';$('srchb').onclick=srchOpen;
+ $('srchq').addEventListener('input',srchDraw);
+ D.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();srchMove(1)}else if(e.key==='ArrowUp'){e.preventDefault();srchMove(-1)}else if(e.key==='Enter'){e.preventDefault();srchGo(SRI_L[SRI_A])}});
+ $('srchl').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)srchGo(SRI_L[+li.dataset.i])});
+ D.addEventListener('click',e=>{if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()}})}
+/* keyboard shortcuts and swipe */
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
+ if(typing||document.querySelector('dialog[open]'))return;
+ if(e.key==='/'){e.preventDefault();srchOpen();return}
+ if(view!=='unit'||LMon())return;
+ if(!answered){const opts=[...document.querySelectorAll('#ans .opt')];let i=-1;if(/^[1-9]$/.test(e.key))i=+e.key-1;else if(/^[a-d]$/i.test(e.key)&&e.key.toLowerCase()!=='h')i=e.key.toLowerCase().charCodeAt(0)-97;
+  if(i>=0&&opts[i]){e.preventDefault();opts[i].click();return}
+  if(e.key==='h'||e.key==='H'){const s=$('stuck');if(s){e.preventDefault();s.click()}}}
+ else if(e.key==='n'||e.key==='N'||e.key==='ArrowRight'){const nx=$('nx');if(nx){e.preventDefault();nx.click()}}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();srchOpen()}});
+{let sx=0,sy=0,ok=false;const M=document.getElementById('main');
+ M.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=view==='unit'&&answered&&!e.target.closest('.ed,.mech,input,textarea,svg[data-edit],.scrollx')},{passive:true});
+ M.addEventListener('touchend',e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(dx<-90&&Math.abs(dy)<50){const nx=$('nx');if(nx)nx.click()}},{passive:true})}
+/* study plan */
+const ymd=d=>d.replace(/-/g,'');
+function planData(){const ne=nextExam();if(!ne)return null;const ex=calEx(ne.ex),days=dIn(ne.d),secs=[];
+ Object.keys(ex.units).forEach(id=>{const u=UNITS.find(x=>x.id===id);if(u)secsOf(u).filter(s=>s.id!=='frq').forEach(s=>secs.push({u,s,k:id+'.'+s.id,m:secM(u,s)}))});
+ let todo=secs.filter(x=>x.m<.9).sort((a,b)=>a.m-b.m);const allDone=!todo.length;if(allDone)todo=secs.slice().sort((a,b)=>a.m-b.m);
+ const out=[];if(days<=0)return{ne,ex,days,plan:out,allDone};
+ const hasPE=days>=5,study=Math.max(1,days-1-(hasPE?1:0)),per=Math.max(1,Math.ceil(todo.length/study));
+ for(let i=0;i<days;i++){const d=srAdd(today(),i);
+  if(i===days-1){out.push({i,d,title:'Light review',note:'Skim your Mistake notebook and do a short Smart review. Rest well.',items:[]});continue}
+  if(hasPE&&i===days-2){out.push({i,d,title:'Practice exam',note:'Take a timed practice exam, then review what you missed.',items:[]});continue}
+  const items=[];for(let j=0;j<per&&todo.length;j++){const idx=i*per+j,x=todo[idx%todo.length];if(!items.some(y=>y.k===x.k))items.push({...x,review:idx>=todo.length})}
+  out.push({i,d,title:items.some(x=>!x.review)?'Study':'Review',note:'',items})}
+ return{ne,ex,days,plan:out,allDone}}
+function planText(P0){return P0.plan.map(p=>`${p.d}: ${p.items.length?p.items.map(x=>(x.review?'Review ':'')+x.s.l).join('; '):p.title+'. '+p.note}`).join('\n')}
+function planView(){document.body.classList.remove('exm');view='plan';DAILY=null;SESS=null;chrome();const D=planData();
+ if(!D){$('main').innerHTML=`<div class="eyebrow">${COURSES[crsId()].t}</div><h1 class="ph">Study plan</h1><p class="lede">Tell me when your next exam is and I will build a day by day plan from what you have not mastered yet. The plan updates as you practice.</p>
+ <section class="card"><div class="calrow"><select id="plEx" aria-label="Which exam">${EXAMS.map((e,i)=>`<option value="${i===EXAMS.length-1&&EXAMS.length>1&&/final/i.test(e.t)?'F':i+1}">${esc(e.t)}</option>`).join('')}</select><input type="date" id="plD" aria-label="Exam date" min="${today()}"><button class="btn pri" id="plGo" type="button">Make my plan</button></div><p class="calmsg" id="plE" role="status"></p><p class="mut">Or import a full semester schedule from your syllabus.</p><div class="actions"><button class="btn" data-tool="sc" type="button">Open the schedule</button></div></section>`;
+  $('plGo').onclick=()=>{const d=$('plD').value;if(!d||d<today()){$('plE').textContent='Pick a date from today onward.';return}const k=$('plEx').value,ex=calEx(k);(P.cal=P.cal||[]).push({id:'m'+Date.now(),c:crsId(),d,t:ex.t,ty:'exam',tp:[],un:[],ex:k,m:1});saveP();planView()};return}
+ const{ne,ex,days,plan}=D;
+ const head=days<=0?`<p class="lede">${esc(ne.t)} is today. Warm up with a Daily five, glance at your notebook, then trust your preparation.</p>`:`<p class="lede">${esc(ne.t)} (${esc(ex.sub||'')}) is in ${days} day${days===1?'':'s'}, on ${ne.d}. This plan rebuilds itself from your practice, so weak sections come first.</p>`;
+ $('main').innerHTML=`<div class="eyebrow">${COURSES[crsId()].t}</div><h1 class="ph">Study plan</h1>${head}
+ <div class="actions"><button class="btn" id="plIcs" type="button">Add to my calendar (.ics)</button><button class="btn" id="plPr" type="button">Print or save as PDF</button><button class="btn" data-tool="sc" type="button">Change dates</button></div>
+ ${D.allDone&&days>0?'<p class="note">You have good coverage of every section for this exam. The days below are for review.</p>':''}
+ <ol class="plan">${plan.map(p=>`<li class="pday ${p.i===0?'today':''}"><div class="pdh"><b>${p.i===0?'Today':p.d}</b><small>${p.i===0?p.d+' · ':''}${esc(p.title)}</small></div>${p.items.length?`<ul class="pit">${p.items.map(x=>`<li><span>${x.review?'Review: ':''}${esc(x.s.l)} <small>(${esc(x.u.t)}, ${Math.round(x.m*100)}%)</small></span><span class="wb"><button class="btn sm" data-lrn="${x.k}">Learn</button><button class="btn sm pri" data-pr="${x.k}">Practice</button></span></li>`).join('')}</ul>`:`<p class="mut">${esc(p.note)}</p>`}<small class="mut">Plus a Daily five.</small></li>`).join('')}</ol>`;
+ $('plIcs').onclick=()=>{const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Resonance//EN'];plan.forEach(p=>{const nd=srAdd(p.d,1),s=p.items.length?p.items.map(x=>(x.review?'Review ':'')+x.s.l).join(', '):p.title;L.push('BEGIN:VEVENT','UID:resonance-plan-'+p.d+'@resonance','DTSTAMP:'+ymd(today())+'T000000Z','DTSTART;VALUE=DATE:'+ymd(p.d),'DTEND;VALUE=DATE:'+ymd(nd),'SUMMARY:Resonance: '+s.replace(/[,;\\]/g,' '),'DESCRIPTION:Open Resonance and follow your study plan.','END:VEVENT')});L.push('END:VCALENDAR');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='resonance-study-plan.ics';document.body.append(a);a.click();a.remove()};
+ $('plPr').onclick=()=>printHtml('Study plan: '+esc(ne.t),`<p>Exam date: ${ne.d}</p><ol>${plan.map(p=>`<li><b>${p.d}</b>: ${p.items.length?p.items.map(x=>(x.review?'Review ':'')+esc(x.s.l)+' ('+esc(x.u.t)+')').join('; '):esc(p.title)+'. '+esc(p.note)}<br><small>Plus a Daily five.</small></li>`).join('')}</ol>`)}
+/* print or save as PDF */
+function printHtml(title,html){let d=document.getElementById('prt');if(!d){d=document.createElement('div');d.id='prt';document.body.append(d)}d.innerHTML=`<h1>${title}</h1>${html}`;document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
+function nbPrint(){const L=NB();printHtml('Mistake notebook',L.length?L.map(x=>`<div class="nbe"><div class="qh"><b>${esc(x.ul)}: ${esc(x.sl)}</b> (${esc(x.kl)}) <small>${esc(x.d)}</small></div>${x.q}<p><b>Answer:</b> ${x.a}</p><div>${x.w||''}</div></div>`).join(''):'<p>Nothing here yet.</p>')}
 /* ===== Welcome guide: shown once to a new visitor, reopen from Settings ===== */
 const WEL_KEY='rs_welcomed';
 let welS=0;
