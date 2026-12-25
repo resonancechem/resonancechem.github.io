@@ -1,0 +1,43 @@
+/* Resonance service worker: offline after the first visit.
+   Pages: network first (so updates arrive right away), cached copy when offline.
+   Art, fonts and the drawing library: cached after first use, then served instantly. */
+const V = 'rs-v1';
+const SHELL = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'lib/peerjs.min.js', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CDN = ['cdn.jsdelivr.net'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'precache') {
+    e.waitUntil(caches.open(V).then(c => Promise.all((e.data.urls || []).map(u => c.match(u).then(h => h || c.add(u).catch(() => {}))))));
+  }
+});
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  const same = u.origin === location.origin;
+  if (!same && !CDN.includes(u.hostname)) return;
+  if (r.mode === 'navigate' || (same && (u.pathname.endsWith('.html') || u.pathname.endsWith('/')))) {
+    e.respondWith(fetch(r).then(res => {
+      if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); }
+      return res;
+    }).catch(() => caches.match(r).then(h => h || caches.match('index.html'))));
+    return;
+  }
+  if (same && (u.pathname.endsWith('.js') || u.pathname.endsWith('.webmanifest'))) {
+    e.respondWith(caches.match(r).then(h => {
+      const net = fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); } return res; }).catch(() => h);
+      return h || net;
+    }));
+    return;
+  }
+  e.respondWith(caches.match(r).then(h => h || fetch(r).then(res => {
+    if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); }
+    return res;
+  })));
+});

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Resonance</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/openchemlib@9.26.0/dist/openchemlib.js" crossorigin><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#f3e9d8">
 <link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
 <meta name="description" content="Free organic and inorganic chemistry practice with lessons, structure drawing and unit progress.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english@5.3.1/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.1/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.1/400-italic.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sc@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sc@5.3.1/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/marcellus@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5.3.1/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/josefin-sans@5.3.1/700.css">
@@ -247,7 +248,7 @@ body.po .sc{border-radius:6px;box-shadow:7px 7px 0 var(--acc2)}
 @media (prefers-reduced-motion:reduce){.a-pan,.a-mist,.a-win,.a-glint{animation:none!important}}
 
 .a-bis{aspect-ratio:300/171;position:relative}
-.a-fr{display:block;width:100%;height:100%;background:url(art/s_bisonfly12.png) 0 0/1200% 100% no-repeat;animation:aFr 1.8s steps(12) infinite}
+.a-fr{display:block;width:100%;height:100%;background:url(art/s_bisonfly12.webp) 0 0/1200% 100% no-repeat;animation:aFr 1.8s steps(12) infinite}
 @keyframes aFr{from{background-position:0 0}to{background-position:109.0909% 0}}
 @media (prefers-reduced-motion:reduce){.a-fr{animation:none}}
 
@@ -728,7 +729,7 @@ body.bgc:before{display:none}
 #stats .xpb{min-height:44px;min-width:44px;justify-content:center}
 .fxr select{min-height:44px}
 
-.a-fr{position:absolute;left:0;top:-14.04%;height:128.07%;width:100%;background-image:url(art/s_bisonfly12r.png);animation:aFr 1.8s steps(12) infinite,aFb 1.8s ease-in-out infinite}
+.a-fr{position:absolute;left:0;top:-14.04%;height:128.07%;width:100%;background-image:url(art/s_bisonfly12r.webp);animation:aFr 1.8s steps(12) infinite,aFb 1.8s ease-in-out infinite}
 @keyframes aFb{0%,100%{transform:translate3d(0,3.5%,0)}50%{transform:translate3d(0,-3.5%,0)}}
 @media (prefers-reduced-motion:reduce){.a-fr{animation:none}}
 
@@ -2125,17 +2126,17 @@ function paintingScene(){const{h,sv}=sceneInfo();
  const up=h>=6&&h<19,t=up?(h-6)/13:(((h-19+24)%24)/11),e=up?Math.sin(Math.PI*t):0,night=up?Math.max(0,1-e*3.2):1,twi=up&&e>.03&&e<.3?1-(e-.03)/.27:0;
  const phase=h<5?'Night':h<8?'Dawn':h<12?'Morning':h<17?'Afternoon':h<20?'Dusk':'Night';
  const has=id=>sv>=ARV.find(a=>a.id===id).at,fl=`filter:brightness(${f1(1-.45*night)}) saturate(${f1(1-.25*night)})`;
- const S=(c,id,w,st,inner)=>`<div class="a-s ${c}" style="width:${w}%;${st}"><img src="art/s_${id}.png" alt="" style="${fl}">${inner||''}</div>`;
+ const S=(c,id,w,st,inner)=>`<div class="a-s ${c}" style="width:${w}%;${st}"><img src="art/s_${id}.webp" alt="" style="${fl}">${inner||''}</div>`;
  /* organic mover: x track (uneven speed), y wrapper (slow wander), optional inner wrapper */
  const M=(xk,yk,x0,dx,top,w,d,l,yd,inner,cls,dy)=>`<div class="a-track" style="--dx:${dx}%;--dy:${dy||0}%;animation-name:aX${xk};animation-duration:${d}s;animation-delay:${l||0}s"><div class="a-s a-c ${cls||''}" style="left:${x0}%;top:${top}%;width:${w}%"><div class="a-yw" style="animation-name:aY${yk};animation-duration:${yd}s;animation-delay:${-(yd*((x0*7+top)%10)/10).toFixed(1)}s">${inner}</div></div></div>`;
- const I=(id)=>`<img src="art/s_${id}.png" alt="" style="${fl}">`;
- const BIRD=`<img class="a-w1" src="art/s_bird1.png" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.png" alt="" style="${fl}">`;
+ const I=(id)=>`<img src="art/s_${id}.webp" alt="" style="${fl}">`;
+ const BIRD=`<img class="a-w1" src="art/s_bird1.webp" alt="" style="${fl}"><img class="a-w2" src="art/s_bird2.webp" alt="" style="${fl}">`;
  const sm=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
  const dusk=up?sm(0,.12,e):0,day=up?sm(.15,.45,e):0;
  const wt=[['day',day],['dusk',(1-day)*dusk],['night',(1-day)*(1-dusk)]].sort((p,q)=>q[1]-p[1]);
  const ALT={day:'A painted mountain valley with a river, pavilions, floating islands and a drifting sky bison',dusk:'A painted mountain valley at sunset',night:'A painted mountain valley at night under a full moon'};
- const ops=[1,wt[1][1]/Math.max(.001,wt[0][1]+wt[1][1]),wt[2][1]];
- let o=`<div class="artwrap"><div class="a-pan">${wt.map((p,i)=>`<img class="artimg" decoding="sync" src="art/${p[0]}.jpg" alt="${i?'':ALT[p[0]]}" style="opacity:${f1(ops[i])}">`).join('')}</div>`;
+ const ops=[1,wt[1][1]/Math.max(.001,wt[0][1]+wt[1][1]),wt[2][1]];artPre('');
+ let o=`<div class="artwrap"><div class="a-pan">${wt.map((p,i)=>ops[i]>.004?`<img class="artimg" decoding="sync" src="art/${p[0]}.webp" alt="${i?'':ALT[p[0]]}" style="opacity:${f1(ops[i])}">`:'').join('')}</div>`;
  const glow=(1-day)*(.35+.65*night);
  o+=`<div class="a-layer">`;
  o+=[[10,45,38,.9],[30,32,52,.7],[52,58,34,.8]].map(([x,y,w,op],i)=>`<i class="a-mist" style="left:${x-20}%;top:${y}%;width:${w+20}%;--d:${90+i*40}s;--l:${-i*35}s;opacity:${f1(op*(1-.6*night))}"></i>`).join('');
@@ -2144,8 +2145,8 @@ function paintingScene(){const{h,sv}=sceneInfo();
  o+=M('a','a',-16,132,27,17,80,-21,23,`<div class="a-bis" style="${fl}"><i class="a-fr"></i></div>`,'a-bison');
  if(has('bird'))o+=M('b','b',-8,118,21,4.4,52,-10,13,BIRD,'a-bird');
  if(has('flock'))o+=[[0,40,5,0,17],[-4.5,44,3.9,1.1,19],[-2,36,4.2,2.3,15]].map(([ox,tp,w,dl,yd],i)=>M('c','c',-12+ox,124,tp,w,78,-46+dl,yd,BIRD.replace(/class="a-w1"/,`class="a-w1" style="animation-delay:${-i*.13}s;${fl}"`).replace(/class="a-w2"/,`class="a-w2" style="animation-delay:${-i*.13}s;${fl}"`),'a-bird')).join('');
- if(has('lotus'))o+=`<div class="a-track" style="--dx:15%;--dy:-1.8%;animation-name:aXl;animation-duration:70s"><div class="a-s a-sway" style="left:37%;top:94%;width:4.8%"><img src="art/s_lotus.png" alt="" style="${fl}"></div></div>`;
- if(has('lant'))o+=[22,40,56,71].map((x,i)=>`<div class="a-s a-rise" style="left:${x}%;width:1.9%;--d:${34+i*7}s;--l:${-i*9}s"><div class="a-lsw"><img src="art/s_lantern.png" alt="" style="filter:drop-shadow(0 0 ${f1(10*night)}px #ffb347)"></div></div>`).join('');
+ if(has('lotus'))o+=`<div class="a-track" style="--dx:15%;--dy:-1.8%;animation-name:aXl;animation-duration:70s"><div class="a-s a-sway" style="left:37%;top:94%;width:4.8%"><img src="art/s_lotus.webp" alt="" style="${fl}"></div></div>`;
+ if(has('lant'))o+=[22,40,56,71].map((x,i)=>`<div class="a-s a-rise" style="left:${x}%;width:1.9%;--d:${34+i*7}s;--l:${-i*9}s"><div class="a-lsw"><img src="art/s_lantern.webp" alt="" style="filter:drop-shadow(0 0 ${f1(10*night)}px #ffb347)"></div></div>`).join('');
  if(night>.35&&has('ff'))o+=Array.from({length:12},(_,i)=>`<i class="a-ff" style="left:${8+i*7.6}%;top:${58+((i*37)%30)}%;--l:${-(i*1.7)}s;--d:${5+i%4}s;opacity:${f1(Math.min(1,night))}"></i>`).join('');
  o+=`</div><div class="artframe"></div></div>`;
  const have=ARV.filter(a=>sv>=a.at).length,nx=ARV.find(a=>sv<a.at);
@@ -2164,11 +2165,11 @@ function fairyScene(){const{h,sv}=sceneInfo();
  const sm=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
  const dusk=up?sm(0,.12,e):0,day=up?sm(.15,.45,e):0;
  const wt=[['day',day],['dusk',(1-day)*dusk],['night',(1-day)*(1-dusk)]].sort((p,q)=>q[1]-p[1]);
- const ops=[1,wt[1][1]/Math.max(.001,wt[0][1]+wt[1][1]),wt[2][1]];
+ const ops=[1,wt[1][1]/Math.max(.001,wt[0][1]+wt[1][1]),wt[2][1]];artPre('f_');
  const glow=(1-day)*(.35+.65*night),fl=`filter:brightness(${f1(1+.02*night)}) saturate(${f1(1+.04*night)}) drop-shadow(0 0 ${f1(3*night)}px rgba(255,236,176,${f1(.28*night)}))`;
  let seen=0;try{seen=+localStorage.getItem('fr_seen'+(cfg.course&&cfg.course!=='orgo'?cfg.course:''))||0}catch(_){}
  const have=FR.filter(a=>sv>=a.at).length,nx=FR.find(a=>sv>=0&&sv<a.at);
- let o=`<div class="artwrap fr"><div class="a-pan">${wt.map((p,i)=>`<img class="artimg" decoding="sync" src="art/f_${p[0]}.jpg" alt="${i?'':'A moonlit and sunlit forest clearing ringed with mushrooms'}" style="opacity:${f1(ops[i])}">`).join('')}</div><div class="a-layer">`;
+ let o=`<div class="artwrap fr"><div class="a-pan">${wt.map((p,i)=>ops[i]>.004?`<img class="artimg" decoding="sync" src="art/f_${p[0]}.webp" alt="${i?'':'A moonlit and sunlit forest clearing ringed with mushrooms'}" style="opacity:${f1(ops[i])}">`:'').join('')}</div><div class="a-layer">`;
  /* always moving: luna moth across the sky, white stag along the far meadow */
  o+=`<div class="f-x" style="--d:46s;--l:-9s;animation-name:fXa"><div class="f-s" style="left:0;top:31%;width:5.6%"><div class="f-y" style="animation-name:fYm"><div class="f-sp" style="aspect-ratio:172/216;background-image:url(art/f_moth.webp);background-size:1200% 100%;animation:fM12 .9s steps(12) infinite;${fl}"></div></div></div></div>`;
  o+=`<div class="f-x" style="--d:110s;--l:-40s;animation-name:fXb"><div class="f-s" style="left:0;top:64%;width:10.5%"><div class="f-y" style="animation-name:fYs"><div class="f-sp" style="aspect-ratio:234/260;background-image:url(art/f_stag.webp);background-size:800% 100%;animation:fM8 1s steps(8) infinite;${fl}"></div></div></div></div>`;
@@ -4200,12 +4201,12 @@ function chapelScene(){const PS=Object.assign({},CPD,window.__cp||{});const{h,sv
  const sm=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)};
  const dusk=up?sm(0,.12,e):0,day=up?sm(.15,.45,e):0;
  const wt=[['day',day],['dusk',(1-day)*dusk],['night',(1-day)*(1-dusk)]].sort((p,q)=>q[1]-p[1]);
- const ops=[1,wt[1][1]/Math.max(.001,wt[0][1]+wt[1][1]),wt[2][1]];
+ const ops=[1,wt[1][1]/Math.max(.001,wt[0][1]+wt[1][1]),wt[2][1]];artPre('cp_');
  const fl=`filter:brightness(${f1(1-.35*night)}) saturate(${f1(1-.15*night)})`;
  const has=a=>sv>=a,have=CPM.filter(m=>sv>=m.at).length,nx=CPM.find(m=>sv<m.at);
  const S=(ar,img,n,dur,extra='')=>`<div class="f-sp" style="aspect-ratio:${ar};background-image:url(art/${img}.webp);background-size:${n*100}% 100%;animation:cpS${n} ${dur}s steps(${n}) infinite;${extra}"></div>`;
  const X=(d,l,name,inner)=>`<div class="f-x" style="--d:${d}s;--l:${l}s;animation-name:${name}">${inner}</div>`;
- let o=`<div class="artwrap cp">${wt.map((p,i)=>`<img class="artimg" decoding="sync" src="art/cp_${p[0]}.jpg" alt="${i?'':'A flat screenprint landscape of Chapel Hill with the Old Well, the Bell Tower and a flowering dogwood'}" style="opacity:${f1(ops[i])}">`).join('')}<div class="a-layer">`;
+ let o=`<div class="artwrap cp">${wt.map((p,i)=>ops[i]>.004?`<img class="artimg" decoding="sync" src="art/cp_${p[0]}.webp" alt="${i?'':'A flat screenprint landscape of Chapel Hill with the Old Well, the Bell Tower and a flowering dogwood'}" style="opacity:${f1(ops[i])}">`:'').join('')}<div class="a-layer">`;
  /* tower bell arcs */
  if(has(50))o+=`<div class="f-s cp-ring" style="left:85.7%;top:26%;width:10.5%;transform:translate(-50%,-50%)"><div class="f-sp" style="aspect-ratio:312/211;background-image:url(art/cp_arcs.webp);background-size:100% 100%;${fl}"></div></div>`;
  /* picnic blanket: two-frame page turn */
@@ -4399,7 +4400,7 @@ $('user').onclick=()=>profile();$('logb').onclick=()=>openAuth();
 function swatches(){const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL),...(cfg.custom?[['custom',{n:'Custom',c:{...PAL.hearth.c,...cfg.custom}}]]:[])];
  $('sws').innerHTML=list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button class="sw ${key===k?'on':''}" data-pal="${k}"><span class="dots">${d.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`}).join('')}
 function pickers(){const c=curPal();$('pick').innerHTML=PK.map(k=>`<label class="pk"><input type="color" data-k="${k}" value="${c[k]}">${PL[k]}</label>`).join('')}
-function styles(){$('styl').innerHTML=[['carved','Fairy Ring'],['elements','The Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<button class="sw th ${(cfg.style||'carved')===k?'on':''}" data-style="${k}" aria-label="${n}" title="${n}"><img src="art/th_${k}.jpg" alt="" loading="lazy"><span class="nm">${n}</span></button>`).join('');const on=cfg.style!=='poster';$('els').hidden=true;$('artCr').hidden=!on;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
+function styles(){$('styl').innerHTML=[['carved','Fairy Ring'],['elements','The Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<button class="sw th ${(cfg.style||'carved')===k?'on':''}" data-style="${k}" aria-label="${n}" title="${n}"><img src="art/th_${k}.webp" alt="" loading="lazy"><span class="nm">${n}</span></button>`).join('');const on=cfg.style!=='poster';$('els').hidden=true;$('artCr').hidden=!on;$('els').innerHTML=''||EL_KEYS.slice(0,0).map(k=>`<button class="sw ${(cfg.el||'air')===k?'on':''}" data-el="${k}"><span class="dots">${['bg','acc','acc2'].map(c=>`<i style="background:${ELP[k].c[c]}"></i>`).join('')}</span>${ELP[k].n}</button>`).join('');$('palWrap').hidden=false}
 const rescene=()=>{chrome();if(view==='home')home()};
 function settings(){shSettingsInit();styles();$('sCB').checked=!!cfg.cb;$('sQ').checked=cfg.quiet;swatches();pickers();$('cust').open=cfg.pal==='custom';window.__snap=JSON.stringify(cfg);$('dSet').showModal()}
 
@@ -4423,6 +4424,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.
  if(g){document.body.classList.remove('exm');FOCUS=null;DAILY=null;const id=g.dataset.go;id==='home'?home():id==='profile'?profile():id==='exams'?examHub():id==='daily'?dailyHub():id==='ptable'?ptOpen():id==='notebook'?notebook():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){FOCUS=null;skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&answered&&e.target.tagName!=='BUTTON'&&!e.target.closest('input,dialog'))$('nx')?.click()});
 $('menu').innerHTML=ic('menu',22);$('gear').innerHTML=ic('sliders',21);applyLogo();
+const artPre=pre=>{try{(window.requestIdleCallback||setTimeout)(()=>['day','dusk','night'].forEach(k=>{const m=new Image();m.src='art/'+pre+k+'.webp'}))}catch(_){}};
 /* ===== Welcome guide: shown once to a new visitor, reopen from Settings ===== */
 const WEL_KEY='rs_welcomed';
 let welS=0;
@@ -4440,7 +4442,7 @@ function welHtml(){
  else if(welS===2){
   const key=cfg.pal,list=[['auto',{n:'Match device',c:null}],...Object.entries(PAL)];
   h=`<h2 tabindex="-1" id="welH">Pick a look</h2><p class="wsub">Each look has its own scene artwork. Colors are separate, so mix them freely.</p>
-  <h3>Scene</h3><div class="wths">${[['carved','Fairy Ring'],['elements','Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<div class="wthw"><button type="button" class="wth ${(cfg.style||'carved')===k?'on':''}" data-ws="${k}" aria-label="${n}" aria-pressed="${(cfg.style||'carved')===k}"><img src="art/th_${k}.jpg" alt=""></button><div class="wthn">${n}</div></div>`).join('')}</div>
+  <h3>Scene</h3><div class="wths">${[['carved','Fairy Ring'],['elements','Four Elements'],['poster','Chapel Hill']].map(([k,n])=>`<div class="wthw"><button type="button" class="wth ${(cfg.style||'carved')===k?'on':''}" data-ws="${k}" aria-label="${n}" aria-pressed="${(cfg.style||'carved')===k}"><img src="art/th_${k}.webp" alt=""></button><div class="wthn">${n}</div></div>`).join('')}</div>
   <h3>Colors</h3><div class="sws" role="group" aria-label="Colors">${list.map(([k,v])=>{const d=v.c?[v.c.bg,v.c.card,v.c.acc,v.c.acc2]:[PAL.hearth.c.bg,PAL.hearth.c.acc,PAL.garden.c.bg,PAL.garden.c.acc];return`<button type="button" class="sw ${key===k?'on':''}" data-wp="${k}" aria-pressed="${key===k}"><span class="dots">${d.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${v.n}</button>`}).join('')}</div>`}
  else if(welS===3){
   h=`<h2 tabindex="-1" id="welH">A quick tour</h2><p class="wsub">Here is what you will find once you start.</p>
@@ -4485,7 +4487,7 @@ var BT_HP=60,BT_SECS=90,BT_CODE_RE=/^RSN-[A-HJ-NP-Z2-9]{8}$/;
 var BT={peer:null,st:'off',err:'',conn:null,pend:null,inc:null,B:null,fr:[],tick:null,lib:null,pickKey:{}};
 function btD(){const b=P.bt||(P.bt={});if(!b.fr)b.fr=[];if(!b.w)b.w=0;if(!b.l)b.l=0;if(!b.id||!BT_CODE_RE.test(b.id)){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(8);crypto.getRandomValues(r);b.id='RSN-'+[...r].map(x=>A[x%A.length]).join('');saveP()}return b}
 function btCfg(){return window.__peerCfg||{}}
-function btRoster(){const sv=pfSv();return[...pfCat().filter(x=>sv>=x.at),{k:'cardinal',g:'Birds',l:'Cardinal',at:0,src:'art/cp_cardinal.webp',n:8,w:235,h:280},{k:'bison',g:'Animals',l:'Sky bison',at:0,src:'art/s_bisonfly12r.png',n:12,w:300,h:219}]}
+function btRoster(){const sv=pfSv();return[...pfCat().filter(x=>sv>=x.at),{k:'cardinal',g:'Birds',l:'Cardinal',at:0,src:'art/cp_cardinal.webp',n:8,w:235,h:280},{k:'bison',g:'Animals',l:'Sky bison',at:0,src:'art/s_bisonfly12r.webp',n:12,w:300,h:219}]}
 function btFighter(k){const r=btRoster();return r.find(x=>x.k===k)||r.find(x=>x.k==='an_fox')||r[0]}
 function btMine(){const b=btD();if(b.f&&btRoster().some(x=>x.k===b.f))return b.f;const a=P.av&&P.av.k;if(btRoster().some(x=>x.k===a))return a;const ro=btRoster().filter(x=>x.g!=='Fairies'),h=[...b.id].reduce((q,c)=>q+c.charCodeAt(0),0);return ro[h%ro.length].k}
 function btSpr(it,h){const w=Math.round(h*it.w/it.h);return`<i class="bsp" data-n="${it.n}" style="width:${w}px;height:${h}px;background:url(${it.src}) 0 0/${it.n*100}% 100% no-repeat"></i>`}
@@ -4629,7 +4631,7 @@ function btLobbyUpdate(){if(view!=='battle'||BT.B)return;const b=btD();
 function btHud(){const B=BT.B;if(!B)return;const set=(id,hp)=>{const e=document.getElementById(id);if(e){e.style.width=(hp/BT_HP*100)+'%';e.parentNode.classList.toggle('low',hp<=BT_HP*.3)}const t=document.getElementById(id+'T');if(t)t.textContent=hp+' / '+BT_HP};set('btHm',B.me.hp);set('btHo',B.op.hp);
  const g1=document.querySelector('.bf.me .bsh'),g2=document.querySelector('.bf.op .bsh');if(g1)g1.hidden=!B.me.guard;if(g2)g2.hidden=!B.op.guard;
  const a=document.getElementById('btArena');if(a&&B.phase!=='over'){a.classList.toggle('mine',B.turn==='me')}}
-function btPlate(){const s=cfg.style||'carved';return s==='poster'?'art/cp_day.jpg':s==='elements'?'art/day.jpg':'art/f_day.jpg'}
+function btPlate(){const s=cfg.style||'carved';return s==='poster'?'art/cp_day.webp':s==='elements'?'art/day.webp':'art/f_day.webp'}
 function btRender(){const SZ=innerWidth<600?112:205,B=BT.B,me=btFighter(btMine()),op=btFighter(B.opp.f),aw=Math.min(innerWidth-32,760),fh=it=>Math.round(Math.min(SZ,it.h*.85,aw*.4*it.h/it.w)),same=me.k===op.k;
  $('main').innerHTML=`<section class="bt bt-live"><div class="bt-top"><div class="bt-hp me"><div class="bt-nm"><b>${esc(btName())}</b><span id="btHmT" class="mono"></span></div><div class="bar"><i id="btHm"></i></div></div><div class="bt-vs">VS</div><div class="bt-hp op"><div class="bt-nm"><b>${esc(B.opp.name)}</b><span id="btHoT" class="mono"></span></div><div class="bar"><i id="btHo"></i></div></div></div>
  <div class="bt-arena" id="btArena" style="background-image:linear-gradient(rgba(20,16,26,.18),rgba(20,16,26,.18)),url(${btPlate()})"><div class="bf me"><i class="bsh" hidden></i><div class="bsw">${btSpr(me,fh(me))}</div></div><div class="bf op"><i class="bsh" hidden></i><div class="bsw ${same?'alt':''}">${btSpr(op,fh(op))}</div></div><div class="bt-turn" id="btTurn"></div><div class="bt-end" id="btEnd"></div></div>
@@ -4710,5 +4712,6 @@ window.__bt={BT,btOpen,btGen,btPool,btSkills,BT_MOVES,btD,btRoster,btAnswer,btPa
  var q=false;function run(){q=false;try{walk(document.body)}catch(e){}}
  new MutationObserver(function(){if(!q){q=true;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
  run();window.__ssFix=fix})();
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||(location.hostname==='localhost'&&/[?&]sw=1/.test(location.search))))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>{const art=['day','dusk','night','f_day','f_dusk','f_night','cp_day','cp_dusk','cp_night','th_carved','th_elements','th_poster'].map(k=>'art/'+k+'.webp');(window.requestIdleCallback||setTimeout)(()=>navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({type:'precache',urls:art})),4000)}).catch(()=>{})})}catch(_){}
 window.__rsReady=true;try{rsyBoot()}catch(_){}window.__orgo={svg,chainName,genChain,monoProd,enDiag,enSVG,fcount,UNITS,secsOf,chk,vet,problem,get HIST(){return HIST},all,grade,Editor,kN,kF,flip,mol,rec,get P(){return P},works,ST,chiral,home,openUnit,setUnc(v){UNC=v},get cfg(){return cfg},get ed(){return ed},get cur(){return cur},applyPal};
 </script></body></html>
