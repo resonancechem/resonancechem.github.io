@@ -698,7 +698,7 @@ body.exm #cdbar{display:none}
 .fsq{width:100%;padding:11px 14px;border:1.6px solid var(--line);border-radius:var(--r2);background:var(--bg);color:var(--ink);font-size:17px;margin:4px 0 10px}
 .fss{margin:14px 0}.fss h3{margin:0 0 6px;font-size:20px}.fss dl{margin:0;display:grid;gap:0}.fss dl>div{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}.fss dt{font-weight:700;font-size:15px}.fss dd{margin:0;font-size:16px;line-height:1.45}
 @media(max-width:560px){.fss dl>div{grid-template-columns:1fr;gap:2px}}
-@media(max-width:600px){#cdbar{flex-wrap:wrap;overflow:visible}.cdw{flex:1 1 100%;min-width:0}.cdc{flex:1 1 0;min-width:0}.cdc span{white-space:normal}.cdt{margin-left:auto}}
+@media(max-width:600px){#cdbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}#cdbar::-webkit-scrollbar{display:none}.cdw,.cdt{flex:none}.cdc{flex:none;white-space:nowrap}.cdc span,.cdb{white-space:nowrap}.cdt{margin-left:0}}
 .mfig{display:block;margin:0 auto;width:100%;height:auto}
 .mfig .mh{fill:transparent;stroke:transparent;cursor:pointer;outline:none}
 .mfig circle.mh:hover,.mfig circle.mh:focus-visible{fill:rgba(31,95,191,.22);stroke:#1f5fbf;stroke-width:1.5}
