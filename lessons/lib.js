@@ -13,21 +13,22 @@
   /* vertical bar chart */
   function bars(vals, labels, o = {}) {
     const w = o.w || 640, h = o.h || 300, pl = 56, pr = 16, pt = 28, pb = 52, W = w - pl - pr, H = h - pt - pb;
-    const ymax = o.ymax || Math.max(...vals) * 1.15, bw = Math.min(54, W / vals.length * 0.62);
+    const ymin = o.ymin || 0, ymax = o.ymax || Math.max(...vals) * 1.15, bw = Math.min(54, W / vals.length * 0.62);
     let b = L(pl, pt, pl, pt + H, { c: MUT, w: 1.2 }) + L(pl, pt + H, w - pr, pt + H, { c: MUT, w: 1.2 });
     const ticks = o.ticks || 4;
     for (let i = 0; i <= ticks; i++) {
-      const v = ymax * i / ticks, y = pt + H - H * i / ticks;
+      const v = ymin + (ymax - ymin) * i / ticks, y = pt + H - H * i / ticks;
       b += L(pl, y, w - pr, y, { c: LINE, w: 1, d: '3 4' }) + T(pl - 8, y + 4, (o.dec != null ? v.toFixed(o.dec) : Math.round(v)), { a: 'end', s: 12, f: MUT });
     }
     vals.forEach((v, i) => {
-      const cx = pl + W * (i + 0.5) / vals.length, bh = H * v / ymax, hi = (o.hi || []).includes(i);
+      const cx = pl + W * (i + 0.5) / vals.length, bh = H * (v - ymin) / (ymax - ymin), hi = (o.hi || []).includes(i);
       b += R(cx - bw / 2, pt + H - bh, bw, bh, { f: hi ? ACC2 : ACC, c: INK, w: 1.3, r: 3 });
       b += T(cx, pt + H - bh - 7, o.vdec != null ? v.toFixed(o.vdec) : o.dec != null ? v.toFixed(o.dec) : v, { s: 13, w: 600 });
       b += T(cx, pt + H + 20, labels[i], { s: 14 });
       if (o.sub) b += T(cx, pt + H + 38, o.sub[i], { s: 12, f: MUT });
     });
     if (o.ylabel) b += `<text transform="translate(14 ${pt + H / 2}) rotate(-90)" font-size="16" fill="${MUT}" text-anchor="middle">${o.ylabel}</text>`;
+    if (ymin > 0) b += T(w - pr, pt - 10, 'axis starts at ' + ymin, { a: 'end', s: 11, f: MUT, i: 1 });
     return svg(w, h, b, o.label || 'Bar chart');
   }
 
