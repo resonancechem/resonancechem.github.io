@@ -41,7 +41,7 @@
     lead: 'Chromatography separates a mixture because its components spend different amounts of time stuck to a stationary phase while a mobile phase carries them along. The chromatogram is the record of that race. Learning to read it, and to put numbers on retention and selectivity, is the starting point for everything else in separations.',
     goals: ['Identify t<sub>M</sub>, t<sub>R</sub>, peak width and baseline on a chromatogram.', 'Calculate the retention factor k and the selectivity \u03b1.', 'Explain retention as a time split between the two phases.', 'Predict how changing k and \u03b1 changes a separation.'],
     body: [
-      { t: 'h', x: 'The basic picture' },
+      { t: 'h', x: 'How a separation works' },
       { t: 'p', x: `A sample is injected onto a column packed with (or coated with) a <b>stationary phase</b>, while a <b>mobile phase</b> (a gas or a liquid) flows through. A compound that likes the stationary phase is held back; one that prefers the mobile phase moves ahead. A detector at the outlet records the signal against time, producing peaks.${c(1)}` },
       { t: 'fig', svg: figChrom, cap: '<b>Figure 1.</b> A chromatogram. The first small peak is an <b>unretained</b> compound that never sticks, so it emerges at the dead time t<sub>M</sub>. The other peaks are retained longer. Each peak is roughly Gaussian with baseline width w = 4\u03c3.' },
       { t: 'h', x: 'What is measured' },
@@ -115,7 +115,8 @@
         '<b>Retention (k/(1 + k)):</b> increase k up to about 5 (a working range is 1 < k < 10); beyond that the factor barely changes (k = 5: 0.83; k = 20: 0.95) while the run gets much longer.'] },
       { t: 'fig', svg: figNRs, cap: '<b>Figure 2.</b> Resolution rises with \u221aN. Quadrupling the plates (2,500 to 10,000, highlighted) doubles resolution; the next doubling to 20,000 gives only a further 41%.' },
       { t: 'p', x: `<b>How many plates do you need?</b> Rearranged for baseline resolution, N = 16 R<sub>s</sub><sup>2</sup> (\u03b1/(\u03b1 \u2212 1))<sup>2</sup> ((1 + k)/k)<sup>2</sup>. For R<sub>s</sub> = 1.5, \u03b1 = 1.05, k = 5: N = 16 \u00d7 2.25 \u00d7 441 \u00d7 1.44 = 22,900 plates. At \u03b1 = 1.10 (everything else the same), the requirement falls to 6,300 plates, about 3.6 times fewer: it is cheaper to change the chemistry than the column.` },
-      { t: 'call', k: 'Key idea', x: 'R<sub>s</sub> \u2265 1.5 for baseline separation. Retention (k) gets peaks off the dead time, selectivity (\u03b1) separates them, and efficiency (N) narrows them. Fix \u03b1 first.' }
+      { t: 'call', k: 'Key idea', x: 'R<sub>s</sub> \u2265 1.5 for baseline separation. Retention (k) gets peaks off the dead time, selectivity (\u03b1) separates them, and efficiency (N) narrows them. Fix \u03b1 first.' },
+      { t: 'call', k: 'In practice', x: 'In a drug purity test by HPLC, the main peak must be separated from its impurities. Many pharmacopoeial methods require a resolution of at least about 2.0 between the closest pair, because a small impurity peak sitting on the tail of a large one cannot be measured accurately.' }
     ],
     ex: [
       { q: 'A peak has t<sub>R</sub> = 12.5 min and baseline width w = 0.50 min on a 30.0 cm column. Find N and H.', steps: ['N = 16 (12.5/0.50)<sup>2</sup> = 16 \u00d7 625 = 10,000.', 'H = 300 mm/10,000 = 0.030 mm.'], a: 'N = 10,000; H = 30 \u00b5m' },
@@ -221,7 +222,7 @@
         ['normal-phase', 'polarity (polar solutes retained)', 'bare silica or polar bonded phase', 'isomers, lipids, organic-soluble compounds'],
         ['ion-exchange', 'charge', 'resin with fixed + or \u2212 groups', 'ions, amino acids, proteins, nucleotides'],
         ['size-exclusion (gel filtration)', 'molecular size (large molecules exit first)', 'porous beads, no chemical interaction', 'polymers, proteins'],
-        ['affinity', 'specific binding (like a lock and key)', 'immobilized ligand or antibody', 'one protein from a mixture'],
+        ['affinity', 'specific binding (specific binding)', 'immobilized ligand or antibody', 'one protein from a mixture'],
         ['gas chromatography', 'volatility and interaction with the phase', 'liquid film in a capillary column', 'volatile organics, solvents, fragrances']] },
       { t: 'p', x: `<b>Ion-exchange</b> columns bind ions of opposite charge and release them as the ionic strength increases, or as the pH shifts to neutralize the analyte or the resin. <b>Size-exclusion</b> is unusual: there is no attraction at all; small molecules enter the pores and take a longer path, so large molecules elute <i>first</i>, and every solute elutes between the void volume (fully excluded, the largest) and the void volume plus the pore volume (smallest), so the k scale used in other modes does not apply.${c(3)}` },
       { t: 'call', k: 'Watch out', x: 'In reversed-phase, a stronger mobile phase means less polar (more organic solvent). In normal-phase, stronger means more polar. Always ask which phase is polar.' },

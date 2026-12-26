@@ -116,7 +116,7 @@
   ], { min: 0, max: 56, ref: 25, label: 'Dot plot of conjugate-acid pKa values for six bases against the terminal alkyne pKa of 25: hydroxide and ethoxide are too weak, hydride, LDA, amide and butyllithium can deprotonate it' });
   LT['alkyne.ac'] = {
     title: 'Acetylide chemistry: making carbon-carbon bonds',
-    lead: 'Terminal alkynes have an unusually acidic C\u2013H bond, so a strong base converts them to acetylide anions: carbon nucleophiles you can use to extend a carbon chain. This is one of the very few ways in Orgo I to join two carbon fragments, which makes it the engine of most synthesis problems that start from a small alkyne.',
+    lead: 'Terminal alkynes have an unusually acidic C\u2013H bond, so a strong base converts them to acetylide anions: carbon nucleophiles you can use to extend a carbon chain. This is one of the very few ways in Orgo I to join two carbon fragments, which makes it the main carbon-carbon bond-forming step in synthesis problems that start from a small alkyne.',
     goals: ['Explain why terminal alkynes are acidic and choose a base that works.', 'Predict the product of an acetylide reacting with a primary alkyl halide, aldehyde, ketone, epoxide or CO<sub>2</sub>.', 'Explain why secondary and tertiary halides fail.', 'Plan a two-step carbon-chain extension.'],
     body: [
       { t: 'h', x: 'The acidity of the sp C\u2013H bond' },

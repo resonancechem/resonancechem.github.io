@@ -143,13 +143,13 @@
   /* ================= 3. Nomenclature ================= */
   LT['found.name'] = {
     title: 'Nomenclature: naming compounds from structure and structure from names',
-    lead: 'A good IUPAC name is a short recipe: it tells you the longest carbon chain, what hangs off it and where. Learn the recipe once and you can name almost any compound, and draw one from a name without seeing it.',
+    lead: 'A good IUPAC name is a compact description: it tells you the longest carbon chain, what hangs off it and where. Learn the rules once and you can name almost any compound, and draw one from a name without seeing it.',
     goals: ['Name alkanes, cycloalkanes, alkenes, alkynes, alkyl halides and alcohols.', 'Choose the parent chain and numbering direction correctly.', 'Alphabetize substituents and use di-, tri-, tetra- properly.', 'Draw a structure from its name.'],
     body: [
       { t: 'h', x: 'The skeleton: counting carbons' },
       { t: 'tbl', head: ['C', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], rows: [['stem', 'meth', 'eth', 'prop', 'but', 'pent', 'hex', 'hept', 'oct', 'non', 'dec']] },
       { t: 'p', x: `The suffix shows the main group: <b>-ane</b> (all single bonds), <b>-ene</b> (a double bond), <b>-yne</b> (a triple bond), <b>-ol</b> (alcohol), <b>-al</b> (aldehyde), <b>-one</b> (ketone), <b>-oic acid</b> (carboxylic acid).${c(1)} A ring gets the prefix <b>cyclo-</b>.` },
-      { t: 'h', x: 'The recipe for a substituted alkane' },
+      { t: 'h', x: 'Naming a substituted alkane, step by step' },
       { t: 'ol', items: [
         '<b>Find the parent chain:</b> the longest continuous carbon chain (not always drawn straight). If two chains tie, choose the one with more substituents.',
         '<b>Number</b> the chain from the end that gives the <i>lowest number at the first point of difference</i> for the substituents.',
@@ -177,7 +177,7 @@
         ['vinyl / allyl', '\u2013CH=CH<sub>2</sub> / \u2013CH<sub>2</sub>CH=CH<sub>2</sub>', 'common names kept'],
         ['phenyl / benzyl', '\u2013C<sub>6</sub>H<sub>5</sub> / \u2013CH<sub>2</sub>C<sub>6</sub>H<sub>5</sub>', '']] },
       { t: 'h', x: 'Drawing from a name' },
-      { t: 'p', x: 'Reverse the recipe. Read the parent (e.g. hexane = six carbons), write the chain, add each substituent at its number, then fill in hydrogens to make four bonds on each carbon. Check by re-naming your drawing.' }
+      { t: 'p', x: 'Reverse the steps. Read the parent (e.g. hexane = six carbons), write the chain, add each substituent at its number, then fill in hydrogens to make four bonds on each carbon. Check by re-naming your drawing.' }
     ],
     ex: [
       { q: 'Name CH<sub>3</sub>CH(CH<sub>3</sub>)CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>.', steps: ['Two different six-carbon chains tie (one ends in the methyl branch, one in the ethyl branch). Choose the chain with more substituents: through the CH<sub>3</sub>CH(CH<sub>3</sub>) end. Hexane, with the ethyl as a branch.', 'Number from the left, so the methyl gets 2 (from the right it would be 5): methyl at 2, ethyl at 3.', 'Alphabetical: ethyl then methyl.'], a: '3-ethyl-2-methylhexane.' },

@@ -52,12 +52,12 @@
   })();
 
   LT['synth.one'] = {
-    title: 'One-step conversions: your reaction toolbox',
+    title: 'One-step conversions: the reactions to know',
     lead: 'Every synthesis problem is a chain of one-step conversions. Before chaining them, you need the individual steps at your fingertips: for a given starting functional group and a given target, which reagent does it, and with what regiochemistry and stereochemistry? This lesson collects the whole course on one page, organised by what you have and what you want.',
     goals: ['Name the reagents that convert each functional group into each other one.', 'Predict regiochemistry (Markovnikov or not) and stereochemistry (syn, anti, inversion).', 'Spot the functional-group changes that are one step apart and those that are not.', 'Use the reaction map as a checklist when stuck.'],
     body: [
-      { t: 'h', x: 'The big picture' },
-      { t: 'p', x: `A synthesis is a path between two molecules through a map of functional groups. You do not need to memorise 80 unrelated reactions; you need to know which functional groups are connected by an arrow, and what reagent is on it.${c(1)}` },
+      { t: 'h', x: 'Overview' },
+      { t: 'p', x: `A synthesis is a series of reactions that converts one molecule into another by changing functional groups. You do not need to memorise 80 unrelated reactions; you need to know which functional groups are connected by an arrow, and what reagent is on it.${c(1)}` },
       { t: 'fig', svg: figMap, cap: '<b>Figure 1.</b> A map of the course. Alkenes sit at the centre: they connect to almost everything. Alkanes have a single way out (radical halogenation) and alcohols connect to alkyl halides (by SN2 with HO\u207b) and to alkenes (hydration and dehydration). The reverse conversion, alcohol to alkyl halide, uses SOCl<sub>2</sub> or PBr<sub>3</sub> (see the table).' },
       { t: 'h', x: 'Starting from an alkene' },
       { t: 'tbl', head: ['Goal', 'Reagent', 'Regiochemistry', 'Stereochemistry'], rows: [
@@ -195,7 +195,7 @@
     body: [
       { t: 'h', x: 'The retrosynthetic arrow' },
       { t: 'p', x: `A retrosynthetic arrow, <b>\u21d2</b>, reads "could be made from". Write the target on the left and what it could be made from on the right, with the reaction named beside the arrow. You are not running a reaction; you are asking which reaction could make this molecule.${c(4)}` },
-      { t: 'h', x: 'A recipe' },
+      { t: 'h', x: 'A step-by-step method' },
       { t: 'ol', items: [
         '<b>Name the functional group</b> in the target and list the reactions that make it.',
         '<b>Choose</b> the one whose precursor is closest to the starting material (or is a smaller molecule you can build).',

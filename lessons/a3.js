@@ -178,7 +178,8 @@
         'Shake the organic layer with aqueous <b>acid</b> (for example dilute HCl): the base is protonated and goes into the water; the neutral compound stays in the organic layer.',
         'Recover each by neutralizing its aqueous layer (re-forming the neutral form) and re-extracting or filtering.'] },
       { t: 'call', k: 'Watch out', x: 'D describes the total solute, K<sub>D</sub> only one species. When the solute can ionize, always compute D at the actual pH.' },
-      { t: 'call', k: 'Key idea', x: 'Fraction left = (V<sub>aq</sub>/(V<sub>aq</sub> + D V<sub>org</sub>))<sup>n</sup>. Use several small portions and adjust pH so that your compound is neutral when you want it in the organic layer.' }
+      { t: 'call', k: 'Key idea', x: 'Fraction left = (V<sub>aq</sub>/(V<sub>aq</sub> + D V<sub>org</sub>))<sup>n</sup>. Use several small portions and adjust pH so that your compound is neutral when you want it in the organic layer.' },
+      { t: 'call', k: 'In practice', x: 'Aspirin has a pK<sub>a</sub> near 3.5. In stomach acid (pH about 1.5) it is about 99% neutral, which crosses membranes easily. In the intestine (pH about 6.5) it is about 99.9% ionized and much less able to cross. The same pH and pK<sub>a</sub> comparison you used for extraction predicts how a drug is absorbed.' }
     ],
     ex: [
       { q: 'D = 5. What fraction is extracted by one 50.0 mL portion from 50.0 mL of aqueous solution?', steps: ['q = 50/(50 + 5 \u00d7 50) = 1/6 = 0.167.', 'Extracted = 1 \u2212 0.167.'], a: '83.3% extracted' },

@@ -51,7 +51,7 @@
       { t: 'p', x: `In the lab, many errors are a mix. A pipet that delivers 0.02 mL too little every time is systematic; the small variation from one delivery to the next is random.${c(1)}` },
       { t: 'h', x: 'Accuracy and precision' },
       { t: 'p', x: `<b>Accuracy</b> is how close the mean is to the true (or accepted) value. <b>Precision</b> is how closely replicates agree with each other. They are independent: you can be precise without being accurate, as in the second target.` },
-      { t: 'fig', svg: figTargets, cap: '<b>Figure 1.</b> The classic dart-board picture. Systematic error moves the cluster off the bullseye (accuracy); random error spreads the darts (precision).' },
+      { t: 'fig', svg: figTargets, cap: '<b>Figure 1.</b> Four targets showing accuracy and precision. Systematic error moves the cluster off the bullseye (accuracy); random error spreads the darts (precision).' },
       { t: 'fig', svg: figReplicates, cap: '<b>Figure 2.</b> Real data are read the same way. Analyst A is precise but biased about 0.29 high, which points to a systematic error. Analyst B is scattered but centered on the truth.' },
       { t: 'h', x: 'Finding systematic error' },
       { t: 'p', x: `Because replicate scatter cannot reveal bias, you have to test for it directly. The standard checks are:${c(1)}` },

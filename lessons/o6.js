@@ -58,7 +58,7 @@
       { t: 'eq', x: 'rate = k [R\u2013X] [Nu]' },
       { t: 'p', x: `Doubling either concentration doubles the rate. (Compare SN1 in the next lesson, where the nucleophile does not appear in the rate law.)` },
       { t: 'h', x: 'Backside attack and inversion' },
-      { t: 'p', x: `The nucleophile must approach from the side <b>opposite</b> the leaving group. Two reasons: the empty \u03c3* orbital of the C\u2013X bond has its big lobe on the back side, and attack from the front would put the nucleophile right next to the electron-rich leaving group.${c(3)} As the new bond forms, the other three groups flip through a plane, like an umbrella blown inside out. The result is <b>inversion of configuration</b> (the Walden inversion).` },
+      { t: 'p', x: `The nucleophile must approach from the side <b>opposite</b> the leaving group. Two reasons: the empty \u03c3* orbital of the C\u2013X bond has its big lobe on the back side, and attack from the front would put the nucleophile right next to the electron-rich leaving group.${c(3)} As the new bond forms, the other three groups flip through a plane. The result is <b>inversion of configuration</b> (the Walden inversion).` },
       { t: 'fig', svg: figTS, cap: '<b>Figure 1.</b> The SN2 transition state. The carbon is momentarily five-coordinate, with Nu and X on a straight line.' },
       { t: 'rxn', items: [M('CC[C@H](C)Br', '(S)-2-bromobutane'), A('NaOH', 'SN2, inversion'), M('CC[C@@H](C)O', '(R)-butan-2-ol')], w: 150, h: 95, cap: '<b>Figure 2.</b> The OH ends up on the opposite face from where Br was. Here the priorities keep the same order (heteroatom, ethyl, methyl, H), so inversion changes S to R.' },
       { t: 'call', k: 'Watch out', x: 'Inversion of <i>geometry</i> always happens, but whether the label changes from R to S depends on the CIP priorities. Check them; do not just flip the letter.' },
@@ -72,7 +72,9 @@
         '<b>Leaving group:</b> better is faster (I<sup>\u2212</sup> > Br<sup>\u2212</sup> > Cl<sup>\u2212</sup> >> F<sup>\u2212</sup>; tosylate is excellent).',
         '<b>Solvent:</b> polar <i>aprotic</i> solvents (DMSO, DMF, acetone, acetonitrile) speed SN2 because they leave the nucleophile unsolvated.',
         '<b>Allylic and benzylic</b> halides are especially reactive in SN2, since the \u03c0 system stabilises the transition state.'] },
-      { t: 'call', k: 'Key idea', x: 'SN2 = one step, backside attack, inversion, rate depends on [R\u2013X] and [Nu], and sterics decide the substrate: CH<sub>3</sub> > 1\u00b0 > 2\u00b0 >> 3\u00b0.' }
+      { t: 'call', k: 'Key idea', x: 'SN2 = one step, backside attack, inversion, rate depends on [R\u2013X] and [Nu], and sterics decide the substrate: CH<sub>3</sub> > 1\u00b0 > 2\u00b0 >> 3\u00b0.' },
+      { t: 'call', k: 'In practice', x: 'Many methylation reactions in the body are SN2 reactions. S-adenosylmethionine (SAM) carries a methyl group on a positively charged sulfur, a very good leaving group, and a nucleophile (an amine or oxygen on a substrate) attacks the CH<sub>3</sub> from the back, as in the mechanism above.' },
+      { t: 'call', k: 'Analogy', x: 'The inversion resembles an umbrella blown inside out by the wind: the three groups on carbon flip to the other side as the nucleophile pushes in.' }
     ],
     ex: [
       { q: 'Predict the product of (R)-2-bromobutane with NaCN in DMSO, with its configuration.', steps: ['A secondary halide with a good nucleophile in a polar aprotic solvent: SN2.', 'Inversion at the stereocenter. The CN group takes the place of Br on the opposite face.', 'Priorities: in the bromide, Br > ethyl > methyl; in the nitrile, CN (N,N,N) outranks ethyl (C,H,H), so CN > ethyl > methyl, the same pattern.'], a: '(S)-2-methylbutanenitrile (inversion; the descriptor changes R to S because the priority order is unchanged).' },
@@ -246,7 +248,7 @@
   /* ================= Which mechanism ================= */
   LT['subst.mech'] = {
     title: 'Which mechanism? Choosing among SN2, SN1, E2 and E1',
-    lead: 'Given a substrate and reagents, which of the four reactions runs? You can answer by asking three questions in order: what kind of carbon bears the leaving group, is the reagent a good nucleophile or a strong base, and what are the solvent and temperature? This lesson gives you the decision path and then the stress-tests that exams love.',
+    lead: 'Given a substrate and reagents, which of the four reactions runs? You can answer by asking three questions in order: what kind of carbon bears the leaving group, is the reagent a good nucleophile or a strong base, and what are the solvent and temperature? This lesson gives you the decision path and then the harder cases that exams use.',
     goals: ['Classify a reagent as a strong nucleophile, a strong base, bulky, or weak.', 'Apply a systematic decision procedure to 1\u00b0, 2\u00b0 and 3\u00b0 substrates.', 'Explain the special cases: bulky bases, 2\u00b0 substrates and heat.', 'Predict the major product and its stereochemistry.'],
     body: [
       { t: 'h', x: 'Step 1: the substrate' },

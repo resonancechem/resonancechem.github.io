@@ -197,7 +197,7 @@
       { t: 'eq', x: 'pI = (pK\u2081 + pK\u2082) / 2          glycine: (2.34 + 9.60)/2 = 5.97' },
       { t: 'p', x: `At the pI the net charge is zero, the molecule does not move in an electric field, and its solubility is usually lowest.${c(1)}` },
       { t: 'h', x: 'Side chains change the answer' },
-      { t: 'p', x: `An amino acid with an acidic side chain (aspartic acid, p<i>K</i><sub>R</sub> \u2248 3.65) or a basic one (lysine, p<i>K</i><sub>R</sub> \u2248 10.53) has three ionizable groups. The recipe: write the species in order of decreasing net charge, find the one with zero net charge, and average the two p<i>K</i> values that border it.` },
+      { t: 'p', x: `An amino acid with an acidic side chain (aspartic acid, p<i>K</i><sub>R</sub> \u2248 3.65) or a basic one (lysine, p<i>K</i><sub>R</sub> \u2248 10.53) has three ionizable groups. The procedure: write the species in order of decreasing net charge, find the one with zero net charge, and average the two p<i>K</i> values that border it.` },
       { t: 'tbl', head: ['Amino acid', 'p<i>K</i> values, in increasing order', 'Groups, in the same order', 'Neutral form sits between', 'pI'], rows: [
         ['glycine', '2.34, 9.60', '\u03b1-COOH, \u03b1-NH<sub>3</sub><sup>+</sup>', '2.34 and 9.60', '5.97'],
         ['aspartic acid', '1.88, 3.65, 9.60', '\u03b1-COOH, side-chain COOH, \u03b1-NH<sub>3</sub><sup>+</sup>', '1.88 and 3.65', '2.77'],
@@ -255,7 +255,8 @@
       { t: 'h', x: 'Buffer capacity' },
       { t: 'p', x: `<b>Buffer capacity</b> \u03b2 is how much strong acid or base a buffer can absorb per unit change in pH: \u03b2 = dC<sub>base</sub>/dpH, in mol/L per pH unit. It is greatest when pH = p<i>K</i><sub>a</sub>, where \u03b2 \u2248 0.576 C (C = total buffer concentration), and falls to about one third of that at p<i>K</i><sub>a</sub> \u00b1 1. A 0.20 M total acetate buffer has \u03b2 \u2248 0.115 mol/L per pH unit at its best, so a small addition (say 0.010 mol/L) moves the pH by only about 0.09. A concentrated buffer resists more, but also adds more ionic strength.${c(3)}` },
       { t: 'call', k: 'Watch out', x: 'Do the stoichiometry first. A strong acid or base reacts completely with one buffer component; only then do you put the new amounts into Henderson-Hasselbalch.' },
-      { t: 'call', k: 'Key idea', x: 'pH = p<i>K</i><sub>a</sub> + log(base/acid). Choose p<i>K</i><sub>a</sub> near the target pH, set the ratio, and make it concentrated enough for the capacity you need.' }
+      { t: 'call', k: 'Key idea', x: 'pH = p<i>K</i><sub>a</sub> + log(base/acid). Choose p<i>K</i><sub>a</sub> near the target pH, set the ratio, and make it concentrated enough for the capacity you need.' },
+      { t: 'call', k: 'In practice', x: 'Blood is buffered mainly by carbonic acid and bicarbonate. With [HCO<sub>3</sub><sup>\u2212</sup>] about 24 mM and dissolved CO<sub>2</sub> about 1.2 mM (from a CO<sub>2</sub> pressure near 40 mmHg), pH = 6.1 + log(24/1.2) = 7.40. A ratio of 20 to 1 sits far from the pK<sub>a</sub>, yet it works because the lungs and kidneys keep adjusting the two components.' }
     ],
     ex: [
       { q: 'What is the pH of a buffer containing 0.200 M NH<sub>3</sub> and 0.100 M NH<sub>4</sub>Cl? (p<i>K</i><sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 9.25)', steps: ['The base is NH<sub>3</sub> (0.200) and the acid is NH<sub>4</sub><sup>+</sup> (0.100).', 'pH = 9.25 + log(0.200/0.100) = 9.25 + 0.30.'], a: 'pH = 9.55' },

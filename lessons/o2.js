@@ -61,7 +61,8 @@
         ['terminal alkyne C\u2013H', '25', 'sp carbon holds a negative charge best'],
         ['amine N\u2013H (to make amide ion)', '35 to 38', 'needs NaNH\u2082 or LDA'],
         ['alkene and alkane C\u2013H', '44 and 50', 'essentially never deprotonated by simple bases']] },
-      { t: 'call', k: 'Key idea', x: 'pK<sub>a</sub> is a stability meter in disguise. Whenever you are asked "which is more acidic?", the question underneath is "which conjugate base is more stable?" The remaining lessons in this unit are the four things that make a negative charge more stable.' }
+      { t: 'call', k: 'Key idea', x: 'pK<sub>a</sub> is a stability meter in disguise. Whenever you are asked "which is more acidic?", the question underneath is "which conjugate base is more stable?" The remaining lessons in this unit are the four things that make a negative charge more stable.' },
+      { t: 'call', k: 'In practice', x: 'A carboxylic acid drug with a pK<sub>a</sub> of about 4.5 is mostly ionized in blood at pH 7.4: the ratio of ionized to neutral is 10<sup>7.4 \u2212 4.5</sup>, about 800 to 1. That is why such drugs are often water-soluble in blood yet need the small neutral fraction (or a transporter) to cross membranes.' }
     ],
     ex: [
       { q: 'Which is the stronger acid, HF (pK<sub>a</sub> 3.2) or acetic acid (pK<sub>a</sub> 4.8)? By what factor?', steps: ['The lower pK<sub>a</sub> is the stronger acid, so HF is stronger.', 'Difference: 4.8 \u2212 3.2 = 1.6 pK<sub>a</sub> units.', 'Factor: 10<sup>1.6</sup> \u2248 40.'], a: 'HF, about 40 times stronger.' },

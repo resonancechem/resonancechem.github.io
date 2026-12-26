@@ -56,7 +56,8 @@
       { t: 'p', x: `A spectrophotometer has an essentially constant uncertainty in T (electronic noise, here \u00b10.005). A fixed error in T translates into a relative concentration error |\u0394c/c| = 0.434 \u0394T/(T \u00b7 A), which is large when A is very small (the signal is almost P<sub>0</sub>) and large when A is very large (almost no light reaches the detector). The error is smallest at A = 0.434 (T = 36.8%).${c(2)}` },
       { t: 'fig', svg: figErr, cap: '<b>Figure 2.</b> Dilute or concentrate samples so that A falls between about 0.1 and 1 (some analysts use 0.2 to 0.8). Outside it, noise (and at high A, stray light, Figure 1 above) degrades the result.' },
       { t: 'call', k: 'Watch out', x: 'The spectrophotometer measures T. Always convert: %T = 25 means A = 2 \u2212 log 25 = 0.602, not 0.25. Also, A = \u03b5bc holds for a single wavelength and a single absorbing species.' },
-      { t: 'call', k: 'Key idea', x: 'A = \u2212log T = \u03b5bc. It is linear in concentration at low to moderate A; aim for 0.1 < A < 1.' }
+      { t: 'call', k: 'Key idea', x: 'A = \u2212log T = \u03b5bc. It is linear in concentration at low to moderate A; aim for 0.1 < A < 1.' },
+      { t: 'call', k: 'In practice', x: 'A pharmacy lab checks a tablet with a UV assay. The tablet is dissolved and diluted to a known volume, the absorbance is read at the drug\u2019s \u03bb<sub>max</sub>, and the concentration comes from a calibration line. If A = 0.520 and the line is A = 0.104c (c in mg/L), c = 5.00 mg/L in the cuvette; multiply by the dilution factor to get the amount in the tablet.' }
     ],
     ex: [
       { q: 'A solution transmits 25.0% of the light. What is its absorbance?', steps: ['A = 2 \u2212 log(25.0) = 2 \u2212 1.398.'], a: 'A = 0.602' },

@@ -164,7 +164,8 @@
       { t: 'fig', svg: figpH, cap: '<b>Figure 2.</b> An idealized glass-electrode response. The constant K varies from electrode to electrode, so the meter is calibrated with two or three buffers (such as pH 4, 7, 10); a real electrode has a slope slightly below 59.16 mV/pH, which the calibration finds.' },
       { t: 'p', x: `<b>Ion-selective electrodes</b> follow the same law, with the slope 0.05916/z for an ion of charge z: a divalent ion changes E by 29.6 mV per tenfold change in activity. They respond to <i>activity</i>, not concentration, so an ionic strength adjustment buffer (ISAB) is added to standards and samples.` },
       { t: 'call', k: 'Watch out', x: 'Log is base 10: E = E\u00b0 \u2212 (0.05916/n) log Q, or E = E\u00b0 \u2212 (RT/nF) ln Q. Mixing ln with 0.05916 gives the wrong number. Also remember that the 0.05916 holds only at 25 \u00b0C.' },
-      { t: 'call', k: 'Key idea', x: 'E = E\u00b0 \u2212 (0.05916/n) log Q. E falls as Q rises and is zero at equilibrium. Potentiometric sensors exploit the same log-concentration dependence: 59 mV per decade for n = 1.' }
+      { t: 'call', k: 'Key idea', x: 'E = E\u00b0 \u2212 (0.05916/n) log Q. E falls as Q rises and is zero at equilibrium. Potentiometric sensors exploit the same log-concentration dependence: 59 mV per decade for n = 1.' },
+      { t: 'call', k: 'In practice', x: 'A pH electrode is a Nernst-equation device. Its potential changes by 59.2 mV for each pH unit at 25 \u00b0C (the slope 0.05916/n with n = 1), which is why a meter is calibrated with two buffers and why a worn electrode shows a slope noticeably below 59 mV per pH unit.' }
     ],
     ex: [
       { q: 'A Zn|Cu cell has [Zn<sup>2+</sup>] = 1.00 M and [Cu<sup>2+</sup>] = 0.0100 M. Find E (E\u00b0 = 1.103 V).', steps: ['Q = 1.00/0.0100 = 100; log Q = 2.', 'E = 1.103 \u2212 0.02958 \u00d7 2.'], a: 'E = 1.044 V' },
