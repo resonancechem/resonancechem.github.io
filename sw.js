@@ -1,8 +1,8 @@
 /* Resonance service worker: offline after the first visit.
    Pages: network first (so updates arrive right away), cached copy when offline.
    Art, fonts and the drawing library: cached after first use, then served instantly. */
-const V = 'rs-v10';
-const SHELL = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'lib/peerjs.min.js', 'lessons/lib.js', 'lessons/i1.js', 'lessons/i2.js', 'lessons/i3.js', 'lessons/i4.js', 'lessons/i5.js', 'lessons/i6.js', 'lessons/i7.js', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'rs-v11';
+const SHELL = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'lib/peerjs.min.js', 'lessons/lib.js', 'lessons/i1.js', 'lessons/i2.js', 'lessons/i3.js', 'lessons/i4.js', 'lessons/i5.js', 'lessons/i6.js', 'lessons/i7.js', 'lessons/i8.js', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CDN = ['cdn.jsdelivr.net'];
 
 self.addEventListener('install', e => {
