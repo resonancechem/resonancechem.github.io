@@ -908,12 +908,35 @@ body.px .a-fr{background-image:url(art/px/s_bisonfly12r.webp)}body.px .cp-ff{bac
 #tour[hidden]{display:none}
 #dTry{max-width:420px;width:calc(100% - 28px)}#dTry .gtry{display:grid;gap:12px;justify-items:center}#dTry .gg{min-height:44px;display:flex;justify-content:center}#dTry .gor{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:16px;width:100%}#dTry .gor:before,#dTry .gor:after{content:"";flex:1;height:1.6px;background:color-mix(in srgb,var(--ink) 25%,transparent)}#dTry .gbtn2{width:100%;justify-content:center;min-height:48px;font-size:19px}
 .cbx{position:relative;display:block}.cbx .cbi{padding-right:38px!important;margin-top:4px}
-.cbx .cbt{position:absolute;right:4px;top:4px;bottom:0;margin:0;width:34px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mut);cursor:pointer;border-radius:8px}
+.cbx .cbt{position:absolute;right:2px;top:2px;bottom:0;margin:0;width:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mut);cursor:pointer;border-radius:8px}
 .cbx .cbl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:50;max-height:230px;overflow:auto;margin:0;padding:5px;list-style:none;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 28%,transparent)}
 .cbx .cbl[hidden]{display:none}
 .cbx .cbl li{padding:7px 10px;border-radius:8px;cursor:pointer;font-size:17px;line-height:1.2}
 .cbx .cbl li[aria-selected=true]{background:color-mix(in srgb,var(--acc) 22%,transparent)}
 .cbx .cbl li.cur{font-weight:700}.cbx .cbl li.none{cursor:default;color:var(--mut);font-size:15.5px}
+
+.cbx .cbi,.dpx .dpi{display:block;width:100%;font:inherit;font-size:17px;padding:8px 10px;border:2px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.cbx .cbi:focus,.dpx .dpi:focus{outline:2px solid var(--acc);outline-offset:1px}
+.exlab .cbi,.fxr .cbi,.calrow .cbi{margin-top:0}
+.cbx .cbl li.dis{color:var(--mut);cursor:not-allowed;opacity:.7}
+.fxh{flex:0 1 250px;margin-left:auto;min-width:190px}.exdh{width:170px}.plh{flex:1 1 220px;min-width:190px}
+.dpx{position:relative;display:inline-block;min-width:190px;flex:0 1 220px}.dpx .dpi{padding-right:40px}.dpx .dpi.bad{border-color:var(--bad,#b4472f);animation:dpsh .3s}
+@keyframes dpsh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.dpx .dpt{position:absolute;right:4px;top:4px;width:34px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mut);cursor:pointer;border-radius:8px}
+.dpp{position:absolute;left:0;top:calc(100% + 4px);z-index:60;width:292px;max-width:calc(100vw - 40px);padding:10px;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 28%,transparent)}
+.dpp[hidden]{display:none}.dpp.up{top:auto;bottom:calc(100% + 4px)}
+.dph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dph b{font-family:var(--head,inherit);font-size:18px}
+.dpn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.dpn:hover{border-color:var(--acc)}
+.dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.dpw{font-style:normal;text-align:center;font-size:13px;color:var(--mut);padding:3px 0}
+.dpd{aspect-ratio:1;min-height:34px;border-radius:9px;border:1.5px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.dpd:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 20%,transparent)}.dpd.tod{border-color:var(--ink)}.dpd.sel{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.dpd:disabled{opacity:.35;cursor:not-allowed}.dpd:focus-visible,.dpq:focus-visible,.dpn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.dpf{display:flex;justify-content:space-between;margin-top:8px}.dpq{border:0;background:transparent;color:var(--acc);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;padding:4px 6px;border-radius:8px}
+.cdl li .dpx{flex:0 0 200px}
+#dCf{max-width:420px;width:calc(100% - 28px)}#dCf h2{margin-right:40px}
+.btn.dng{background:var(--bad,#b4472f);border-color:var(--bad,#b4472f);color:#fff}
+#dOb textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:8px 10px;border:2px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:10px;background:var(--card);color:var(--ink);resize:vertical}
+.pfbio{margin:0 0 8px;font-size:18px;white-space:pre-wrap}
 </style></head><body><a class="skip" href="#main">Skip to main content</a><div id="gate" hidden></div>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="srchb" aria-label="Search (press /)" title="Search (press /)"></button><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
 <div id="cdbar" role="region" aria-label="Exam countdowns and tools"></div><div class="layout"><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main></div>
@@ -930,7 +953,7 @@ body.px .a-fr{background-image:url(art/px/s_bisonfly12r.webp)}body.px .cp-ff{bac
 <h3>Progress backup and sync</h3><div id="rsy"></div><h3>Background</h3><div class="sws" id="bgsw"></div><p class="small" style="margin:6px 0 0;font-size:15px">A background stays the same whichever look you choose. The backgrounds that come with each look are always free; unlock the rest with XP in the shop. <button type="button" class="btn sm" id="shopFromSet">Open the shop</button></p>
 <h3>Accessibility</h3><label class="row"><input type="checkbox" id="sCB"><span><b>Colorblind-friendly colors</b><small>Swaps red and green for blue and orange. Right and wrong answers also get a check or a cross.</small></span></label>
 <h3>My chemistry courses</h3><p class="small" style="margin:0 0 4px;font-size:15px">Pick the chem courses you are taking this term. Only these show in the course menu and the exam countdowns.</p><div id="myc"></div>
-<h3>Seasonal effects</h3><label class="row fxr"><span><b>When you answer correctly</b><small id="fxHint">Unlock an effect in the XP shop to use it.</small></span><select id="sFx" aria-label="Seasonal effect"></select></label><div class="actions" style="margin-top:0"><button type="button" class="btn sm" id="fxPrev">Preview</button></div>
+<h3>Seasonal effects</h3><div class="row fxr"><span><b>When you answer correctly</b><small id="fxHint">Unlock an effect in the XP shop to use it.</small></span><div id="sFxH" class="fxh"></div></div><div class="actions" style="margin-top:0"><button type="button" class="btn sm" id="fxPrev">Preview</button></div>
 <h3>Preferences</h3>
 <label class="row"><input type="checkbox" id="sQ"><span><b>Quiet mode</b><small>Hides streaks, XP and the daily goal.</small></span></label>
 <div class="actions"><button class="btn" id="sRe">Reset my progress</button><button class="btn pri" id="sX">Done</button></div></dialog>
@@ -2539,11 +2562,12 @@ function examHub(){document.body.classList.remove('exm');clearInterval(exTick);v
 function examIntro(id,f){document.body.classList.remove('exm');const d=exDef(id);view='exams';chrome();
  $('main').innerHTML=`<div class="eyebrow">${d.t} · ${f==='R'?'New random exam':'Form '+f}</div><h1 class="ph">${d.sub}</h1>
  <div class="card exintro"><p>Before you begin:</p><ul class="exrules"><li>${exTotal(d)} questions: multiple choice, drawing, and free response where you type your answer, worth 100 points in total.</li><li>You can move between questions, flag ones to revisit, and change answers until you submit.</li><li>No feedback appears until you submit. When the timer ends, your exam is submitted automatically.</li><li>Refreshing the page will not stop the clock.</li></ul>
- <label class="exlab">Time limit <select id="exDur">${EXDUR.map(([m,l])=>`<option value="${m}" ${m===60?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="exlab"><span>Time limit</span><div id="exDurH" class="exdh"></div></div>
  <label class="exlab chk"><input type="checkbox" id="exPl"> I will complete this exam on my own, without notes or outside help.</label>
  <div class="actions"><button class="btn pri" id="exGo" disabled>${ic('clock',17)}Begin exam</button><button class="btn" id="exBk">Back</button></div></div>`;
  $('exPl').onchange=()=>$('exGo').disabled=!$('exPl').checked;$('exBk').onclick=examHub;
- $('exGo').onclick=()=>examBegin(id,f,+$('exDur').value)}
+ const EXC=comboMake($('exDurH'),{id:'exDur',label:'Time limit',value:'60',items:EXDUR.map(([m,l])=>({v:String(m),l,k:m?[m]:['none','off','unlimited']}))});
+ $('exGo').onclick=()=>examBegin(id,f,+(EXC.get()||60))}
 function examBegin(id,f,dur){const d=exDef(id);EX={ver:EXV,id,form:f,seed:exSeed(id,f),unc:!!cfg.unc,dur,start:Date.now(),cur:null,since:Date.now(),ans:{},flag:{},done:false};
  EXQ=buildExam(d,EX.seed,EX.unc);exSave();examRun(0)}
 function examResume(){EX=exLoad();if(!EX){examHub();return}EXQ=buildExam(exDef(EX.id),EX.seed,EX.unc);
@@ -2743,7 +2767,7 @@ function profile(){document.body.classList.remove('exm');view='profile';chrome()
  const hasHist=act>=2;
  $('main').innerHTML=`<section class="pf"><div class="card pfhead">${pfAv(112)}<div class="pfwho"><div class="eyebrow">${ME?'Your profile':'Guest profile'}</div><h1>${esc(pfName())}</h1><p class="mut">${P.joined?'Practicing since '+pfFmt(P.joined)+' · ':''}${act} active ${act===1?'day':'days'}${ME&&us.google?' · Signed in with Google':''}</p>
  <div class="actions"><button class="btn pri" data-pf="edit">Edit profile</button>${ME?'<button class="btn" data-pf="out">Log out</button>':'<button class="btn" data-pf="in">Log in</button>'}</div></div></div>
- ${ME?`<div class="card pfabout"><h3 style="margin:0 0 6px">About you</h3><p class="mut" style="margin:0 0 8px">Name: <b>${esc(pfName())}</b> &middot; Birthday: <b>${obBdText()||'not set'}</b> &middot; Favorite element: <b>${obEl()?obEl().n+' ('+obEl().s+')':'not set'}</b></p><button class="btn sm" data-pf="about">Edit these</button></div>`:''}<div class="pfstats"><div class="card"><b>${tot}</b><span>questions answered</span></div><div class="card"><b>${acc}%</b><span>answered correctly</span></div><div class="card"><b>${cur}</b><span>day streak (best ${best})</span></div><div class="card"><b>${P.xp||0}</b><span>XP</span></div><div class="card"><b>${have} of ${tg}</b><span>Fairy Ring friends</span></div></div>
+ ${ME?`<div class="card pfabout"><h3 style="margin:0 0 6px">About you</h3><p class="mut" style="margin:0 0 8px">Name: <b>${esc(pfName())}</b> &middot; Birthday: <b>${obBdText()||'not set'}</b> &middot; Favorite element: <b>${obEl()?obEl().n+' ('+obEl().s+')':'not set'}</b> &middot; School: <b>${esc((P.me||{}).sc||'not set')}</b></p>${(P.me||{}).bio?`<p class="pfbio">${esc(P.me.bio)}</p>`:''}<button class="btn sm" data-pf="about">Edit these</button></div>`:''}<div class="pfstats"><div class="card"><b>${tot}</b><span>questions answered</span></div><div class="card"><b>${acc}%</b><span>answered correctly</span></div><div class="card"><b>${cur}</b><span>day streak (best ${best})</span></div><div class="card"><b>${P.xp||0}</b><span>XP</span></div><div class="card"><b>${have} of ${tg}</b><span>Fairy Ring friends</span></div></div>
  <h2 class="sec">Progress over time</h2><div class="card pfcard"><div class="pfrng" role="group" aria-label="Time range">${[14,30,90].map(n=>`<button class="pill ${rng===n?'on':''}" data-pf="rng" data-n="${n}" aria-pressed="${rng===n}">${n} days</button>`).join('')}</div>
  ${hasHist?'':'<p class="note" style="margin:6px 0 14px">Your history starts from the day you began using this version, so these charts fill in as you keep practicing.</p>'}
  <h3>Questions per day <small class="mut">dark part is correct</small></h3>${pfBars(rng)}<h3>Accuracy <small class="mut">average of the last 7 days</small></h3>${pfLine(rng)}
@@ -2800,7 +2824,7 @@ const pfUp=e=>{pfPtr.delete(e.pointerId)};pfD.addEventListener('pointerup',pfUp)
 pfD.addEventListener('wheel',e=>{if(!pfCr||!e.target.closest('.pfcrop'))return;e.preventDefault();pfCr.z=Math.max(1,Math.min(4,pfCr.z*(e.deltaY<0?1.08:1/1.08)));pfCropUpd()},{passive:false});
 pfD.addEventListener('keydown',e=>{if(!pfCr||!e.target.closest('.pfcrop'))return;const k=e.key,st=10;if(k==='ArrowLeft')pfCr.ox+=st;else if(k==='ArrowRight')pfCr.ox-=st;else if(k==='ArrowUp')pfCr.oy+=st;else if(k==='ArrowDown')pfCr.oy-=st;else if(k==='+'||k==='=')pfCr.z=Math.min(4,pfCr.z*1.1);else if(k==='-')pfCr.z=Math.max(1,pfCr.z/1.1);else return;e.preventDefault();pfCropUpd()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;const a=b.dataset.pf;
- if(a==='edit')pfOpen();else if(a==='about')obOpen(true);else if(a==='in')openAuth();else if(a==='out'){if(confirm('Log out of '+pfName()+'?')){ME='';LS.set('eo_session','');LS.set(GUEST_KEY,'');loadP();home();gateShow()}}
+ if(a==='edit')pfOpen();else if(a==='about')obOpen(true);else if(a==='in')openAuth();else if(a==='out'){sbConfirm({t:'Log out?',m:'You are signed in as '+pfName()+'. Your progress stays saved, so you can log back in any time and pick up where you left off.',ok:'Log out',no:'Stay signed in'}).then(y=>{if(y){ME='';LS.set('eo_session','');LS.set(GUEST_KEY,'');loadP();home();gateShow()}})}
  else if(a==='rng'){LS.set('pf_rng',b.dataset.n);profile()}});
 
 /* I'm stuck: up to 7 hints per practice question; using any hint makes the question worth 1/3 */
@@ -4122,17 +4146,17 @@ let CBN=0;
 function comboMake(host,o){const id='cb'+(++CBN),items=o.items;
  host.classList.add('cbx');host.innerHTML=`<input class="cbi" id="${o.id||id}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}l" aria-label="${esc(o.label||'')}" autocomplete="off" spellcheck="false" placeholder="${esc(o.ph||'')}"><button type="button" class="cbt" tabindex="-1" aria-label="Show options"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="cbl" id="${id}l" role="listbox" hidden></ul>`;
  const inp=host.querySelector('input'),ul=host.querySelector('ul'),bt=host.querySelector('button');let act=-1,list=[],openL=false;
- const lab=v=>{const it=items.find(x=>x.v===v);return it?it.l:''};
+ const lab=v=>{const it=items.find(x=>x.v===v);return it?it.l:(o.free?(v||''):'')};
  const set=v=>{inp.dataset.v=v||'';inp.value=lab(v)};
  const rank=q=>{q=q.trim().toLowerCase();if(!q)return items.slice();const sc=it=>{const l=it.l.toLowerCase(),ks=(it.k||[]).map(x=>String(x).toLowerCase());
    if(ks.includes(q))return 0;if(l.startsWith(q))return 1;if(ks.some(x=>x.startsWith(q)))return 2;if(l.split(/[\s(]+/).some(w=>w.startsWith(q)))return 3;if(l.includes(q))return 4;return 9};
   return items.map((it,i)=>[sc(it),i,it]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])};
- const paint=()=>{ul.innerHTML=list.length?list.map((it,i)=>`<li role="option" id="${id}o${i}" data-v="${esc(it.v)}" aria-selected="${i===act}"${it.v===inp.dataset.v?' class="cur"':''}>${esc(it.l)}</li>`).join(''):'<li class="none" role="presentation">No match. Keep typing or pick from the list.</li>';
+ const paint=()=>{if(o.free&&!list.length){ul.hidden=true;return}ul.innerHTML=list.length?list.map((it,i)=>`<li role="option" id="${id}o${i}" data-v="${esc(it.v)}" aria-selected="${i===act}"${(it.v===inp.dataset.v?' class="cur':' class="')+(it.d?' dis':'')+'"'}>${esc(it.l)}</li>`).join(''):'<li class="none" role="presentation">No match. Keep typing or pick from the list.</li>';
   if(act>=0){inp.setAttribute('aria-activedescendant',id+'o'+act);const e=ul.children[act];if(e)e.scrollIntoView({block:'nearest'})}else inp.removeAttribute('aria-activedescendant')};
- const open=(all)=>{list=rank(all?'':inp.value);if(all){const c=list.findIndex(x=>x.v===inp.dataset.v);act=c>=0?c:-1}else act=list.length?0:-1;openL=true;ul.hidden=false;inp.setAttribute('aria-expanded','true');paint()};
+ const open=(all)=>{list=rank(all?'':inp.value);if(all){const c=list.findIndex(x=>x.v===inp.dataset.v);act=c>=0?c:-1}else act=(list.length&&!o.free)?0:-1;openL=true;ul.hidden=false;inp.setAttribute('aria-expanded','true');paint()};
  const close=()=>{openL=false;ul.hidden=true;inp.setAttribute('aria-expanded','false');act=-1};
- const pick=it=>{set(it?it.v:'');close();if(o.onPick)o.onPick(it?it.v:'')};
- const commit=()=>{const t=inp.value.trim();if(!t){pick(null);return}const ex=items.find(x=>x.l.toLowerCase()===t.toLowerCase());if(ex){pick(ex);return}const r=rank(t);if(r.length)pick(r[0]);else set(inp.dataset.v)};
+ const pick=it=>{if(it&&it.d)return;set(it?it.v:'');close();if(o.onPick)o.onPick(it?it.v:'')};
+ const commit=()=>{if(o.free){const t=inp.value.trim().slice(0,o.max||60),ex=items.find(x=>x.l.toLowerCase()===t.toLowerCase());inp.dataset.v=ex?ex.v:t;inp.value=ex?ex.l:t;close();if(o.onPick)o.onPick(inp.dataset.v);return}const t=inp.value.trim();if(!t){pick(null);return}const ex=items.find(x=>x.l.toLowerCase()===t.toLowerCase());if(ex){pick(ex);return}const r=rank(t);if(r.length)pick(r[0]);else set(inp.dataset.v)};
  inp.addEventListener('input',()=>open(false));
  inp.addEventListener('focus',()=>{inp.select()});
  inp.addEventListener('click',()=>{if(!openL)open(true)});
@@ -4145,7 +4169,63 @@ function comboMake(host,o){const id='cb'+(++CBN),items=o.items;
   else if(e.key==='Tab'){if(openL){commit()}}});
  ul.addEventListener('mousedown',e=>{e.preventDefault();const li=e.target.closest('li[data-v]');if(li)pick(items.find(x=>x.v===li.dataset.v))});
  bt.addEventListener('mousedown',e=>{e.preventDefault()});bt.addEventListener('click',()=>{if(openL){close()}else{inp.focus();open(true)}});
- set(o.value||'');return{input:inp,get:()=>inp.dataset.v||'',set}}
+ set(o.value||'');return{input:inp,get:()=>o.free?inp.value.trim():(inp.dataset.v||''),set}}
+/* ===== In-site confirm dialog ===== */
+function sbConfirm(o){return new Promise(res=>{const old=document.getElementById('dCf');if(old)old.remove();const d=document.createElement('dialog');d.id='dCf';d.setAttribute('role','alertdialog');d.setAttribute('aria-labelledby','cfT');d.setAttribute('aria-describedby','cfM');
+ d.innerHTML=`<button type="button" class="dx" aria-label="Cancel" id="cfX">${SVG_X}</button><h2 id="cfT">${esc(o.t)}</h2><p id="cfM" class="mut" style="font-size:18px;margin:8px 0 2px">${esc(o.m||'')}</p><div class="actions"><button type="button" class="btn ${o.danger?'dng':'pri'}" id="cfOk">${esc(o.ok||'OK')}</button><button type="button" class="btn" id="cfNo">${esc(o.no||'Cancel')}</button></div>`;
+ document.body.append(d);let done=false;const end=v=>{if(done)return;done=true;try{d.close()}catch(_){}d.remove();res(v)};
+ d.querySelector('#cfOk').onclick=()=>end(true);d.querySelector('#cfNo').onclick=()=>end(false);d.querySelector('#cfX').onclick=()=>end(false);
+ d.addEventListener('cancel',e=>{e.preventDefault();end(false)});
+ d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)end(false)}});
+ d.showModal();(o.danger?d.querySelector('#cfNo'):d.querySelector('#cfOk')).focus()})}
+/* ===== In-site date picker (replaces the browser's date control) ===== */
+const DPM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const dp2=n=>String(n).padStart(2,'0'),dpIso=(y,m,d)=>y+'-'+dp2(m+1)+'-'+dp2(d),dpToday=()=>{const n=new Date();return dpIso(n.getFullYear(),n.getMonth(),n.getDate())};
+const dpShow=v=>{if(!v)return'';const[y,m,d]=v.split('-').map(Number);return DPM[m-1].slice(0,3)+' '+d+', '+y};
+function dpParse(t,minV){t=t.trim().toLowerCase();if(!t)return'';let x,y=0,m=0,d=0;const mi=w=>DPM.findIndex(n=>n.toLowerCase().startsWith(w.slice(0,3)))+1;
+ if(x=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)){y=+x[1];m=+x[2];d=+x[3]}
+ else if(x=t.match(/^(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?$/)){m=+x[1];d=+x[2];y=x[3]?+x[3]:0}
+ else if(x=t.match(/^([a-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{2,4}))?$/)){m=mi(x[1]);d=+x[2];y=x[3]?+x[3]:0}
+ else if(x=t.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]{3,9})\.?(?:,?\s*(\d{2,4}))?$/)){d=+x[1];m=mi(x[2]);y=x[3]?+x[3]:0}
+ else return null;
+ if(m<1||m>12||d<1||d>31)return null;if(y&&y<100)y+=2000;
+ const mk=yy=>{const dt=new Date(yy,m-1,d);return dt.getMonth()===m-1&&dt.getDate()===d?dpIso(yy,m-1,d):null};
+ if(y)return mk(y);const Y=new Date().getFullYear();let r=mk(Y);const n=new Date();n.setDate(n.getDate()-60);const lo=minV||dpIso(n.getFullYear(),n.getMonth(),n.getDate());if(r&&r<lo){const r2=mk(Y+1);if(r2)r=r2}return r}
+let DPO=null;
+function dpMake(inp){if(inp.dataset.dp)return;inp.dataset.dp='1';inp.style.display='none';inp.tabIndex=-1;
+ const w=document.createElement('div');w.className='dpx';
+ w.innerHTML=`<input class="dpi" type="text" autocomplete="off" spellcheck="false" placeholder="Type or pick a date" aria-label="${esc(inp.getAttribute('aria-label')||'Date')}" aria-haspopup="dialog"><button type="button" class="dpt" tabindex="-1" aria-label="Open calendar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><div class="dpp" hidden role="dialog" aria-label="Choose a date"></div>`;
+ inp.after(w);const ti=w.querySelector('.dpi'),pp=w.querySelector('.dpp'),bt=w.querySelector('.dpt');let vy=0,vm=0,fd='';
+ const mn=()=>inp.min||'',mx=()=>inp.max||'',sync=()=>{ti.value=dpShow(inp.value)};
+ const dsc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');Object.defineProperty(inp,'value',{get(){return dsc.get.call(inp)},set(v){dsc.set.call(inp,v);sync()},configurable:true});sync();
+ const setV=v=>{if(v===inp.value){sync();return}inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))};
+ const ok=v=>(!mn()||v>=mn())&&(!mx()||v<=mx());
+ const close=()=>{pp.hidden=true;ti.setAttribute('aria-expanded','false');if(DPO===close)DPO=null};
+ const draw=()=>{const first=new Date(vy,vm,1).getDay(),dim=new Date(vy,vm+1,0).getDate(),sel=inp.value,t=dpToday(),f0=fd&&fd.slice(0,7)===vy+'-'+dp2(vm+1)?fd:dpIso(vy,vm,1);
+  let h=`<div class="dph"><button type="button" class="dpn" data-n="-1" aria-label="Previous month">&#8249;</button><b aria-live="polite">${DPM[vm]} ${vy}</b><button type="button" class="dpn" data-n="1" aria-label="Next month">&#8250;</button></div><div class="dpg" role="grid">`+['S','M','T','W','T','F','S'].map(c=>`<i class="dpw">${c}</i>`).join('');
+  for(let i=0;i<first;i++)h+='<span></span>';
+  for(let d=1;d<=dim;d++){const iso=dpIso(vy,vm,d);h+=`<button type="button" class="dpd${iso===sel?' sel':''}${iso===t?' tod':''}" data-d="${iso}" tabindex="${iso===f0?0:-1}"${ok(iso)?'':' disabled'} aria-label="${DPM[vm]} ${d}, ${vy}">${d}</button>`}
+  pp.innerHTML=h+`</div><div class="dpf"><button type="button" class="dpq" data-q="today">Today</button><button type="button" class="dpq" data-q="clear">Clear</button></div>`};
+ const open=(focusDay)=>{if(DPO&&DPO!==close)DPO();const t=dpToday(),b=inp.value||(mn()&&mn()>t?mn():t);vy=+b.slice(0,4);vm=+b.slice(5,7)-1;fd=b;draw();pp.hidden=false;ti.setAttribute('aria-expanded','true');pp.classList.remove('up');
+  const r=pp.getBoundingClientRect();if(r.bottom>innerHeight-8&&w.getBoundingClientRect().top>r.height+16)pp.classList.add('up');DPO=close;if(focusDay){const e=pp.querySelector('[tabindex="0"]');if(e)e.focus()}};
+ const commit=()=>{const t=ti.value.trim();if(!t){setV('');return}const r=dpParse(t,mn());if(r&&ok(r))setV(r);else{ti.classList.add('bad');setTimeout(()=>ti.classList.remove('bad'),900);sync()}};
+ ti.addEventListener('click',()=>{if(pp.hidden)open(false)});
+ ti.addEventListener('blur',()=>setTimeout(()=>{if(w.contains(document.activeElement))return;commit();close()},120));
+ ti.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commit();close()}else if(e.key==='ArrowDown'){e.preventDefault();commit();open(true)}else if(e.key==='Escape'&&!pp.hidden){e.preventDefault();e.stopPropagation();close()}});
+ bt.addEventListener('mousedown',e=>e.preventDefault());bt.addEventListener('click',()=>{if(pp.hidden)open(true);else{close();ti.focus()}});
+ pp.addEventListener('click',e=>{const n=e.target.closest('[data-n]'),d=e.target.closest('[data-d]'),q=e.target.closest('[data-q]');
+  if(n){vm+=+n.dataset.n;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}fd='';draw();return}
+  if(d){setV(d.dataset.d);close();ti.focus();return}
+  if(q){if(q.dataset.q==='today'){const t=dpToday();if(ok(t))setV(t)}else setV('');close();ti.focus()}});
+ pp.addEventListener('keydown',e=>{const b=e.target.closest('[data-d]');if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();ti.focus();return}
+  if(!b)return;const mv={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];let [y,m,d]=b.dataset.d.split('-').map(Number),dt=new Date(y,m-1,d);
+  if(mv!==undefined)dt.setDate(dt.getDate()+mv);else if(e.key==='PageDown')dt.setMonth(dt.getMonth()+1);else if(e.key==='PageUp')dt.setMonth(dt.getMonth()-1);else return;
+  e.preventDefault();const iso=dpIso(dt.getFullYear(),dt.getMonth(),dt.getDate());if(!ok(iso))return;fd=iso;vy=dt.getFullYear();vm=dt.getMonth();draw();const f=pp.querySelector('[data-d="'+iso+'"]');if(f)f.focus()});
+ pp.addEventListener('focusout',e=>{setTimeout(()=>{if(!w.contains(document.activeElement)&&!pp.hidden){commit();close()}},120)})}
+document.addEventListener('pointerdown',e=>{if(DPO&&!(e.target.closest&&e.target.closest('.dpx')))DPO()},true);
+(function(){let q=false;const scan=()=>{q=false;document.querySelectorAll('input[type=date]:not([data-dp])').forEach(dpMake)};
+ new MutationObserver(()=>{if(!q){q=true;requestAnimationFrame(scan)}}).observe(document.body,{childList:true,subtree:true});scan()})();
+const OB_SCHOOLS=[['University of North Carolina at Chapel Hill','UNC','Carolina','Chapel Hill'],['North Carolina State University','NC State','NCSU'],['Duke University','Duke'],['Wake Forest University','Wake Forest'],['UNC Charlotte','Charlotte'],['UNC Greensboro','UNCG'],['UNC Wilmington','UNCW'],['UNC Asheville','UNCA'],['UNC Pembroke','Pembroke'],['Appalachian State University','App State'],['East Carolina University','ECU'],['North Carolina A&T State University','NC A&T'],['North Carolina Central University','NCCU'],['Western Carolina University','WCU'],['Elon University','Elon'],['Davidson College','Davidson'],['High Point University','HPU'],['Campbell University','Campbell'],['Winston-Salem State University','WSSU'],['Fayetteville State University','FSU'],['Meredith College','Meredith'],['Wingate University','Wingate'],['Queens University of Charlotte','Queens'],['Clemson University','Clemson'],['University of South Carolina','USC','Carolina'],['University of Virginia','UVA'],['Virginia Tech','VT'],['Georgetown University','Georgetown'],['Emory University','Emory'],['Vanderbilt University','Vanderbilt'],['University of Georgia','UGA'],['Georgia Tech','Georgia Institute of Technology'],['Johns Hopkins University','JHU','Hopkins'],['University of Maryland','UMD'],['Penn State University','Penn State'],['University of Pennsylvania','Penn','UPenn'],['Harvard University','Harvard'],['Yale University','Yale'],['Princeton University','Princeton'],['Cornell University','Cornell'],['New York University','NYU'],['University of Florida','UF'],['Ohio State University','OSU'],['University of Michigan','UMich'],['Wake Technical Community College','Wake Tech'],['Durham Technical Community College','Durham Tech'],['Central Piedmont Community College','CPCC']].map(a=>({v:a[0],l:a[0],k:a.slice(1)}));
 /* ===== Getting to know you: preferred name, birthday and favorite element ===== */
 const OB_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const obBd=()=>{const b=(P.me||{}).bd;if(!b)return null;const[m,d]=b.split('-').map(Number);return m&&d?{m,d}:null};
@@ -4157,16 +4237,20 @@ function obOpen(edit,done){let d=document.getElementById('dOb');if(!d){d=documen
  const saveName=()=>{const v=($('obN')?.value||'').trim().slice(0,30);if(v&&ME){const u=users();if(u[ME]){u[ME].name=v;LS.set('eo_users',JSON.stringify(u))}}if(ME){const u=users();if(u[ME]){u[ME].onb=1;LS.set('eo_users',JSON.stringify(u))}}};
  const saveMore=()=>{const m=+(CMB.m?CMB.m.get():0),dd=+(CMB.d?CMB.d.get():0),el=CMB.e?CMB.e.get():'';P.me={...(P.me||{})};
   if(m&&dd)P.me.bd=String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0');else if(!edit||(!m&&!dd))delete P.me.bd;
-  if(el)P.me.el=el;else delete P.me.el;saveP();if(view==='home'||view==='profile'){try{view==='home'?home():profile()}catch(_){}}};
+  if(el)P.me.el=el;else delete P.me.el;const sc=CMB.s?CMB.s.get().slice(0,70):'',bio=($('obBio')?.value||'').trim().slice(0,240);if(sc)P.me.sc=sc;else delete P.me.sc;if(bio)P.me.bio=bio;else delete P.me.bio;saveP();if(view==='home'||view==='profile'){try{view==='home'?home():profile()}catch(_){}}};
  const x=`<button type="button" class="dx" aria-label="Close" id="obX">${SVG_X}</button>`;
  const draw=()=>{
   if(step===1){d.innerHTML=x+`<h2 id="obT">Welcome. What should we call you?</h2><p class="mut" style="font-size:17px;margin:0 0 12px">We will use this on your home page and in your profile. You can change it any time.</p><label class="fl">Preferred name<input id="obN" type="text" maxlength="30" autocomplete="given-name" value="${esc(us.name||'')}"></label><div class="actions"><button type="button" class="btn pri" id="obGo">Continue</button></div>`;
    $('obN').focus();$('obN').select();$('obGo').onclick=()=>{if(!($('obN').value.trim())){$('obN').focus();return}saveName();step=2;draw()};$('obN').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('obGo').click()}}}
-  else{d.innerHTML=x+`<h2 id="obT">${edit?'About you':'A little about you'}</h2><p class="mut" style="font-size:17px;margin:0 0 12px">${edit?'These are all optional.':'Two quick, optional things to make Resonance feel like yours.'}</p>
+  else{d.innerHTML=x+`<h2 id="obT">${edit?'About you':'A little about you'}</h2><p class="mut" style="font-size:17px;margin:0 0 12px">${edit?'These are all optional.':'A few quick, optional things to make Resonance feel like yours.'}</p>
    <fieldset class="obf"><legend>Your birthday <small class="mut">(day and month only)</small></legend><div class="obr"><div id="obMh"></div><div id="obDh"></div></div><p class="small mut" style="margin:6px 0 0">So we can wish you a happy birthday. We never ask for the year.</p></fieldset>
    <div class="fl">Your favorite element<div id="obEh"></div></div><p class="small mut" style="margin:-4px 0 10px">It will pop up now and then to say hello.</p>
+   <div class="fl">School <small class="mut">(optional)</small><div id="obSh"></div></div>
+   <label class="fl">A short bio <small class="mut">(optional)</small><textarea id="obBio" maxlength="240" rows="3" placeholder="A line or two about you: your major, what you are studying for, what you love."></textarea><span class="small mut" id="obBioN" aria-live="off" style="display:block;text-align:right"></span></label>
    <div class="actions"><button type="button" class="btn pri" id="obSave">${edit?'Save':'Save and start the tour'}</button>${edit?'':'<button type="button" class="btn" id="obSkip">Skip for now</button>'}</div>`;
    CMB={m:comboMake($('obMh'),{id:'obM',label:'Birth month',ph:'Month',value:bd?String(bd.m):'',items:OB_MONTHS.map((n,i)=>({v:String(i+1),l:n,k:[i+1,n.slice(0,3)]}))}),d:comboMake($('obDh'),{id:'obD',label:'Birth day',ph:'Day',value:bd?String(bd.d):'',items:Array.from({length:31},(_,i)=>({v:String(i+1),l:String(i+1)}))}),e:comboMake($('obEh'),{id:'obE',label:'Favorite element',ph:'Type or pick, for example Carbon or C',value:me.el||'',items:PTD.map(e=>({v:e.s,l:e.n+' ('+e.s+')',k:[e.s,e.n,e.z]}))})};
+   CMB.s=comboMake($('obSh'),{id:'obS',label:'School',ph:'Type your school, or pick one',free:true,max:70,value:me.sc||'',items:OB_SCHOOLS});
+   const bi=$('obBio'),bn=$('obBioN');bi.value=me.bio||'';const cnt=()=>{bn.textContent=bi.value.length+' / 240'};cnt();bi.addEventListener('input',cnt);
    $('obSave').onclick=()=>{saveMore();finish()};const sk=$('obSkip');if(sk)sk.onclick=()=>finish()}
   d.querySelector('.dx').onclick=()=>{if(step===1)saveName();else if(edit)saveMore();finish()}};
  d.addEventListener('cancel',e=>{e.preventDefault();d.querySelector('.dx').click()});
@@ -4628,9 +4712,10 @@ var FXL=[['snow','Falling snow','Snowflakes drift down when you answer correctly
 function fxOwned(k){return shOwner()||!!(P.inv&&(P.inv.fx||[]).includes(k))}
 function fxSeason(){const m=new Date().getMonth();return m>=11||m<=1?'snow':m<=4?'petals':m<=7?'sparkles':'leaves'}
 function fxKind(){const f=cfg.fx||'auto';if(f==='off')return null;const k=f==='auto'?fxSeason():f;return fxOwned(k)?k:null}
-function fxFill(){const el=document.getElementById('sFx');if(!el)return;const cur=cfg.fx||'auto';
- el.innerHTML='<option value="auto">Automatic (by season)</option>'+FXL.map(x=>'<option value="'+x[0]+'"'+(fxOwned(x[0])?'':' disabled')+'>'+(t=>t.charAt(0).toUpperCase()+t.slice(1))(x[1].replace('Falling ','').replace('Blossom ','').replace('Autumn ',''))+(fxOwned(x[0])?'':' (locked)')+'</option>').join('')+'<option value="off">Off</option>';
- el.value=cur;const h=document.getElementById('fxHint');if(h)h.textContent=FXL.some(x=>fxOwned(x[0]))?'Unlocked effects play when you answer correctly. Automatic follows the time of year.':'Unlock an effect in the XP shop to use it.'}
+function fxFill(){const host=document.getElementById('sFxH');if(!host)return;const cur=cfg.fx||'auto',cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+ const items=[{v:'auto',l:'Automatic (by season)'}].concat(FXL.map(x=>({v:x[0],l:cap(x[1].replace('Falling ','').replace('Blossom ','').replace('Autumn ',''))+(fxOwned(x[0])?'':' (locked)'),d:!fxOwned(x[0])})),[{v:'off',l:'Off'}]);
+ comboMake(host,{id:'sFx',label:'Seasonal effect',value:cur,items,onPick:v=>{if(v&&v!==cfg.fx){cfg.fx=v;saveCfg();if(v!=='off')fxBurst(false)}}});
+ const h=document.getElementById('fxHint');if(h)h.textContent=FXL.some(x=>fxOwned(x[0]))?'Unlocked effects play when you answer correctly. Automatic follows the time of year.':'Unlock an effect in the XP shop to use it.'}
 function fxShape(k,col){const S={
  snow:"<svg viewBox='-10 -10 20 20' fill='none' stroke='#fff' stroke-width='1.5' stroke-linecap='round'><path d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5M-2-7.4L0-5.4L2-7.4M-2 7.4L0 5.4L2 7.4'/></svg>",
  petals:"<svg viewBox='-10 -10 20 20'><path d='M0-9C7-6 8 3 0 9C-8 3-7-6 0-9Z' fill='#f6bfd0' stroke='#d98aa3' stroke-width='1'/><path d='M0-7V6' stroke='#d98aa3' stroke-width='.8' fill='none'/></svg>",
@@ -4723,8 +4808,7 @@ function rsyAuto(){if(!rsyGoogle())return;rsySetSt('Connecting...');
 function rsyBoot(){if(rsyGoogle()&&!rsyOn()){const u=users()[ME];if(u&&u.sync===undefined)rsyAuto();return}if(!rsyGoogle()||!rsyOn())return;rsyTok(false).then(rsyReconcile).then(()=>{RSY.dirty=false;rsySetSt('Synced.')}).catch(()=>{rsySetSt('Paused: open Settings and press Reconnect to keep syncing.')})}
 function rsyExport(){const blob=new Blob([JSON.stringify({app:'resonance',v:1,ts:P.ts||Date.now(),P})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Resonance progress '+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);shToast('Backup file saved.')}
 function rsyImport(file){const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j||j.app!=='resonance'||!j.P||typeof j.P!=='object')throw 0;
-  if(!confirm('Replace the progress on this device with the progress in this file? The current progress is kept as a backup on this device.'))return;
-  rsyApply(j.P,Date.now());rsyQueue();shToast('Progress restored from the file.')}catch(_){shToast('That file is not a Resonance backup.')}};fr.readAsText(file)}
+  sbConfirm({t:'Restore from this file?',m:'This replaces the progress on this device with the progress in the file. The current progress is kept as a backup on this device.',ok:'Replace progress',danger:true}).then(y=>{if(!y)return;rsyApply(j.P,Date.now());rsyQueue();shToast('Progress restored from the file.')})}catch(_){shToast('That file is not a Resonance backup.')}};fr.readAsText(file)}
 function rsyRender(){const el=document.getElementById('rsy');if(!el)return;const g=rsyGoogle(),on=rsyOn();
  el.innerHTML='<p class="small" style="margin:0 0 8px;font-size:15px">Your progress is saved in this browser. '+(g?'Sync keeps a copy in your own Google Drive (a hidden app folder only Resonance can use), so it follows you to other devices. It turns on by itself when you sign in with Google.':'Save a backup file to move it to another device. Signing in with Google also lets you sync through your own Google Drive.')+'</p>'+
  '<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="rsyExp">Save a backup file</button><label class="btn sm" style="cursor:pointer">Restore from a file<input type="file" id="rsyImp" accept=".json,application/json" hidden></label>'+
@@ -5026,7 +5110,7 @@ $('sQ').onchange=()=>{cfg.quiet=$('sQ').checked;saveCfg();chrome()};
  addX($('dSet'),()=>$('sX').click());$('dSet').addEventListener('click',e=>{if(outside($('dSet'),e))$('sX').click()});$('dSet').addEventListener('cancel',e=>{e.preventDefault();$('sX').click()});
  addX($('dAuth'),()=>{$('aE').textContent='';$('dAuth').close()});
  $('dAuth').addEventListener('click',e=>{if(outside($('dAuth'),e))$('dAuth').close()})})();
-$('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{if(confirm('Erase all progress for this account?')){P=blank();saveP();$('dSet').close();home()}};
+$('sX').onclick=()=>{$('dSet').close();view==='unit'?openUnit(unit.id,skill):home()};$('sRe').onclick=()=>{sbConfirm({t:'Erase all progress?',m:'This clears your progress, streak and XP for this account. It cannot be undone.',ok:'Erase everything',danger:true}).then(y=>{if(y){P=blank();saveP();$('dSet').close();home()}})};
 $('adX').onclick=()=>$('dAd').close();$('logo').onclick=home;$('menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false');$('menu').focus()}});$('gear').onclick=settings;
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),k=e.target.closest('[data-sk]')?.dataset.sk;
  if(g){document.body.classList.remove('exm');FOCUS=null;DAILY=null;SESS=null;const id=g.dataset.go;id==='session'?sessStart():id==='weak'?weakView():id==='plan'?planView():id==='home'?home():id==='profile'?profile():id==='exams'?examHub():id==='daily'?dailyHub():id==='cards'?fcHub():id==='feedback'?fbOpen():id==='material'?matOpen():id==='ptable'?ptOpen():id==='notebook'?notebook():id==='smart'?(unit=UNITS[0],view='unit',skill='smart',chrome(),problem()):openUnit(id,g.dataset.skill&&g.dataset.skill!=='smart'?g.dataset.skill:'mixed')}else if(k){FOCUS=null;skill=k;P.last={u:unit.id,s:k};saveP();chrome();problem()}});
@@ -5114,8 +5198,9 @@ function planData(){const ne=nextExam();if(!ne)return null;const ex=calEx(ne.ex)
 function planText(P0){return P0.plan.map(p=>`${p.d}: ${p.items.length?p.items.map(x=>(x.review?'Review ':'')+x.s.l).join('; '):p.title+'. '+p.note}`).join('\n')}
 function planView(){document.body.classList.remove('exm');view='plan';DAILY=null;SESS=null;chrome();const D=planData();
  if(!D){$('main').innerHTML=`<div class="eyebrow">${COURSES[crsId()].t}</div><h1 class="ph">Study plan</h1><p class="lede">Tell me when your next exam is and I will build a day by day plan from what you have not mastered yet. The plan updates as you practice.</p>
- <section class="card"><div class="calrow"><select id="plEx" aria-label="Which exam">${EXAMS.map((e,i)=>`<option value="${i===EXAMS.length-1&&EXAMS.length>1&&/final/i.test(e.t)?'F':i+1}">${esc(e.t)}</option>`).join('')}</select><input type="date" id="plD" aria-label="Exam date" min="${today()}"><button class="btn pri" id="plGo" type="button">Make my plan</button></div><p class="calmsg" id="plE" role="status"></p><p class="mut">Or import a full semester schedule from your syllabus.</p><div class="actions"><button class="btn" data-tool="sc" type="button">Open the schedule</button></div></section>`;
-  $('plGo').onclick=()=>{const d=$('plD').value;if(!d||d<today()){$('plE').textContent='Pick a date from today onward.';return}const k=$('plEx').value,ex=calEx(k);(P.cal=P.cal||[]).push({id:'m'+Date.now(),c:crsId(),d,t:ex.t,ty:'exam',tp:[],un:[],ex:k,m:1});saveP();planView()};return}
+ <section class="card"><div class="calrow"><div id="plExH" class="plh"></div><input type="date" id="plD" aria-label="Exam date" min="${today()}"><button class="btn pri" id="plGo" type="button">Make my plan</button></div><p class="calmsg" id="plE" role="status"></p><p class="mut">Or import a full semester schedule from your syllabus.</p><div class="actions"><button class="btn" data-tool="sc" type="button">Open the schedule</button></div></section>`;
+  const plv=(e,i)=>i===EXAMS.length-1&&EXAMS.length>1&&/final/i.test(e.t)?'F':String(i+1),PLC=comboMake($('plExH'),{id:'plEx',label:'Which exam',value:plv(EXAMS[0],0),items:EXAMS.map((e,i)=>({v:plv(e,i),l:e.t,k:[i+1]}))});
+  $('plGo').onclick=()=>{const d=$('plD').value;if(!d||d<today()){$('plE').textContent='Pick a date from today onward.';return}const k=PLC.get()||plv(EXAMS[0],0),ex=calEx(k);(P.cal=P.cal||[]).push({id:'m'+Date.now(),c:crsId(),d,t:ex.t,ty:'exam',tp:[],un:[],ex:k,m:1});saveP();planView()};return}
  const{ne,ex,days,plan}=D;
  const head=days<=0?`<p class="lede">${esc(ne.t)} is today. Warm up with a Daily five, glance at your notebook, then trust your preparation.</p>`:`<p class="lede">${esc(ne.t)} (${esc(ex.sub||'')}) is in ${days} day${days===1?'':'s'}, on ${ne.d}. This plan rebuilds itself from your practice, so weak sections come first.</p>`;
  $('main').innerHTML=`<div class="eyebrow">${COURSES[crsId()].t}</div><h1 class="ph">Study plan</h1>${head}
@@ -5443,7 +5528,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(id==='btTry'){BT.err='';BT.st='off';btOnline();return}
  if(id==='btYes'){btAccept();return}if(id==='btNo'){btDecline();return}if(id==='btCan'){btPendEnd();btLobbyUpdate();return}
  if(id==='btCont'){btContinue();return}
- if(id==='btFf'){if(confirm('Forfeit this battle? It counts as a loss.')){btQuit();btLobby();btLobbyUpdate()}return}
+ if(id==='btFf'){sbConfirm({t:'Forfeit this battle?',m:'It counts as a loss.',ok:'Forfeit',danger:true,no:'Keep playing'}).then(y=>{if(y){btQuit();btLobby();btLobbyUpdate()}});return}
  if(id==='btRm'){const B=BT.B;if(B){B.rm.me=true;btSend({t:'rm'});btMaybeRematch();if(BT.B===B)btPanel()}return}
  if(id==='btBack'){btQuit();btLobby();btLobbyUpdate();return}},true);
 document.addEventListener('submit',e=>{if(e.target.id!=='btAdd')return;e.preventDefault();const c=document.getElementById('btAc').value.trim().toUpperCase().replace(/\s+/g,''),n=btClean(document.getElementById('btAn').value,''),er=document.getElementById('btAe'),b=btD();
@@ -5455,7 +5540,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='btAdd')return;e.prevent
  b.fr.push({c,n});saveP();er.textContent='';document.getElementById('btAc').value='';document.getElementById('btAn').value='';btLobbyUpdate()});
 /* leaving mid-battle */
 document.addEventListener('click',e=>{const B=BT.B;if(!B||B.phase==='over'||view!=='battle')return;const g=e.target.closest&&e.target.closest('[data-go]');if(!g||g.dataset.go==='battle'||g.dataset.btgo)return;
- e.preventDefault();e.stopImmediatePropagation();if(confirm('Leave this battle? It counts as a loss.')){btQuit();g.dataset.btgo='1';g.click();delete g.dataset.btgo}},true);
+ e.preventDefault();e.stopImmediatePropagation();sbConfirm({t:'Leave this battle?',m:'It counts as a loss.',ok:'Leave',danger:true,no:'Keep playing'}).then(y=>{if(y){btQuit();g.dataset.btgo='1';g.click();delete g.dataset.btgo}})},true);
 window.addEventListener('pagehide',()=>{const B=BT.B;if(B&&B.phase!=='over')btSend({t:'bye'})});
 window.addEventListener('beforeunload',e=>{const B=BT.B;if(B&&B.phase!=='over'){e.preventDefault();e.returnValue=''}});
 /* leaving the page view stops listening for challenges */
