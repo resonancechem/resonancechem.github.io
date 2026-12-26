@@ -7,7 +7,6 @@
   const CL = { c: 'Clayden, J.; Greeves, N.; Warren, S. Organic Chemistry, 2nd ed.; Oxford University Press: Oxford, 2012; Chapters 15 (Nucleophilic Substitution at Saturated Carbon) and 17 (Elimination Reactions).' };
   const HI = { c: 'Hughes, E. D.; Ingold, C. K. Mechanism of Substitution at a Saturated Carbon Atom. Part IV. J. Chem. Soc. 1935, 244-255.' };
   const PK = { c: 'Parker, A. J. Protic-Dipolar Aprotic Solvent Effects on Rates of Bimolecular Reactions. Chem. Rev. 1969, 69, 1-32.' };
-  const BO = { c: 'Bordwell, F. G. Equilibrium Acidities in Dimethyl Sulfoxide Solution. Acc. Chem. Res. 1988, 21, 456-463.' };
   const M = (s, cap) => ({ s, c: cap });
   const A = (top, sub, h) => ({ arrow: top, sub: sub || '', h });
 
@@ -107,7 +106,7 @@
       { t: 'eq', x: 'rate = k [R\u2013X]' },
       { t: 'fig', svg: figSN1E, cap: '<b>Figure 1.</b> The carbocation is an intermediate: a valley between two barriers. Step 1 has the higher barrier, so it limits the rate.' },
       { t: 'h', x: 'Why tertiary works' },
-      { t: 'p', x: `The rate of SN1 tracks the stability of the carbocation being formed (Hammond postulate: the transition state resembles the cation). So the order is the <b>reverse</b> of SN2:${c(1)} <b>3\u00b0 > 2\u00b0 >> 1\u00b0, methyl</b>, with allylic and benzylic substrates also reacting well because resonance delocalises the charge. A tertiary bromide reacts by SN1 roughly 10<sup>6</sup> times faster than a secondary one under the same conditions.` },
+      { t: 'p', x: `The rate of SN1 tracks the stability of the carbocation being formed (Hammond postulate: the transition state resembles the cation). So the order is the <b>reverse</b> of SN2:${c(1)} <b>3\u00b0 > 2\u00b0 >> 1\u00b0, methyl</b>, with allylic and benzylic substrates also reacting well because resonance delocalises the charge. A tertiary bromide reacts by SN1 roughly 10<sup>5</sup> times faster than a secondary one under the same conditions.` },
       { t: 'h', x: 'Stereochemistry: racemization' },
       { t: 'p', x: `A carbocation is sp<sup>2</sup> and planar. The nucleophile can attack either face with nearly equal probability, so an optically active tertiary halide gives a nearly <b>racemic</b> mixture of substitution products. In practice there is often a slight excess of inversion because the leaving group has not fully drifted away when the nucleophile arrives (an <b>ion pair</b> shields the front face).${c(3)}` },
       { t: 'rxn', items: [M('CC[C@](C)(Br)CCC', '(S)-3-bromo-3-methylhexane'), A('H\u2082O', 'SN1'), M('CC[C@@](C)(O)CCC', '(R)-alcohol'), { plus: true }, M('CC[C@](C)(O)CCC', '(S)-alcohol')], w: 150, h: 95, cap: '<b>Figure 2.</b> The planar cation is attacked from both faces, giving both enantiomers (near 1:1).' },
@@ -149,7 +148,7 @@
     [R, C, Ps, Pe].forEach(p => { s += F.L(X(p[0]) - 16, Y(p[1]), X(p[0]) + 16, Y(p[1]), { w: 3 }); });
     s += F.T(X(R[0]), Y(R[1]) + 20, 'R\u2013X', { s: 12, w: 700 }) + F.T(X(C[0]), Y(C[1]) + 22, 'carbocation', { s: 12, w: 700 }) + F.T(X(T1[0]), Y(T1[1]) - 9, 'ionization (slow)', { s: 11.5, f: F.MUT });
     s += F.T(X(Ps[0]) + 22, Y(Ps[1]) + 4, 'SN1 product', { s: 12, w: 700, a: 'start', f: F.ACC }) + F.T(X(Pe[0]) + 22, Y(Pe[1]) + 4, 'E1 product', { s: 12, w: 700, a: 'start', f: F.ACC2 });
-    s += F.T(X(0.7), Y(0.4), 'attack by Nu (lower TS)', { s: 11.5, f: F.ACC, a: 'middle' }) + F.T(X(Te[0]) + 6, Y(Te[1]) - 9, 'loss of H\u207a (higher TS)', { s: 11.5, f: F.ACC2, a: 'middle' });
+    s += F.T(X(0.64), Y(0.2), 'attack by Nu (lower TS)', { s: 11.5, f: F.ACC, a: 'middle' }) + F.T(X(Te[0]) + 6, Y(Te[1]) - 9, 'loss of H\u207a (higher TS)', { s: 11.5, f: F.ACC2, a: 'middle' });
     return F.svg(w, h, s, 'Energy diagram showing a carbocation intermediate that can go two ways: attack by a nucleophile gives the SN1 product, loss of a proton gives the E1 alkene');
   })();
   LT['subst.e1'] = {
@@ -178,7 +177,7 @@
       { q: 'Heating a tertiary bromide in ethanol favours which: SN1 or E1? Why?', steps: ['Both share a slow step; the difference is the second step.', 'Elimination has \u0394S\u00b0 > 0, so higher T makes \u2212T\u0394S more favourable.'], a: 'E1 gains relative to SN1 as the temperature rises.' },
       { q: 'How many alkene products (ignoring E/Z) are possible from the 3-methylpentan-3-yl cation?', steps: ['It has two kinds of \u03b2-carbon: CH<sub>2</sub> (two equivalent ethyl groups) and the CH<sub>3</sub>.'], a: 'Two: 3-methylpent-2-ene (major, trisubstituted) and 2-ethylbut-1-ene (minor).' }
     ],
-    mistakes: ['Removing a proton from the carbon that carries the positive charge (it has none to give) or from a carbon two bonds away.', 'Calling every elimination E2: if the base is weak and the substrate tertiary, it is E1.', 'Forgetting that SN1 products accompany E1 products.', 'Ignoring Zaitsev\u2019s rule when there is a choice.', 'Using E1 for primary substrates.'],
+    mistakes: ['Removing a proton from the cationic carbon itself (that cannot form a C=C) or from a carbon two bonds away; the H must come from an adjacent carbon.', 'Calling every elimination E2: if the base is weak and the substrate tertiary, it is E1.', 'Forgetting that SN1 products accompany E1 products.', 'Ignoring Zaitsev\u2019s rule when there is a choice.', 'Using E1 for primary substrates.'],
     check: [
       { q: 'Why is the rate law of E1 the same as for SN1?', a: 'Both have the same rate-determining step: ionization to the carbocation.' },
       { q: 'What does heating do to the SN1/E1 ratio?', a: 'It increases the proportion of E1.' },
@@ -268,15 +267,18 @@
         '<b>Heat</b> favours elimination over substitution (E over S) because of the entropy term.'] },
       { t: 'fig', svg: (() => {
         const w = 640, h = 270; let s = '';
-        const box = (x, y, bw, bh, t1, t2, col) => F.R(x, y, bw, bh, { f: col || F.CARD, c: F.INK, w: 1.4, r: 8 }) + F.T(x + bw / 2, y + bh / 2 - (t2 ? 4 : -5), t1, { s: 12.5, w: 700 }) + (t2 ? F.T(x + bw / 2, y + bh / 2 + 13, t2, { s: 11.5, f: F.MUT }) : '');
-        s += F.T(320, 18, 'Substrate carbon', { s: 13, w: 700 });
-        s += box(30, 30, 160, 44, 'methyl / primary') + box(240, 30, 160, 44, 'secondary') + box(450, 30, 160, 44, 'tertiary');
-        s += F.L(110, 74, 110, 98, { w: 1.6 }) + F.L(320, 74, 320, 98, { w: 1.6 }) + F.L(530, 74, 530, 98, { w: 1.6 });
-        s += box(30, 98, 160, 52, 'strong nucleophile?', 'yes: SN2') + box(240, 98, 160, 52, 'strong base?', 'depends on reagent') + box(450, 98, 160, 52, 'strong base?', 'yes: E2 (no SN2)');
-        s += F.L(110, 150, 110, 170, { w: 1.6 }) + F.L(320, 150, 320, 170, { w: 1.6 }) + F.L(530, 150, 530, 170, { w: 1.6 });
-        s += box(30, 170, 160, 74, 'bulky base:', 'E2 (Hofmann)', 'var(--soft)') + box(240, 170, 160, 74, 'strong base: E2', 'good Nu, weak base: SN2', 'var(--soft)') + box(450, 170, 160, 74, 'weak base:', 'SN1 + E1 (heat: E1)', 'var(--soft)');
-        s += F.T(320, 262, 'No reaction without heat or a better leaving group when 1\u00b0 meets a weak nucleophile.', { s: 11.5, f: F.MUT });
-        return F.svg(w, h, s, 'Decision chart: a methyl or primary carbon points to SN2 unless a bulky base is used (then E2); secondary carbons depend on whether the reagent is a strong base or a good nucleophile; tertiary carbons give E2 with strong bases and SN1 plus E1 with weak bases');
+        const box = (x, y, bw, bh, t1, t2, col) => F.R(x, y, bw, bh, { f: col || F.CARD, c: F.INK, w: 1.4, r: 8 }) + F.T(x + bw / 2, y + bh / 2 + (t2 ? -3 : 5), t1, { s: 12, w: 700 }) + (t2 ? F.T(x + bw / 2, y + bh / 2 + 13, t2, { s: 11, f: F.MUT }) : '');
+        const col = (x0, head, q, a, b) => {
+          const cx = x0 + 95;
+          s += box(x0, 28, 190, 36, head) + F.L(cx, 64, cx, 84, { w: 1.6 }) + box(x0, 84, 190, 40, q) + F.L(cx, 124, x0 + 47, 150, { w: 1.6 }) + F.L(cx, 124, x0 + 143, 150, { w: 1.6 });
+          s += F.T(x0 + 24, 142, 'no', { s: 11, f: F.MUT }) + F.T(x0 + 166, 142, 'yes', { s: 11, f: F.MUT });
+          s += box(x0, 150, 92, 70, a[0], a[1], 'var(--soft)') + box(x0 + 98, 150, 92, 70, b[0], b[1], 'var(--soft)');
+        };
+        col(10, 'methyl / primary', 'bulky strong base?', ['SN2', ''], ['E2', '(Hofmann)']);
+        col(225, 'secondary', 'strong base?', ['good Nu,', 'weak base: SN2'], ['E2', '']);
+        col(440, 'tertiary', 'strong base?', ['SN1 + E1', '(heat: E1)'], ['E2', '(no SN2)']);
+        s += F.T(320, 246, 'Secondary with a weak nucleophile and weak base in a protic solvent: slow SN1/E1.', { s: 11.5, f: F.MUT }) + F.T(320, 262, 'Primary with a weak nucleophile and no heat: little or no reaction.', { s: 11.5, f: F.MUT });
+        return F.svg(w, h, s, 'Decision chart in three columns: methyl or primary carbons give SN2 unless a bulky strong base is used, which gives E2; secondary carbons give E2 with a strong base and SN2 with a good nucleophile that is a weak base; tertiary carbons give E2 with a strong base and SN1 plus E1 otherwise');
       })(), cap: '<b>Figure 1.</b> A quick decision map. Secondary substrates are the real test: the reagent decides.' },
       { t: 'h', x: 'The secondary substrate is the interesting case' },
       { t: 'p', x: `Take 2-bromobutane. With NaI in acetone (iodide: good nucleophile, very weak base) it gives SN2. With NaOEt in ethanol (strong base) it gives mostly E2 and some SN2. With KOt-Bu it gives E2. With ethanol alone and heat, slow SN1/E1. Each different reagent type selects a different arrow.${c(1)}` },
@@ -303,27 +305,40 @@
     const w = 640, rh = 29, pl = 170, pr = 60, pt = 26, pb = 38, h = pt + pb + rows.length * rh, min = o.min, max = o.max;
     const X = v => pl + (w - pl - pr) * (v - min) / (max - min);
     let s = '';
-    for (let v = Math.ceil(min / 5) * 5; v <= max; v += 5) s += F.L(X(v), pt - 6, X(v), h - pb + 4, { c: F.LINE, w: 1, d: '3 4' }) + F.T(X(v), h - pb + 20, v, { s: 11, f: F.MUT });
-    rows.forEach((r, i) => { const y = pt + rh * (i + 0.5); s += F.T(pl - 12, y + 5, r.l, { a: 'end', s: 12.5 }) + F.L(X(min), y, X(r.v), y, { c: F.MUT, w: 1.4 }) + `<circle cx="${X(r.v)}" cy="${y}" r="6.5" fill="${r.v > 5 ? F.ACC2 : F.ACC}" stroke="${F.INK}" stroke-width="1.3"/>` + F.T(X(r.v) + 12, y + 5, String(r.v), { a: 'start', s: 12, w: 700 }); });
-    s += F.T(w - pr, h - 4, 'pK\u2090 of the conjugate acid H\u2013X (lower = better leaving group)', { a: 'end', s: 11, f: F.MUT, i: 1 });
+    for (let v = Math.ceil(min / 5) * 5; v <= max; v += 5) s += F.L(X(v), pt - 6, X(v), h - pb + 4, { c: F.LINE, w: 1, d: '3 4' }) + F.T(X(v), h - pb + 20, String(v).replace('-', '\u2212'), { s: 11, f: F.MUT });
+    rows.forEach((r, i) => { const y = pt + rh * (i + 0.5); s += F.T(pl - 12, y + 5, r.l, { a: 'end', s: 12.5 }) + F.L(X(min), y, X(r.v), y, { c: F.MUT, w: 1.4 }) + `<circle cx="${X(r.v)}" cy="${y}" r="6.5" fill="${r.v > 5 ? F.ACC2 : F.ACC}" stroke="${F.INK}" stroke-width="1.3"/>` + F.T(X(r.v) + 12, y + 5, String(r.v).replace('-', '\u2212'), { a: 'start', s: 12, w: 700 }); });
+    s += F.T(w - pr, h - 4, 'aqueous pK\u2090 of the conjugate acid H\u2013X (lower = better leaving group)', { a: 'end', s: 11, f: F.MUT, i: 1 });
     return F.svg(w, h, s, o.label);
   };
   const figLG = dotsNeg([{ l: 'I\u207b  (HI)', v: -10 }, { l: 'Br\u207b  (HBr)', v: -9 }, { l: 'Cl\u207b  (HCl)', v: -7 }, { l: 'TsO\u207b  (TsOH)', v: -2.8 }, { l: 'H\u2082O  (H\u2083O\u207a)', v: -1.7 }, { l: 'F\u207b  (HF)', v: 3.2 }, { l: 'HO\u207b  (H\u2082O)', v: 15.7 }, { l: 'RO\u207b  (ROH)', v: 16 }], { min: -12, max: 20, label: 'Dot plot of conjugate-acid pKa for leaving groups: iodide, bromide, chloride, tosylate and water are good (low or negative values), fluoride is poor, hydroxide and alkoxide are very poor' });
   const figSolv = (() => {
-    const w = 640, h = 250;
+    const w = 640, h = 270;
     let s = '';
-    const water = (x, y, a) => { const r = a * Math.PI / 180, dx = Math.cos(r) * 22, dy = Math.sin(r) * 22; return `<circle cx="${x}" cy="${y}" r="9" fill="${F.CARD}" stroke="${F.INK}" stroke-width="1.4"/>` + F.T(x, y + 4, 'O', { s: 11, w: 700 }) + `<circle cx="${x - 12}" cy="${y + 14}" r="4" fill="${F.ACC2}"/><circle cx="${x + 12}" cy="${y + 14}" r="4" fill="${F.ACC2}"/>`; };
-    const cx = 160, cy = 130;
+    const cx = 160, cy = 138, ang = [0, 60, 120, 180, 240, 300];
     s += F.T(cx, 22, 'in water (protic): caged by H-bonds', { s: 13, w: 700 });
-    s += `<circle cx="${cx}" cy="${cy}" r="18" fill="${F.ACC}" opacity="0.9"/>` + F.T(cx, cy + 5, 'F\u207b', { s: 14, w: 700, f: '#fff' });
-    [[-58, -38], [58, -38], [-58, 38], [58, 38], [0, -62], [0, 62]].forEach(([dx, dy]) => { s += F.L(cx + dx * 0.4, cy + dy * 0.4, cx + dx * 0.78, cy + dy * 0.78, { c: F.ACC2, w: 1.6, d: '3 3' }) + water(cx + dx, cy + dy); });
-    s += F.T(cx, 232, 'hydrogen bonds hold the anion: lower reactivity', { s: 11.5, f: F.MUT });
-    const dx0 = 470;
-    s += F.T(dx0, 22, 'in DMSO (aprotic): naked anion', { s: 13, w: 700 });
-    s += `<circle cx="${dx0}" cy="${cy}" r="18" fill="${F.ACC}" opacity="0.9"/>` + F.T(dx0, cy + 5, 'F\u207b', { s: 14, w: 700, f: '#fff' });
-    [[-70, -30], [70, 10], [-40, 60]].forEach(([dx, dy]) => { s += `<circle cx="${dx0 + dx}" cy="${cy + dy}" r="12" fill="${F.CARD}" stroke="${F.INK}" stroke-width="1.3"/>` + F.T(dx0 + dx, cy + dy + 4, 'S=O', { s: 8.5, w: 700 }); });
-    s += F.T(dx0, 232, 'no H-bond donors: very reactive nucleophile', { s: 11.5, f: F.MUT });
-    return F.svg(w, h, s, 'Fluoride ion in water is surrounded and held by hydrogen bonds from several water molecules; in DMSO it has no hydrogen-bond donors nearby and is a far more reactive nucleophile');
+    ang.forEach(a => {
+      const r = a * Math.PI / 180, ox = cx + 78 * Math.cos(r), oy = cy + 78 * Math.sin(r), ux = Math.cos(r), uy = Math.sin(r), px = -uy, py = ux;
+      // two H atoms placed toward the central anion
+      const h1 = [ox - ux * 20 + px * 11, oy - uy * 20 + py * 11], h2 = [ox - ux * 20 - px * 11, oy - uy * 20 - py * 11];
+      s += F.L(ox, oy, h1[0], h1[1], { w: 1.4 }) + F.L(ox, oy, h2[0], h2[1], { w: 1.4 });
+      s += `<circle cx="${h1[0]}" cy="${h1[1]}" r="4" fill="${F.ACC2}"/><circle cx="${h2[0]}" cy="${h2[1]}" r="4" fill="${F.ACC2}"/>`;
+      s += `<circle cx="${ox}" cy="${oy}" r="10" fill="${F.CARD}" stroke="${F.INK}" stroke-width="1.4"/>` + F.T(ox, oy + 4, 'O', { s: 11, w: 700 });
+      s += F.L(cx + ux * 20, cy + uy * 20, (h1[0] + h2[0]) / 2 - ux * 3, (h1[1] + h2[1]) / 2 - uy * 3, { c: F.ACC2, w: 1.6, d: '3 3' });
+    });
+    s += `<circle cx="${cx}" cy="${cy}" r="19" fill="${F.ACC}"/>` + F.T(cx, cy + 5, 'F\u207b', { s: 14, w: 700, f: '#fff' });
+    s += F.T(cx, 256, 'hydrogen bonds hold the anion: lower reactivity', { s: 11.5, f: F.MUT });
+    const nx = 430, fx = 540;
+    s += F.T(485, 22, 'in DMSO (aprotic): naked anion', { s: 13, w: 700 });
+    s += `<circle cx="${nx}" cy="${cy}" r="17" fill="${F.ACC2}"/>` + F.T(nx, cy + 5, 'Na\u207a', { s: 12.5, w: 700, f: '#fff' });
+    [[-62, -46], [-64, 40], [0, 70]].forEach(([dx, dy]) => {
+      const ox = nx + dx, oy = cy + dy, d = Math.hypot(dx, dy);
+      s += F.L(ox + (dx / d) * -10, oy + (dy / d) * -10, nx + (dx / d) * 17, cy + (dy / d) * 17, { c: F.ACC2, w: 1.6, d: '3 3' });
+      s += `<circle cx="${ox}" cy="${oy}" r="14" fill="${F.CARD}" stroke="${F.INK}" stroke-width="1.3"/>` + F.T(ox, oy + 4, 'S=O', { s: 10, w: 700 });
+    });
+    s += `<circle cx="${fx}" cy="${cy}" r="19" fill="${F.ACC}"/>` + F.T(fx, cy + 5, 'F\u207b', { s: 14, w: 700, f: '#fff' });
+    s += F.T(fx, cy + 40, 'bare', { s: 12, f: F.MUT, i: 1 });
+    s += F.T(485, 256, 'S=O oxygens solvate the cation; the anion is left free', { s: 11.5, f: F.MUT });
+    return F.svg(w, h, s, 'Fluoride ion in water is surrounded by six water molecules whose hydrogens point at it and hold it by hydrogen bonds; in DMSO the sodium cation is solvated by the oxygens of DMSO while the fluoride ion is left bare and far more reactive');
   })();
   LT['subst.ln'] = {
     title: 'Nucleophiles, leaving groups and solvents',
@@ -332,7 +347,7 @@
     body: [
       { t: 'h', x: 'Leaving groups: the weaker the base, the better' },
       { t: 'p', x: `A leaving group must be able to carry away the electron pair stably. The best predictor is the pK<sub>a</sub> of its conjugate acid: the <b>stronger the acid H\u2013X, the better X<sup>\u2212</sup> as a leaving group</b>.${c(1)} Iodide leaves much more easily than fluoride, and hydroxide and alkoxides are far too basic to leave in ordinary SN2 or SN1 reactions.` },
-      { t: 'fig', svg: figLG, cap: '<b>Figure 1.</b> Leaving-group ability tracks the acidity of the conjugate acid (values approximate; see Bordwell).' + c(5) },
+      { t: 'fig', svg: figLG, cap: '<b>Figure 1.</b> Leaving-group ability tracks the acidity of the conjugate acid (aqueous pK<sub>a</sub> values, approximate).' + c(3) },
       { t: 'p', x: `<b>Making a poor leaving group good.</b> An alcohol\u2019s OH cannot leave as HO<sup>\u2212</sup>, but it can leave as water after protonation (HBr, H<sub>2</sub>SO<sub>4</sub>: SN1 or SN2 follows) or as tosylate after conversion to a sulfonate ester with TsCl and pyridine (an SN2-friendly route that keeps the stereocentre intact, then inverts on displacement).` },
       { t: 'rxn', items: [M('CC(C)O', 'alcohol'), A('TsCl, pyridine'), M('CC(C)OS(=O)(=O)c1ccc(C)cc1', 'isopropyl tosylate'), A('NaCN'), M('CC(C)C#N', 'nitrile (SN2)')], w: 130, h: 95, cap: '<b>Figure 2.</b> Activate OH as a tosylate, then displace it.' },
       { t: 'h', x: 'Nucleophiles' },
@@ -361,6 +376,6 @@
       { q: 'Why is I\u207b a better nucleophile than F\u207b in methanol?', a: 'F\u207b is strongly solvated by hydrogen bonds; I\u207b is larger, more polarisable and less solvated.' },
       { q: 'How do you convert an alcohol into a better electrophile?', a: 'Protonate it (to make water leave) or convert it to a tosylate with TsCl and pyridine.' }
     ],
-    src: [OS, KL, CL, PK, BO]
+    src: [OS, KL, CL, PK]
   };
 })();
