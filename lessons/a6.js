@@ -14,13 +14,13 @@
   const figGT = F.plot({
     w: 640, h: 300, x: [0, 1000, 200], y: [-150, 150, 50], xf: v => v, yf: v => v, xl: 'temperature (K)', yl: '\u0394G (kJ/mol)',
     curves: [{ f: T => -50 - 0.1 * T, c: F.ACC, w: 2.8 }, { f: T => 50 + 0.1 * T, c: F.ACC2, w: 2.8 }, { f: T => -50 + 0.1 * T, c: F.INK, w: 2.8, d: '8 4' }, { f: T => 50 - 0.1 * T, c: F.MUT, w: 2.8, d: '8 4' }],
-    extra: (X, Y) => F.L(X(0), Y(0), X(1000), Y(0), { c: F.INK, w: 1.4 }) + F.T(X(30), Y(-105) + 4, '\u0394H < 0, \u0394S > 0: always spontaneous', { s: 11.5, a: 'start', w: 700, f: F.ACC }) + F.T(X(30), Y(105), '\u0394H > 0, \u0394S < 0: never spontaneous', { s: 11.5, a: 'start', w: 700, f: F.ACC2 }) + F.T(X(620), Y(-66), '\u0394H < 0, \u0394S < 0: spontaneous at low T', { s: 11.5, a: 'start', w: 700 }) + F.T(X(620), Y(66), '\u0394H > 0, \u0394S > 0: spontaneous at high T', { s: 11.5, a: 'start', w: 700, f: F.MUT }) + `<circle cx="${X(500)}" cy="${Y(0)}" r="4.5" fill="${F.INK}"/>`,
+    extra: (X, Y) => F.L(X(0), Y(0), X(1000), Y(0), { c: F.INK, w: 1.4 }) + F.T(X(30), Y(-105) + 4, '\u0394H < 0, \u0394S > 0: always spontaneous', { s: 11.5, a: 'start', w: 700, f: F.ACC }) + F.T(X(30), Y(105), '\u0394H > 0, \u0394S < 0: never spontaneous', { s: 11.5, a: 'start', w: 700, f: F.ACC2 }) + F.T(X(620), Y(70), '\u0394H < 0, \u0394S < 0: spontaneous at low T', { s: 11.5, a: 'start', w: 700 }) + F.T(X(620), Y(-70), '\u0394H > 0, \u0394S > 0: spontaneous at high T', { s: 11.5, a: 'start', w: 700, f: F.MUT }) + `<circle cx="${X(500)}" cy="${Y(0)}" r="4.5" fill="${F.INK}"/>`,
     label: 'Free energy change against temperature for the four sign combinations of enthalpy and entropy: negative enthalpy with positive entropy is always spontaneous, positive enthalpy with negative entropy never, and the other two cross zero at 500 K'
   });
   const figLogK = F.plot({
-    w: 640, h: 280, x: [-40, 40, 10], y: [-7, 7, 2], xf: v => v, yf: v => (v > 0 ? '+' : '') + v, xl: '\u0394G\u00b0 at 25 \u00b0C (kJ/mol)', yl: 'log K',
+    w: 640, h: 280, x: [-40, 40, 10], y: [-8, 8, 2], xf: v => v, yf: v => (v > 0 ? '+' : '') + v, xl: '\u0394G\u00b0 at 25 \u00b0C (kJ/mol)', yl: 'log K',
     curves: [{ f: g => -g / 5.708, c: F.ACC, w: 3 }],
-    extra: (X, Y) => F.L(X(0), Y(-7), X(0), Y(7), { c: F.MUT, w: 1.2, d: '5 4' }) + `<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(1.5), Y(0) - 10, 'K = 1', { s: 12, a: 'start', w: 700 }) + `<circle cx="${X(27.08)}" cy="${Y(-4.744)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(27.08) - 8, Y(-4.744) - 12, 'acetic acid: K = 1.8\u00d710\u207b\u2075', { s: 12, a: 'end', w: 700 }) + F.T(X(-39), Y(5.6), 'products favored', { s: 12, a: 'start', f: F.ACC, w: 700 }) + F.T(X(39), Y(-6.4), 'reactants favored', { s: 12, a: 'end', f: F.ACC2, w: 700 }) + F.T(X(-4), Y(4.4), 'every 5.7 kJ/mol = a factor of 10 in K', { s: 12, a: 'start', f: F.MUT }),
+    extra: (X, Y) => F.L(X(0), Y(-7), X(0), Y(7), { c: F.MUT, w: 1.2, d: '5 4' }) + `<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(1.5), Y(0) - 10, 'K = 1', { s: 12, a: 'start', w: 700 }) + `<circle cx="${X(27.08)}" cy="${Y(-4.744)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(27.08) - 8, Y(-4.744) + 20, 'acetic acid: K = 1.8\u00d710\u207b\u2075', { s: 12, a: 'end', w: 700 }) + F.T(X(39), Y(5.6), 'products favored', { s: 12, a: 'end', f: F.ACC, w: 700 }) + F.T(X(-39), Y(-6.4), 'reactants favored', { s: 12, a: 'start', f: F.ACC2, w: 700 }) + F.T(X(-38), Y(-1.8), 'every 5.7 kJ/mol = a factor of 10 in K', { s: 12, a: 'start', f: F.MUT }),
     label: 'Straight line of log K against standard free energy change: log K equals minus delta G degree over 5.708 kilojoules per mole at 25 degrees Celsius; K equals 1 at zero, and acetic acid with delta G degree of 27.1 has log K of minus 4.74'
   });
   LT['a6.th'] = {
@@ -66,7 +66,7 @@
     s += F.R(62, 170, 146, 78, { f: 'var(--soft)', c: 'none', w: 0, r: 4 }) + F.R(432, 170, 146, 78, { f: 'var(--soft)', c: 'none', w: 0, r: 4 });
     // electrodes
     s += F.R(110, 100, 26, 124, { f: F.MUT, c: F.INK, w: 1.5, r: 2 }) + F.R(480, 100, 26, 124, { f: F.ACC2, c: F.INK, w: 1.5, r: 2 });
-    s += F.T(123, 238, 'Zn', { s: 13, w: 700, f: '#fff' }) + F.T(493, 238, 'Cu', { s: 13, w: 700, f: '#fff' });
+    s += F.T(123, 212, 'Zn', { s: 13, w: 700, f: '#fff' }) + F.T(493, 212, 'Cu', { s: 13, w: 700, f: '#fff' });
     s += F.T(135, 266, 'ZnSO\u2084(aq)', { s: 12, f: F.MUT }) + F.T(505, 266, 'CuSO\u2084(aq)', { s: 12, f: F.MUT });
     // wire & voltmeter
     s += `<path d="M123 100 V50 H280 M360 50 H493 V100" fill="none" stroke="${F.INK}" stroke-width="2.4"/>`;
@@ -74,7 +74,7 @@
     // electron arrow
     s += `<path d="M165 40 H235" stroke="${F.ACC}" stroke-width="2.6" fill="none"/><path d="M235 40 l-9 -6 v12 z" fill="${F.ACC}"/>` + F.T(200, 30, 'e\u207b', { s: 13, w: 700, f: F.ACC });
     // salt bridge
-    s += `<path d="M210 170 V120 H430 V170" fill="none" stroke="${F.INK}" stroke-width="9" stroke-linecap="round" opacity="0.18"/><path d="M210 170 V120 H430 V170" fill="none" stroke="${F.INK}" stroke-width="1.4"/>`;
+    s += `<path d="M190 190 V120 H450 V190" fill="none" stroke="${F.INK}" stroke-width="9" stroke-linecap="round" opacity="0.18"/><path d="M190 190 V120 H450 V190" fill="none" stroke="${F.INK}" stroke-width="1.4"/>`;
     s += F.T(320, 112, 'salt bridge (KNO\u2083)', { s: 12, f: F.MUT });
     s += F.T(135, 284, 'ANODE (\u2212): oxidation', { s: 12, w: 700, f: F.MUT }) + F.T(135, 300, 'Zn \u2192 Zn\u00b2\u207a + 2e\u207b', { s: 12, w: 700 }) + F.T(505, 284, 'CATHODE (+): reduction', { s: 12, w: 700, f: F.ACC2 }) + F.T(505, 300, 'Cu\u00b2\u207a + 2e\u207b \u2192 Cu', { s: 12, w: 700 });
     s += F.T(320, 200, 'anions \u2192 anode side', { s: 11, f: F.MUT }) + F.T(320, 216, 'cations \u2192 cathode side', { s: 11, f: F.MUT });
@@ -106,8 +106,8 @@
         'Electrons flow anode \u2192 cathode through the wire. In the solution, anions migrate toward the anode and cations toward the cathode.',
         'Cell notation lists the anode on the left: Zn(s) | Zn<sup>2+</sup>(aq) || Cu<sup>2+</sup>(aq) | Cu(s), with | a phase boundary and || the salt bridge.'] },
       { t: 'h', x: 'Standard reduction potentials' },
-      { t: 'p', x: `Each half-reaction has a <b>standard reduction potential</b> E\u00b0 (volts, with 1 M concentrations or 1 bar gas) measured against the <b>standard hydrogen electrode</b>, 2H<sup>+</sup> + 2e<sup>\u2212</sup> \u21cc H<sub>2</sub>, which is defined as 0 V.${c(2)} The more positive E\u00b0, the more strongly the species is reduced (the stronger the oxidizing agent).` },
-      { t: 'fig', svg: figLadder, cap: '<b>Figure 2.</b> A few standard reduction potentials. Any species on the left of this scale will reduce (give electrons to) the oxidized form on the right of it.' },
+      { t: 'p', x: `Each half-reaction has a <b>standard reduction potential</b> E\u00b0 (volts, with 1 M concentrations or 1 bar gas) measured against the <b>standard hydrogen electrode</b>, 2H<sup>+</sup> + 2e<sup>\u2212</sup> \u21cc H<sub>2</sub>, which is defined as 0 V.${c(2)} The more positive E\u00b0, the more readily the species is reduced (the stronger the oxidizing agent).` },
+      { t: 'fig', svg: figLadder, cap: '<b>Figure 2.</b> A few standard reduction potentials. The reduced form of a couple on the left (for example Zn) will reduce the oxidized form of any couple to its right (for example Cu\u00b2\u207a).' },
       { t: 'eq', x: 'E\u00b0cell = E\u00b0cathode \u2212 E\u00b0anode        (both as reduction potentials)' },
       { t: 'p', x: `Do <b>not</b> multiply E\u00b0 by the stoichiometric coefficients: potential is an intensive property (it is energy per charge). For the Daniell cell: E\u00b0<sub>cell</sub> = (+0.340) \u2212 (\u22120.763) = +1.103 V. A positive E\u00b0<sub>cell</sub> means a spontaneous cell reaction under standard conditions.` },
       { t: 'h', x: 'Voltage, free energy and K' },
@@ -119,7 +119,7 @@
     ex: [
       { q: 'Calculate E\u00b0<sub>cell</sub> for a cell using Ag<sup>+</sup>/Ag (+0.800 V) and Cu<sup>2+</sup>/Cu (+0.340 V). Which is the cathode?', steps: ['The more positive potential is reduced: Ag<sup>+</sup> is the cathode.', 'E\u00b0<sub>cell</sub> = 0.800 \u2212 0.340.'], a: '+0.460 V; silver is the cathode, copper the anode.' },
       { q: 'What is \u0394G\u00b0 for 2Ag<sup>+</sup> + Cu \u2192 2Ag + Cu<sup>2+</sup>?', steps: ['n = 2; E\u00b0 = 0.460 V.', '\u0394G\u00b0 = \u22122(96,485)(0.460) = \u221288.8 kJ/mol.'], a: '\u221288.8 kJ/mol' },
-      { q: 'What is K for the cell in example 1?', steps: ['log K = nE\u00b0/0.05916 = 2(0.460)/0.05916 = 15.55.'], a: 'K = 3.6 \u00d7 10<sup>15</sup>' }
+      { q: 'What is K for the cell in example 1?', steps: ['n = 2 (2Ag<sup>+</sup> + Cu \u2192 2Ag + Cu<sup>2+</sup>).', 'log K = nE\u00b0/0.05916 = 2(0.460)/0.05916 = 15.55.'], a: 'K = 3.6 \u00d7 10<sup>15</sup>' }
     ],
     mistakes: ['Multiplying E\u00b0 by the coefficients when balancing electrons.', 'Subtracting in the wrong order (cathode minus anode).', 'Mixing up which electrode is positive (galvanic cell: cathode is +).', 'Forgetting that a negative E\u00b0<sub>cell</sub> means the reverse reaction is the spontaneous one.', 'Using the wrong n in \u0394G\u00b0 = \u2212nFE\u00b0 or log K.'],
     check: [
@@ -134,7 +134,7 @@
   const figNQ = F.plot({
     w: 640, h: 280, x: [-6, 6, 2], y: [0.9, 1.3, 0.1], xf: v => v, yf: v => v.toFixed(2), xl: 'log Q  (Q = [Zn\u00b2\u207a] / [Cu\u00b2\u207a])', yl: 'E (V)',
     curves: [{ f: x => 1.103 - 0.02958 * x, c: F.ACC, w: 3 }],
-    extra: (X, Y) => `<circle cx="${X(0)}" cy="${Y(1.103)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(0.2), Y(1.103) - 14, 'Q = 1: E = E\u00b0 = 1.103 V', { s: 12, a: 'start', w: 700 }) + `<circle cx="${X(-2)}" cy="${Y(1.162)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(-2) - 8, Y(1.162) - 12, 'Q = 0.010: E = 1.162 V', { s: 12, a: 'end', w: 700 }) + F.T(X(-5.8), Y(0.98), 'slope = \u22120.0296 V per decade (n = 2)', { s: 12, a: 'start', f: F.MUT }),
+    extra: (X, Y) => `<circle cx="${X(0)}" cy="${Y(1.103)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(0.2), Y(1.103) - 14, 'Q = 1: E = E\u00b0 = 1.103 V', { s: 12, a: 'start', w: 700 }) + `<circle cx="${X(-2)}" cy="${Y(1.162)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(-2) - 8, Y(1.162) + 22, 'Q = 0.010: E = 1.162 V', { s: 12, a: 'end', w: 700 }) + F.T(X(-5.8), Y(0.98), 'slope = \u22120.0296 V per decade (n = 2)', { s: 12, a: 'start', f: F.MUT }),
     label: 'Cell potential of the zinc copper cell against the logarithm of the reaction quotient: a straight line from 1.103 volts at Q equal to 1 with slope minus 29.6 millivolts per decade of Q'
   });
   const figpH = F.plot({
@@ -162,7 +162,7 @@
       { t: 'p', x: `A potentiometric sensor measures the voltage of a cell with a very small current so that the concentration is not changed. The <b>glass pH electrode</b> develops a potential across a thin glass membrane that depends on the H<sup>+</sup> activity on the two sides:${c(3)}` },
       { t: 'eq', x: 'E = K \u2212 0.05916 pH   (at 25 \u00b0C)' },
       { t: 'fig', svg: figpH, cap: '<b>Figure 2.</b> An idealized glass-electrode response. The constant K varies from electrode to electrode, so the meter is calibrated with two or three buffers (such as pH 4, 7, 10); a real electrode has a slope slightly below 59.16 mV/pH, which the calibration finds.' },
-      { t: 'p', x: `<b>Ion-selective electrodes</b> follow the same law, with the slope 0.05916/z for an ion of charge z: a divalent ion changes E by 29.6 mV per tenfold change in activity. They respond to <i>activity</i>, not concentration, so a constant ionic strength buffer (ISAB) is added to standards and samples.` },
+      { t: 'p', x: `<b>Ion-selective electrodes</b> follow the same law, with the slope 0.05916/z for an ion of charge z: a divalent ion changes E by 29.6 mV per tenfold change in activity. They respond to <i>activity</i>, not concentration, so an ionic strength adjustment buffer (ISAB) is added to standards and samples.` },
       { t: 'call', k: 'Watch out', x: 'Log is base 10: E = E\u00b0 \u2212 (0.05916/n) log Q, or E = E\u00b0 \u2212 (RT/nF) ln Q. Mixing ln with 0.05916 gives the wrong number. Also remember that the 0.05916 holds only at 25 \u00b0C.' },
       { t: 'call', k: 'Key idea', x: 'E = E\u00b0 \u2212 (0.05916/n) log Q. E falls as Q rises and is zero at equilibrium. Potentiometric sensors exploit the same log-concentration dependence: 59 mV per decade for n = 1.' }
     ],
@@ -185,9 +185,9 @@
     const w = 640, h = 270; let s = F.defs;
     s += F.R(70, 140, 500, 110, { f: F.CARD, c: F.INK, w: 2, r: 6 }) + F.R(72, 168, 496, 80, { f: 'var(--soft)', c: 'none', w: 0, r: 4 });
     s += F.R(240, 96, 24, 130, { f: F.MUT, c: F.INK, w: 1.5, r: 2 }) + F.R(376, 96, 24, 130, { f: F.ACC2, c: F.INK, w: 1.5, r: 2 });
-    s += F.T(252, 238, 'Pt', { s: 13, w: 700, f: '#fff' }) + F.T(388, 238, 'Pt', { s: 13, w: 700, f: '#fff' });
+    s += F.T(252, 214, 'Pt', { s: 13, w: 700, f: '#fff' }) + F.T(388, 214, 'Pt', { s: 13, w: 700, f: '#fff' });
     s += `<path d="M252 96 V44 H290 M350 44 H388 V96" fill="none" stroke="${F.INK}" stroke-width="2.4"/>`;
-    s += F.L(290, 28, 290, 60, { c: F.INK, w: 3 }) + F.L(310, 36, 310, 52, { c: F.INK, w: 3 }) + F.L(330, 28, 330, 60, { c: F.INK, w: 3 }) + F.L(350, 36, 350, 52, { c: F.INK, w: 3 }) + F.T(284, 24, '+', { s: 14, w: 700, a: 'end' }) + F.T(356, 24, '\u2212', { s: 16, w: 700, a: 'start' });
+    s += F.L(290, 36, 290, 52, { c: F.INK, w: 3 }) + F.L(310, 28, 310, 60, { c: F.INK, w: 3 }) + F.L(330, 36, 330, 52, { c: F.INK, w: 3 }) + F.L(350, 28, 350, 60, { c: F.INK, w: 3 }) + F.T(284, 24, '\u2212', { s: 16, w: 700, a: 'end' }) + F.T(356, 24, '+', { s: 14, w: 700, a: 'start' });
     s += F.T(320, 80, 'power supply', { s: 12, f: F.MUT });
     s += F.T(230, 122, '\u2212 CATHODE', { s: 12, w: 700, f: F.MUT, a: 'end' }) + F.T(410, 122, '+ ANODE', { s: 12, w: 700, f: F.ACC2, a: 'start' });
     s += F.T(230, 190, 'reduction:', { s: 11.5, f: F.MUT, a: 'end' }) + F.T(230, 206, 'Cu\u00b2\u207a + 2e\u207b \u2192 Cu', { s: 12, w: 700, a: 'end' }) + F.T(410, 190, 'oxidation:', { s: 11.5, f: F.MUT, a: 'start' }) + F.T(410, 206, '2H\u2082O \u2192 O\u2082 + 4H\u207a + 4e\u207b', { s: 12, w: 700, a: 'start' });
@@ -231,7 +231,7 @@
     ],
     ex: [
       { q: 'How long does it take to deposit 1.00 g of silver from AgNO<sub>3</sub> at 0.500 A?', steps: ['mol Ag = 1.00/107.87 = 9.27 \u00d7 10<sup>\u22123</sup>; n = 1.', 'Q = nF \u00d7 mol = 9.27 \u00d7 10<sup>\u22123</sup> \u00d7 96,485 = 894 C.', 't = Q/I = 894/0.500 = 1,789 s.'], a: '1,790 s (29.8 min)' },
-      { q: 'How many coulombs are needed to reduce 0.0100 mol of Cr<sup>3+</sup> to Cr metal?', steps: ['n = 3 electrons per Cr.', 'Q = 0.0100 \u00d7 3 \u00d7 96,485.'], a: '2,894 C' },
+      { q: 'How many coulombs are needed to reduce 0.0100 mol of Cr<sup>3+</sup> to Cr metal?', steps: ['n = 3 electrons per Cr.', 'Q = 0.0100 \u00d7 3 \u00d7 96,485.'], a: '2,895 C (2.89 \u00d7 10<sup>3</sup> C)' },
       { q: 'A coulometric titration at 50.0 mA for 8.00 min is needed to titrate an acid with electrogenerated OH<sup>\u2212</sup> (1 e<sup>\u2212</sup> per OH<sup>\u2212</sup>). How many moles of acid?', steps: ['Q = 0.0500 A \u00d7 480 s = 24.0 C.', 'mol = 24.0/96,485.'], a: '2.49 \u00d7 10<sup>\u22124</sup> mol' }
     ],
     mistakes: ['Leaving time in minutes in Q = It.', 'Forgetting n (electrons per ion).', 'Reversing the electrode signs for electrolytic cells and then mislabeling anode and cathode.', 'Ignoring overpotential and IR drop when estimating the voltage.', 'Assuming 100% current efficiency when side reactions occur.'],
