@@ -5,7 +5,7 @@
   const OS141 = { c: 'OpenStax, Chemistry 2e, Section 14.1 "Br\u00f8nsted-Lowry Acids and Bases".', u: 'https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases' };
   const OS152 = { c: 'OpenStax, Chemistry 2e, Section 15.2 "Lewis Acids and Bases".', u: 'https://openstax.org/books/chemistry-2e/pages/15-2-lewis-acids-and-bases' };
   const MFT = { c: 'Miessler, G. L.; Fischer, P. J.; Tarr, D. A. Inorganic Chemistry, 5th ed.; Pearson: Boston, 2014; Chapter 6 (acid-base and donor-acceptor chemistry).' };
-  const HSH = { c: 'Housecroft, C. E.; Sharpe, A. G. Inorganic Chemistry, 5th ed.; Pearson: Harlow, 2018; Chapter 8 (acids, bases and ions in aqueous solution) and Chapter 7.' };
+  const HSH = { c: 'Housecroft, C. E.; Sharpe, A. G. Inorganic Chemistry, 5th ed.; Pearson: Harlow, 2018; Chapter 7 (acids, bases and ions in aqueous solution).' };
   const PE63 = { c: 'Pearson, R. G. Hard and Soft Acids and Bases. J. Am. Chem. Soc. 1963, 85, 3533-3539.' };
   const PE88 = { c: 'Pearson, R. G. Absolute Electronegativity and Hardness: Application to Inorganic Chemistry. Inorg. Chem. 1988, 27, 734-740.' };
 

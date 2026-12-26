@@ -4,7 +4,7 @@
   const c = n => `<sup class="lc"><a href="#src${n}" aria-label="Source ${n}">[${n}]</a></sup>`;
   const OS = { c: 'OpenStax, Chemistry: Atoms First 2e, Section 19.2 "Coordination Chemistry of Transition Metals".', u: 'https://openstax.org/books/chemistry-atoms-first/pages/19-2-coordination-chemistry-of-transition-metals' };
   const MFT = { c: 'Miessler, G. L.; Fischer, P. J.; Tarr, D. A. Inorganic Chemistry, 5th ed.; Pearson: Boston, 2014; Chapter 9 (coordination chemistry).' };
-  const HSH = { c: 'Housecroft, C. E.; Sharpe, A. G. Inorganic Chemistry, 5th ed.; Pearson: Harlow, 2018; Chapter 7 (d-block metal chemistry: coordination complexes).' };
+  const HSH = { c: 'Housecroft, C. E.; Sharpe, A. G. Inorganic Chemistry, 5th ed.; Pearson: Harlow, 2018; Chapter 20 (d-block metal chemistry: coordination complexes).' };
   const IUP = { c: 'IUPAC. Nomenclature of Inorganic Chemistry (IUPAC Recommendations 2005, the "Red Book"); RSC Publishing: Cambridge, 2005; Chapter IR-9 (coordination compounds).' };
 
   /* ---------- drawing helpers ---------- */
