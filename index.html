@@ -960,13 +960,11 @@ body.px .a-fr{background-image:url(art/px/s_bisonfly12r.webp)}body.px .cp-ff{bac
 .fbc.drag{outline:3px dashed var(--acc);outline-offset:-6px;background:color-mix(in srgb,var(--acc) 10%,var(--card))}.fbhint{margin:6px 0 0}
 
 .heroWrap{position:relative}
-.greet{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin:6px 0 4px;padding:2px 2px 0}
-.greet .gt{min-width:0;flex:1 1 320px}
-.greet .eyebrow{margin:0 0 2px}.greet h1{font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0}
-.greet .gr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.greet .actions{margin:0;gap:8px}.greet .goal{margin:0;min-width:200px}
-@media(max-width:700px){.greet .gr{align-items:stretch;width:100%}}
-.cdq span{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cdsep{align-self:stretch;width:1.5px;background:var(--line);margin:6px 2px;flex:none}
+.greet{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:10px 0 6px;padding:14px 20px;border:1.5px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--card) 75%,transparent)}
+.greet .gt{flex:1 1 300px;min-width:0}.greet .gr{display:contents}
+.greet .eyebrow{margin:0 0 2px}.greet h1{font-size:clamp(22px,2.3vw,28px);line-height:1.15;margin:0}
+.greet .goal{margin:0;flex:1 1 150px;max-width:230px}.greet .actions{margin:0;gap:10px;flex:none}
+@media(max-width:900px){.greet{padding:12px 14px}.greet .goal{max-width:none;flex-basis:100%}}
 </style></head><body><a class="skip" href="#main">Skip to main content</a><div id="gate" hidden></div>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="srchb" aria-label="Search (press /)" title="Search (press /)"></button><button class="ib" id="gear" aria-label="Aesthetics" title="Aesthetics"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
 <div id="cdbar" role="region" aria-label="Exam countdowns and tools"></div><div class="layout"><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main></div>
@@ -5037,7 +5035,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>cfg.p
 
 /* ============ app UI ============ */
 const $=id=>document.getElementById(id);let view='home',unit=null,skill='mixed',cur=null,answered=false,solved=0,ed=null;
-function chrome(){try{frzApply();bgApply()}catch(e){console.error(e)}const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
+function chrome(){try{pxApply();frzApply();bgApply()}catch(e){console.error(e)}const streak=P.st.d===today()||P.st.d===yest()?P.st.n:0;
  $('stats').innerHTML=cfg.quiet?'':`<span>${ic('leaf',19)}${streak} day streak</span><button type="button" class="xpb" data-tool="shop" aria-label="Open the XP shop. You have ${P.xp} XP">${ic('spark',19)}${P.xp} XP</button>`;
  $('user').innerHTML=pfAv(32);$('user').setAttribute('aria-label',ME?'Your profile, '+NAME():'Your profile');$('user').classList.toggle('on',view==='profile');$('logb').hidden=!!ME;try{applyLogo()}catch(e){};
  const dueN=srN(),nbN=NB().length,ni=(go,on,ico,label,tip)=>`<button class="ni ${on?'on':''}" data-go="${go}" title="${tip}">${ic(ico,19)}<div>${label}</div></button>`;

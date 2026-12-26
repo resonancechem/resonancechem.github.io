@@ -1,7 +1,7 @@
 /* Resonance service worker: offline after the first visit.
    Pages: network first (so updates arrive right away), cached copy when offline.
    Art, fonts and the drawing library: cached after first use, then served instantly. */
-const V = 'rs-v2';
+const V = 'rs-v3';
 const SHELL = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'lib/peerjs.min.js', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CDN = ['cdn.jsdelivr.net'];
 
