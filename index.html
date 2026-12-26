@@ -4990,14 +4990,14 @@ function tourStart(force){if($('tour'))return;try{document.querySelectorAll('dia
  d.addEventListener('click',e=>{const b=e.target.closest('[data-tn]');if(!b)return;const v=b.dataset.tn;if(v==='next')tourShow(TS+1);else if(v==='back')tourShow(TS-1);else if(v==='end')tourEnd();else if(v==='quick'){tourEnd();tmpClick('data-go','session')}});
  TS=-1;tourShow(0)}
 function tourShow(i){const prev=TL[TS];if(i>=TL.length){tourEnd();return}if(i<0)i=0;if(prev&&prev.post){try{prev.post()}catch(_){}}
- TS=i;const s=TL[i];if(s.pre){try{s.pre()}catch(e){console.error(e)}}tourDraw();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(TS===i&&$('tour'))tourDraw()}))}
+ TS=i;const s=TL[i];if(s.pre){try{s.pre()}catch(e){console.error(e)}}tourDraw();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(TS===i&&$('tour'))tourDraw()}));setTimeout(()=>{if(TS===i&&$('tour'))tourDraw()},350)}
 function tourDraw(){const s=TL[TS],pop=$('tPop'),sp=$('tSpot');if(!s||!pop)return;
  const q=s.all||(s.sel?[s.sel]:[]);let els=q.flatMap(z=>[...document.querySelectorAll(z)]).filter(e=>e.getClientRects().length);
  const last=TS===TL.length-1;
  pop.innerHTML=`<p class="tcnt mono">${TS+1} of ${TL.length}</p><h2 id="tH" tabindex="-1">${esc(s.t)}</h2><p>${esc(s.x)}</p><div class="tnav${last?' fin':''}">${last?'<button type="button" class="btn pri" data-tn="quick">Start a quick session</button><div class="tl2">'+(TS>0?'<button type="button" class="tskip" data-tn="back">Back</button>':'')+'<button type="button" class="tskip" data-tn="end">Explore on my own</button></div>':(TS>0?'<button type="button" class="btn" data-tn="back">Back</button>':'')+'<span class="sp"></span><button type="button" class="tskip" data-tn="end">Skip tour</button><button type="button" class="btn pri" data-tn="next">'+(TS===0?'Show me around':'Next')+'</button>'}</div>`;
  const vw=innerWidth,vh=innerHeight,sheet=vw<=600,W=sheet?vw-24:Math.min(360,vw-24);pop.style.width=W+'px';pop.style.left=pop.style.top=pop.style.bottom=pop.style.right='auto';
  if(els.length){const f=els[0];
-  if(f.closest('header,#cdbar'))scrollTo(0,0);else if(f.id==='nav')f.scrollTop=0;else{const r0=f.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r0.top-(sheet?vh*.2:vh*.3)),behavior:'instant'})}
+  if(f.closest('header,#cdbar'))scrollTo({top:0,left:0,behavior:'instant'});else if(f.id==='nav')f.scrollTop=0;else{const r0=f.getBoundingClientRect();scrollTo({top:Math.max(0,scrollY+r0.top-(sheet?vh*.2:vh*.3)),behavior:'instant'})}
   let l=1e9,t=1e9,rr=-1e9,b=-1e9;for(const e of els){const r=e.getBoundingClientRect();l=Math.min(l,r.left);t=Math.min(t,r.top);rr=Math.max(rr,r.right);b=Math.max(b,r.bottom)}
   const pd=10,tall=(b-t)>vh*.4,side=!sheet&&tall&&vw-rr>=W+36;l=Math.max(l-pd,6);t=Math.max(t-pd,6);rr=Math.min(rr+pd,vw-6);b=Math.min(b+pd,vh-6);if(tall&&!side)b=Math.min(b,t+vh*.42);
   sp.className='tspot';sp.style.cssText=`top:${t}px;left:${l}px;width:${rr-l}px;height:${b-t}px`;
