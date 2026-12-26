@@ -10,7 +10,6 @@
   const WI = { c: 'Williamson, A. Theory of Aetherification. Philos. Mag. 1850, 37, 350-356.' };
   const GR = { c: 'Grignard, V. Sur quelques nouvelles combinaisons organom\u00e9talliques du magn\u00e9sium et leur application \u00e0 des synth\u00e8ses d\u2019alcools et d\u2019hydrocarbures. C. R. Acad. Sci. 1900, 130, 1322-1324.' };
   const IM = { c: 'Illuminati, G.; Mandolini, L. Ring Closure Reactions of Bifunctional Chain Molecules. Acc. Chem. Res. 1981, 14, 95-102.' };
-  const BO = { c: 'Bordwell, F. G. Equilibrium Acidities in Dimethyl Sulfoxide Solution. Acc. Chem. Res. 1988, 21, 456-463.' };
   const M = (s, cap) => ({ s, c: cap });
   const A = (top, sub, h) => ({ arrow: top, sub: sub || '', h });
 
@@ -35,16 +34,16 @@
       { t: 'h', x: '1. Protonate it: HX' },
       { t: 'p', x: `Strong acids (HBr, HCl, HI) protonate the OH, turning it into H<sub>2</sub>O, a good leaving group. What happens next depends on the carbon:${c(1)}` },
       { t: 'ul', items: [
-        '<b>Tertiary alcohols</b> ionise easily: SN1 via a carbocation (fast at room temperature, and prone to rearrangement for the next-door carbons).',
+        '<b>Tertiary alcohols</b> ionise easily: SN1 via a carbocation (fast at room temperature; the tertiary cation is already the most stable, so it does not rearrange).',
         '<b>Primary alcohols</b> react by SN2 (bromide attacks the protonated alcohol) and need heat or a stronger acid.',
         '<b>Secondary alcohols</b> are intermediate: SN1 or SN2 depending on conditions, and a rearrangement is possible.'] },
       { t: 'rxn', items: [M('CC(C)(C)O', 'tert-butyl alcohol'), A('HBr', 'SN1, room temp.'), M('CC(C)(C)Br', 'tert-butyl bromide')], w: 140, h: 90, cap: '<b>Figure 1.</b> A tertiary alcohol reacts with HBr by SN1. The same reaction with a primary alcohol needs SN2 conditions.' },
       { t: 'h', x: '2. Replace it: SOCl<sub>2</sub> and PBr<sub>3</sub>' },
       { t: 'p', x: `Thionyl chloride (with pyridine) converts alcohols to alkyl chlorides, and phosphorus tribromide converts them to bromides. In both reactions the alcohol oxygen attacks sulfur or phosphorus, forming an excellent leaving group in place; then chloride or bromide displaces it in an <b>SN2 step with inversion</b>.${c(1)} No carbocation forms, so there is no rearrangement, and these are the methods of choice for primary and secondary alcohols.` },
-      { t: 'rxn', items: [M('CC[C@@H](C)O', '(R)-butan-2-ol'), A('SOCl\u2082, pyridine', 'SN2, inversion'), M('CC[C@H](C)Cl', '(S)-2-chlorobutane')], w: 150, h: 95, cap: '<b>Figure 2.</b> Inversion of configuration. The reagent has the same priority pattern as the OH (Cl > ethyl > methyl), so the label changes from R to S.' },
+      { t: 'rxn', items: [M('CC[C@@H](C)O', '(R)-butan-2-ol'), A('SOCl\u2082, pyridine', 'SN2, inversion'), M('CC[C@H](C)Cl', '(S)-2-chlorobutane')], w: 150, h: 95, cap: '<b>Figure 2.</b> Inversion of configuration. The incoming Cl has the same priority pattern as the OH it replaces (Cl > ethyl > methyl), so the label changes from R to S.' },
       { t: 'h', x: '3. Convert it: tosylates' },
       { t: 'p', x: `Tosyl chloride (TsCl) with pyridine turns ROH into ROTs. The C\u2013O bond is never broken, so the stereocentre keeps its configuration (<b>retention</b>), but tosylate is an excellent leaving group, with a conjugate acid (TsOH) of pK<sub>a</sub> about \u22122.8.${c(1)} Treating the tosylate with a nucleophile then gives SN2 with inversion, so the two steps together give net <b>inversion</b> with a nucleophile of your choice (CN<sup>\u2212</sup>, N<sub>3</sub><sup>\u2212</sup>, I<sup>\u2212</sup>, RS<sup>\u2212</sup>), not only halides.` },
-      { t: 'rxn', items: [M('CC[C@@H](C)O', '(R)-butan-2-ol'), A('TsCl, pyridine', 'retention'), M('CC[C@@H](C)OS(=O)(=O)c1ccc(C)cc1', 'tosylate (R)'), A('NaN\u2083', 'SN2, inversion'), M('CC[C@H](C)N=[N+]=[N-]', '(S)-azide')], w: 130, h: 95, cap: '<b>Figure 3.</b> Activate then displace: the OH is replaced with inversion. The tosylation step does not change the stereocentre.' },
+      { t: 'rxn', items: [M('CC[C@@H](C)O', '(R)-butan-2-ol'), A('TsCl, pyridine', 'retention'), M('CC[C@@H](C)OS(=O)(=O)c1ccc(C)cc1', 'tosylate (R)'), A('NaN\u2083', 'SN2, inversion'), M('CC[C@H](C)N=[N+]=[N-]', '(S)-2-azidobutane')], w: 130, h: 95, cap: '<b>Figure 3.</b> Activate then displace: the OH is replaced with inversion. The tosylation step does not change the stereocentre.' },
       { t: 'h', x: 'Dehydration: E1 with acid' },
       { t: 'p', x: `Heating an alcohol with concentrated H<sub>2</sub>SO<sub>4</sub> or H<sub>3</sub>PO<sub>4</sub> removes the elements of water to give an alkene. This is E1: protonate the OH, lose water to form the cation, lose a proton from the neighbouring carbon. The more substituted alkene predominates (Zaitsev). The ease of dehydration follows cation stability: <b>3\u00b0 (about 50 \u00b0C) > 2\u00b0 (about 100 to 140 \u00b0C) > 1\u00b0</b> (about 170 to 180 \u00b0C, and mainly through other pathways).${c(1)} Because a cation is involved, rearrangement can occur. To avoid it, use <b>POCl<sub>3</sub> in pyridine</b>, an E2 dehydration that goes without carbocations.` },
       { t: 'rxn', items: [M('CC(C)(O)CC', '2-methylbutan-2-ol'), A('H\u2082SO\u2084, heat', 'E1'), M('CC=C(C)C', '2-methylbut-2-ene<br>(major)')], w: 150, h: 90, cap: '<b>Figure 4.</b> Acid-catalysed dehydration follows Zaitsev. Water is the by-product.' },
@@ -54,7 +53,7 @@
         ['ROH \u2192 RBr or RCl, 3\u00b0', 'HBr, HCl', 'SN1', 'racemization'],
         ['ROH \u2192 RCl, 1\u00b0 or 2\u00b0', 'SOCl<sub>2</sub>, pyridine', 'SN2', 'inversion'],
         ['ROH \u2192 RBr, 1\u00b0 or 2\u00b0', 'PBr<sub>3</sub>', 'SN2', 'inversion'],
-        ['ROH \u2192 ROTs', 'TsCl, pyridine', 'acyl-type attack at S', 'retention'],
+        ['ROH \u2192 ROTs', 'TsCl, pyridine', 'attack at S (sulfonyl transfer)', 'retention'],
         ['ROH \u2192 alkene', 'H<sub>2</sub>SO<sub>4</sub>, heat', 'E1', 'Zaitsev, rearrangement possible'],
         ['ROH \u2192 alkene, no rearrangement', 'POCl<sub>3</sub>, pyridine', 'E2', 'anti-periplanar'],
         ['ROH \u2192 RO<sup>\u2212</sup>', 'NaH or Na', 'acid-base', 'none']] },
@@ -87,13 +86,13 @@
       { t: 'p', x: `Because the second step is SN2, the halide must be <b>methyl or primary</b>. A secondary halide gives a mixture of ether and alkene (E2), and a tertiary halide gives only alkene, since alkoxides are strong bases.` },
       { t: 'h', x: 'Choosing the disconnection' },
       { t: 'p', x: `An unsymmetrical ether can be cut two ways. Always put the <b>more hindered</b> alkyl group on the alkoxide side and the <b>less hindered</b> one on the halide side.` },
-      { t: 'mols', items: [M('COC(C)(C)C', 'tert-butyl methyl ether'), M('CC(C)(C)O', 'tert-butoxide (from t-BuOH + NaH)'), M('CI', 'iodomethane (methyl: SN2 works)')], w: 150, h: 95, cap: '<b>Figure 2.</b> To make tert-butyl methyl ether, use <i>tert</i>-butoxide with iodomethane. The alternative, sodium methoxide with tert-butyl bromide, would eliminate to 2-methylpropene.' },
+      { t: 'mols', items: [M('COC(C)(C)C', 'tert-butyl methyl ether'), M('CC(C)(C)[O-]', 'tert-butoxide (from t-BuOH + NaH)'), M('CI', 'iodomethane (methyl: SN2 works)')], w: 150, h: 95, cap: '<b>Figure 2.</b> To make tert-butyl methyl ether, use <i>tert</i>-butoxide with iodomethane. The alternative, sodium methoxide with tert-butyl bromide, would eliminate to 2-methylpropene.' },
       { t: 'call', k: 'Watch out', x: 'The halide must be able to do SN2. If one of the two alkyl groups is secondary or tertiary, put it on oxygen as the alkoxide.' },
       { t: 'h', x: 'Intramolecular Williamson: ring formation' },
       { t: 'p', x: `A molecule that has both OH and a leaving group on the same chain can close to a cyclic ether when treated with base. Ring size matters a great deal. In closure reactions of &omega;-bromoalkylamines, the five-membered ring forms thousands of times faster than the three-, four- or seven-membered ring, and about 60 times faster than the six-membered one.${c(4)} The reasons are a balance of ring strain (high for 3 and 4) and entropy (the chain ends meet easily when they are only a few atoms apart; more flexible chains lose more entropy as they close).` },
       { t: 'tbl', head: ['Ring size formed', '3', '4', '5', '6', '7'], rows: [['approximate relative rate', '0.07', '0.001', '<b>100</b>', '1.7', '0.03']] },
       { t: 'p', x: '<b>Table 1.</b> Approximate relative rates of ring closure for \u03c9-bromoalkylamines (the trend carries over to ether formation). Five-membered rings win; six is next. Three-membered rings form fast in epoxide closure (next lesson) because the leaving group and nucleophile are already adjacent.' },
-      { t: 'rxn', items: [M('OCCCCBr', '4-bromobutan-1-ol'), A('NaH'), M('C1CCOC1', 'tetrahydrofuran (THF)')], w: 140, h: 90, cap: '<b>Figure 4.</b> A 5-membered ring: the alkoxide attacks C4 from the other end of the same chain.' },
+      { t: 'rxn', items: [M('OCCCCBr', '4-bromobutan-1-ol'), A('NaH'), M('C1CCOC1', 'tetrahydrofuran (THF)')], w: 140, h: 90, cap: '<b>Figure 3.</b> A 5-membered ring: the alkoxide attacks C4 from the other end of the same chain.' },
       { t: 'h', x: 'Cleavage of ethers by HX' },
       { t: 'p', x: `Ethers resist bases and most reagents, but strong acids cleave them. HBr or HI protonates the oxygen, converting OR into a good leaving group (an alcohol), and the halide then attacks:${c(1)}` },
       { t: 'ul', items: [
@@ -101,7 +100,7 @@
         'If one carbon is <b>tertiary</b>, ionisation (SN1/E1) is easier and the tertiary halide (or alkene) forms.',
         'With excess HX the alcohol produced is converted to a second halide, so ROR\u2032 gives RX + R\u2032X.',
         'Aryl alkyl ethers (anisole) are cleaved at the alkyl carbon and give a phenol, because SN2 on an sp<sup>2</sup> aromatic carbon is impossible.'] },
-      { t: 'rxn', items: [M('COC(C)(C)C', 'tert-butyl methyl ether'), A('HBr', 'SN1'), M('CC(C)(C)Br', 'tert-butyl bromide'), { plus: true }, M('CO', 'methanol')], w: 140, h: 90, cap: '<b>Figure 5.</b> The tertiary C\u2013O bond breaks (SN1); methanol is the by-product.' },
+      { t: 'rxn', items: [M('COC(C)(C)C', 'tert-butyl methyl ether'), A('HBr', 'SN1'), M('CC(C)(C)Br', 'tert-butyl bromide'), { plus: true }, M('CO', 'methanol')], w: 140, h: 90, cap: '<b>Figure 4.</b> The tertiary C\u2013O bond breaks (SN1); methanol is the by-product.' },
       { t: 'call', k: 'Key idea', x: 'Williamson: alkoxide + methyl or primary halide, SN2. Put the hindered group on oxygen. Rings of 5 and 6 members close best. Ethers are cleaved by HBr or HI at the less hindered carbon (SN2) or the tertiary carbon (SN1).' }
     ],
     ex: [
@@ -145,7 +144,7 @@
         ['acidic (H<sup>+</sup>, ROH or H<sub>2</sub>O or HX)', 'more substituted carbon (if 3\u00b0)', 'SN2 with SN1-like transition state']] },
       { t: 'h', x: 'Carbon-carbon bond formation' },
       { t: 'p', x: `Grignard reagents and acetylides open epoxides at the less hindered carbon, adding <b>two carbons</b> and leaving an alcohol: R\u2013MgX + ethylene oxide gives R\u2013CH<sub>2</sub>CH<sub>2</sub>OH after workup. This is the standard way to add a two-carbon alcohol-bearing unit.` },
-      { t: 'call', k: 'Key idea', x: 'Epoxides open because of ring strain. Basic: attack at the less hindered carbon (SN2). Acidic: attack at the more substituted carbon. Either way: back-side attack, inversion, trans product from cyclic epoxides.' }
+      { t: 'call', k: 'Key idea', x: 'Epoxides open because of ring strain. Basic: attack at the less hindered carbon (SN2). Acidic: attack at the more substituted carbon when it is tertiary (or benzylic or allylic). Either way: back-side attack, inversion, trans product from cyclic epoxides.' }
     ],
     ex: [
       { q: 'What does propylene oxide give with CH<sub>3</sub>CH<sub>2</sub>ONa in ethanol?', steps: ['Basic: SN2 at the less hindered CH<sub>2</sub>.', 'The O stays on the secondary carbon and becomes OH after protonation.'], a: '1-ethoxypropan-2-ol (CH<sub>3</sub>CH(OH)CH<sub>2</sub>OCH<sub>2</sub>CH<sub>3</sub>).' },
@@ -171,11 +170,11 @@
     goals: ['Prepare a Grignard or organolithium reagent and state the solvent requirements.', 'Identify functional groups and solvents that destroy these reagents.', 'Predict products with aldehydes, ketones, formaldehyde, epoxides and CO<sub>2</sub>.', 'Plan a synthesis of an alcohol by choosing the disconnection.'],
     body: [
       { t: 'h', x: 'Making them' },
-      { t: 'p', x: `A <b>Grignard reagent</b> forms when an alkyl or aryl halide reacts with magnesium metal in dry ether or THF: R\u2013X + Mg \u2192 R\u2013MgX. The ether solvent is essential, since its oxygen lone pairs coordinate and stabilise the magnesium.${c(5)} An <b>organolithium</b> forms from RX and two equivalents of Li metal (R\u2013X + 2 Li \u2192 R\u2013Li + LiX). The reactivity order of the halides is RI > RBr > RCl; fluorides do not react.` },
+      { t: 'p', x: `A <b>Grignard reagent</b> forms when an alkyl or aryl halide reacts with magnesium metal in dry ether or THF: R\u2013X + Mg \u2192 R\u2013MgX. The ether solvent is essential, since its oxygen lone pairs coordinate and stabilise the magnesium.${c(3)} Grignard first described these reagents in 1900.${c(5)} An <b>organolithium</b> forms from RX and two equivalents of Li metal (R\u2013X + 2 Li \u2192 R\u2013Li + LiX). The reactivity order of the halides is RI > RBr > RCl; fluorides do not react.` },
       { t: 'rxn', items: [M('CCBr', 'bromoethane'), A('Mg', 'dry ether or THF'), M('CC[Mg]Br', 'ethylmagnesium bromide')], w: 140, h: 90, cap: '<b>Figure 1.</b> Formation of a Grignard reagent. The carbon, once electrophilic, now bears partial negative charge.' },
       { t: 'p', x: `The C\u2013Mg (and C\u2013Li) bond is strongly polarised toward carbon, since carbon (EN 2.5) is more electronegative than magnesium (1.3) or lithium (1.0). In effect the carbon is a carbanion, the conjugate base of an alkane (pK<sub>a</sub> about 50).${c(1)}` },
       { t: 'h', x: 'Strong bases: what they cannot tolerate' },
-      { t: 'fig', svg: figPka, cap: '<b>Figure 2.</b> A Grignard reagent deprotonates any acid with a lower pK<sub>a</sub>: water, alcohols, carboxylic acids, terminal alkynes, even amines. The product is the alkane, and the reagent is destroyed. Values approximate.' + c(6) },
+      { t: 'fig', svg: figPka, cap: '<b>Figure 2.</b> A Grignard reagent deprotonates any acid with a lower pK<sub>a</sub>: water, alcohols, carboxylic acids, terminal alkynes, even amines. The product is the alkane, and the reagent is destroyed. Aqueous pK<sub>a</sub> values, approximate.' + c(1) },
       { t: 'p', x: `So the solvent and every functional group must be free of acidic hydrogens: <b>no water, alcohols, N\u2013H, S\u2013H, carboxylic acids or terminal alkynes</b> anywhere in the molecule. They also add to C=O groups, so a molecule that carries both a halide and a carbonyl cannot form a Grignard reagent (it would attack itself). Glassware must be dry.` },
       { t: 'call', k: 'Watch out', x: 'Using H<sub>2</sub>O or an alcohol as solvent, or a substrate with an OH, destroys the Grignard reagent instantly (R\u2013MgX + H<sub>2</sub>O \u2192 R\u2013H). This is also a method to make R\u2013D with D<sub>2</sub>O.' },
       { t: 'h', x: 'Making carbon-carbon bonds' },
@@ -205,6 +204,6 @@
       { q: 'What kind of alcohol does a Grignard give with a ketone?', a: 'A tertiary alcohol.' },
       { q: 'What is the C\u2013Mg bond polarity?', a: 'Strongly polar toward carbon, so the carbon is nucleophilic and basic.' }
     ],
-    src: [OS17, OS19, KL, CL, GR, BO]
+    src: [OS17, OS19, KL, CL, GR]
   };
 })();
