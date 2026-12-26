@@ -133,6 +133,6 @@
     return svg(w, h, defs + b + (o.arrows || ''), o.label || 'Periodic table');
   }
 
-  window.LF = { svg, T, L, R, defs, bars, line, boxes, orb, lobe, radial, ptable, esc, INK, MUT, ACC, ACC2, CARD, LINE };
+  window.LF = { svg, T, L, R, defs, bars, line, boxes, orb, lobe, radial, ptable, esc, INK, MUT, ACC, ACC2, CARD, LINE, SOFT: 'var(--soft)' };
   window.LT = LT;
 })();
