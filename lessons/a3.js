@@ -23,7 +23,7 @@
 
   const figTwo = F.plot(Object.assign({}, base, {
     curves: [{ f: strong, c: F.ACC2, w: 2.8 }, { f: weak, c: F.ACC, w: 2.8 }],
-    extra: (X, Y) => F.L(X(50), Y(0), X(50), Y(14), { c: F.MUT, w: 1.2, d: '5 4' }) + F.T(X(50) + 4, Y(0.6), 'equivalence, 50 mL', { s: 12, a: 'start', f: F.MUT }) + `<circle cx="${X(50)}" cy="${Y(7)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + `<circle cx="${X(50)}" cy="${Y(weak(50))}" r="5" fill="${F.ACC}" stroke="${F.INK}"/>` + F.T(X(48), Y(7) + 4, 'pH 7.00', { s: 12, a: 'end', w: 700, f: F.ACC2 }) + F.T(X(48), Y(weak(50)) - 8, 'pH 8.72', { s: 12, a: 'end', w: 700, f: F.ACC }) + F.T(X(20), Y(0.6), 'strong acid (HCl)', { s: 12.5, a: 'start', w: 700, f: F.ACC2 }) + F.T(X(3), Y(6.6), 'weak acid (acetic)', { s: 12.5, a: 'start', w: 700, f: F.ACC }),
+    extra: (X, Y) => F.L(X(50), Y(0), X(50), Y(14), { c: F.MUT, w: 1.2, d: '5 4' }) + F.T(X(50) + 4, Y(0.6), 'equivalence, 50 mL', { s: 12, a: 'start', f: F.MUT }) + `<circle cx="${X(50)}" cy="${Y(7)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + `<circle cx="${X(50)}" cy="${Y(weak(50))}" r="5" fill="${F.ACC}" stroke="${F.INK}"/>` + F.T(X(46), Y(7) + 4, 'pH 7.00', { s: 12, a: 'end', w: 700, f: F.ACC2 }) + F.T(X(46), Y(weak(50)) - 8, 'pH 8.72', { s: 12, a: 'end', w: 700, f: F.ACC }) + F.T(X(20), Y(1.8), 'strong acid (HCl)', { s: 12.5, a: 'start', w: 700, f: F.ACC2 }) + F.T(X(3), Y(6.6), 'weak acid (acetic)', { s: 12.5, a: 'start', w: 700, f: F.ACC }),
     label: 'Titration curves for 50.00 mL of 0.1000 M acid with 0.1000 M NaOH: strong acid HCl starts at pH 1 and has an equivalence point at pH 7.00; acetic acid starts at pH 2.88, has a buffer region and an equivalence point at pH 8.72'
   }));
   const figRegions = F.plot(Object.assign({}, base, {
@@ -31,11 +31,11 @@
     extra: (X, Y) => {
       let s = '';
       const note = (v, p, t, dx, dy, a) => { s += `<circle cx="${X(v)}" cy="${Y(p)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(v) + dx, Y(p) + dy, t, { s: 11.5, a: a || 'start', w: 700 }); };
-      note(0, weak(0), '1: pH 2.88', 16, -8);
-      note(25, weak(25), '2: pH = pK\u2090 = 4.74', 8, 20);
-      note(50, weak(50), '3: pH 8.72', -10, 4, 'end');
-      note(60, weak(60), '4: pH 11.96', -10, 18, 'end');
-      s += F.T(X(25), Y(8.4), 'region 2 (buffer) runs from 0 to 50 mL', { s: 11.5, a: 'middle', f: F.MUT });
+      note(0, weak(0), '1 (HA only): pH 2.88', 14, -14);
+      note(25, weak(25), '2 (buffer): pH = pK\u2090 = 4.74', 8, 20);
+      note(50, weak(50), '3 (only A\u207b): pH 8.72', -10, 4, 'end');
+      note(60, weak(60), '4 (excess OH\u207b): pH 11.96', 8, 18);
+      s += F.T(X(25), Y(6.8), 'buffer region: between 0 and 50 mL', { s: 11.5, a: 'middle', f: F.MUT });
       return s;
     },
     label: 'Weak acid titration curve annotated with four regions: initial pH 2.88, buffer region with pH equal to pKa at half equivalence 4.74, equivalence point at pH 8.72, and excess base after equivalence'
@@ -62,7 +62,7 @@
       { t: 'fig', svg: figRegions, cap: '<b>Figure 2.</b> The four regions of the table for acetic acid (K<sub>a</sub> = 1.8 \u00d7 10<sup>\u22125</sup>); the numbers mark where each applies. At exactly half of the equivalence volume the acid and conjugate base are equal, so pH = p<i>K</i><sub>a</sub>; this is a convenient way to measure a p<i>K</i><sub>a</sub> from a curve.' },
       { t: 'p', x: `<b>Worked numbers</b> (50.00 mL of 0.1000 M HA = 5.000 mmol; V<sub>eq</sub> = 50.00 mL): at 10.00 mL, 1.000 mmol A<sup>\u2212</sup> and 4.000 mmol HA remain, so pH = 4.74 + log(1.000/4.000) = 4.14. At equivalence, 5.000 mmol A<sup>\u2212</sup> is in 100.0 mL (0.0500 M), K<sub>b</sub> = 5.6 \u00d7 10<sup>\u221210</sup>, [OH<sup>\u2212</sup>] = \u221a(5.6 \u00d7 10<sup>\u221210</sup> \u00d7 0.0500) = 5.3 \u00d7 10<sup>\u22126</sup>, pH = 8.72. At 60.00 mL, 1.000 mmol of OH<sup>\u2212</sup> in 110.0 mL gives 9.09 \u00d7 10<sup>\u22123</sup> M, pOH = 2.04, pH = 11.96.` },
       { t: 'h', x: 'Strong versus weak' },
-      { t: 'p', x: `For a strong acid and strong base, the equivalence pH is 7 because neither the cation nor the anion reacts with water. For a weak acid, the equivalence solution contains its conjugate base, so the pH is above 7 (for a weak base titrated with strong acid, below 7). The weaker the acid, the smaller the pH jump; below roughly K<sub>a</sub> = 10<sup>\u22128</sup> the end point is too gradual to see well, and a very dilute titration has a smaller jump as well.${c(3)}` },
+      { t: 'p', x: `For a strong acid and strong base, the equivalence pH is 7 because neither the cation nor the anion reacts with water. For a weak acid, the equivalence solution contains its conjugate base, so the pH is above 7 (for a weak base titrated with strong acid, below 7). The weaker the acid, the smaller the pH jump; below roughly K<sub>a</sub> = 10<sup>\u22128</sup> the end point is too gradual to see well. A very dilute titration also has a smaller jump.${c(3)}` },
       { t: 'call', k: 'Watch out', x: 'Before equivalence in a weak-acid titration the stoichiometry step comes first (strong base consumes HA completely), and only afterward do you use the buffer equation. Using the original concentrations will give the wrong pH.' },
       { t: 'call', k: 'Key idea', x: 'At equivalence: moles titrant = moles analyte (adjusted for stoichiometry). The pH curve is a sequence of different equilibrium problems, and the equivalence-point pH depends on what is left in the flask.' }
     ],
@@ -108,22 +108,22 @@
     body: [
       { t: 'h', x: 'An indicator is a weak acid with a colored conjugate base' },
       { t: 'p', x: `For HIn \u21cc H<sup>+</sup> + In<sup>\u2212</sup>, the same Henderson-Hasselbalch relation applies: pH = p<i>K</i><sub>In</sub> + log([In<sup>\u2212</sup>]/[HIn]).${c(1)} The eye sees one color when one form is at least about ten times as abundant as the other, so the color change takes place over roughly p<i>K</i><sub>In</sub> \u00b1 1 (about two pH units), and the middle color appears when pH = p<i>K</i><sub>In</sub>.` },
-      { t: 'fig', svg: figInRatio, cap: '<b>Figure 1.</b> Phenolphthalein (p<i>K</i><sub>In</sub> \u2248 9.4). Below pH 8.4 the colorless acid form dominates; above 10.4 the pink base form does. In between, the eye sees a blend.' },
+      { t: 'fig', svg: figInRatio, cap: '<b>Figure 1.</b> Phenolphthalein (p<i>K</i><sub>In</sub> \u2248 9.4). Below pH 8.4 the colorless acid form dominates; above 10.4 the pink base form does (observed range in the table, 8.2 to 10.0). In between, the eye sees a blend.' },
       { t: 'tbl', head: ['Indicator', 'Transition range (pH)', 'Color change (acid \u2192 base)'], rows: inds.map(([n, lo, hi, col]) => [n, lo.toFixed(1) + ' \u2013 ' + hi.toFixed(1), col]) },
       { t: 'h', x: 'Choosing an indicator' },
       { t: 'p', x: `Pick an indicator whose transition range lies within the steep part of the titration curve, that is, covering the equivalence-point pH. Then the color change happens within a drop or two of the true equivalence volume.${c(2)}` },
-      { t: 'fig', svg: figInd, cap: '<b>Figure 2.</b> Titrating acetic acid with NaOH (equivalence pH 8.72). Only phenolphthalein\u2019s band overlaps the near-vertical part of the curve. Methyl orange would change color long before equivalence, giving a large error.' },
+      { t: 'fig', svg: figInd, cap: '<b>Figure 2.</b> Titrating acetic acid with NaOH (equivalence pH 8.72). Phenolphthalein\u2019s band lies inside the jump, so it is the best match. Bromothymol blue changes a little too early, and methyl red and methyl orange change in the buffer region, so all three give a negative titration error.' },
       { t: 'ul', items: [
         '<b>Strong acid / strong base:</b> the jump covers about pH 4 to 10, so nearly any indicator in the table works.',
         '<b>Weak acid / strong base:</b> equivalence pH above 7, so use phenolphthalein.',
-        '<b>Weak base / strong acid:</b> equivalence pH below 7, so use methyl red or methyl orange.',
+        '<b>Weak base / strong acid:</b> equivalence pH below 7, so use methyl red (methyl orange changes too late for a weak base).',
         'Where no indicator fits, monitor with a pH meter and locate the end point from the steepest part of the curve (the maximum of the first derivative).'] },
       { t: 'h', x: 'Practical points' },
       { t: 'ul', items: [
         'An indicator is itself an acid or a base and consumes a little titrant, so use as few drops as you can.',
         'The end point is judged by eye, which is subjective; titrating to a faint, persistent color (for example a pale pink that lasts 30 s) improves reproducibility.',
         'A <b>blank</b> titration (everything except the analyte) measures the volume needed just to change the indicator, which is then subtracted.'] },
-      { t: 'call', k: 'Key idea', x: 'Choose an indicator whose pH range (p<i>K</i><sub>In</sub> \u00b1 1) lies inside the steep part of the curve, around the equivalence-point pH.' }
+      { t: 'call', k: 'Key idea', x: 'Choose an indicator whose pH range (roughly p<i>K</i><sub>In</sub> \u00b1 1; the table gives the observed visual ranges) lies inside the steep part of the curve, around the equivalence-point pH.' }
     ],
     ex: [
       { q: 'Which indicator suits the titration of 0.10 M NH<sub>3</sub> with 0.10 M HCl (equivalence pH near 5.3)?', steps: ['The equivalence solution is NH<sub>4</sub><sup>+</sup>, a weak acid, so the pH is below 7.', 'Methyl red (4.4 \u2013 6.2) brackets pH 5.3.'], a: 'Methyl red' },
@@ -156,24 +156,24 @@
     body: [
       { t: 'h', x: 'Distribution between two phases' },
       { t: 'p', x: `When a solute S is shaken between water and an immiscible organic solvent, it reaches an equilibrium S(aq) \u21cc S(org) described by the <b>partition coefficient</b>:${c(1)}` },
-      { t: 'eq', x: 'K\u1d05 = [S]\u2092\u1d63g / [S]\u2090q' },
+      { t: 'eq', x: 'KD = [S]org / [S]aq' },
       { t: 'p', x: `If the solute exists in more than one form (an acid and its conjugate base, say) the more useful quantity is the <b>distribution ratio</b> D, the <i>total</i> concentration of the solute in the organic phase divided by its total concentration in the water: D = C<sub>org</sub>/C<sub>aq</sub>. For a single neutral species, D = K<sub>D</sub>.` },
       { t: 'h', x: 'How much is extracted?' },
       { t: 'p', x: `Say V<sub>aq</sub> of aqueous solution is shaken with V<sub>org</sub> of organic solvent. The fraction left in the water after one extraction is:` },
-      { t: 'eq', x: 'q = V\u2090q / (V\u2090q + D V\u2092\u1d63g)          after n fresh extractions: q\u207f' },
+      { t: 'eq', x: 'q = Vaq / (Vaq + D Vorg)          after n fresh extractions: q\u207f' },
       { t: 'p', x: `The fraction extracted is 1 \u2212 q<sup>n</sup>. With D = 20 and 50.0 mL of each phase, q = 50/(50 + 20 \u00d7 50) = 0.0476, so 95.2% is extracted in a single step.${c(2)}` },
       { t: 'h', x: 'Several small portions beat one large one' },
       { t: 'p', x: `The same total volume of solvent used in portions extracts more. With 50 mL of solvent in two 25 mL portions: q = (50/(50 + 20 \u00d7 25))<sup>2</sup> = (0.0909)<sup>2</sup> = 0.0083, so 99.2% is extracted. Three portions of 16.7 mL give 99.8%, and five portions of 10 mL give 99.97%. The returns diminish quickly, so two or three extractions are standard.` },
       { t: 'fig', svg: figNExt, cap: '<b>Figure 1.</b> Same volume of solvent (50 mL) in different numbers of portions. Splitting the solvent leaves much less behind in the water, but each extra step costs time.' },
       { t: 'h', x: 'The role of pH' },
       { t: 'p', x: `Charged species dissolve in water, neutral organic species prefer the organic phase. For a weak acid HA, only the neutral form partitions into the organic solvent, so D depends on how much of the acid is un-ionized:${c(3)}` },
-      { t: 'eq', x: 'D = K\u1d05 \u00b7 [H\u207a] / ([H\u207a] + K\u2090)' },
+      { t: 'eq', x: 'D = KD \u00b7 [H\u207a] / ([H\u207a] + Ka)' },
       { t: 'p', x: `With K<sub>D</sub> = 20 (an illustrative value) and K<sub>a</sub> = 6.3 \u00d7 10<sup>\u22125</sup> (benzoic acid): at pH 2, D = 19.9; at pH 4.20 (= p<i>K</i><sub>a</sub>), D = 10.0; at pH 7, D = 0.032. With equal volumes the percent extracted is 100D/(D + 1): 95.2% at pH 2, 90.9% at pH 4.20, 3.1% at pH 7.` },
-      { t: 'fig', svg: figExtpH, cap: '<b>Figure 2.</b> Extraction of a weak acid depends on pH. Acidify to move it into the organic layer; make the water basic to move it back (back-extraction). Bases behave in the opposite way.' },
+      { t: 'fig', svg: figExtpH, cap: '<b>Figure 2.</b> Extraction of a weak acid depends on pH. Acidify to move it into the organic layer; make the water basic to move it back (back-extraction). Bases behave in the opposite way. The curve is 50% at pH \u2248 5.5, not at p<i>K</i><sub>a</sub>, because K<sub>D</sub> = 20 favors the organic phase; at pH = p<i>K</i><sub>a</sub>, D = K<sub>D</sub>/2 = 10.' },
       { t: 'h', x: 'Separating an acid, a base and a neutral compound' },
       { t: 'ol', items: [
         'Dissolve the mixture in an organic solvent.',
-        'Shake with aqueous <b>base</b> (for example NaHCO<sub>3</sub>): the acid becomes its anion and goes into the water; the base and neutral stay in the organic layer.',
+        'Shake with aqueous <b>base</b> (NaHCO<sub>3</sub> extracts carboxylic acids; a weaker acid such as a phenol needs NaOH): the acid becomes its anion and goes into the water; the base and neutral stay in the organic layer.',
         'Shake the organic layer with aqueous <b>acid</b> (for example dilute HCl): the base is protonated and goes into the water; the neutral compound stays in the organic layer.',
         'Recover each by neutralizing its aqueous layer (re-forming the neutral form) and re-extracting or filtering.'] },
       { t: 'call', k: 'Watch out', x: 'D describes the total solute, K<sub>D</sub> only one species. When the solute can ionize, always compute D at the actual pH.' },
@@ -184,7 +184,7 @@
       { q: 'With D = 5 and the same volumes, what fraction is left after two extractions with 25.0 mL portions?', steps: ['q per step = 50/(50 + 5 \u00d7 25) = 50/175 = 0.2857.', 'After two steps: 0.2857<sup>2</sup> = 0.0816.'], a: '8.2% left (91.8% extracted), versus 16.7% left with one 50 mL portion.' },
       { q: 'A carboxylic acid is dissolved in water at pH 9 and ether is added. Does the acid move into the ether? How would you extract it?', steps: ['At pH 9, well above the p<i>K</i><sub>a</sub> (about 4 to 5), the acid is ionized, so D is tiny.', 'Acidify the water to about pH 2 to convert it to the neutral HA.'], a: 'No. Acidify to pH below p<i>K</i><sub>a</sub> \u2212 2, then extract.' }
     ],
-    mistakes: ['Using K<sub>D</sub> when the solute ionizes (use D at the pH).', 'Forgetting to raise the pH to extract a base (and lower it for an acid).', 'Subtracting instead of raising q to the n-th power for repeated extractions.', 'Using the original aqueous volume wrongly after each step (it stays V<sub>aq</sub> with fresh solvent).', 'Assuming one extraction is enough when D is modest.'],
+    mistakes: ['Using K<sub>D</sub> when the solute ionizes (use D at the pH).', 'Forgetting to raise the pH to extract a base (and lower it for an acid).', 'Subtracting instead of raising q to the n-th power for repeated extractions.', 'Shrinking V<sub>aq</sub> in later steps (each extraction uses the same V<sub>aq</sub> and fresh solvent, so q is the same every time).', 'Assuming one extraction is enough when D is modest.'],
     check: [
       { q: 'Why are several small extractions more efficient than one large one?', a: 'Each portion extracts a fixed fraction of what remains, so the fraction left falls as q<sup>n</sup>.' },
       { q: 'At pH equal to p<i>K</i><sub>a</sub>, what is D for an acid in terms of K<sub>D</sub>?', a: 'D = K<sub>D</sub>/2 (half the acid is neutral).' },
