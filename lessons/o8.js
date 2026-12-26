@@ -106,7 +106,7 @@
         ['isobutane + Br<sub>2</sub>', '1\u00b0: 9 \u00d7 1 = 9; 3\u00b0: 1 \u00d7 1600 = 1600; total 1609', '0.6% primary, 99.4% 2-bromo-2-methylpropane']] },
       { t: 'fig', svg: figSelBars, cap: '<b>Figure 1.</b> Bromination (right bar of each pair) gives nearly all of the more substituted product. Chlorination gives a mixture, and for isobutane the primary product actually dominates, because nine primary hydrogens outnumber the single tertiary one.' },
       { t: 'h', x: 'Why: the Hammond postulate' },
-      { t: 'p', x: `The hydrogen-abstraction step decides selectivity. The numbers come from the bond strengths: the C\u2013H bond being broken (about 420 kJ/mol for a 1\u00b0 and 400 kJ/mol for a 3\u00b0) versus the H\u2013X bond being formed (H\u2013Cl 431, H\u2013Br 366 kJ/mol).${c(4)} With chlorine, abstraction is <b>exothermic</b> by 8 to 27 kJ/mol; with bromine it is <b>endothermic</b> by 38 to 57 kJ/mol.` },
+      { t: 'p', x: `The hydrogen-abstraction step decides selectivity. The numbers come from the bond strengths: the C\u2013H bond being broken (about 421 kJ/mol for a 1\u00b0 and 404 kJ/mol for a 3\u00b0) versus the H\u2013X bond being formed (H\u2013Cl 431, H\u2013Br 366 kJ/mol).${c(4)} With chlorine, abstraction is <b>exothermic</b> by about 10 to 27 kJ/mol; with bromine it is <b>endothermic</b> by about 38 to 55 kJ/mol.` },
       { t: 'p', x: `By the Hammond postulate${c(3)} an exothermic step has an <i>early</i> transition state that resembles the reactants, where the C\u2013H bond is barely broken and there is little radical character on carbon, so the stability of the radical hardly matters. An endothermic step has a <i>late</i> transition state that resembles the products (R\u2022 + HBr), with nearly full radical character, so the difference in radical stability shows up almost in full as a difference in rate.` },
       { t: 'fig', svg: figHammond, cap: '<b>Figure 2.</b> Early versus late transition states for the hydrogen-abstraction step. Selectivity is high only when the TS resembles the radical.' },
       { t: 'h', x: 'Using this to plan a synthesis' },
@@ -133,7 +133,7 @@
   };
 
   /* ---------- mechanism & stability ---------- */
-  const figBDE = F.bars([439, 423, 413, 404, 372, 375], ['CH\u2083\u2013H', '1\u00b0', '2\u00b0', '3\u00b0', 'allylic', 'benzylic'], { ymin: 340, ymax: 450, ticks: 4, dec: 0, vdec: 0, sub: ['methyl', 'ethyl', 'isopropyl', 't-butyl', 'CH\u2082=CHCH\u2082\u2013H', 'PhCH\u2082\u2013H'], ylabel: 'C\u2013H bond dissociation energy (kJ/mol)', label: 'Bar chart of C-H bond dissociation energies in kilojoules per mole: methyl 439, primary 423, secondary 413, tertiary 404, allylic 372, benzylic 375; the axis starts at 340' });
+  const figBDE = F.bars([439, 421, 413, 404, 372, 375], ['CH\u2083\u2013H', '1\u00b0', '2\u00b0', '3\u00b0', 'allylic', 'benzylic'], { ymin: 350, ymax: 450, ticks: 4, dec: 0, vdec: 0, sub: ['methyl', 'ethyl', 'isopropyl', 't-butyl', 'CH\u2082=CHCH\u2082\u2013H', 'PhCH\u2082\u2013H'], ylabel: 'C\u2013H bond dissociation energy (kJ/mol)', label: 'Bar chart of C-H bond dissociation energies in kilojoules per mole: methyl 439, primary 421, secondary 413, tertiary 404, allylic 372, benzylic 375; the axis starts at 350' });
   const figPlanar = (() => {
     const w = 640, h = 270;
     let s = '';
@@ -154,7 +154,7 @@
     body: [
       { t: 'h', x: 'Radical stability' },
       { t: 'p', x: `The easiest measure of radical stability is the energy needed to make the radical from R\u2013H by homolysis, the <b>bond dissociation energy (BDE)</b>. A <i>lower</i> BDE means a more stable radical.${c(4)}` },
-      { t: 'fig', svg: figBDE, cap: '<b>Figure 1.</b> C\u2013H BDEs: methyl > primary > secondary > tertiary > allylic \u2248 benzylic. (Axis starts at 340 kJ/mol to show the differences.)' },
+      { t: 'fig', svg: figBDE, cap: '<b>Figure 1.</b> C\u2013H BDEs: methyl > primary > secondary > tertiary > allylic \u2248 benzylic. (Axis starts at 350 kJ/mol to show the differences.)' },
       { t: 'p', x: `Two effects stabilise a radical. <b>Hyperconjugation:</b> an alkyl group donates electron density from adjacent C\u2013H and C\u2013C \u03c3 bonds into the half-filled orbital of the electron-deficient carbon, so more alkyl groups give a more stable radical (3\u00b0 > 2\u00b0 > 1\u00b0 > methyl). <b>Resonance:</b> the unpaired electron can delocalise through an adjacent \u03c0 bond or ring. An allylic radical has two resonance forms, and the benzylic radical has several. These are about 30 to 50 kJ/mol more stable than a simple alkyl radical.${c(1)}` },
       { t: 'ol', items: ['methyl (least stable)', 'primary', 'secondary', 'tertiary', 'allylic and benzylic (most stable, resonance)'] },
       { t: 'h', x: 'Is a propagation step favourable? Use BDEs' },
