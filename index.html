@@ -3080,7 +3080,8 @@ function lessonEx(){const sec=cur.sec,ks=sec.sk.filter(z=>!(UNC&&z.g));let g=nul
 function learnHtml(){const sec=cur.sec,key=unit.id+'.'+sec.id,L=LESSON[key],B=LESSON_B[key];let body=L?`<p>${L[0]}</p><ul>${L[1].map(x=>`<li>${x}</li>`).join('')}</ul>${L[2]?`<p class="ltip"><b>Tip.</b> ${L[2]}</p>`:''}`:`<p>${sec.d||'Work through the examples, then try questions of your own.'}</p>`;
  if(B)body=`<div class="lstart"><div class="lsb">Start here, no background needed</div><p class="lbig">${B.big}</p><div class="lsub">Words you will see</div><dl class="lterms">${B.terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl><div class="lsub">How to approach these problems</div><ol class="lsteps">${B.steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="lwx"><div class="lsub">Worked example</div><p><b>${B.ex[0]}</b></p><p>${B.ex[1]}</p></div><p class="ltip"><b>Watch out.</b> ${B.trap}</p></div><details class="lref"><summary>Quick reference (the short version)</summary>${body}</details>`;
  return`<section class="lesson"><div class="lwh">Lesson · ${sec.l}</div>${body}</section>${lessonEx()}<div class="lnote">Now try one yourself. Hints are free here and nothing in Learn mode changes your progress bars.</div>`}
-function learnWire(){const sh=$('lxShow');if(sh)sh.onclick=()=>{$('lxAns').hidden=false;sh.hidden=true};const nx=$('lxNext');if(nx)nx.onclick=()=>{const ex=document.querySelector('.lex');const t=document.createElement('div');t.innerHTML=lessonEx();ex.replaceWith(t.firstElementChild);learnWire()}}
+function learnWire(){}
+document.addEventListener('click',e=>{const sh=e.target.closest&&e.target.closest('#lxShow');if(sh){const a=$('lxAns');if(a)a.hidden=false;sh.hidden=true;return}const nx=e.target.closest&&e.target.closest('#lxNext');if(nx){const ex=document.querySelector('.lex');if(!ex||!cur||!cur.sec)return;const t=document.createElement('div');t.innerHTML=lessonEx();if(t.firstElementChild)ex.replaceWith(t.firstElementChild)}});
 
 const LMon=()=>LM&&skill!=='smart'&&view==='unit';
 function modeSw(){return`<div class="modesw" role="group" aria-label="Practice mode"><button type="button" data-mode="study" aria-pressed="${!LM}" class="${LM?'':'on'}">Study</button><button type="button" data-mode="learn" aria-pressed="${LM}" class="${LM?'on':''}">Learn</button><span class="mnote">${LM?'Lesson, worked examples and free hints. Progress is not recorded.':'Questions fill your progress bars.'}</span></div>`}
@@ -4609,7 +4610,7 @@ function applyLogo2(){const c=(typeof effPal==="function"?effPal():curPal()),d=r
  try{const old=+(LS.get('rm_n_'+(ME||'guest')+'_'+(typeof myC==='function'?myC().join('+'):''))||0);if(n>old){fresh={u:d.lastIndexOf(true)}}if(n!==old)LS.set('rm_n_'+(ME||'guest')+'_'+(typeof myC==='function'?myC().join('+'):''),String(n))}catch(e){}
  $('logo').innerHTML=resMark(c,46,d,fresh)+'<span class="wm">Resonance</span>';
  if($('aMark'))$('aMark').innerHTML=resMark(c,56,d,null);
- const f=resMark(c,64,d,null).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('viewBox="0 0 64 64"','viewBox="-4 -4 72 72"').replace('>','><rect x="-10" y="-10" width="84" height="84" rx="16" fill="'+c.bg+'" stroke="none"/>');
+ const f=resMark(c,64,d,null).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('viewBox="0 0 64 64"','viewBox="-4 -4 72 72"').replace('>','>');
  $('fav').href='data:image/svg+xml,'+encodeURIComponent(f)}
 function logos(){$('logos').innerHTML=LOGOS.map(l=>`<button class="logoopt ${(cfg.logo||'arrow')===l.id?'on':''}" data-logo="${l.id}">${l.svg}<b>${l.n}</b><small>${l.d}</small></button>`).join('')}
 
