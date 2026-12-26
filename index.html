@@ -907,6 +907,13 @@ body.px .a-fr{background-image:url(art/px/s_bisonfly12r.webp)}body.px .cp-ff{bac
 #dOb{max-width:520px;width:calc(100% - 28px)}#dOb .fl{display:block;margin:0 0 12px;font-size:16px}#dOb input,#dOb select{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:8px 10px;border:2px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:10px;background:var(--card);color:var(--ink)}#dOb .obf{border:0;padding:0;margin:0 0 14px}#dOb legend{font-size:16px;padding:0;margin-bottom:4px}#dOb .obr{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}#dOb .obr select{margin-top:0}.pfabout{margin:14px 0}
 #tour[hidden]{display:none}
 #dTry{max-width:420px;width:calc(100% - 28px)}#dTry .gtry{display:grid;gap:12px;justify-items:center}#dTry .gg{min-height:44px;display:flex;justify-content:center}#dTry .gor{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:16px;width:100%}#dTry .gor:before,#dTry .gor:after{content:"";flex:1;height:1.6px;background:color-mix(in srgb,var(--ink) 25%,transparent)}#dTry .gbtn2{width:100%;justify-content:center;min-height:48px;font-size:19px}
+.cbx{position:relative;display:block}.cbx .cbi{padding-right:38px!important;margin-top:4px}
+.cbx .cbt{position:absolute;right:4px;top:4px;bottom:0;margin:0;width:34px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mut);cursor:pointer;border-radius:8px}
+.cbx .cbl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:50;max-height:230px;overflow:auto;margin:0;padding:5px;list-style:none;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 28%,transparent)}
+.cbx .cbl[hidden]{display:none}
+.cbx .cbl li{padding:7px 10px;border-radius:8px;cursor:pointer;font-size:17px;line-height:1.2}
+.cbx .cbl li[aria-selected=true]{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.cbx .cbl li.cur{font-weight:700}.cbx .cbl li.none{cursor:default;color:var(--mut);font-size:15.5px}
 </style></head><body><a class="skip" href="#main">Skip to main content</a><div id="gate" hidden></div>
 <header><button class="ib" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button><span class="logo" id="logo" title="Resonance"></span><span class="crsw"><button type="button" id="crs" aria-haspopup="listbox" aria-expanded="false" aria-label="Course"><span id="crsl"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul id="crsm" role="listbox" aria-label="Course" hidden></ul></span><span class="sp"></span><span class="stats" id="stats"></span><button class="ib" id="srchb" aria-label="Search (press /)" title="Search (press /)"></button><button class="ib" id="gear" aria-label="Appearance and settings" title="Appearance and settings"></button><button class="btn sm" id="logb" hidden>Log in</button><button class="ib" id="user" aria-label="Your profile" title="Your profile"></button></header>
 <div id="cdbar" role="region" aria-label="Exam countdowns and tools"></div><div class="layout"><nav id="nav" aria-label="Main"></nav><main id="main" tabindex="-1"></main></div>
@@ -4094,31 +4101,61 @@ function subDlg(html){let d=document.getElementById('dSub');if(!d){d=document.cr
  d.innerHTML=`<button type="button" class="dx" aria-label="Close">${SVG_X}</button>${html}`;d.querySelector('.dx').onclick=()=>d.close();if(!d.open)d.showModal();return d}
 function fbOpen(){const on=!!SUBMIT.fb.action;
  const d=subDlg(`<h2 id="subT">Send feedback</h2><p class="mut" style="font-size:16px;margin:0 0 10px">Found a mistake, a confusing question, or something you wish the site did? Tell us. We read every message.</p>
- <label class="fl">What kind of feedback?<select id="fbT"><option>Wrong or unclear question</option><option>Something is broken</option><option>Idea or request</option><option>Something I like</option><option>Other</option></select></label>
+ <div class="fl">What kind of feedback?<div id="fbTh"></div></div>
  <label class="fl">Your message<textarea id="fbM" rows="5" maxlength="2000" placeholder="What happened, or what would help? If it is about a question, say which unit and skill."></textarea></label>
  <label class="fl">Email, only if you want a reply (optional)<input id="fbC" type="email" autocomplete="email"></label>
  <p class="small mut" style="margin:6px 0 10px">We also send which course and page you were on, and nothing else about you.</p>
  <div class="actions"><button type="button" class="btn pri" id="fbS" ${on?'':'disabled'}>Send feedback</button></div><p class="small" id="fbR" role="status" aria-live="polite">${on?'':'Feedback is not switched on yet. Check back soon.'}</p>`);
+ const fbc=comboMake($('fbTh'),{id:'fbT',label:'Kind of feedback',value:'q',items:[['q','Wrong or unclear question'],['b','Something is broken'],['i','Idea or request'],['l','Something I like'],['o','Other']].map(([v,l])=>({v,l}))});
  $('fbM').focus();
  $('fbS').onclick=async()=>{const m=$('fbM').value.trim();if(m.length<3){$('fbR').textContent='Please write a few words first.';return}
   $('fbS').disabled=true;$('fbR').textContent='Sending...';
-  const f=SUBMIT.fb.f,fd=new FormData();fd.append(f.type,$('fbT').value);fd.append(f.msg,m);if(f.contact&&$('fbC').value.trim())fd.append(f.contact,$('fbC').value.trim());
+  const f=SUBMIT.fb.f,fd=new FormData();fd.append(f.type,$('fbT').value||'Other');fd.append(f.msg,m);if(f.contact&&$('fbC').value.trim())fd.append(f.contact,$('fbC').value.trim());
   if(f.ctx)fd.append(f.ctx,`course=${crsId()}; view=${view}; unit=${(typeof unit!=='undefined'&&unit&&unit.id)||''}; style=${cfg.style||''}${cfg.pixel?'+pixel':''}; screen=${innerWidth}x${innerHeight}`);
   try{await fetch(SUBMIT.fb.action,{method:'POST',mode:'no-cors',body:fd});$('fbR').textContent='Thank you. Your feedback was sent.';$('fbM').value=''}catch(_){$('fbR').textContent='Could not send. Check your connection and try again.';$('fbS').disabled=false}}}
 function matOpen(){const on=!!SUBMIT.mat;
  const d=subDlg(`<h2 id="subT">Share your class materials</h2><p class="mut" style="font-size:16px;margin:0 0 10px">Help make Resonance fit your course. Send a syllabus, lecture slides, notes, a study guide or old practice questions, and we will use them to add topics, units and question styles that match your class.</p>
  <ul class="small" style="margin:0 0 10px;padding-left:20px"><li>PDF, Word, PowerPoint or images are fine.</li><li>Only share things you are allowed to share. Do not send graded work, or anything with your name, grades or student ID. Blank out personal details first.</li><li>We write our own explanations and questions. Your files are never posted on the site.</li><li>You will sign in to Google on the form, so the upload goes to the site owner's Drive. Your email is only used if we need to ask a question.</li></ul>
  <div class="actions">${on?`<a class="btn pri" href="${SUBMIT.mat}" target="_blank" rel="noopener">Open the upload form</a>`:'<button type="button" class="btn pri" disabled>Open the upload form</button>'}</div><p class="small" role="status">${on?'It opens in a new tab.':'Uploads are not switched on yet. Check back soon.'}</p>`)}
+/* ===== In-site combo box: type to filter, or open the list ===== */
+let CBN=0;
+function comboMake(host,o){const id='cb'+(++CBN),items=o.items;
+ host.classList.add('cbx');host.innerHTML=`<input class="cbi" id="${o.id||id}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}l" aria-label="${esc(o.label||'')}" autocomplete="off" spellcheck="false" placeholder="${esc(o.ph||'')}"><button type="button" class="cbt" tabindex="-1" aria-label="Show options"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="cbl" id="${id}l" role="listbox" hidden></ul>`;
+ const inp=host.querySelector('input'),ul=host.querySelector('ul'),bt=host.querySelector('button');let act=-1,list=[],openL=false;
+ const lab=v=>{const it=items.find(x=>x.v===v);return it?it.l:''};
+ const set=v=>{inp.dataset.v=v||'';inp.value=lab(v)};
+ const rank=q=>{q=q.trim().toLowerCase();if(!q)return items.slice();const sc=it=>{const l=it.l.toLowerCase(),ks=(it.k||[]).map(x=>String(x).toLowerCase());
+   if(ks.includes(q))return 0;if(l.startsWith(q))return 1;if(ks.some(x=>x.startsWith(q)))return 2;if(l.split(/[\s(]+/).some(w=>w.startsWith(q)))return 3;if(l.includes(q))return 4;return 9};
+  return items.map((it,i)=>[sc(it),i,it]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])};
+ const paint=()=>{ul.innerHTML=list.length?list.map((it,i)=>`<li role="option" id="${id}o${i}" data-v="${esc(it.v)}" aria-selected="${i===act}"${it.v===inp.dataset.v?' class="cur"':''}>${esc(it.l)}</li>`).join(''):'<li class="none" role="presentation">No match. Keep typing or pick from the list.</li>';
+  if(act>=0){inp.setAttribute('aria-activedescendant',id+'o'+act);const e=ul.children[act];if(e)e.scrollIntoView({block:'nearest'})}else inp.removeAttribute('aria-activedescendant')};
+ const open=(all)=>{list=rank(all?'':inp.value);if(all){const c=list.findIndex(x=>x.v===inp.dataset.v);act=c>=0?c:-1}else act=list.length?0:-1;openL=true;ul.hidden=false;inp.setAttribute('aria-expanded','true');paint()};
+ const close=()=>{openL=false;ul.hidden=true;inp.setAttribute('aria-expanded','false');act=-1};
+ const pick=it=>{set(it?it.v:'');close();if(o.onPick)o.onPick(it?it.v:'')};
+ const commit=()=>{const t=inp.value.trim();if(!t){pick(null);return}const ex=items.find(x=>x.l.toLowerCase()===t.toLowerCase());if(ex){pick(ex);return}const r=rank(t);if(r.length)pick(r[0]);else set(inp.dataset.v)};
+ inp.addEventListener('input',()=>open(false));
+ inp.addEventListener('focus',()=>{inp.select()});
+ inp.addEventListener('click',()=>{if(!openL)open(true)});
+ inp.addEventListener('blur',()=>{setTimeout(()=>{if(host.contains(document.activeElement))return;if(openL){commit()}close()},120)});
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();if(!openL)open(true);else{act=Math.min(list.length-1,act+1);paint()}}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(!openL)open(true);else{act=Math.max(0,act-1);paint()}}
+  else if(e.key==='Enter'){if(openL){e.preventDefault();if(act>=0&&list[act])pick(list[act]);else commit()}}
+  else if(e.key==='Escape'){if(openL){e.preventDefault();e.stopPropagation();set(inp.dataset.v);close()}}
+  else if(e.key==='Tab'){if(openL){commit()}}});
+ ul.addEventListener('mousedown',e=>{e.preventDefault();const li=e.target.closest('li[data-v]');if(li)pick(items.find(x=>x.v===li.dataset.v))});
+ bt.addEventListener('mousedown',e=>{e.preventDefault()});bt.addEventListener('click',()=>{if(openL){close()}else{inp.focus();open(true)}});
+ set(o.value||'');return{input:inp,get:()=>inp.dataset.v||'',set}}
 /* ===== Getting to know you: preferred name, birthday and favorite element ===== */
 const OB_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const obBd=()=>{const b=(P.me||{}).bd;if(!b)return null;const[m,d]=b.split('-').map(Number);return m&&d?{m,d}:null};
 const obBdText=()=>{const b=obBd();return b?OB_MONTHS[b.m-1]+' '+b.d:''};
 const obEl=()=>{const s=(P.me||{}).el;return s?PTD.find(e=>e.s===s)||null:null};
 function obOpen(edit,done){let d=document.getElementById('dOb');if(!d){d=document.createElement('dialog');d.id='dOb';d.setAttribute('aria-labelledby','obT');document.body.append(d)}
- const us=ME?users()[ME]||{}:{},me=P.me||{},bd=obBd(),first=!edit;let step=edit?2:1,fin=false;
+ let CMB={};const us=ME?users()[ME]||{}:{},me=P.me||{},bd=obBd(),first=!edit;let step=edit?2:1,fin=false;
  const finish=()=>{if(fin)return;fin=true;try{d.close()}catch(_){}d.remove();if(done)setTimeout(done,150)};
  const saveName=()=>{const v=($('obN')?.value||'').trim().slice(0,30);if(v&&ME){const u=users();if(u[ME]){u[ME].name=v;LS.set('eo_users',JSON.stringify(u))}}if(ME){const u=users();if(u[ME]){u[ME].onb=1;LS.set('eo_users',JSON.stringify(u))}}};
- const saveMore=()=>{const m=+($('obM')?.value||0),dd=+($('obD')?.value||0),el=$('obE')?.value||'';P.me={...(P.me||{})};
+ const saveMore=()=>{const m=+(CMB.m?CMB.m.get():0),dd=+(CMB.d?CMB.d.get():0),el=CMB.e?CMB.e.get():'';P.me={...(P.me||{})};
   if(m&&dd)P.me.bd=String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0');else if(!edit||(!m&&!dd))delete P.me.bd;
   if(el)P.me.el=el;else delete P.me.el;saveP();if(view==='home'||view==='profile'){try{view==='home'?home():profile()}catch(_){}}};
  const x=`<button type="button" class="dx" aria-label="Close" id="obX">${SVG_X}</button>`;
@@ -4126,9 +4163,10 @@ function obOpen(edit,done){let d=document.getElementById('dOb');if(!d){d=documen
   if(step===1){d.innerHTML=x+`<h2 id="obT">Welcome. What should we call you?</h2><p class="mut" style="font-size:17px;margin:0 0 12px">We will use this on your home page and in your profile. You can change it any time.</p><label class="fl">Preferred name<input id="obN" type="text" maxlength="30" autocomplete="given-name" value="${esc(us.name||'')}"></label><div class="actions"><button type="button" class="btn pri" id="obGo">Continue</button></div>`;
    $('obN').focus();$('obN').select();$('obGo').onclick=()=>{if(!($('obN').value.trim())){$('obN').focus();return}saveName();step=2;draw()};$('obN').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('obGo').click()}}}
   else{d.innerHTML=x+`<h2 id="obT">${edit?'About you':'A little about you'}</h2><p class="mut" style="font-size:17px;margin:0 0 12px">${edit?'These are all optional.':'Two quick, optional things to make Resonance feel like yours.'}</p>
-   <fieldset class="obf"><legend>Your birthday <small class="mut">(day and month only)</small></legend><div class="obr"><select id="obM" aria-label="Birth month"><option value="">Month</option>${OB_MONTHS.map((n,i)=>`<option value="${i+1}"${bd&&bd.m===i+1?' selected':''}>${n}</option>`).join('')}</select><select id="obD" aria-label="Birth day"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${bd&&bd.d===i+1?' selected':''}>${i+1}</option>`).join('')}</select></div><p class="small mut" style="margin:6px 0 0">So we can wish you a happy birthday. We never ask for the year.</p></fieldset>
-   <label class="fl">Your favorite element<select id="obE"><option value="">No favorite yet</option>${PTD.map(e=>`<option value="${e.s}"${me.el===e.s?' selected':''}>${e.n} (${e.s})</option>`).join('')}</select></label><p class="small mut" style="margin:-4px 0 10px">It will pop up now and then to say hello.</p>
+   <fieldset class="obf"><legend>Your birthday <small class="mut">(day and month only)</small></legend><div class="obr"><div id="obMh"></div><div id="obDh"></div></div><p class="small mut" style="margin:6px 0 0">So we can wish you a happy birthday. We never ask for the year.</p></fieldset>
+   <div class="fl">Your favorite element<div id="obEh"></div></div><p class="small mut" style="margin:-4px 0 10px">It will pop up now and then to say hello.</p>
    <div class="actions"><button type="button" class="btn pri" id="obSave">${edit?'Save':'Save and start the tour'}</button>${edit?'':'<button type="button" class="btn" id="obSkip">Skip for now</button>'}</div>`;
+   CMB={m:comboMake($('obMh'),{id:'obM',label:'Birth month',ph:'Month',value:bd?String(bd.m):'',items:OB_MONTHS.map((n,i)=>({v:String(i+1),l:n,k:[i+1,n.slice(0,3)]}))}),d:comboMake($('obDh'),{id:'obD',label:'Birth day',ph:'Day',value:bd?String(bd.d):'',items:Array.from({length:31},(_,i)=>({v:String(i+1),l:String(i+1)}))}),e:comboMake($('obEh'),{id:'obE',label:'Favorite element',ph:'Type or pick, for example Carbon or C',value:me.el||'',items:PTD.map(e=>({v:e.s,l:e.n+' ('+e.s+')',k:[e.s,e.n,e.z]}))})};
    $('obSave').onclick=()=>{saveMore();finish()};const sk=$('obSkip');if(sk)sk.onclick=()=>finish()}
   d.querySelector('.dx').onclick=()=>{if(step===1)saveName();else if(edit)saveMore();finish()}};
  d.addEventListener('cancel',e=>{e.preventDefault();d.querySelector('.dx').click()});
