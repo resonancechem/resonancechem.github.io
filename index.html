@@ -38,7 +38,7 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;
 .sp{flex:1}.stats{display:flex;gap:18px;font-size:17px;color:var(--mut)}.stats span{display:flex;align-items:center;gap:7px}.stats .ic{color:var(--acc2)}
 #menu{display:none}
 .layout{display:grid;grid-template-columns:280px 1fr;max-width:1200px;margin:auto}
-nav{padding:26px 14px;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto}
+nav{padding:26px 14px;position:sticky;top:var(--stk,60px);align-self:start;max-height:calc(100vh - var(--stk,60px));overflow:auto}
 nav h4{margin:22px 12px 8px;font:500 15px var(--sc);letter-spacing:.14em;font-variant:small-caps;text-transform:lowercase;color:var(--mut)}
 .ni{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:var(--r2);color:var(--ink);font-size:18px;line-height:1.2}
 .ni .ic{color:var(--mut)}.ni:hover{background:color-mix(in srgb,var(--soft) 70%,transparent)}.ni.on{background:var(--soft)}.ni.on .ic{color:var(--acc)}
@@ -647,7 +647,7 @@ dialog:not(#x):before{display:none}
 dialog{outline:1.7px solid var(--bd,var(--line));outline-offset:-4px}
 body.po dialog{outline:2.5px solid var(--ink)}
 /* countdown and tools bar */
-#cdbar{display:flex;align-items:center;gap:12px;padding:17px 18px 10px;border-bottom:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg));overflow-x:auto;scrollbar-width:thin}
+#cdbar{position:sticky;top:var(--hh,52px);z-index:29;display:flex;align-items:center;gap:12px;padding:17px 18px 10px;border-bottom:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg));overflow-x:auto;scrollbar-width:thin}
 body.exm #cdbar{display:none}
 .cdw,.cdt{display:flex;gap:8px;align-items:center;flex:none}.cdt{margin-left:auto}
 .cdc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:5px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 14px var(--body);line-height:1.25;min-height:44px;text-align:left}
@@ -979,7 +979,7 @@ body.px .a-fr{background-image:url(art/px/s_bisonfly12r.webp)}body.px .cp-ff{bac
 .ltw{overflow-x:auto;margin:14px 0}.ltb{border-collapse:collapse;width:100%;font-size:17px}.ltb th,.ltb td{border:1.5px solid var(--line);padding:7px 12px;text-align:left}.ltb thead th{background:var(--soft);font-weight:500}.ltb tbody th{font-weight:500;background:color-mix(in srgb,var(--soft) 55%,transparent)}
 .lwx2{margin:14px 0;padding:14px 18px;border:1.5px solid var(--line);border-radius:var(--r2)}.lxq{font-size:19px;line-height:1.55}.lxa{margin-top:8px;padding:9px 14px;background:var(--soft);border-radius:var(--r2)}.lt .lsteps{margin:8px 0 4px 1.4em}
 .lchk{margin:8px 0;border:1.5px solid var(--line);border-radius:var(--r2);padding:2px 14px}.lchk summary{cursor:pointer;padding:10px 0;min-height:44px;display:flex;align-items:center;font-size:18px}.lchk p{margin:0 0 12px}
-.lsrc{margin-top:30px;padding-top:6px;border-top:1.5px dashed var(--line)}.lsrc h3{font-size:18px;margin:10px 0 4px}.lsrc ol{font-size:15.5px;margin:4px 0 4px 1.4em;color:var(--mut)}.lsrc li{margin:4px 0;line-height:1.5}.lsrc a{overflow-wrap:anywhere}.lsn{font-size:14.5px;color:var(--mut);margin:6px 0 0}
+.lsrc{margin-top:30px;padding-top:6px;border-top:1.5px dashed var(--line)}.lsrc h3{font-size:18px;margin:10px 0 4px}.lsrc ol{font-size:15.5px;margin:4px 0 4px 1.4em;color:var(--mut)}.lsrc li{margin:4px 0;line-height:1.5}.lsrc a{overflow-wrap:anywhere}.lsn{font-size:14.5px;color:var(--mut);margin:6px 0 0;max-width:none;text-wrap:pretty}
 sup.lc{font-size:.72em;margin-left:1px}sup.lc a{text-decoration:none;color:var(--tacc)}
 @media(max-width:700px){.lt{padding:20px 16px}.leq{font-size:18px}}
 </style></head><body><a class="skip" href="#main">Skip to main content</a><div id="gate" hidden></div>
@@ -4086,6 +4086,8 @@ if(ptEl){{const b=document.createElement('button');b.type='button';b.className='
  ptEl.addEventListener('keydown',e=>{const c=e.target.closest?.('.ptc');if(!c||!/^Arrow/.test(e.key))return;e.preventDefault();const n=ptMove(+c.dataset.z,e.key);if(n){ptSel=n;ptDraw();ptEl.querySelector('.ptc.sel').focus()}})}
 document.getElementById('ptb')?.addEventListener('click',ptOpen);
 
+/* sticky offsets: the course and tools bar stays visible under the header */
+(function(){const h=document.querySelector('header'),b=document.getElementById('cdbar');if(!h||!b)return;const set=()=>{const a=Math.round(h.getBoundingClientRect().height);const c=b.offsetParent===null&&getComputedStyle(b).display==='none'?0:Math.round(b.getBoundingClientRect().height);const r=document.documentElement.style;r.setProperty('--hh',a+'px');r.setProperty('--stk',(a+c)+'px')};set();if(window.ResizeObserver){const o=new ResizeObserver(set);o.observe(h);o.observe(b)}addEventListener('resize',set)})();
 /* ===== Mistake notebook, Daily five, semester calendar ===== */
 let FOCUS=null,DAILY=null;
 const crsId=()=>myC().includes(cfg.course)?cfg.course:myC()[0];
