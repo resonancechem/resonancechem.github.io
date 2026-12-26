@@ -134,6 +134,39 @@
     return svg(w, h, defs + b + (o.arrows || ''), o.label || 'Periodic table');
   }
 
-  window.LF = { svg, T, L, R, defs, bars, line, boxes, orb, lobe, radial, ptable, esc, INK, MUT, ACC, ACC2, CARD, LINE, SOFT: 'var(--soft)' };
+
+  /* general x-y plot. o: w,h, x:[min,max,step], y:[min,max,step], xl, yl, xf, yf (tick formatters),
+     curves:[{f|pts, c, w, d}], fills:[{f, a, b, c, op}], under(X,Y), extra(X,Y) -> svg strings, label */
+  function plot(o = {}) {
+    const w = o.w || 640, h = o.h || 300, pl = o.pl || 62, pr = o.pr || 22, pt = o.pt || 24, pb = o.pb || 52, W = w - pl - pr, H = h - pt - pb;
+    const [x0, x1, xs] = o.x, [y0, y1, ys] = o.y;
+    const X = v => pl + W * (v - x0) / (x1 - x0), Y = v => pt + H - H * (v - y0) / (y1 - y0);
+    const xf = o.xf || (v => +v.toFixed(6)), yf = o.yf || (v => +v.toFixed(6));
+    let b = '';
+    if (o.under) b += o.under(X, Y);
+    if (!o.nogrid) for (let v = y0; v <= y1 + 1e-9; v += ys) b += L(pl, Y(v), w - pr, Y(v), { c: LINE, w: 1, d: '3 4' });
+    b += L(pl, pt, pl, pt + H, { c: MUT, w: 1.3 }) + L(pl, pt + H, w - pr, pt + H, { c: MUT, w: 1.3 });
+    for (let v = x0; v <= x1 + 1e-9; v += xs) b += L(X(v), pt + H, X(v), pt + H + 5, { c: MUT, w: 1.2 }) + T(X(v), pt + H + 20, xf(v), { s: 12, f: MUT });
+    for (let v = y0; v <= y1 + 1e-9; v += ys) b += T(pl - 8, Y(v) + 4, yf(v), { a: 'end', s: 12, f: MUT });
+    if (o.xl) b += T(pl + W / 2, h - 6, o.xl, { s: 13, f: MUT });
+    if (o.yl) b += `<text transform="translate(15 ${pt + H / 2}) rotate(-90)" font-size="16" fill="${MUT}" text-anchor="middle">${o.yl}</text>`;
+    (o.fills || []).forEach(fl => {
+      let d = `M${X(fl.a).toFixed(1)} ${Y(Math.max(y0, 0)).toFixed(1)}`;
+      for (let k = 0; k <= 80; k++) { const x = fl.a + (fl.b - fl.a) * k / 80; d += `L${X(x).toFixed(1)} ${Y(fl.f(x)).toFixed(1)}`; }
+      d += `L${X(fl.b).toFixed(1)} ${Y(Math.max(y0, 0)).toFixed(1)}Z`;
+      b += `<path d="${d}" fill="${fl.c || ACC}" fill-opacity="${fl.op || 0.35}" stroke="none"/>`;
+    });
+    (o.curves || []).forEach(cv => {
+      let pts = cv.pts;
+      if (!pts) { pts = []; const N = cv.n || 240; for (let k = 0; k <= N; k++) { const x = x0 + (x1 - x0) * k / N; pts.push([x, cv.f(x)]); } }
+      let d = '', pen = false;
+      pts.forEach(([x, y]) => { if (!isFinite(y) || y < y0 - 1e-9 || y > y1 + 1e-9) { pen = false; return; } d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; });
+      b += `<path d="${d}" fill="none" stroke="${cv.c || ACC}" stroke-width="${cv.w || 2.6}"${cv.d ? ` stroke-dasharray="${cv.d}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+    if (o.extra) b += o.extra(X, Y);
+    return svg(w, h, defs + b, o.label || 'Plot');
+  }
+
+  window.LF = { svg, T, L, R, defs, bars, line, boxes, orb, lobe, radial, ptable, plot, esc, INK, MUT, ACC, ACC2, CARD, LINE, SOFT: 'var(--soft)' };
   window.LT = LT;
 })();

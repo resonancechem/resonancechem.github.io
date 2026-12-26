@@ -29,25 +29,25 @@
     s += ln(300, 62, 300, 217, R) + lab(292, 124, 'strong base\n(E2)', 'end');
     s += ln(340, 217, 340, 62, G) + lab(348, 124, 'HBr\n(HBr, ROOR: anti-M.)', 'start');
     // alkene -> alkane (diagonal)
-    s += ln(266, 220, 126, 60, G) + lab(148, 92, 'H\u2082, Pd/C', 'end');
+    s += ln(266, 220, 126, 60, G) + lab(140, 100, 'H\u2082, Pd/C', 'end');
     // alkyl halide -> alcohol (diagonal)
-    s += ln(266, 60, 126, 220, R) + lab(238, 98, 'HO\u207b (SN2)', 'end');
+    s += ln(266, 60, 126, 220, R) + lab(226, 92, 'HO\u207b (SN2)', 'end');
     // alcohol <-> alkene
     s += ln(264, 225, 138, 225, R) + lab(201, 212, 'H\u2082SO\u2084, \u0394');
-    s += ln(138, 248, 264, 248, G) + lab(201, 266, 'H\u2083O\u207a (Markov.)\nBH\u2083; H\u2082O\u2082 (anti)');
+    s += ln(138, 248, 264, 248, G) + lab(188, 266, 'H\u2083O\u207a (Markov.)\nBH\u2083; H\u2082O\u2082 (anti-M.)');
     // alkene -> epoxide
-    s += ln(266, 252, 126, 402, G) + lab(238, 312, 'mCPBA', 'end');
+    s += ln(266, 252, 126, 402, G) + lab(212, 316, 'mCPBA', 'end');
     // epoxide -> diol
-    s += ln(138, 420, 262, 420, R) + lab(200, 408, 'H\u2083O\u207a (anti)');
+    s += ln(138, 420, 262, 420, G) + lab(200, 408, 'H\u2083O\u207a (anti)');
     // alkene -> diol
     s += ln(320, 254, 320, 402, G) + lab(328, 330, 'OsO\u2084 (syn)', 'start');
     // alkyne <-> alkene
-    s += ln(504, 225, 378, 225, R) + lab(441, 200, 'H\u2082, Lindlar (cis)\nNa, NH\u2083 (trans)');
-    s += ln(378, 248, 504, 248, G) + lab(441, 266, '1. Br\u2082\n2. 2 NaNH\u2082');
+    s += ln(504, 225, 378, 225, G) + lab(441, 200, 'H\u2082, Lindlar (cis)\nNa, NH\u2083 (trans)');
+    s += ln(378, 248, 504, 248, R) + lab(441, 266, '1. Br\u2082\n2. 2 NaNH\u2082');
     // alkyne -> carbonyl
     s += ln(560, 254, 560, 402, G) + lab(568, 326, 'H\u2082O, H\u2082SO\u2084,\nHgSO\u2084', 'start');
     s += F.T(320, 472, 'Each arrow reads: starting group \u2192 product group, reagent on the arrow.', { s: 11, f: F.MUT });
-    s += F.T(320, 487, 'Green: adds atoms or oxidises. Red: removes atoms or substitutes.', { s: 11, f: F.MUT });
+    s += F.T(320, 487, 'Green: net addition or oxidation. Red: elimination, substitution or ring opening.', { s: 11, f: F.MUT });
     return F.svg(w, h, s, 'Reaction map of the first-semester course: alkanes become alkyl halides by radical bromination; alkyl halides become alkenes by E2 and alcohols by SN2; alkenes become alkyl halides by HBr, alcohols by hydration or hydroboration, alkanes by hydrogenation, epoxides by mCPBA, diols by OsO4 and alkynes by bromination then double elimination; alkynes become alkenes by reduction and ketones by hydration; epoxides become diols by acid hydrolysis');
   })();
 
@@ -58,7 +58,7 @@
     body: [
       { t: 'h', x: 'The big picture' },
       { t: 'p', x: `A synthesis is a path between two molecules through a map of functional groups. You do not need to memorise 80 unrelated reactions; you need to know which functional groups are connected by an arrow, and what reagent is on it.${c(1)}` },
-      { t: 'fig', svg: figMap, cap: '<b>Figure 1.</b> A map of the course. Alkenes sit at the centre: they connect to almost everything. Alkanes have a single way in (radical halogenation) and alcohols connect through alkyl halides and alkenes.' },
+      { t: 'fig', svg: figMap, cap: '<b>Figure 1.</b> A map of the course. Alkenes sit at the centre: they connect to almost everything. Alkanes have a single way out (radical halogenation) and alcohols connect to alkyl halides (by SN2 with HO\u207b) and to alkenes (hydration and dehydration). The reverse conversion, alcohol to alkyl halide, uses SOCl<sub>2</sub> or PBr<sub>3</sub> (see the table).' },
       { t: 'h', x: 'Starting from an alkene' },
       { t: 'tbl', head: ['Goal', 'Reagent', 'Regiochemistry', 'Stereochemistry'], rows: [
         ['alkyl halide', 'HBr, HCl', 'Markovnikov', 'mixed (cation)'],
@@ -84,7 +84,7 @@
       { t: 'tbl', head: ['Start \u2192 goal', 'Reagent', 'Note'], rows: [
         ['alkyl halide \u2192 alkene', 'strong base (EtO<sup>\u2212</sup>, t-BuO<sup>\u2212</sup>)', 'Zaitsev (small base), Hofmann (bulky)'],
         ['alkyl halide \u2192 substitution product', 'Nu<sup>\u2212</sup> in DMSO or DMF', '1\u00b0 and 2\u00b0 only; inversion'],
-        ['alcohol \u2192 alkyl halide', 'SOCl<sub>2</sub> or PBr<sub>3</sub>; HX for 3\u00b0', 'inversion; no rearrangement'],
+        ['alcohol \u2192 alkyl halide', 'SOCl<sub>2</sub> or PBr<sub>3</sub>; HX for 3\u00b0', 'SOCl<sub>2</sub>/PBr<sub>3</sub>: inversion, no rearrangement; HX (3\u00b0): SN1'],
         ['alcohol \u2192 alkene', 'H<sub>2</sub>SO<sub>4</sub>, heat; or POCl<sub>3</sub>, pyridine', 'E1; E2'],
         ['alkane \u2192 alkyl halide', 'Br<sub>2</sub>, h\u03bd (or Cl<sub>2</sub>)', 'selective for 3\u00b0 > 2\u00b0 with Br<sub>2</sub>'],
         ['alkyl halide \u2192 Grignard', 'Mg, ether', 'then add C=O, epoxide, CO<sub>2</sub>']] },
@@ -93,7 +93,7 @@
     ex: [
       { q: 'Which one reagent set converts 1-hexene to hexan-1-ol, and what changes if you use H<sub>3</sub>O<sup>+</sup> instead?', steps: ['Anti-Markovnikov hydration: hydroboration-oxidation.', 'H<sub>3</sub>O<sup>+</sup> gives Markovnikov addition: hexan-2-ol.'], a: '1. BH<sub>3</sub>\u00b7THF; 2. H<sub>2</sub>O<sub>2</sub>, NaOH (hexan-1-ol); H<sub>3</sub>O<sup>+</sup> gives hexan-2-ol.' },
       { q: 'How do you convert but-2-yne into the trans alkene? The cis alkene? The ketone?', steps: ['trans: dissolving metal.', 'cis: Lindlar.', 'ketone: hydration (symmetrical alkyne, so one ketone).'], a: 'Na, NH<sub>3</sub>(l) (trans); H<sub>2</sub>, Lindlar (cis); H<sub>2</sub>O, H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub> (butan-2-one).' },
-      { q: 'What converts an alkane into an alcohol in two steps?', steps: ['Radical halogenation puts a halogen on the alkane (Br<sub>2</sub>, h\u03bd for selectivity).', 'SN2 with HO<sup>\u2212</sup> works for 1\u00b0 or 2\u00b0 substrates; for 3\u00b0 use H<sub>2</sub>O (SN1).'], a: '1. Br<sub>2</sub>, h\u03bd; 2. NaOH (or H<sub>2</sub>O for 3\u00b0).' }
+      { q: 'What converts an alkane into an alcohol in two steps?', steps: ['Radical halogenation puts a halogen on the alkane (Br<sub>2</sub>, h\u03bd for selectivity).', 'SN2 with HO<sup>\u2212</sup> is clean only for 1\u00b0 halides; 2\u00b0 halides eliminate with a strong base.'], a: '1. Br<sub>2</sub>, h\u03bd; 2. NaOH works cleanly only for 1\u00b0 halides (a 2\u00b0 bromide gives mostly E2: use a weakly basic nucleophile such as acetate, then hydrolyse); for 3\u00b0, use H<sub>2</sub>O (SN1).' }
     ],
     mistakes: ['Choosing a reagent that does the right job on the wrong functional group.', 'Forgetting the regiochemistry or stereochemistry attached to each reagent.', 'Using alkenes where alkynes are needed (and vice versa).', 'Expecting an alkane to react with anything except halogens under radical conditions.', 'Skipping the workup step in multi-reagent sequences (for example H<sub>2</sub>O<sub>2</sub>, NaOH after BH<sub>3</sub>).'],
     check: [
@@ -118,9 +118,9 @@
         '<b>Check</b> that each step suits its substrate: methyl or primary for SN2, bulky base for Hofmann, anti-periplanar H in rings, and so on.',
         '<b>Write</b> the reagents for each step with a numeral, and do not combine incompatible reagents in one pot.'] },
       { t: 'h', x: 'Example 1: alkane to alkene (selectivity first)' },
-      { t: 'rxn', items: [M('CCC', 'propane'), A('Br\u2082, h\u03bd', 'step 1'), M('CC(C)Br', '2-bromopropane'), A('NaOEt, EtOH, \u0394', 'step 2 (E2)'), M('C=CC', 'propene')], w: 130, h: 90, cap: '<b>Figure 1.</b> Bromination, not chlorination, so that one halide forms (96% 2-bromopropane). E2 then gives the alkene.' },
+      { t: 'rxn', items: [M('CCC', 'propane'), A('Br\u2082, h\u03bd', 'step 1'), M('CC(C)Br', '2-bromopropane'), A('t-BuOK', 'step 2 (E2)'), M('C=CC', 'propene')], w: 130, h: 90, cap: '<b>Figure 1.</b> Bromination, not chlorination, so that one halide forms (96% 2-bromopropane). E2 then gives the alkene.' },
       { t: 'h', x: 'Example 2: ring alkene to trans-diol' },
-      { t: 'rxn', items: [M('C1=CCCCC1', 'cyclohexene'), A('1. mCPBA', 'step 1'), M('C1CCC2OC2C1', 'cyclohexene oxide'), A('H\u2083O\u207a', 'step 2'), M('O[C@H]1CCCC[C@@H]1O', 'trans-cyclohexane-1,2-diol')], w: 130, h: 95, cap: '<b>Figure 2.</b> Syn epoxidation, then anti ring opening: the net result is trans (anti) dihydroxylation. OsO<sub>4</sub> in one step would have given the <i>cis</i> diol.' },
+      { t: 'rxn', items: [M('C1=CCCCC1', 'cyclohexene'), A('mCPBA', 'step 1'), M('C1CCC2OC2C1', 'cyclohexene oxide'), A('H\u2083O\u207a', 'step 2'), M('O[C@H]1CCCC[C@@H]1O', 'trans-cyclohexane-1,2-diol<br>(racemic)')], w: 130, h: 95, cap: '<b>Figure 2.</b> Syn epoxidation, then anti ring opening: the net result is trans (anti) dihydroxylation. OsO<sub>4</sub> in one step would have given the <i>cis</i> diol.' },
       { t: 'h', x: 'Example 3: change the position of the double bond or substituent' },
       { t: 'p', x: `Moving a group from one carbon to the next is a two-step job: make an alkene, then add back in the other regiochemistry. To convert 1-bromobutane into 2-bromobutane, eliminate with a base (E2, giving 1-butene) and add HBr (Markovnikov), which places Br on C2.` },
       { t: 'rxn', items: [M('CCCCBr', '1-bromobutane'), A('t-BuOK', 'step 1 (E2)'), M('C=CCC', 'but-1-ene'), A('HBr', 'step 2'), M('CCC(C)Br', '2-bromobutane<br>(racemic)')], w: 130, h: 90, cap: '<b>Figure 3.</b> E2 with a base (bulky is fine for a primary halide), then Markovnikov hydrohalogenation. The product has a new stereocentre, formed as a racemate.' },
@@ -154,21 +154,22 @@
     body: [
       { t: 'h', x: 'Principle 1: build the carbon skeleton first' },
       { t: 'p', x: `Carbon\u2013carbon bond formation (acetylide alkylation, Grignard addition) needs conditions that few other functional groups survive: strong base, no acidic H. Do it <b>early</b>, then convert the alkyne or alcohol into the final functional group.${c(1)}` },
-      { t: 'rxn', items: [M('C#C', 'ethyne'), A('1. NaNH\u2082 2. EtBr', 'steps 1 and 2'), M('C#CCC', 'but-1-yne'), A('1. NaNH\u2082 2. EtBr', 'step 3'), M('CCC#CCC', 'hex-3-yne')], w: 120, h: 90, cap: '<b>Figure 1.</b> Two successive alkylations build a six-carbon alkyne from acetylene. Each alkylation uses a primary bromide.' },
+      { t: 'rxn', items: [M('C#C', 'ethyne'), A('1. NaNH\u2082 2. EtBr', 'steps 1 and 2'), M('C#CCC', 'but-1-yne'), A('1. NaNH\u2082 2. EtBr', 'steps 3 and 4'), M('CCC#CCC', 'hex-3-yne')], w: 120, h: 90, cap: '<b>Figure 1.</b> Two successive alkylations build a six-carbon alkyne from acetylene. Each alkylation uses a primary bromide.' },
       { t: 'rxn', items: [M('CCC#CCC', 'hex-3-yne'), A('H\u2082, Lindlar'), M('CC/C=C\\CC', '(Z)-hex-3-ene')], w: 130, h: 90, cap: '<b>Figure 2a.</b> Alkene geometry is set last, by the choice of reduction. Lindlar gives cis.' },
       { t: 'rxn', items: [M('CCC#CCC', 'hex-3-yne'), A('Na, NH\u2083(l)'), M('CC/C=C/CC', '(E)-hex-3-ene')], w: 130, h: 90, cap: '<b>Figure 2b.</b> Sodium in liquid ammonia gives trans.' },
       { t: 'h', x: 'Principle 2: alkane to anti-Markovnikov alcohol' },
       { t: 'p', x: `An alkane can only enter through radical halogenation; from there E2 gives an alkene, and hydroboration puts OH on the less substituted carbon. This three-step pattern (halogenate, eliminate, add) is the standard path from an alkane to any alcohol or halide whose position differs from where bromine first goes.` },
       { t: 'rxn', items: [M('CCC', 'propane'), A('1. Br\u2082, h\u03bd', 'major: 2\u00b0'), M('CC(C)Br', '2-bromopropane'), A('2. t-BuOK', 'E2'), M('C=CC', 'propene')], w: 120, h: 90, cap: '<b>Figure 3a.</b> Steps 1 and 2: choose Br<sub>2</sub> for selectivity, then E2.' },
-      { t: 'rxn', items: [M('C=CC', 'propene'), A('1. BH\u2083\u00b7THF', '2. H\u2082O\u2082, NaOH'), M('CCCO', 'propan-1-ol')], w: 130, h: 90, cap: '<b>Figure 3b.</b> Step 3 (one reagent set, two operations): anti-Markovnikov hydration places OH on the terminal carbon, a position that radical bromination of propane does not reach directly.' },
-      { t: 'h', x: 'Principle 3: add and then eliminate to move functionality' },
+      { t: 'rxn', items: [M('C=CC', 'propene'), A('BH\u2083\u00b7THF', 'then H\u2082O\u2082, NaOH'), M('CCCO', 'propan-1-ol')], w: 130, h: 90, cap: '<b>Figure 3b.</b> Step 3 (one reagent set, two operations): anti-Markovnikov hydration places OH on the terminal carbon, a position that radical bromination of propane does not reach directly.' },
+      { t: 'h', x: 'Principle 3: halogenate, eliminate, then re-functionalise' },
+      { t: 'p', x: 'An alkane can only be functionalised by halogenation; to get any other group, go through the alkene. Here a ring alkane becomes a trans-dibromide: bromination to the halide, E2 to the alkene, then anti addition of Br<sub>2</sub>.' },
       { t: 'rxn', items: [M('C1CCCCC1', 'cyclohexane'), A('Br\u2082, h\u03bd', 'step 1'), M('BrC1CCCCC1', 'bromocyclohexane'), A('t-BuOK', 'step 2'), M('C1=CCCCC1', 'cyclohexene')], w: 120, h: 90, cap: '<b>Figure 4a.</b> From the alkane to the alkene.' },
       { t: 'rxn', items: [M('C1=CCCCC1', 'cyclohexene'), A('Br\u2082', 'step 3'), M('Br[C@H]1CCCC[C@@H]1Br', 'trans-1,2-dibromocyclohexane<br>(racemic)')], w: 150, h: 95, cap: '<b>Figure 4b.</b> Step 3: anti addition gives only the trans dibromide.' },
       { t: 'h', x: 'Principle 4: check each intermediate' },
       { t: 'ul', items: [
         'Is the compound made in step <i>n</i> the right substrate for step <i>n</i>+1 (primary halide for SN2; an alkene without competing sites)?',
         'Could an earlier reagent react with a later functional group? Grignard reagents and acetylides cannot coexist with OH or C=O in the same molecule.',
-        'Did you protect stereochemistry? Anti additions only give anti products, syn only syn.',
+        'Did you check the stereochemistry? Anti additions only give anti products, syn only syn.',
         'Count the carbons. If the target has more carbons than the start, an acetylide, Grignard or epoxide opening must appear.'] },
       { t: 'call', k: 'Key idea', x: 'Build the carbon skeleton first, set alkene geometry last, and use selectivity (Br<sub>2</sub>, bulky base, hydroboration) to put the functional group in the right place.' }
     ],
@@ -214,11 +215,11 @@
       { t: 'p', x: `Target: 2-methylbutan-2-ol. A tertiary alcohol could be made by Markovnikov hydration of an alkene or by a Grignard addition to a ketone. Choose the alkene route: 2-methylbut-2-ene \u21d2 target (H<sub>3</sub>O<sup>+</sup>). And the alkene comes from E2 of 2-bromo-2-methylbutane, or from radical bromination of 2-methylbutane followed by elimination.` },
       { t: 'rxn', items: [M('CCC(C)(C)O', '2-methylbutan-2-ol'), RA('H\u2083O\u207a', 'hydration'), M('CC=C(C)C', '2-methylbut-2-ene'), RA('NaOEt', 'E2'), M('CCC(C)(C)Br', '2-bromo-2-methylbutane')], w: 120, h: 90, cap: '<b>Figure 1.</b> Retrosynthesis, read right to left as a plan. Each \u21d2 asks what could have made the molecule on its left.' },
       { t: 'h', x: 'Example 2: a trans alkene with a new C\u2013C bond' },
-      { t: 'p', x: `Target: (E)-hex-3-ene from ethyne. (E)-alkene \u21d2 hex-3-yne (Na/NH<sub>3</sub>). hex-3-yne \u21d2 but-1-yne + EtBr (acetylide alkylation). but-1-yne \u21d2 ethyne + EtBr. Written forward it is the three-step sequence from the last lesson.` },
+      { t: 'p', x: `Target: (E)-hex-3-ene from ethyne. (E)-alkene \u21d2 hex-3-yne (Na/NH<sub>3</sub>). hex-3-yne \u21d2 but-1-yne + EtBr (acetylide alkylation). but-1-yne \u21d2 ethyne + EtBr. Written forward it is the sequence of three transformations from the last lesson.` },
       { t: 'rxn', items: [M('CC/C=C/CC', '(E)-hex-3-ene'), RA('Na, NH\u2083', 'reduction'), M('CCC#CCC', 'hex-3-yne'), RA('acetylide + EtBr', 'alkylation'), M('C#CCC', 'but-1-yne')], w: 120, h: 90, cap: '<b>Figure 2.</b> The alkene geometry tells you the last step (trans means dissolving metal); the carbons tell you the alkylation.' },
       { t: 'h', x: 'Example 3: a stereochemical target' },
       { t: 'p', x: `Target: trans-2-methylcyclopentanol. The OH is on the less substituted carbon (anti-Markovnikov) and is trans to CH<sub>3</sub>: hydroboration-oxidation of 1-methylcyclopentene (syn addition of H and OH puts the new H cis to OH, so OH and CH<sub>3</sub> are trans).` },
-      { t: 'rxn', items: [M('C[C@@H]1CCC[C@H]1O', 'trans-2-methylcyclopentanol'), RA('1. BH\u2083 2. H\u2082O\u2082, NaOH', 'syn, anti-Markovnikov'), M('CC1=CCCC1', '1-methylcyclopentene')], w: 140, h: 95, cap: '<b>Figure 3.</b> The stereochemistry of the target (trans) selects the reagent: only the syn, anti-Markovnikov hydration gives it.' },
+      { t: 'rxn', items: [M('C[C@@H]1CCC[C@H]1O', 'trans-2-methylcyclopentanol<br>(racemic; one enantiomer shown)'), RA('1. BH\u2083 2. H\u2082O\u2082, NaOH', 'syn, anti-Markovnikov'), M('CC1=CCCC1', '1-methylcyclopentene')], w: 140, h: 95, cap: '<b>Figure 3.</b> The stereochemistry of the target (trans) selects the reagent: only the syn, anti-Markovnikov hydration gives it.' },
       { t: 'h', x: 'Dead ends to avoid' },
       { t: 'ul', items: [
         'If a precursor needs SN2 at a tertiary carbon, discard it.',
@@ -227,7 +228,7 @@
       { t: 'call', k: 'Key idea', x: 'Start at the target: name its functional group, list reactions that make it, pick the precursor nearest the starting material, and repeat. Then verify forward.' }
     ],
     ex: [
-      { q: 'Work backward from pentan-2-ol and give two possible routes.', steps: ['Alcohol \u21d2 Grignard + aldehyde: PrMgBr + CH<sub>3</sub>CHO, or CH<sub>3</sub>MgBr + butanal.', 'Alcohol \u21d2 Markovnikov hydration of pent-1-ene.'], a: 'Several routes; the simplest is Markovnikov hydration of pent-1-ene (Hg(OAc)<sub>2</sub>, H<sub>2</sub>O then NaBH<sub>4</sub>).' },
+      { q: 'Work backward from pentan-2-ol and give two possible routes.', steps: ['Alcohol \u21d2 Grignard + aldehyde: PrMgBr + CH<sub>3</sub>CHO, or CH<sub>3</sub>MgBr + butanal.', 'Alcohol \u21d2 Markovnikov hydration of pent-1-ene.'], a: 'Route 1: PrMgBr + CH<sub>3</sub>CHO, then H<sub>3</sub>O<sup>+</sup>. Route 2: CH<sub>3</sub>MgBr + butanal. Route 3 (simplest): Markovnikov hydration of pent-1-ene (Hg(OAc)<sub>2</sub>, H<sub>2</sub>O then NaBH<sub>4</sub>).' },
       { q: 'What starting material makes cis-pent-2-ene in one step?', steps: ['A cis alkene comes from reduction of an alkyne with Lindlar catalyst.'], a: 'pent-2-yne with H<sub>2</sub>, Lindlar.' },
       { q: 'A target is 2,3-dimethylbutane-2,3-diol. What alkene precursor and reagent?', steps: ['A symmetric vicinal diol comes from dihydroxylation of the corresponding tetrasubstituted alkene.'], a: '2,3-dimethylbut-2-ene with OsO<sub>4</sub> (or mCPBA then H<sub>3</sub>O<sup>+</sup>); both give the same achiral diol.' }
     ],
@@ -254,7 +255,7 @@
         ['anti-Markovnikov bromide', 'HBr, ROOR', 'HBr (no peroxide)'],
         ['Zaitsev alkene', 'NaOEt, NaOH, heat', 'KOt-Bu'],
         ['Hofmann alkene', 'KOt-Bu', 'NaOEt'],
-        ['alkyl halide with inversion', 'SOCl<sub>2</sub>/pyridine or PBr<sub>3</sub>', 'HX (SN1/SN2 mix)'],
+        ['alkyl halide from an alcohol, with inversion', 'SOCl<sub>2</sub>/pyridine or PBr<sub>3</sub>', 'HX (SN1/SN2 mix)'],
         ['cis alkene from alkyne', 'H<sub>2</sub>, Lindlar', 'Na, NH<sub>3</sub>'],
         ['trans alkene from alkyne', 'Na, NH<sub>3</sub>(l)', 'H<sub>2</sub>, Lindlar'],
         ['syn diol', 'OsO<sub>4</sub>', 'mCPBA then H<sub>3</sub>O<sup>+</sup>'],
@@ -262,13 +263,13 @@
         ['methyl ketone from terminal alkyne', 'H<sub>2</sub>O, H<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub>', 'hydroboration (gives aldehyde)']] },
       { t: 'h', x: 'Order matters: three common conflicts' },
       { t: 'ol', items: [
-        '<b>Acid H against strong base.</b> A molecule with OH, NH or CO<sub>2</sub>H cannot be treated with a Grignard, an acetylide or NaNH<sub>2</sub> (the base destroys itself on the acid). Protect or remove the OH, or form the organometallic first and add the electrophile last.',
+        '<b>Acid H against strong base.</b> A molecule with OH, NH or CO<sub>2</sub>H cannot be treated with a Grignard, an acetylide or NaNH<sub>2</sub> (the base destroys itself on the acid). Protect the OH, or make the organometallic before the OH is introduced.',
         '<b>Alkene against HX.</b> If your target keeps a C=C, do not use HBr in a later step on the same molecule. Install the alkene last (E2 or reduction of an alkyne), when no further electrophilic reagent will be used.',
         '<b>Tertiary or secondary halide against nucleophile.</b> If a later step is SN2 with a strong base, the halide must be primary; make the primary halide with the right chain (or reverse the roles: put the hindered group on the nucleophile side).'] },
       { t: 'rxn', items: [M('C#CCC', 'but-1-yne'), A('1. NaNH\u2082', '2. CH\u2083CH\u2082Br'), M('CCC#CCC', 'hex-3-yne'), A('H\u2082, Lindlar'), M('CC/C=C\\CC', '(Z)-hex-3-ene')], w: 120, h: 90, cap: '<b>Figure 1.</b> A well-ordered route: bond formation first (strong base, no acidic H), geometry last.' },
-      { t: 'mols', items: [M('OCCCBr', '3-bromopropan-1-ol')], w: 170, h: 100, cap: '<b>Figure 2.</b> A route that cannot work. Mg in ether cannot make a Grignard reagent from this molecule, because the O\u2013H would protonate the carbanion as it forms.' },
+      { t: 'mols', items: [M('OCCCBr', '3-bromopropan-1-ol')], w: 170, h: 100, cap: '<b>Figure 2.</b> A substrate that cannot be converted to a Grignard reagent. Mg in ether fails here, because the O\u2013H would protonate the carbanion as it forms.' },
       { t: 'h', x: 'The same conversion, different mechanisms' },
-      { t: 'p', x: `When the same product can come by SN2 or E2, SN1 or E1, choose the conditions: a strong, small base and a primary substrate for SN2; a strong, bulky base for E2; a tertiary substrate and a weak nucleophile for SN1; the same plus heat for E1. Aim for the reaction with no competing pathway, and compare the answer to the earlier unit on choosing a mechanism.` },
+      { t: 'p', x: `When the same product can come by SN2 or E2, SN1 or E1, choose the conditions: a good nucleophile (ideally a weak base: I<sup>\u2212</sup>, CN<sup>\u2212</sup>, N<sub>3</sub><sup>\u2212</sup>, RS<sup>\u2212</sup>) and a methyl or primary substrate for SN2; a strong base for E2 (bulky for Hofmann); a tertiary substrate and a weak nucleophile for SN1; the same plus heat for E1. Aim for the reaction with no competing pathway, and compare the answer to the earlier unit on choosing a mechanism.` },
       { t: 'h', x: 'A checklist for any proposed route' },
       { t: 'ul', items: [
         'Does each reagent suit its substrate (1\u00b0, 2\u00b0, 3\u00b0)?',
@@ -280,9 +281,9 @@
       { t: 'call', k: 'Key idea', x: 'A route is valid only if every step works on its own substrate, in this order. Build C\u2013C bonds first, then adjust the functional group, then set geometry last.' }
     ],
     ex: [
-      { q: 'Choose reagents to convert 2-bromo-2-methylbutane into the less substituted alkene, and justify the order.', steps: ['A bulky base takes the more accessible hydrogens (Hofmann).', 'No other step is needed.'], a: 'KOt-Bu, t-BuOH: 2-methylbut-1-ene (major).' },
-      { q: 'A student plans: but-2-yne \u2192 NaNH<sub>2</sub> \u2192 CH<sub>3</sub>I. Is this valid?', steps: ['But-2-yne is an internal alkyne and has no acidic H.', 'NaNH<sub>2</sub> would not deprotonate it, so no alkylation occurs.'], a: 'No. Use but-1-yne (terminal) or alkylate propyne with ethyl bromide.' },
-      { q: 'Convert cyclohexene to cis-cyclohexane-1,2-diol and then to trans-cyclohexane-1,2-diol in two separate routes.', steps: ['cis: OsO<sub>4</sub> (syn).', 'trans: mCPBA then H<sub>3</sub>O<sup>+</sup> (anti).'], a: 'OsO<sub>4</sub> gives cis; mCPBA then H<sub>3</sub>O<sup>+</sup> gives trans.' }
+      { q: 'Choose reagents to convert 2-bromo-2-methylbutane into the less substituted alkene, and justify the choice of base.', steps: ['A bulky base takes the more accessible hydrogens (Hofmann).', 'No other step is needed.'], a: 'KOt-Bu, t-BuOH: 2-methylbut-1-ene (major).' },
+      { q: 'A student wants pent-2-yne and plans: but-2-yne, then NaNH<sub>2</sub>, then CH<sub>3</sub>I. Is this valid?', steps: ['But-2-yne is an internal alkyne and has no acidic H.', 'NaNH<sub>2</sub> would not deprotonate it, so no alkylation occurs.'], a: 'No. Use but-1-yne (terminal) or alkylate propyne with ethyl bromide.' },
+      { q: 'Give one route from cyclohexene to cis-cyclohexane-1,2-diol and a separate route to the trans diol.', steps: ['cis: OsO<sub>4</sub> (syn).', 'trans: mCPBA then H<sub>3</sub>O<sup>+</sup> (anti).'], a: 'OsO<sub>4</sub> gives cis; mCPBA then H<sub>3</sub>O<sup>+</sup> gives trans.' }
     ],
     mistakes: ['Using a Grignard with an acidic H in the same molecule.', 'Choosing H<sub>3</sub>O<sup>+</sup> for anti-Markovnikov hydration.', 'Forgetting that acid-catalysed hydration can rearrange.', 'Using the wrong base for Zaitsev versus Hofmann.', 'Setting alkene geometry before building the carbon skeleton.'],
     check: [
