@@ -9,11 +9,11 @@
   const SK = { c: 'Skoog, D. A.; West, D. M.; Holler, F. J.; Crouch, S. R. Fundamentals of Analytical Chemistry, 9th ed.; Cengage: Belmont, CA, 2014; Chapters 9 and 14 (Aqueous Solutions and Chemical Equilibria; Buffer Solutions).' };
 
 
-  const ladder = (pts, names, label, pI) => {
+  const ladder = (pts, names, label, pI, shade) => {
     const w = 640, h = 130, x0 = 40, x1 = 600, pmax = 14, X = v => x0 + (x1 - x0) * v / pmax;
     const b = [0].concat(pts, [pmax]);
     let s = '';
-    names.forEach((nm, i) => { const xa = X(b[i]), xb = X(b[i + 1]); s += F.R(xa, 34, xb - xa, 44, { f: i % 2 ? 'var(--soft)' : F.CARD, c: F.INK, w: 1.2, r: 0 }) + F.T((xa + xb) / 2, 62, nm, { s: 14, w: 700 }); });
+    names.forEach((nm, i) => { const xa = X(b[i]), xb = X(b[i + 1]); s += F.R(xa, 34, xb - xa, 44, { f: (shade === undefined ? i % 2 : i === shade) ? 'var(--soft)' : F.CARD, c: F.INK, w: 1.2, r: 0 }) + F.T((xa + xb) / 2, 62, nm, { s: 14, w: 700 }); });
     pts.forEach(v => { s += F.L(X(v), 28, X(v), 84, { c: F.INK, w: 2 }) + F.T(X(v), 22, 'pK ' + v, { s: 12, w: 700 }); });
     for (let v = 0; v <= pmax; v += 2) s += F.T(X(v), 102, String(v), { s: 12, f: F.MUT });
     s += F.T((x0 + x1) / 2, 122, 'pH', { s: 12, f: F.MUT });
@@ -21,7 +21,7 @@
     return F.svg(w, h, s, label);
   };
   const figLadderC = ladder([6.35, 10.33], ['H\u2082CO\u2083', 'HCO\u2083\u207b', 'CO\u2083\u00b2\u207b'], 'Ladder diagram for carbonic acid: H2CO3 below pH 6.35, bicarbonate between 6.35 and 10.33, carbonate above 10.33');
-  const figLadderK = ladder([2.18, 8.95, 10.53], ['+2', '+1', '0', '\u22121'], 'Ladder diagram of net charge for lysine: plus 2 below pH 2.18, plus 1 up to 8.95, zero up to 10.53, minus 1 above; isoelectric point 9.74', 9.74);
+  const figLadderK = ladder([2.18, 8.95, 10.53], ['+2', '+1', '0', '\u22121'], 'Ladder diagram of net charge for lysine: plus 2 below pH 2.18, plus 1 up to 8.95, zero up to 10.53, minus 1 above; isoelectric point 9.74', 9.74, 2);
   const figPH = F.bars([1.00, 2.88, 5.13, 7.00, 8.87, 11.12, 13.00], ['HCl', 'HOAc', 'NH\u2084Cl', 'NaCl', 'NaOAc', 'NH\u2083', 'NaOH'], { ymax: 14, ticks: 7, dec: 0, vdec: 2, ylabel: 'pH of a 0.10 M solution', label: 'Bar chart of pH for 0.10 M solutions: HCl 1.00, acetic acid 2.88, ammonium chloride 5.13, sodium chloride 7.00, sodium acetate 8.87, ammonia 11.12, sodium hydroxide 13.00' });
   const figBufBars = F.bars([7.00, 2.00, 4.76, 4.67], ['water', 'water + HCl', 'buffer', 'buffer + HCl'], { ymax: 8, ticks: 4, dec: 0, vdec: 2, hi: [1, 3], ylabel: 'pH', label: 'Bar chart of pH: pure water 7.00 falls to 2.00 after adding 0.010 mol HCl per liter, while the acetate buffer 4.76 falls only to 4.67' });
 
@@ -29,7 +29,7 @@
   const figApproach = F.plot({
     w: 640, h: 270, x: [0, 12, 2], y: [0, 1, 0.25], yf: v => v.toFixed(2), xl: 'time (arbitrary units)', yl: 'concentration (M)',
     curves: [{ f: t => 0.25 + 0.75 * Math.exp(-0.4 * t), c: F.ACC2, w: 2.8 }, { f: t => 0.75 - 0.75 * Math.exp(-0.4 * t), c: F.ACC, w: 2.8 }],
-    extra: (X, Y) => F.L(X(5), Y(0), X(5), Y(1), { c: F.INK, w: 1.4, d: '6 4' }) + F.T(X(5.2), Y(0.93), 'equilibrium reached: concentrations stop changing', { s: 12, a: 'start', w: 700 }) + F.T(X(8.5), Y(0.36), '[A]', { s: 13, w: 700, f: F.ACC2 }) + F.T(X(8.5), Y(0.62), '[B]', { s: 13, w: 700, f: F.ACC }) + F.L(X(0), Y(0.75), X(12), Y(0.75), { c: F.LINE, w: 1, d: '3 4' }) + F.L(X(0), Y(0.25), X(12), Y(0.25), { c: F.LINE, w: 1, d: '3 4' }),
+    extra: (X, Y) => F.T(X(11.8), Y(0.93), 'both curves flatten at equilibrium (K = 3)', { s: 12, a: 'end', w: 700 }) + F.T(X(8.5), Y(0.36), '[A]', { s: 13, w: 700, f: F.ACC2 }) + F.T(X(8.5), Y(0.62), '[B]', { s: 13, w: 700, f: F.ACC }) + F.L(X(0), Y(0.75), X(12), Y(0.75), { c: F.LINE, w: 1, d: '3 4' }) + F.L(X(0), Y(0.25), X(12), Y(0.25), { c: F.LINE, w: 1, d: '3 4' }),
     label: 'Concentration versus time for A converting to B: A falls from 1.00 to 0.25 and B rises from 0 to 0.75, both flattening out at equilibrium where K equals 0.75 over 0.25, 3'
   });
   const figQK = (() => {
@@ -49,7 +49,7 @@
     body: [
       { t: 'h', x: 'What equilibrium means' },
       { t: 'p', x: `A reaction at equilibrium has not stopped: the forward and reverse rates are equal, so the concentrations stay constant.${c(1)} Starting from pure A, the forward rate is largest at first and the reverse rate is zero; as B builds up the reverse rate grows until the two match.` },
-      { t: 'fig', svg: figApproach, cap: '<b>Figure 1.</b> A \u21cc B with K = [B]/[A] = 0.75/0.25 = 3. The curves level off together at the same moment because the forward and reverse rates have become equal.' },
+      { t: 'fig', svg: figApproach, cap: '<b>Figure 1.</b> A \u21cc B with K = [B]/[A] = 0.75/0.25 = 3. Both curves flatten as the forward and reverse rates become equal; the concentrations then stay constant.' },
       { t: 'h', x: 'Writing K' },
       { t: 'p', x: `For aA + bB \u21cc cC + dD:` },
       { t: 'eq', x: 'K = [C]\u1d9c[D]\u1d48 / ([A]\u1d43[B]\u1d47)' },
@@ -64,7 +64,7 @@
       { t: 'h', x: 'ICE tables' },
       { t: 'p', x: `An <b>ICE table</b> tracks Initial, Change and Equilibrium amounts. Define the unknown change as x, write each equilibrium concentration in terms of x, substitute into K, and solve. If K is small enough that x is much less than the initial concentration, you can neglect x in a subtraction, then check that assumption.${c(3)}` },
       { t: 'h', x: 'Solubility and the common-ion effect' },
-      { t: 'p', x: `For a sparingly soluble salt, K is called the <b>solubility product</b>, K<sub>sp</sub>. For AgCl(s) \u21cc Ag<sup>+</sup> + Cl<sup>\u2212</sup>, K<sub>sp</sub> = [Ag<sup>+</sup>][Cl<sup>\u2212</sup>] = 1.8 \u00d7 10<sup>\u221210</sup>. In pure water the solubility s satisfies s\u00b2 = K<sub>sp</sub>, so s = 1.3 \u00d7 10<sup>\u22125</sup> M. In 0.010 M NaCl, the chloride already present pushes the equilibrium back (Le Chatelier\u2019s principle): s \u00d7 0.010 = 1.8 \u00d7 10<sup>\u221210</sup>, so s = 1.8 \u00d7 10<sup>\u22128</sup> M, about 700 times smaller.` },
+      { t: 'p', x: `For a sparingly soluble salt, K is called the <b>solubility product</b>, K<sub>sp</sub>. For AgCl(s) \u21cc Ag<sup>+</sup> + Cl<sup>\u2212</sup>, K<sub>sp</sub> = [Ag<sup>+</sup>][Cl<sup>\u2212</sup>] = 1.8 \u00d7 10<sup>\u221210</sup>. In pure water the solubility s satisfies s\u00b2 = K<sub>sp</sub>, so s = 1.3 \u00d7 10<sup>\u22125</sup> M. In 0.010 M NaCl, the chloride already present pushes the equilibrium back (Le Chatelier\u2019s principle): s \u00d7 0.010 = 1.8 \u00d7 10<sup>\u221210</sup>, so s = 1.8 \u00d7 10<sup>\u22128</sup> M, about 750 times smaller.` },
       { t: 'call', k: 'Watch out', x: 'K is not a rate. A huge K says where the system ends up, not how fast it gets there. Also, a catalyst changes the speed of reaching equilibrium but never the position.' },
       { t: 'call', k: 'Key idea', x: 'Write K from the balanced equation (no solids or pure liquids), compare Q with K to find the direction, then use an ICE table to find the amounts.' }
     ],
@@ -97,7 +97,7 @@
     body: [
       { t: 'h', x: 'The setup' },
       { t: 'p', x: `For HA + H<sub>2</sub>O \u21cc H<sub>3</sub>O<sup>+</sup> + A<sup>\u2212</sup>, the acid dissociation constant is:${c(1)}` },
-      { t: 'eq', x: 'K\u2090 = [H\u207a][A\u207b] / [HA]          K\u2090 K\u1d47 = K\u1d65 = 1.0 \u00d7 10\u207b\u00b9\u2074 (25 \u00b0C)' },
+      { t: 'eq', x: 'K\u2090 = [H\u207a][A\u207b] / [HA]          Ka \u00d7 Kb = Kw = 1.0 \u00d7 10\u207b\u00b9\u2074 (25 \u00b0C)' },
       { t: 'p', x: `K<sub>a</sub> and K<sub>b</sub> belong to a conjugate pair: the weaker the acid, the stronger its conjugate base. Acetate has K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub> = (1.0 \u00d7 10<sup>\u221214</sup>)/(1.8 \u00d7 10<sup>\u22125</sup>) = 5.6 \u00d7 10<sup>\u221210</sup>.` },
       { t: 'h', x: 'The method for a weak acid of concentration C' },
       { t: 'ol', items: [
@@ -110,14 +110,14 @@
       { t: 'h', x: 'Dilution makes weak acids more ionized' },
       { t: 'p', x: `Diluting an acid shifts the equilibrium toward the side with more particles (more ions), so the <i>fraction</i> ionized rises even though the <i>concentration</i> of H<sup>+</sup> falls.${c(3)} This is also why the shortcut fails for dilute solutions.` },
       { t: 'fig', svg: figDilute, cap: '<b>Figure 1.</b> Percent ionization of acetic acid rises steeply as the solution is diluted. At 0.001 M, 12.5% is ionized, so the 5% rule fails.' },
-      { t: 'fig', svg: figPH, cap: '<b>Figure 2.</b> The pH of 0.10 M solutions. Weak acids and bases sit between the strong ones; salts of a weak acid or base are not neutral.' },
+      { t: 'fig', svg: figPH, cap: '<b>Figure 2.</b> The pH of 0.10 M solutions. Weak acids and bases sit between the strong ones; salts of a weak acid or base (NH<sub>4</sub>Cl, NaOAc, where OAc is acetate) fall between neutral and the weak acid or base.' },
       { t: 'h', x: 'Weak bases and salts' },
       { t: 'p', x: `Weak bases work the same way with K<sub>b</sub> and [OH<sup>\u2212</sup>]: for 0.100 M NH<sub>3</sub> (K<sub>b</sub> = 1.8 \u00d7 10<sup>\u22125</sup>), [OH<sup>\u2212</sup>] = 1.33 \u00d7 10<sup>\u22123</sup>, pOH = 2.88 and pH = 11.12. A <b>salt of a weak acid</b> such as sodium acetate is a weak base: its anion takes H<sup>+</sup> from water. For 0.20 M NaOAc, K<sub>b</sub> = 5.6 \u00d7 10<sup>\u221210</sup>, [OH<sup>\u2212</sup>] = \u221a(5.6 \u00d7 10<sup>\u221210</sup> \u00d7 0.20) = 1.1 \u00d7 10<sup>\u22125</sup>, so pH = 9.02. Salts of strong acids with weak bases (NH<sub>4</sub>Cl) are weakly acidic; salts of strong acids and strong bases (NaCl) are neutral.` },
       { t: 'call', k: 'Watch out', x: 'Use pH = \u2212log[H<sup>+</sup>], and for a base calculate pOH first and then pH = 14.00 \u2212 pOH. Also keep one more digit in x than you plan to report.' },
       { t: 'call', k: 'Key idea', x: 'Weak acid: K<sub>a</sub> = x\u00b2/(C \u2212 x). Use x = \u221a(K<sub>a</sub>C) only after checking x/C < 5%; if it fails, solve the quadratic.' }
     ],
     ex: [
-      { q: 'Find the pH of 0.100 M acetic acid (K<sub>a</sub> = 1.8 \u00d7 10<sup>\u22125</sup>).', steps: ['x = \u221a(K<sub>a</sub>C) = \u221a(1.8 \u00d7 10<sup>\u22126</sup>) = 1.34 \u00d7 10<sup>\u22123</sup>.', 'x/C = 1.3% (< 5%), so the shortcut is valid.', 'pH = \u2212log(1.34 \u00d7 10<sup>\u22123</sup>) = 2.87.'], a: 'pH \u2248 2.87' },
+      { q: 'Find the pH of 0.100 M acetic acid (K<sub>a</sub> = 1.8 \u00d7 10<sup>\u22125</sup>).', steps: ['x = \u221a(K<sub>a</sub>C) = \u221a(1.8 \u00d7 10<sup>\u22126</sup>) = 1.34 \u00d7 10<sup>\u22123</sup>.', 'x/C = 1.3% (< 5%), so the shortcut is valid.', 'pH = \u2212log(1.34 \u00d7 10<sup>\u22123</sup>) = 2.87.'], a: 'pH \u2248 2.87 with the shortcut (the exact quadratic gives 2.88)' },
       { q: 'Find the pH of 1.0 \u00d7 10<sup>\u22123</sup> M acetic acid.', steps: ['Shortcut x = 1.34 \u00d7 10<sup>\u22124</sup>, which is 13% of C, so it fails.', 'Quadratic: x = [\u22121.8 \u00d7 10<sup>\u22125</sup> + \u221a((1.8 \u00d7 10<sup>\u22125</sup>)\u00b2 + 4(1.8 \u00d7 10<sup>\u22125</sup>)(1.0 \u00d7 10<sup>\u22123</sup>))]/2 = 1.25 \u00d7 10<sup>\u22124</sup>.', 'pH = 3.90.'], a: 'pH \u2248 3.90 (the shortcut would give 3.87)' },
       { q: 'What is the pH of 0.20 M sodium acetate?', steps: ['K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub> = 5.6 \u00d7 10<sup>\u221210</sup>.', '[OH<sup>\u2212</sup>] = \u221a(5.6 \u00d7 10<sup>\u221210</sup> \u00d7 0.20) = 1.06 \u00d7 10<sup>\u22125</sup>.', 'pOH = 4.98; pH = 9.02.'], a: 'pH \u2248 9.02' }
     ],
@@ -148,17 +148,17 @@
       { t: 'p', x: `H<sub>2</sub>A \u21cc H<sup>+</sup> + HA<sup>\u2212</sup> (K<sub>a1</sub>), then HA<sup>\u2212</sup> \u21cc H<sup>+</sup> + A<sup>2\u2212</sup> (K<sub>a2</sub>). The first proton leaves more easily than the second, so K<sub>a1</sub> is larger than K<sub>a2</sub> (a negative ion holds its remaining proton more tightly).${c(1)} For carbonic acid, K<sub>a1</sub> = 4.46 \u00d7 10<sup>\u22127</sup> and K<sub>a2</sub> = 4.69 \u00d7 10<sup>\u221211</sup>.` },
       { t: 'h', x: 'Which form dominates?' },
       { t: 'p', x: `Compare the pH with each p<i>K</i><sub>a</sub>. When pH equals a p<i>K</i><sub>a</sub>, the acid and its conjugate base are present in equal amounts. Below p<i>K</i><sub>a1</sub> the fully protonated H<sub>2</sub>A dominates; between p<i>K</i><sub>a1</sub> and p<i>K</i><sub>a2</sub>, HA<sup>\u2212</sup>; above p<i>K</i><sub>a2</sub>, A<sup>2\u2212</sup>.` },
-      { t: 'fig', svg: figAlphaC, cap: '<b>Figure 1.</b> A fraction (\u03b1) diagram for carbonic acid. The dashed lines mark p<i>K</i><sub>a1</sub> = 6.35 and p<i>K</i><sub>a2</sub> = 10.33; the curves cross exactly there. At blood pH 7.4, bicarbonate is almost the only form.' },
+      { t: 'fig', svg: figAlphaC, cap: '<b>Figure 1.</b> A fraction (\u03b1) diagram for carbonic acid. The dashed lines mark p<i>K</i><sub>a1</sub> = 6.35 and p<i>K</i><sub>a2</sub> = 10.33; the curves cross exactly there. At blood pH 7.4, about 92% is bicarbonate. (The 6.35 is an apparent p<i>K</i><sub>a1</sub> that lumps dissolved CO<sub>2</sub> with true H<sub>2</sub>CO<sub>3</sub>.)' },
       { t: 'fig', svg: figLadderC, cap: '<b>Figure 2.</b> The same information as a ladder diagram: each boundary is a p<i>K</i><sub>a</sub>, and the dominant species is the one on whichever side your pH falls.' },
       { t: 'h', x: 'The fractions' },
       { t: 'eq', x: 'D = [H\u207a]\u00b2 + K\u2081[H\u207a] + K\u2081K\u2082       \u03b1(H\u2082A) = [H\u207a]\u00b2/D      \u03b1(HA\u207b) = K\u2081[H\u207a]/D      \u03b1(A\u00b2\u207b) = K\u2081K\u2082/D' },
       { t: 'p', x: `The three \u03b1 values always add to 1. At pH 7.00 for carbonic acid: [H<sup>+</sup>] = 1.0 \u00d7 10<sup>\u22127</sup>, D = 1.0 \u00d7 10<sup>\u221214</sup> + 4.46 \u00d7 10<sup>\u221214</sup> + 2.1 \u00d7 10<sup>\u221217</sup> = 5.46 \u00d7 10<sup>\u221214</sup>, so \u03b1(H<sub>2</sub>CO<sub>3</sub>) = 0.18, \u03b1(HCO<sub>3</sub><sup>\u2212</sup>) = 0.82 and \u03b1(CO<sub>3</sub><sup>2\u2212</sup>) = 0.0004.${c(2)}` },
       { t: 'h', x: 'Three kinds of pH problems' },
       { t: 'tbl', head: ['Solution of', 'Behaves as', 'How to estimate pH'], rows: [
-        ['H<sub>2</sub>A (first form)', 'a weak monoprotic acid (K<sub>a1</sub> dominates)', 'x = \u221a(K<sub>a1</sub>C), neglecting K<sub>a2</sub>'],
-        ['NaHA (amphiprotic)', 'both acid and base', 'pH \u2248 (p<i>K</i><sub>a1</sub> + p<i>K</i><sub>a2</sub>)/2'],
-        ['Na<sub>2</sub>A (last form)', 'a weak base with K<sub>b1</sub> = K<sub>w</sub>/K<sub>a2</sub>', 'x = \u221a(K<sub>b1</sub>C) or the quadratic']] },
-      { t: 'p', x: `So NaHCO<sub>3</sub> has pH \u2248 (6.35 + 10.33)/2 = 8.34, nearly independent of its concentration. For 0.100 M Na<sub>2</sub>CO<sub>3</sub>: K<sub>b1</sub> = 1.0 \u00d7 10<sup>\u221214</sup>/4.69 \u00d7 10<sup>\u221211</sup> = 2.13 \u00d7 10<sup>\u22124</sup>; the quadratic gives [OH<sup>\u2212</sup>] = 4.5 \u00d7 10<sup>\u22123</sup> (x is 4.5% of C, borderline for the shortcut, so use the quadratic), pH = 11.65.` },
+        ['H<sub>2</sub>A (the acid itself)', 'a weak monoprotic acid (K<sub>a1</sub> dominates)', 'x = \u221a(K<sub>a1</sub>C), neglecting K<sub>a2</sub>'],
+        ['NaHA (middle form, amphiprotic)', 'both acid and base', 'pH \u2248 (p<i>K</i><sub>a1</sub> + p<i>K</i><sub>a2</sub>)/2, valid when C is much larger than K<sub>a1</sub> (a proton passes between two HA<sup>\u2212</sup> ions)'],
+        ['Na<sub>2</sub>A (fully deprotonated)', 'a weak base with K<sub>b1</sub> = K<sub>w</sub>/K<sub>a2</sub>', 'x = \u221a(K<sub>b1</sub>C) or the quadratic']] },
+      { t: 'p', x: `So NaHCO<sub>3</sub> has pH \u2248 (6.35 + 10.33)/2 = 8.34, nearly independent of its concentration. For 0.100 M Na<sub>2</sub>CO<sub>3</sub>: K<sub>b1</sub> = 1.0 \u00d7 10<sup>\u221214</sup>/4.69 \u00d7 10<sup>\u221211</sup> = 2.13 \u00d7 10<sup>\u22124</sup>; the quadratic gives [OH<sup>\u2212</sup>] = 4.5 \u00d7 10<sup>\u22123</sup> (x is 4.5% of C, under 5% but close, so the quadratic is safer: the shortcut would give 4.62 \u00d7 10<sup>\u22123</sup>), pH = 11.65.` },
       { t: 'call', k: 'Key idea', x: 'Think in terms of the fraction diagram: the dominant form is set by pH relative to each p<i>K</i><sub>a</sub>, and the amphiprotic form sits at the midpoint of its two p<i>K</i><sub>a</sub> values.' }
     ],
     ex: [
@@ -169,7 +169,7 @@
     mistakes: ['Using K<sub>a2</sub> where the pH is set by K<sub>a1</sub> (or vice versa).', 'Averaging the p<i>K</i><sub>a</sub> values for a solution of H<sub>2</sub>A instead of NaHA.', 'Forgetting K<sub>b1</sub> = K<sub>w</sub>/K<sub>a2</sub>, not K<sub>w</sub>/K<sub>a1</sub>, for the fully deprotonated base.', 'Assuming only one species is present at any pH.', 'Using an amphiprotic shortcut for a salt that is not amphiprotic.'],
     check: [
       { q: 'Why is K<sub>a1</sub> always larger than K<sub>a2</sub>?', a: 'It is harder to remove a proton from an anion than from a neutral molecule.' },
-      { q: 'What fraction of each form is present when pH = p<i>K</i><sub>a1</sub>?', a: 'Nearly equal H<sub>2</sub>A and HA<sup>\u2212</sup>, with a little A<sup>2\u2212</sup> if the two p<i>K</i> values are close.' },
+      { q: 'What fraction of each form is present when pH = p<i>K</i><sub>a1</sub>?', a: 'Exactly equal H<sub>2</sub>A and HA<sup>\u2212</sup>; some A<sup>2\u2212</sup> is also present, a lot only if the two p<i>K</i> values are close.' },
       { q: 'What is the pH of NaHA with p<i>K</i><sub>a1</sub> = 2.0 and p<i>K</i><sub>a2</sub> = 6.0?', a: '4.0' }
     ],
     src: [HA, OS, SK]
@@ -198,10 +198,10 @@
       { t: 'p', x: `At the pI the net charge is zero, the molecule does not move in an electric field, and its solubility is usually lowest.${c(1)}` },
       { t: 'h', x: 'Side chains change the answer' },
       { t: 'p', x: `An amino acid with an acidic side chain (aspartic acid, p<i>K</i><sub>R</sub> \u2248 3.65) or a basic one (lysine, p<i>K</i><sub>R</sub> \u2248 10.53) has three ionizable groups. The recipe: write the species in order of decreasing net charge, find the one with zero net charge, and average the two p<i>K</i> values that border it.` },
-      { t: 'tbl', head: ['Amino acid', 'p<i>K</i> values (\u03b1-COOH, side chain, \u03b1-NH<sub>3</sub><sup>+</sup>)', 'Neutral form sits between', 'pI'], rows: [
-        ['glycine', '2.34, \u2013, 9.60', '2.34 and 9.60', '5.97'],
-        ['aspartic acid', '1.88, 3.65, 9.60', '1.88 and 3.65', '2.77'],
-        ['lysine', '2.18, 8.95, 10.53', '8.95 and 10.53', '9.74']] },
+      { t: 'tbl', head: ['Amino acid', 'p<i>K</i> values, in increasing order', 'Groups, in the same order', 'Neutral form sits between', 'pI'], rows: [
+        ['glycine', '2.34, 9.60', '\u03b1-COOH, \u03b1-NH<sub>3</sub><sup>+</sup>', '2.34 and 9.60', '5.97'],
+        ['aspartic acid', '1.88, 3.65, 9.60', '\u03b1-COOH, side-chain COOH, \u03b1-NH<sub>3</sub><sup>+</sup>', '1.88 and 3.65', '2.77'],
+        ['lysine', '2.18, 8.95, 10.53', '\u03b1-COOH, \u03b1-NH<sub>3</sub><sup>+</sup>, side-chain NH<sub>3</sub><sup>+</sup>', '8.95 and 10.53', '9.74']] },
       { t: 'p', x: `So at pH 7, aspartic acid (pI 2.77) is mostly anionic and migrates toward the positive electrode, lysine (pI 9.74) is cationic and migrates toward the negative electrode, and glycine is nearly neutral. This is the basis of amino acid separation by electrophoresis and ion-exchange chromatography.${c(2)}` },
       { t: 'fig', svg: figLadderK, cap: '<b>Figure 2.</b> Net charge of lysine along the pH axis. The neutral form exists only between p<i>K</i> 8.95 and 10.53, so the pI is its midpoint.' },
       { t: 'call', k: 'Key idea', x: 'pI is the average of the two p<i>K</i><sub>a</sub> values that bracket the neutral (zero net charge) form. Above its pI an amino acid is negative; below, positive.' }
@@ -224,9 +224,8 @@
   const figBuf = F.plot({
     w: 640, h: 290, x: [0, 1, 0.2], y: [2, 8, 1], yf: v => v.toFixed(1), xl: 'fraction of the acid converted to its conjugate base, [A\u207b]/([HA] + [A\u207b])', yl: 'pH',
     curves: [{ f: f => 4.76 + Math.log10(Math.max(f, 1e-4) / Math.max(1 - f, 1e-4)), c: F.ACC, w: 2.8 }],
-    fills: [{ f: f => 4.76 + Math.log10(Math.max(f, 1e-4) / Math.max(1 - f, 1e-4)), a: 0.0909, b: 0.909, c: F.ACC2, op: 0.18 }],
-    extra: (X, Y) => F.L(X(0.5), Y(2.76), X(0.5), Y(4.76), { c: F.MUT, w: 1.2, d: '5 4' }) + F.L(X(0), Y(4.76), X(0.5), Y(4.76), { c: F.MUT, w: 1.2, d: '5 4' }) + `<circle cx="${X(0.5)}" cy="${Y(4.76)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(0.52), Y(4.76) + 20, 'pH = p\u004b\u2090 = 4.76 at 50%', { s: 12, a: 'start', w: 700 }) + F.T(X(0.5), Y(3.1), 'shaded: the useful buffer range, pH = pK\u2090 \u00b1 1', { s: 12, f: F.MUT }),
-    label: 'Plot of pH versus fraction of acetic acid converted to acetate: pH equals 4.76 at the midpoint and the curve is nearly linear between 9 and 91 percent conversion, the useful buffer range of pKa plus or minus one'
+    extra: (X, Y) => `<rect x="${X(0.0909)}" y="${Y(8)}" width="${X(0.909) - X(0.0909)}" height="${Y(2) - Y(8)}" fill="${F.ACC2}" fill-opacity="0.14"/>` + F.L(X(0.5), Y(2.76), X(0.5), Y(4.76), { c: F.MUT, w: 1.2, d: '5 4' }) + F.L(X(0), Y(4.76), X(0.5), Y(4.76), { c: F.MUT, w: 1.2, d: '5 4' }) + `<circle cx="${X(0.5)}" cy="${Y(4.76)}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>` + F.T(X(0.52), Y(4.76) + 20, 'pH = p\u004b\u2090 = 4.76 at 50%', { s: 12, a: 'start', w: 700 }) + F.T(X(0.5), Y(3.1), 'shaded: the useful buffer range, pH = pK\u2090 \u00b1 1', { s: 12, f: F.MUT }),
+    label: 'Plot of pH versus fraction of acetic acid converted to acetate: pH equals 4.76 at the midpoint and the curve is flattest near the middle, and the 9 to 91 percent range is the useful buffer range of pKa plus or minus one'
   });
   LT['a2.bf'] = {
     title: 'Buffers',
@@ -236,16 +235,16 @@
       { t: 'h', x: 'Why a buffer resists change' },
       { t: 'p', x: `A buffer holds a weak acid HA, which can neutralize added base, and its conjugate base A<sup>\u2212</sup>, which can neutralize added acid. The pH depends on the <i>ratio</i> of the two, and a small addition changes that ratio only slightly.${c(1)}` },
       { t: 'h', x: 'Henderson-Hasselbalch' },
-      { t: 'p', x: `Take K<sub>a</sub> = [H<sup>+</sup>][A<sup>\u2212</sup>]/[HA], solve for [H<sup>+</sup>] and take \u2212log of both sides:` },
+      { t: 'p', x: `Start from K<sub>a</sub> = [H<sup>+</sup>][A<sup>\u2212</sup>]/[HA]. Solve for [H<sup>+</sup>] = K<sub>a</sub>[HA]/[A<sup>\u2212</sup>] and take \u2212log of both sides:` },
       { t: 'eq', x: 'pH = pK\u2090 + log( [A\u207b] / [HA] )' },
       { t: 'ul', items: [
-        'Equal amounts of acid and base: pH = p<i>K</i><sub>a</sub>.',
+        'Equal amounts of acid and base: pH = p<i>K</i><sub>a</sub>. (The equation assumes the buffer concentrations are much larger than [H<sup>+</sup>] and [OH<sup>\u2212</sup>].)',
         'Ten times more base than acid: pH = p<i>K</i><sub>a</sub> + 1. Ten times more acid: p<i>K</i><sub>a</sub> \u2212 1.',
         'Because the volume cancels in the ratio, you can use <b>moles</b> instead of concentrations.'] },
-      { t: 'fig', svg: figBuf, cap: '<b>Figure 1.</b> Henderson-Hasselbalch as a plot. The curve is steepest at the extremes and flattest at the center; a buffer works in the shaded range where the ratio is between 1:10 and 10:1.' },
+      { t: 'fig', svg: figBuf, cap: '<b>Figure 1.</b> Henderson-Hasselbalch as a plot. This has the same shape as the middle of a titration curve. It is steepest at the extremes and flattest at the center; a buffer works in the shaded band where the ratio is between 1:10 and 10:1.' },
       { t: 'h', x: 'Adding strong acid or base: a stoichiometry step, then H-H' },
       { t: 'p', x: `Start with 1.00 L of 0.10 M acetic acid + 0.10 M sodium acetate (pH = p<i>K</i><sub>a</sub> = 4.76). Add 0.010 mol HCl: the H<sup>+</sup> converts 0.010 mol acetate to acetic acid. Now HA = 0.110 mol and A<sup>\u2212</sup> = 0.090 mol, so pH = 4.76 + log(0.090/0.110) = 4.67. The pH moves by only 0.09. The same 0.010 mol of HCl in 1.00 L of pure water would take the pH from 7.00 to 2.00.${c(2)}` },
-      { t: 'fig', svg: figBufBars, cap: '<b>Figure 2.</b> The same 0.010 mol of HCl per liter: pure water falls by five pH units, the buffer by 0.09.' },
+      { t: 'fig', svg: figBufBars, cap: '<b>Figure 2.</b> The same 0.010 mol of HCl per liter: pure water falls by five pH units (a 100,000-fold change in [H<sup>+</sup>]), the buffer by 0.09.' },
       { t: 'h', x: 'Making a buffer' },
       { t: 'ol', items: [
         'Pick an acid whose p<i>K</i><sub>a</sub> is within \u00b11 of the target pH.',
@@ -254,7 +253,7 @@
         'Mix, then check and adjust with a pH meter, since real solutions deviate from ideal activity.'] },
       { t: 'p', x: `<b>Example:</b> a phosphate buffer at pH 7.40 with total 0.100 M phosphate (H<sub>2</sub>PO<sub>4</sub><sup>\u2212</sup>/HPO<sub>4</sub><sup>2\u2212</sup>, p<i>K</i><sub>a2</sub> = 7.20). The ratio [HPO<sub>4</sub><sup>2\u2212</sup>]/[H<sub>2</sub>PO<sub>4</sub><sup>\u2212</sup>] = 10<sup>0.20</sup> = 1.585, so HPO<sub>4</sub><sup>2\u2212</sup> = 0.0613 M and H<sub>2</sub>PO<sub>4</sub><sup>\u2212</sup> = 0.0387 M.` },
       { t: 'h', x: 'Buffer capacity' },
-      { t: 'p', x: `<b>Buffer capacity</b> \u03b2 is the amount of strong acid or base needed to change the pH by one unit, per liter. It is greatest when pH = p<i>K</i><sub>a</sub>, where \u03b2 \u2248 0.576 C (with C the total buffer concentration), and it falls off about one pH unit either side. A 0.20 M total acetate buffer has \u03b2 \u2248 0.115 mol/L per pH unit at its best. A concentrated buffer resists more, but also adds more ionic strength.${c(3)}` },
+      { t: 'p', x: `<b>Buffer capacity</b> \u03b2 is how much strong acid or base a buffer can absorb per unit change in pH: \u03b2 = dC<sub>base</sub>/dpH, in mol/L per pH unit. It is greatest when pH = p<i>K</i><sub>a</sub>, where \u03b2 \u2248 0.576 C (C = total buffer concentration), and falls to about one third of that at p<i>K</i><sub>a</sub> \u00b1 1. A 0.20 M total acetate buffer has \u03b2 \u2248 0.115 mol/L per pH unit at its best, so a small addition (say 0.010 mol/L) moves the pH by only about 0.09. A concentrated buffer resists more, but also adds more ionic strength.${c(3)}` },
       { t: 'call', k: 'Watch out', x: 'Do the stoichiometry first. A strong acid or base reacts completely with one buffer component; only then do you put the new amounts into Henderson-Hasselbalch.' },
       { t: 'call', k: 'Key idea', x: 'pH = p<i>K</i><sub>a</sub> + log(base/acid). Choose p<i>K</i><sub>a</sub> near the target pH, set the ratio, and make it concentrated enough for the capacity you need.' }
     ],
