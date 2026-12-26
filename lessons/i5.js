@@ -22,7 +22,7 @@
     [[3, -7, 'p = 3'], [2, -2, 'p = 2'], [1, 3, 'p = 1'], [0, 8, 'p = 0']].forEach(([p, m, t]) => {
       s += F.R(x(m - 2.5), 40, 5 * 27.5, 90, { f: p % 2 ? F.SOFT : F.CARD, r: 0, w: 1 }).replace('<rect', '<rect opacity=".55"') + F.T(x(m), 54, t, { s: 12, w: 700 }) + F.T(x(m), 68, 'about ' + (m < 0 ? '\u2212' + Math.abs(m) : m), { s: 10, f: F.MUT });
     });
-    [['HClO\u2084', -8, 0], ['H\u2082SO\u2084', -3, 1], ['HNO\u2083', -1.4, 0], ['HClO\u2082', 1.7, 1], ['H\u2083PO\u2084', 2.2, 0], ['HOCl', 7.5, 0], ['B(OH)\u2083', 9.2, 1]].forEach(([n, v, dn]) => {
+    [['HClO\u2084', -8, 0], ['H\u2082SO\u2084', -3, 1], ['HNO\u2083', -1.4, 0], ['HClO\u2082', 2.0, 1], ['H\u2083PO\u2084', 2.2, 0], ['HOCl', 7.5, 0], ['B(OH)\u2083', 9.2, 1]].forEach(([n, v, dn]) => {
       s += `<circle cx="${x(v)}" cy="${y0}" r="6" fill="${F.ACC2}" stroke="${F.INK}" stroke-width="1.5"/>` + F.L(x(v), y0 - (dn ? -6 : 6), x(v), dn ? y0 + 0 : y0 - 22, { c: F.MUT, w: 1 }) + (dn ? '' : F.T(x(v), y0 - 26, n, { s: 12, w: 700 }));
       if (dn) s += F.T(x(v), y0 + 62, n, { s: 12, w: 700 }) + F.L(x(v), y0 + 6, x(v), y0 + 50, { c: F.MUT, w: 1, d: '2 3' });
     });
@@ -189,7 +189,7 @@
       { t: 'fig', svg: swap, cap: '<b>Figure 3.</b> LiI + CsF \u2192 LiF + CsI. Li<sup>+</sup> (small, hard) pairs with F<sup>\u2212</sup> (small, hard), leaving the large, relatively soft Cs<sup>+</sup> to pair with large soft I<sup>\u2212</sup>. (Size matching and lattice energy also favour this side.)' },
       { t: 'h', x: 'Where HSAB appears' },
       { t: 'ul', items: [
-        '<b>Geochemistry.</b> Hard metals (Mg, Ca, Al, Ti) occur as oxides, carbonates and silicates, with hard O-donor anions: MgCO<sub>3</sub>, Al<sub>2</sub>O<sub>3</sub>, CaSiO<sub>3</sub>. Soft metals (Cu, Ag, Hg, Pb, Zn, Cd) occur as sulfides: HgS (cinnabar), PbS (galena), ZnS (sphalerite), Cu<sub>2</sub>S. This is the Goldschmidt lithophile versus chalcophile classification.',
+        '<b>Geochemistry.</b> Hard metals (Mg, Ca, Al, Ti) occur as oxides, carbonates and silicates, with hard O-donor anions: MgCO<sub>3</sub>, Al<sub>2</sub>O<sub>3</sub>, CaSiO<sub>3</sub>. Soft and borderline metals (Cu, Ag, Hg, Cd, Pb, Zn) occur as sulfides: HgS (cinnabar), PbS (galena), ZnS (sphalerite), Cu<sub>2</sub>S. This is the Goldschmidt lithophile versus chalcophile classification.',
         '<b>Ambidentate ligands.</b> Thiocyanate, SCN<sup>\u2212</sup>, can bind through N (hard end) or S (soft end). Hard Cr<sup>3+</sup> and Fe<sup>3+</sup> give M\u2013NCS complexes; soft Pt<sup>2+</sup>, Pd<sup>2+</sup> and Hg<sup>2+</sup> give M\u2013SCN.',
         '<b>Toxicity and chelation.</b> Soft Hg<sup>2+</sup> and Cd<sup>2+</sup> bind the soft thiolate sulfur in proteins; soft S-donor chelators can pull them out.',
         '<b>Solubility.</b> AgF dissolves in water but AgI does not, even though Ag\u207a is the same: the soft\u2013soft Ag\u2013I pairing gives a much more covalent, less soluble solid.'] },

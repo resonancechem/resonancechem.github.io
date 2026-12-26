@@ -209,7 +209,7 @@
         ['R: resonance', 'Is the charge delocalized?', 'more contributors; charge on electronegative atoms'],
         ['I: induction', 'Are electron-withdrawing atoms nearby?', 'more, closer, more electronegative'],
         ['O: orbital', 'sp, sp\u00b2 or sp\u00b3?', 'more s character']] },
-      { t: 'call', k: 'Key idea', x: 'Work down the list and stop at the first factor that separates the two anions. ARIO is a good default, not a law: ammonia (pK<sub>a</sub> 38) is a much weaker acid than ethyne (25) even though nitrogen is more electronegative than carbon, because the sp orbital of the acetylide outweighs the atom effect. If a ranking looks wrong, check the numbers.' }
+      { t: 'call', k: 'Key idea', x: 'Work down the list and stop at the first factor that clearly separates the two anions (usually Atom, then Resonance, then Induction, then Orbital). ARIO is a good default, not a law, because factors can compete: ammonia (pK<sub>a</sub> 38) is a much weaker acid than ethyne (25) even though nitrogen is more electronegative than carbon, because the sp orbital of the acetylide outweighs the atom effect. If a ranking looks wrong, check the numbers.' }
     ],
     ex: [
       { q: 'Which is more acidic, CH<sub>3</sub>OH or CH<sub>3</sub>SH?', steps: ['O and S are in the same column, so compare size (the Atom factor, down a group).', 'S is larger than O, so thiolate CH<sub>3</sub>S<sup>\u2212</sup> spreads its charge over more volume than methoxide.'], a: 'CH<sub>3</sub>SH (pK<sub>a</sub> about 10 versus 15.5).' },
