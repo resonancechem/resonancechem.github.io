@@ -2866,31 +2866,42 @@ document.addEventListener('click',e=>{const tb=e.target.closest('[data-pft]');if
 /* I'm stuck: up to 7 hints per practice question; using any hint makes the question worth 1/3 */
 let HN=0,HP=[],HF=0;
 const HMAX=7;
-function hSents(html){const d=document.createElement('div');d.innerHTML=html||'';const t=(d.textContent||'').replace(/\s+/g,' ').trim();return t?(t.match(/(?:[^.!?]|\.(?=\d))+[.!?]+(?:\s|$)|(?:[^.!?]|\.(?=\d))+$/g)||[]).map(x=>x.trim()).filter(x=>x.length>12):[]}
+function hSents(html){html=(html==null?'':String(html)).replace(/<(?:br|\/p|\/div|\/li|\/span|\/b|\/i|\/sub|\/sup)[^>]*>/gi,m=>m+' ');const d=document.createElement('div');d.innerHTML=html||'';d.querySelectorAll('style,script,svg').forEach(e=>e.remove());const t=(d.textContent||'').replace(/\s+/g,' ').trim();return t?(t.match(/(?:[^.!?]|\.(?=\d))+[.!?]+(?:\s|$)|(?:[^.!?]|\.(?=\d))+$/g)||[]).map(x=>x.trim()).filter(x=>x.length>12):[]}
 function hFormula(smi){try{const m=M.fromSmiles(smi),f=m.getMolecularFormula().formula;let c=0,dbl=0,trp=0,rings=m.getRingSet?m.getRingSet().getSize():0;for(let a=0;a<m.getAllAtoms();a++)if(m.getAtomicNo(a)===6)c++;for(let b=0;b<m.getAllBonds();b++){const o=m.getBondOrder(b);if(o===2)dbl++;if(o===3)trp++}return{f,c,dbl,trp,rings}}catch(e){return null}}
+function hPlain(h){h=(h==null?'':String(h)).replace(/<(?:br|\/p|\/div|\/li|\/span|\/b|\/i)[^>]*>/gi,m=>m+' ');const d=document.createElement('div');d.innerHTML=h;d.querySelectorAll('style,script,svg').forEach(e=>e.remove());return(d.textContent||'').replace(/\s+/g,' ').trim()}
+function hLesson(q){try{const key=(q.u&&q.u.id)+'.'+(q.sec&&q.sec.id),L=LESSON[key];if(!L)return[];const pl=s=>{const d=document.createElement('div');d.innerHTML=(s||'').replace(/<(?:br|\/p|\/div|\/li|\/span|\/b|\/i)[^>]*>/gi,m=>m+' ');d.querySelectorAll('style,script,svg').forEach(e=>e.remove());return(d.textContent||'').replace(/\s+/g,' ').trim()},txt=s=>pl(s).toLowerCase();
+ const tok=t=>new Set((t.match(/[a-z][a-z0-9]{3,}/g)||[])),want=tok(txt(q.q)+' '+((q.s&&q.s.l)||'')+' '+((q.s&&q.s.l)||'')+' '+((q.sec&&q.sec.l)||'')),bul=Array.isArray(L[1])?L[1]:[];
+ let best=null,bs=0;bul.forEach(b=>{let n=0;tok(txt(b)).forEach(w=>{if(want.has(w))n++});if(n>bs){bs=n;best=b}});
+ const out=[];if(best&&bs>=2)out.push({k:'Key idea',t:pl(best)});
+ {let n=0;tok(txt(L[2])).forEach(w=>{if(want.has(w))n++});if(L[2]&&n>=1)out.push({k:'How to approach it',t:pl(L[2])})}return out}catch(e){return[]}}
 function hintPool(){
  const q=cur,pool=[],sec=q.sec||{},sk=q.s||{};
- pool.push(`This is a "${sk.l||'practice'}" question in ${sec.l||'this section'}. ${sec.d||''}`.trim());
+ const les=hLesson(q);if(les.length)les.forEach(x=>pool.push(x));else pool.push({k:'Where this fits',t:`This is a "${sk.l||'practice'}" question in ${sec.l||'this section'}. ${sec.d||''}`.trim()});
  const ws=hSents(q.why);
  if(q.kind==='mc'){
   const wrong=q.opts.filter(o=>o!==q.a);for(let i=wrong.length-1;i>0;i--){const j=(hsh(String(q.a)+i)%(i+1));[wrong[i],wrong[j]]=[wrong[j],wrong[i]]}
-  const el=o=>({t:'One choice can be ruled out. It has been crossed off.',gone:o});
-  if(wrong[0]!==undefined)pool.push(el(wrong[0]));if(ws[0])pool.push('Think it through: '+ws[0]);if(wrong[1]!==undefined)pool.push(el(wrong[1]));ws.slice(1,4).forEach(s=>pool.push('More detail: '+s));
-  if(wrong[2]!==undefined)pool.push({t:'Last hint: only the correct choice is left.',gone:wrong[2]});
+  const el=o=>({k:'Narrow it down',t:'One choice does not fit the idea above, so it has been crossed off.',gone:o});
+  {const st=(hSents(q.q)[0]||'').replace(/\s+/g,' ');if(st&&st.length<170)pool.unshift({k:'Start here',t:`Cover the choices and answer in your own words first. The question asks: \u201c${st}\u201d ${q.mols?'Read the structure before the choices: label what each atom and bond is.':'Decide what information you need from it before you compare options.'}`})}
+  const an=hPlain(q.a).toLowerCase(),rev=t=>an.length>=3&&t.toLowerCase().includes(an),open=ws.filter(t=>!rev(t)),shut=ws.filter(rev);
+  open.slice(0,3).forEach((t,i)=>pool.push({k:i?'Next step':'First step',t}));if(wrong[0]!==undefined)pool.push(el(wrong[0]));shut.slice(0,2).forEach(t=>pool.push({k:'The reasoning',t}));
+  if(wrong[2]!==undefined)pool.push({k:'Last hint',t:'Only the correct choice is left.',gone:wrong[2]});
  }else if(q.kind==='arrows'){(q.hints||[]).forEach(h=>pool.push(h))}else if(q.kind==='type'){
-  ws.slice(0,3).forEach(s=>pool.push('Think it through: '+s));
+  ws.slice(0,3).forEach((s,i)=>pool.push({k:i?'Next step':'First step',t:s}));
   pool.push('Format check: '+q.parts.map(p=>p.l+(p.ph?' (like '+p.ph+')':'')).join('; ')+'.');
   const ans=q.parts.map(p=>String(p.a||'').replace(/<[^>]*>/g,'').trim());
   if(ans.every(a=>a)){pool.push('The answer starts with: '+ans.map(a=>a[0]).join(' , ')+'.');pool.push('Most of the answer: '+ans.map(a=>a.slice(0,Math.ceil(a.length/2))+'...').join(' , '))}
  }else{
-  ws.slice(0,2).forEach(s=>pool.push('Think it through: '+s));
+  ws.slice(0,2).forEach((s,i)=>pool.push({k:i?'Next step':'First step',t:s}));
   const f=q.draw&&q.draw.accept&&q.draw.accept[0]?hFormula(q.draw.accept[0]):null;
   if(f){pool.push(`The structure to draw has ${f.c} carbon${f.c===1?'':'s'}.`);pool.push(`Its molecular formula is ${f.f.replace(/\s/g,'')}.`);pool.push(`It has ${f.dbl} double bond${f.dbl===1?'':'s'}, ${f.trp} triple bond${f.trp===1?'':'s'} and ${f.rings} ring${f.rings===1?'':'s'}.`)}
-  ws.slice(2,4).forEach(s=>pool.push('More detail: '+s));
+  ws.slice(2,4).forEach(s=>pool.push({k:'More detail',t:s}));
  }
- return pool.slice(0,HMAX)}
+
+ const wd=t=>new Set(((typeof t==='string'?t:t.t).toLowerCase().match(/[a-z0-9]{4,}/g))||[]),out=[];
+ pool.forEach(h=>{const a=wd(h);if(!a.size||typeof h==='object'&&h.gone!==undefined){out.push(h);return}const dup=out.some(o=>{if(typeof o==='object'&&o.gone!==undefined)return false;const bset=wd(o);let n=0;a.forEach(w=>{if(bset.has(w))n++});return n/Math.min(a.size,bset.size)>.7});if(!dup)out.push(h)});
+ return out.slice(0,HMAX)}
 function hintPaint(){const L=$('hl');if(!L)return;
- const SH=HN+HF;L.innerHTML=HP.slice(0,SH).map((h,i)=>`<li><b>Hint ${i+1}</b> ${esc(typeof h==='string'?h:h.t)}</li>`).join('');
+ const SH=HN+HF;L.innerHTML=HP.slice(0,SH).map((h,i)=>`<li><b>Hint ${i+1}${typeof h==='object'&&h.k?' · '+esc(h.k):''}</b> ${esc(typeof h==='string'?h:h.t)}</li>`).join('');
  const b=$('stuck');if(!b)return;
  if(answered||SH>=HP.length){b.disabled=true;b.hidden=answered&&!SH}
  b.textContent=SH?`Another hint (${SH} of ${HP.length} used)`:"I'm stuck";
