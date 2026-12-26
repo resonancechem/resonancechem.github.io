@@ -68,7 +68,8 @@
         ['Zn in [Zn(OH<sub>2</sub>)<sub>6</sub>]<sup>2+</sup>', '12', '+2', 'd<sup>10</sup>']] },
       { t: 'call', k: 'Key idea', x: 'Oxidation state is a bookkeeping charge: it tells you the d count. Coordination number is a count of donor atoms: it tells you the geometry. A complex can have CN 6 and oxidation state +2, or CN 4 and +3; the two numbers are independent.' },
       { t: 'h', x: 'Counting donor atoms for CN' },
-      { t: 'p', x: `Count <b>donor atoms</b>, not ligands. Each monodentate ligand (NH<sub>3</sub>, Cl<sup>\u2212</sup>) contributes one; a bidentate ligand like en or oxalate contributes two. So [Co(en)<sub>3</sub>]<sup>3+</sup> has three ligands but CN = 6.${c(1)}` }
+      { t: 'p', x: `Count <b>donor atoms</b>, not ligands. Each monodentate ligand (NH<sub>3</sub>, Cl<sup>\u2212</sup>) contributes one; a bidentate ligand like en or oxalate contributes two. So [Co(en)<sub>3</sub>]<sup>3+</sup> has three ligands but CN = 6.${c(1)}` },
+      { t: 'call', k: 'Key idea', x: 'Oxidation state = the charge the metal would have if every ligand left with its electrons. Add up the ligand charges, then choose the metal charge that makes the total equal the complex charge: [Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup> has neutral NH<sub>3</sub>, so Co is +3; [Fe(CN)<sub>6</sub>]<sup>4\u2212</sup> has six CN<sup>\u2212</sup> (\u22126), so Fe is +2. The d count is the group number minus the oxidation state (Fe: 8 \u2212 2 = 6).' }
     ],
     ex: [
       { q: 'Name K<sub>2</sub>[Ni(CN)<sub>4</sub>] and give the d count of nickel.', steps: ['Two K<sup>+</sup> means the complex is 2\u2212. Four CN<sup>\u2212</sup> contribute \u22124, so Ni = +2.', 'The complex is an anion, so the metal ends in -ate: nickelate(II). Ligand: cyanido with prefix tetra.', 'Nickel is group 10, so d count = 10 \u2212 2 = 8.'], a: 'Potassium tetracyanidonickelate(II); Ni<sup>2+</sup> is d<sup>8</sup>.' },

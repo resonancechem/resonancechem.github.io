@@ -229,7 +229,7 @@
         'It uses up more sample and effort: each sample needs its own calibration. It is therefore used when the matrix is complex or varies from sample to sample.',
         'Extrapolating means the uncertainty is larger than for an interpolated result; use at least four points, spaced so that the largest addition is about 2 to 3 times the expected amount.'] },
       { t: 'call', k: 'Watch out', x: 'Plot against the <b>concentration added to the final solution</b>, not the volume of standard added, and remember to multiply by the dilution factor at the end.' },
-      { t: 'call', k: 'Key idea', x: 'Spike the sample itself so the matrix is the same everywhere. The unknown is the x-intercept (as a positive number): c<sub>x</sub> = b/m, corrected for dilution.' }
+      { t: 'call', k: 'Key idea', x: 'Spike the sample itself so the matrix is the same everywhere. The line crosses the x-axis at \u2212b/m (a negative number); the unknown concentration is its magnitude, c<sub>x</sub> = b/m = |x-intercept|, corrected for dilution.' }
     ],
     ex: [
       { q: 'A standard-additions line is y = 0.520x + 0.130 (x in mg/L added in the final solution). What is the analyte concentration in the diluted sample?', steps: ['c = b/m = 0.130/0.520 = 0.250 mg/L.'], a: '0.250 mg/L in the final solution.' },

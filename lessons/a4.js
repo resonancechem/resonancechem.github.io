@@ -52,7 +52,7 @@
         '<b>Peak width</b>: w at the baseline (w = 4\u03c3) or w<sub>1/2</sub> at half height (w<sub>1/2</sub> = 2.355\u03c3).'] },
       { t: 'h', x: 'Retention factor, k' },
       { t: 'eq', x: 'k = (tR \u2212 tM) / tM = t\u2032R / tM = time in stationary phase / time in mobile phase' },
-      { t: 'p', x: `Every molecule spends t<sub>M</sub> in the mobile phase, and an extra t\u2032<sub>R</sub> stuck to the stationary phase, so tR = (1 + k) tM, and k is the time spent in the stationary phase divided by the time in the mobile phase.${c(2)} It does not depend on flow rate or column length. A good working range is about 2 &lt; k &lt; 10: below 1 to 2, peaks crowd near t<sub>M</sub> and cannot separate; above 10, runs become long and peaks broad.` },
+      { t: 'p', x: `Every molecule spends t<sub>M</sub> in the mobile phase, and an extra t\u2032<sub>R</sub> stuck to the stationary phase, so tR = (1 + k) tM, and k is the time spent in the stationary phase divided by the time in the mobile phase.${c(2)} It does not depend on flow rate or column length. A good working range is about 1 &lt; k &lt; 10 (2 to 5 is a comfortable target): below 1, peaks crowd near t<sub>M</sub> and cannot separate; above 10, runs become long and peaks broad.` },
       { t: 'fig', svg: figTime, cap: '<b>Figure 2.</b> Retention time split into time in the mobile phase and the stationary phase. The ratio is the retention factor.' },
       { t: 'h', x: 'Selectivity, \u03b1' },
       { t: 'eq', x: '\u03b1 = k\u2082 / k\u2081 = (tR2 \u2212 tM) / (tR1 \u2212 tM)       (\u03b1 \u2265 1)' },
@@ -112,7 +112,7 @@
       { t: 'ul', items: [
         '<b>Efficiency (\u221aN):</b> add plates with a longer column or smaller particles. But R<sub>s</sub> grows only as \u221aN, so doubling resolution needs four times the plates.',
         '<b>Selectivity ((\u03b1 \u2212 1)/\u03b1):</b> change the chemistry. This is by far the most powerful knob: raising \u03b1 from 1.05 to 1.10 roughly doubles resolution without any extra plates.',
-        '<b>Retention (k/(1 + k)):</b> increase k up to about 5 (a working target is k = 2 to 10); beyond that the factor barely changes (k = 5: 0.83; k = 20: 0.95) while the run gets much longer.'] },
+        '<b>Retention (k/(1 + k)):</b> increase k up to about 5 (a working range is 1 < k < 10); beyond that the factor barely changes (k = 5: 0.83; k = 20: 0.95) while the run gets much longer.'] },
       { t: 'fig', svg: figNRs, cap: '<b>Figure 2.</b> Resolution rises with \u221aN. Quadrupling the plates (2,500 to 10,000, highlighted) doubles resolution; the next doubling to 20,000 gives only a further 41%.' },
       { t: 'p', x: `<b>How many plates do you need?</b> Rearranged for baseline resolution, N = 16 R<sub>s</sub><sup>2</sup> (\u03b1/(\u03b1 \u2212 1))<sup>2</sup> ((1 + k)/k)<sup>2</sup>. For R<sub>s</sub> = 1.5, \u03b1 = 1.05, k = 5: N = 16 \u00d7 2.25 \u00d7 441 \u00d7 1.44 = 22,900 plates. At \u03b1 = 1.10 (everything else the same), the requirement falls to 6,300 plates, about 3.6 times fewer: it is cheaper to change the chemistry than the column.` },
       { t: 'call', k: 'Key idea', x: 'R<sub>s</sub> \u2265 1.5 for baseline separation. Retention (k) gets peaks off the dead time, selectivity (\u03b1) separates them, and efficiency (N) narrows them. Fix \u03b1 first.' }

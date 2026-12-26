@@ -174,10 +174,11 @@
       { t: 'h', x: 'Confidence intervals: from s to a statement about \u03bc' },
       { t: 'p', x: `You rarely know \u03c3; you have s from a small n. A <b>confidence interval</b> uses Student\u2019s <i>t</i> to account for that:${c(4)}` },
       { t: 'eq', x: '\u03bc  =  x\u0304  \u00b1  t s / \u221an' },
-      { t: 'tbl', head: ['Degrees of freedom (n \u2212 1)', '1', '2', '3', '4', '5', '6', '9', '15'], rows: [
-        ['t (90%)', '6.314', '2.920', '2.353', '2.132', '2.015', '1.943', '1.833', '1.753'],
-        ['t (95%)', '12.706', '4.303', '3.182', '2.776', '2.571', '2.447', '2.262', '2.131'],
-        ['t (99%)', '63.657', '9.925', '5.841', '4.604', '4.032', '3.707', '3.250', '2.947']] },
+      { t: 'tbl', head: ['Degrees of freedom (n \u2212 1)', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '15', '20'], rows: [
+        ['t (90%)', '6.314', '2.920', '2.353', '2.132', '2.015', '1.943', '1.895', '1.860', '1.833', '1.812', '1.753', '1.725'],
+        ['t (95%)', '12.706', '4.303', '3.182', '2.776', '2.571', '2.447', '2.365', '2.306', '2.262', '2.228', '2.131', '2.086'],
+        ['t (99%)', '63.657', '9.925', '5.841', '4.604', '4.032', '3.707', '3.499', '3.355', '3.250', '3.169', '2.947', '2.845']] },
+      { t: 'call', k: 'Key idea', x: 'Reporting: quote s to two significant figures at most, and round the mean and the confidence interval to the same decimal place as the interval\u2019s first significant digit. For the example above, 10.10 \u00b1 0.20 (not 10.1000 \u00b1 0.1963). Keep extra digits in the calculation and round only at the end.' },
       { t: 'p', x: `A 95% confidence interval is a statement about the <i>method</i>: if you repeated the experiment many times and built an interval each time, 95% of the intervals would contain the true mean. A bigger t (more confidence or fewer replicates) gives a wider interval. Read the result as “μ lies within x̄ ± ts/√n”.` },
       { t: 'fig', svg: figCIn, cap: '<b>Figure 2.</b> How the 95% interval shrinks with the number of replicates n (bars labeled by n; half-width = t/\u221an, in units of s). Going from n = 2 to n = 4 helps a great deal; from n = 8 to n = 10 hardly at all.' },
       { t: 'call', k: 'Key idea', x: 'Quote a result as x\u0304 \u00b1 ts/\u221an (with n and the confidence level). Quadrupling n only halves the s/\u221an term, so the returns diminish.' }

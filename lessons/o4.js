@@ -42,7 +42,7 @@
   LT['alkene.mk'] = {
     title: 'Markovnikov additions: HX, hydration and ether formation',
     lead: 'The C=C double bond is a small, accessible pocket of electrons, and acids love it. When H\u2013X, water or an alcohol adds across an alkene under acidic conditions, the same pattern appears every time: the proton goes on one carbon, a carbocation forms on the other, and the nucleophile lands on that carbocation. Learn why, and every Markovnikov reaction becomes one story.',
-    goals: ['Draw the two-step mechanism of HX addition to an alkene.', 'Predict the regiochemistry (Markovnikov) and explain it using carbocation stability.', 'Give the product of acid-catalysed hydration, alkoxymercuration and oxymercuration-demercuration.', 'Recognise when a carbocation rearrangement can interfere.'],
+    goals: ['Draw the two-step mechanism of HX addition to an alkene.', 'Predict the regiochemistry (Markovnikov) and explain it using carbocation stability (more substituted cations are more stable; a later lesson in this unit covers why in depth).', 'Give the product of acid-catalysed hydration, alkoxymercuration and oxymercuration-demercuration.', 'Recognise when a carbocation rearrangement can interfere.'],
     body: [
       { t: 'h', x: 'The alkene as a nucleophile' },
       { t: 'p', x: `A \u03c0 bond is weaker than a \u03c3 bond and its electrons sit above and below the molecular plane, exposed to approaching electrophiles. In a typical <b>electrophilic addition</b> the \u03c0 electrons attack an electrophile (here H<sup>+</sup>), the \u03c0 bond is replaced by two new \u03c3 bonds, and the net result is that one \u03c0 bond becomes two \u03c3 bonds (an exothermic exchange).${c(1)}` },

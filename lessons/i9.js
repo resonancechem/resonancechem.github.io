@@ -68,7 +68,8 @@
         '<b>Charged complexes:</b> adjust the count. [Mn(CO)<sub>6</sub>]<sup>+</sup>: 7 + 12 \u2212 1 = 18; [Fe(CO)<sub>4</sub>]<sup>2\u2212</sup>: 8 + 8 + 2 = 18; [Co(CO)<sub>4</sub>]<sup>\u2212</sup>: 9 + 8 + 1 = 18.',
         '<b>16-electron square-planar d<sup>8</sup> complexes</b> (Rh(I), Ir(I), Pd(II), Pt(II)) are stable and common: Vaska\u2019s complex IrCl(CO)(PPh<sub>3</sub>)<sub>2</sub> (9 + 1 + 2 + 4 = 16, Ir(I)), Wilkinson\u2019s catalyst RhCl(PPh<sub>3</sub>)<sub>3</sub> (9 + 1 + 6 = 16), Zeise\u2019s salt. The empty p<sub>z</sub> orbital is high in energy, so the extra two electrons are not needed. These are the catalysts in the next two lessons.',
         '<b>Early metals and bulky ligands</b> often stay below 18 (Ti, Zr, lanthanides). The rule works best for the middle of the d block with \u03c0-acid ligands.'] },
-      { t: 'call', k: 'Key idea', x: '18-electron complexes are coordinatively saturated: they react by losing a ligand first (dissociatively). 16-electron complexes have a vacant site: they react by adding a ligand (associatively). This is why catalytic cycles alternate between 16 and 18 electrons.' }
+      { t: 'call', k: 'Key idea', x: '18-electron complexes are coordinatively saturated: they react by losing a ligand first (dissociatively). 16-electron complexes have a vacant site: they react by adding a ligand (associatively). This is why catalytic cycles alternate between 16 and 18 electrons.' },
+      { t: 'tbl', head: ['Group', '3', '4', '5', '6', '7', '8', '9', '10', '11'], rows: [['Metals (period 4)', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu'], ['Valence electrons (neutral atom)', '3', '4', '5', '6', '7', '8', '9', '10', '11']] }
     ],
     ex: [
       { q: 'Count the electrons in Mn(CO)<sub>5</sub>CH<sub>3</sub> and decide whether it is stable.', steps: ['Mn is group 7: 7.', '5 CO: 10. CH<sub>3</sub> (X, neutral method): 1.'], a: '7 + 10 + 1 = 18. It is a stable 18-electron complex.' },
@@ -126,7 +127,11 @@
         ['<i>trans</i>-M(CO)<sub>2</sub>L<sub>4</sub>', 'D<sub>4h</sub>', '1'],
         ['<i>fac</i>-M(CO)<sub>3</sub>L<sub>3</sub>', 'C<sub>3v</sub>', '2 (A<sub>1</sub> + E)'],
         ['<i>mer</i>-M(CO)<sub>3</sub>L<sub>3</sub>', 'C<sub>2v</sub>', '3']] },
-      { t: 'p', x: 'The \u201cone band\u201d rule for high-symmetry species follows from the same group-theory reduction you used for orbital SALCs: treat the CO stretches as a basis set, reduce, and see which irreducible representations transform like x, y or z.' },
+      { t: 'p', x: 'The \u201cone band\u201d rule for high-symmetry species follows from the same group-theory reduction you used for orbital SALCs: treat the CO stretches as a basis set, reduce, and see which irreducible representations transform like x, y or z. Here are the two reductions written out. In each, the number in a column is how many C\u2013O bonds stay in place (are unshifted) under that operation.' },
+      { t: 'tbl', head: ['Complex', 'Characters of the six or five C\u2013O stretches', 'Reduction', 'IR bands'], rows: [
+        ['Cr(CO)<sub>6</sub> (O<sub>h</sub>), classes E, 8C<sub>3</sub>, 6C<sub>2</sub>, 6C<sub>4</sub>, 3C<sub>2</sub>, i, 6S<sub>4</sub>, 8S<sub>6</sub>, 3\u03c3<sub>h</sub>, 6\u03c3<sub>d</sub>', '6, 0, 0, 2, 2, 0, 0, 0, 4, 2', 'A<sub>1g</sub> + E<sub>g</sub> + T<sub>1u</sub>', '1 (only T<sub>1u</sub> transforms like x, y, z)'],
+        ['Fe(CO)<sub>5</sub> (D<sub>3h</sub>), classes E, 2C<sub>3</sub>, 3C<sub>2</sub>, \u03c3<sub>h</sub>, 2S<sub>3</sub>, 3\u03c3<sub>v</sub>', '5, 2, 1, 3, 0, 3', '2A<sub>1</sub>\u2032 + E\u2032 + A<sub>2</sub>\u2033', '2 (E\u2032 like x, y and A<sub>2</sub>\u2033 like z; the two A<sub>1</sub>\u2032 are IR inactive)']] },
+      { t: 'p', x: 'To see how the D<sub>3h</sub> row works, use the reduction formula from the symmetry unit: n = (1/h) \u03a3 (class size \u00d7 \u03c7<sub>red</sub> \u00d7 \u03c7<sub>irrep</sub>), with h = 12. For A<sub>1</sub>\u2032 (all characters 1): (5 + 2\u00b72 + 3\u00b71 + 3 + 0 + 3\u00b73)/12 = 2. For A<sub>2</sub>\u2033 (1, 1, \u22121, \u22121, \u22121, 1): (5 + 4 \u2212 3 \u2212 3 \u2212 0 + 9)/12 = 1.' },
       { t: 'call', k: 'Watch out', x: 'More bands than expected can come from a mixture of isomers, or from solid-state effects. And do not confuse a low \u03bd(CO) with a <i>weak</i> C\u2013O bond \u201cbecause of CO leaving\u201d: it indicates strong M\u2013C bonding. Also, CO as a strong-field ligand is a \u03c0-acid effect: back-donation lowers the t<sub>2g</sub> level and enlarges \u0394.' }
     ],
     ex: [
