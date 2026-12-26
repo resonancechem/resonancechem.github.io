@@ -28,6 +28,7 @@
       if (o.sub) b += T(cx, pt + H + 38, o.sub[i], { s: 12, f: MUT });
     });
     if (o.ylabel) b += `<text transform="translate(14 ${pt + H / 2}) rotate(-90)" font-size="16" fill="${MUT}" text-anchor="middle">${o.ylabel}</text>`;
+    if (o.ref) { const ry = pt + H - H * (o.ref.v - ymin) / (ymax - ymin); b += L(pl, ry, w - pr, ry, { c: INK, w: 1.6, d: '7 4' }) + T(w - pr - 4, ry - 6, o.ref.t, { a: 'end', s: 11, f: INK, i: 1 }); }
     if (ymin > 0) b += T(w - pr, pt - 10, 'axis starts at ' + ymin, { a: 'end', s: 11, f: MUT, i: 1 });
     return svg(w, h, b, o.label || 'Bar chart');
   }
