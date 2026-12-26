@@ -52,7 +52,7 @@
         '<b>Peak width</b>: w at the baseline (w = 4\u03c3) or w<sub>1/2</sub> at half height (w<sub>1/2</sub> = 2.355\u03c3).'] },
       { t: 'h', x: 'Retention factor, k' },
       { t: 'eq', x: 'k = (tR \u2212 tM) / tM = t\u2032R / tM = time in stationary phase / time in mobile phase' },
-      { t: 'p', x: `Every molecule spends t<sub>M</sub> in the mobile phase, and an extra t\u2032<sub>R</sub> stuck to the stationary phase, so k tells you how many times longer a compound is retained than an unretained one.${c(2)} It does not depend on flow rate or column length. A good working range is 1 &lt; k &lt; 10: below 1, peaks crowd near t<sub>M</sub> and cannot separate; above 10, runs become long and peaks broad.` },
+      { t: 'p', x: `Every molecule spends t<sub>M</sub> in the mobile phase, and an extra t\u2032<sub>R</sub> stuck to the stationary phase, so tR = (1 + k) tM, and k is the time spent in the stationary phase divided by the time in the mobile phase.${c(2)} It does not depend on flow rate or column length. A good working range is about 2 &lt; k &lt; 10: below 1 to 2, peaks crowd near t<sub>M</sub> and cannot separate; above 10, runs become long and peaks broad.` },
       { t: 'fig', svg: figTime, cap: '<b>Figure 2.</b> Retention time split into time in the mobile phase and the stationary phase. The ratio is the retention factor.' },
       { t: 'h', x: 'Selectivity, \u03b1' },
       { t: 'eq', x: '\u03b1 = k\u2082 / k\u2081 = (tR2 \u2212 tM) / (tR1 \u2212 tM)       (\u03b1 \u2265 1)' },
@@ -63,7 +63,7 @@
     ex: [
       { q: 'An unretained compound emerges at 1.20 min, and an analyte at 7.80 min. What is k?', steps: ['t\u2032<sub>R</sub> = 7.80 \u2212 1.20 = 6.60 min.', 'k = 6.60/1.20 = 5.50.'], a: 'k = 5.50' },
       { q: 'A second analyte elutes at 8.60 min on the same column. What is \u03b1 relative to the first?', steps: ['k<sub>2</sub> = (8.60 \u2212 1.20)/1.20 = 6.17.', '\u03b1 = 6.17/5.50.'], a: '\u03b1 = 1.12' },
-      { q: 'Two compounds have \u03b1 = 1.00 on a column. Can they be resolved by making the column longer?', steps: ['\u03b1 = 1 means identical retention (the peaks have the same t<sub>R</sub>).', 'A longer column spreads peaks equally and cannot separate them.'], a: 'No. A different stationary or mobile phase is needed.' }
+      { q: 'Two compounds have \u03b1 = 1.00 on a column. Can they be resolved by making the column longer?', steps: ['\u03b1 = 1 means the two peaks have the same retention.', 'A longer column delays both equally, so they still overlap.'], a: 'No. A different stationary or mobile phase is needed.' }
     ],
     mistakes: ['Measuring t<sub>R</sub> from the start of a peak instead of its maximum.', 'Forgetting to subtract t<sub>M</sub> in k and \u03b1.', 'Putting the less-retained peak on top in \u03b1.', 'Thinking k depends on flow rate (it does not; t<sub>R</sub> does).', 'Trying to fix \u03b1 = 1 with more plates.'],
     check: [
@@ -89,9 +89,9 @@
     s += panel(10, 8, 200, 170, 0.3, 'Rs = 0.75');
     s += panel(220, 8, 200, 170, 0.4, 'Rs = 1.0');
     s += panel(430, 8, 200, 170, 0.6, 'Rs = 1.5');
-    return F.svg(w, h, s, 'Three pairs of peaks drawn with the same width: at resolution 0.75 they overlap into a lump, at 1.0 they touch with a small overlap, and at 1.5 they are separated to the baseline');
+    return F.svg(w, h, s, 'Three pairs of peaks drawn with the same width: at resolution 0.75 they overlap with a deep valley, at 1.0 they overlap with a shallow valley, and at 1.5 they are separated to the baseline');
   })();
-  const figNRs = F.bars([1.0, 1.41, 2.0, 2.83], ['N = 2,500', 'N = 5,000', 'N = 10,000', 'N = 20,000'], { ymax: 3, ticks: 3, dec: 0, vdec: 2, ylabel: 'relative resolution (Rs)', hi: [2], label: 'Bar chart of relative resolution against plate number: 1.00 at 2,500 plates, 1.41 at 5,000, 2.00 at 10,000, and 2.83 at 20,000; resolution grows with the square root of N' });
+  const figNRs = F.bars([1.0, 1.41, 2.0, 2.83], ['N = 2,500', 'N = 5,000', 'N = 10,000', 'N = 20,000'], { ymax: 3, ticks: 3, dec: 0, vdec: 2, ylabel: 'Rs relative to N = 2,500 (= 1)', hi: [2], label: 'Bar chart of relative resolution against plate number: 1.00 at 2,500 plates, 1.41 at 5,000, 2.00 at 10,000, and 2.83 at 20,000; resolution grows with the square root of N' });
   LT['a4.ef'] = {
     title: 'Efficiency and resolution',
     lead: 'Retention (k) and selectivity (\u03b1) decide where peaks <i>sit</i>. Efficiency decides how <i>wide</i> they are. Resolution combines all three into one number: can you tell the two peaks apart? The famous resolution equation shows exactly which dial to turn, and how much it buys you.',
@@ -103,18 +103,18 @@
       { t: 'p', x: `<b>H</b> is the plate height (length of column per plate); a smaller H is a better column. For a peak at t<sub>R</sub> = 7.80 min with w = 0.40 min on a 25.0 cm column: N = 16 (7.80/0.40)<sup>2</sup> = 6,084 plates and H = 250 mm/6,084 = 0.041 mm = 41 \u00b5m.` },
       { t: 'h', x: 'Resolution' },
       { t: 'eq', x: 'Rs = 2 (tR2 \u2212 tR1) / (w1 + w2)  =  \u0394tR / average peak width' },
-      { t: 'p', x: `Resolution measures how far apart two peaks are in units of their width. R<sub>s</sub> = 1.5 is the usual criterion for <b>baseline resolution</b> (the peaks overlap by about 0.1%); R<sub>s</sub> = 1.0 gives about 2% overlap, adequate only for rough work.${c(2)}` },
-      { t: 'fig', svg: figRs, cap: '<b>Figure 1.</b> The same two peaks at three resolutions. At 0.75 they merge into a lump; at 1.0 there is a shallow valley; at 1.5 they reach the baseline.' },
+      { t: 'p', x: `Resolution measures how far apart two peaks are in units of their width. R<sub>s</sub> = 1.5 is the usual criterion for <b>baseline resolution</b> (for equal-size peaks, an overlap of about 0.1%); R<sub>s</sub> = 1.0 gives about 2% overlap, adequate only for rough work.${c(2)}` },
+      { t: 'fig', svg: figRs, cap: '<b>Figure 1.</b> The same two peaks at three resolutions. At 0.75 there is a deep valley; at 1.0 a shallow one; at 1.5 they reach the baseline.' },
       { t: 'p', x: `<b>Example:</b> peaks at 7.80 and 8.60 min with widths 0.40 and 0.44 min: R<sub>s</sub> = 2(0.80)/(0.84) = 1.90. Baseline resolved.` },
       { t: 'h', x: 'The resolution equation' },
       { t: 'eq', x: 'Rs = (\u221aN / 4) \u00b7 ((\u03b1 \u2212 1) / \u03b1) \u00b7 (k / (1 + k))' },
-      { t: 'p', x: `Three factors, three knobs:${c(3)}` },
+      { t: 'p', x: `Here k is the retention factor of the later peak (or the average of the pair). Three factors, three knobs:${c(3)}` },
       { t: 'ul', items: [
         '<b>Efficiency (\u221aN):</b> add plates with a longer column or smaller particles. But R<sub>s</sub> grows only as \u221aN, so doubling resolution needs four times the plates.',
         '<b>Selectivity ((\u03b1 \u2212 1)/\u03b1):</b> change the chemistry. This is by far the most powerful knob: raising \u03b1 from 1.05 to 1.10 roughly doubles resolution without any extra plates.',
-        '<b>Retention (k/(1 + k)):</b> increase k up to about 5; beyond that the factor barely changes (k = 5: 0.83; k = 20: 0.95) while the run gets much longer.'] },
-      { t: 'fig', svg: figNRs, cap: '<b>Figure 2.</b> Resolution rises with \u221aN. Quadrupling the plates (2,500 to 10,000) doubles resolution; the next doubling to 20,000 gives only a further 41%.' },
-      { t: 'p', x: `<b>How many plates do you need?</b> Rearranged for baseline resolution, N = 16 R<sub>s</sub><sup>2</sup> (\u03b1/(\u03b1 \u2212 1))<sup>2</sup> ((1 + k)/k)<sup>2</sup>. For R<sub>s</sub> = 1.5, \u03b1 = 1.05, k = 5: N = 16 \u00d7 2.25 \u00d7 441 \u00d7 1.44 = 22,900 plates. At \u03b1 = 1.10 (everything else the same), the requirement falls to 5,900 plates: it is cheaper to change the chemistry than the column.` },
+        '<b>Retention (k/(1 + k)):</b> increase k up to about 5 (a working target is k = 2 to 10); beyond that the factor barely changes (k = 5: 0.83; k = 20: 0.95) while the run gets much longer.'] },
+      { t: 'fig', svg: figNRs, cap: '<b>Figure 2.</b> Resolution rises with \u221aN. Quadrupling the plates (2,500 to 10,000, highlighted) doubles resolution; the next doubling to 20,000 gives only a further 41%.' },
+      { t: 'p', x: `<b>How many plates do you need?</b> Rearranged for baseline resolution, N = 16 R<sub>s</sub><sup>2</sup> (\u03b1/(\u03b1 \u2212 1))<sup>2</sup> ((1 + k)/k)<sup>2</sup>. For R<sub>s</sub> = 1.5, \u03b1 = 1.05, k = 5: N = 16 \u00d7 2.25 \u00d7 441 \u00d7 1.44 = 22,900 plates. At \u03b1 = 1.10 (everything else the same), the requirement falls to 6,300 plates, about 3.6 times fewer: it is cheaper to change the chemistry than the column.` },
       { t: 'call', k: 'Key idea', x: 'R<sub>s</sub> \u2265 1.5 for baseline separation. Retention (k) gets peaks off the dead time, selectivity (\u03b1) separates them, and efficiency (N) narrows them. Fix \u03b1 first.' }
     ],
     ex: [
@@ -156,7 +156,7 @@
       { t: 'eq', x: 'H = A + B/u + C u' },
       { t: 'ul', items: [
         '<b>A: multiple paths (eddy diffusion).</b> Molecules take paths of different lengths around packed particles, so some arrive early and some late. A depends on particle size and packing quality (A \u2248 2\u03bbd<sub>p</sub>) and <i>does not depend on flow</i>. An open tubular capillary column has no packing, so A = 0.',
-        '<b>B/u: longitudinal diffusion.</b> The band spreads by diffusion along the column axis, in all directions from its center. The slower the flow, the more time there is for it to spread, so this term is large at low velocity and falls as 1/u. B is proportional to the diffusion coefficient of the solute in the mobile phase, so it is much larger in a gas than in a liquid.',
+        '<b>B/u: longitudinal diffusion.</b> The band spreads by diffusion along the column axis, in both directions from its center. The slower the flow, the more time there is for it to spread, so this term is large at low velocity and falls as 1/u. B is proportional to the diffusion coefficient of the solute in the mobile phase, so it is much larger in a gas than in a liquid.',
         '<b>Cu: mass transfer between phases.</b> A molecule has to diffuse into and out of the stationary phase. At high flow, the mobile phase carries some molecules ahead before others have time to catch up, so the band spreads. C grows with the <i>square</i> of the particle size (or film thickness) and falls with faster diffusion.'] },
       { t: 'p', x: `The terms were first combined by van Deemter and co-workers in 1956.${c(4)} Adding them gives a curve with a minimum.` },
       { t: 'fig', svg: figVD, cap: '<b>Figure 1.</b> Illustrative values A = 5 \u00b5m, B = 10 \u00b5m\u00b7mm/s, C = 2.5 \u00b5m\u00b7s/mm. At low velocity diffusion (B/u) dominates; at high velocity mass transfer (Cu) dominates. The minimum is where the two are equal in size.' },
@@ -174,10 +174,10 @@
       { q: 'What is H at 6.0 mm/s, and how many plates does a 25.0 cm column give?', steps: ['H = 5 + 10/6 + 2.5 \u00d7 6 = 5 + 1.67 + 15 = 21.7 \u00b5m.', 'N = 250,000 \u00b5m/21.7 \u00b5m.'], a: 'H = 21.7 \u00b5m; N \u2248 11,500' },
       { q: 'Which term gets worse when a mobile-phase flow rate is raised well above the optimum?', steps: ['B/u falls, A is constant, Cu grows.'], a: 'The C (mass transfer) term.' }
     ],
-    mistakes: ['Thinking A depends on flow rate.', 'Forgetting the B term is negligible at high flow and the C term at low flow.', 'Using the optimum of one column for another with different particles.', 'Thinking smaller particles have no costs (pressure rises sharply).', 'Reading H as bigger = better (smaller H means more plates).'],
+    mistakes: ['Thinking A depends on flow rate.', 'Forgetting that B/u dominates at low flow and Cu at high flow.', 'Using the optimum of one column for another with different particles.', 'Thinking smaller particles have no costs (pressure rises sharply).', 'Reading H as bigger = better (smaller H means more plates).'],
     check: [
       { q: 'Which van Deemter term has no dependence on flow velocity?', a: 'A (multiple path/eddy diffusion).' },
-      { q: 'Why does an open tubular GC column give such high efficiency?', a: 'There is no packing, so A = 0 and the diffusion paths are short.' },
+      { q: 'Why does an open tubular GC column give such high efficiency?', a: 'There is no packing, so A = 0 and the diffusion paths are short; the column is also very long (often 30 m), which adds plates.' },
       { q: 'What is the effect of halving the particle size on the C term?', a: 'It falls by about a factor of four (C \u221d d<sub>p</sub><sup>2</sup>).' }
     ],
     src: [HA, HV, SK, VD]
@@ -188,7 +188,7 @@
   const figRP = F.plot({
     w: 640, h: 280, x: [0, 0.8, 0.2], y: [-0.5, 2.5, 0.5], xf: v => Math.round(v * 100) + '%', yf: v => v.toFixed(1), xl: 'organic modifier in the mobile phase (% methanol)', yl: 'log k',
     curves: [{ f: logk(1.8, 2.8), c: F.ACC2, w: 2.8 }, { f: logk(2.4, 3.2), c: F.ACC, w: 2.8 }],
-    extra: (X, Y) => F.L(X(0.5), Y(-0.5), X(0.5), Y(2.5), { c: F.MUT, w: 1.2, d: '5 4' }) + F.T(X(0.04), Y(logk(1.8, 2.8)(0.04)) - 10, 'more polar solute', { s: 12, a: 'start', w: 700, f: F.ACC2 }) + F.T(X(0.04), Y(logk(2.4, 3.2)(0.04)) - 10, 'less polar solute', { s: 12, a: 'start', w: 700, f: F.ACC }) + F.T(X(0.52), Y(2.3), 'at 50%: k = 2.5 and 6.3', { s: 12, a: 'start', f: F.MUT }),
+    extra: (X, Y) => F.L(X(0.5), Y(-0.5), X(0.5), Y(2.5), { c: F.MUT, w: 1.2, d: '5 4' }) + F.T(X(0.3), Y(logk(1.8, 2.8)(0.3)) - 12, 'more polar solute', { s: 12, a: 'start', w: 700, f: F.ACC2 }) + F.T(X(0.04), Y(logk(2.4, 3.2)(0.04)) - 10, 'less polar solute', { s: 12, a: 'start', w: 700, f: F.ACC }) + F.T(X(0.52), Y(2.3), 'at 50%: polar k = 2.5, less polar 6.3', { s: 12, a: 'start', f: F.MUT }),
     label: 'Retention in reversed-phase HPLC: log k decreases linearly as the percent organic modifier in the mobile phase increases, and the less polar solute is always more retained than the more polar solute'
   });
   const figElute = (() => {
@@ -212,8 +212,8 @@
       { t: 'p', x: `The most widely used mode. The stationary phase is <b>nonpolar</b> (silica with bonded C18 chains) and the mobile phase is <b>polar</b> (water mixed with methanol or acetonitrile). Nonpolar solutes are pushed out of the water and into the C18 layer, so they are retained more; polar solutes stay in the mobile phase and elute first.${c(2)}` },
       { t: 'fig', svg: figElute, cap: '<b>Figure 1.</b> Elution order in reversed-phase HPLC follows polarity: the most polar compound comes out first.' },
       { t: 'p', x: `Retention is controlled by the <b>solvent strength</b>: more organic modifier makes the mobile phase less polar, so solutes prefer it and k falls. Over a useful range log k is nearly linear in the fraction of organic solvent \u03c6:` },
-      { t: 'eq', x: 'log k = log k\u2090 \u2212 S \u03c6' },
-      { t: 'fig', svg: figRP, cap: '<b>Figure 2.</b> Illustrative reversed-phase retention data. Adding 10% more methanol typically cuts k by a factor of 2 to 3. To get a good separation, adjust \u03c6 until 1 &lt; k &lt; 10 for all peaks.' },
+      { t: 'eq', x: 'log k = log kw \u2212 S \u03c6        (kw = k in pure water, S = a constant for the solute)' },
+      { t: 'fig', svg: figRP, cap: '<b>Figure 2.</b> Illustrative reversed-phase retention data. Adding 10% more methanol typically cuts k by a factor of about 2. To get a good separation, adjust \u03c6 until 1 &lt; k &lt; 10 for all peaks.' },
       { t: 'p', x: `If the sample contains compounds with very different polarity, no single \u03c6 works: early peaks crowd together while late peaks take forever. <b>Gradient elution</b> raises the organic fraction during the run, so every peak elutes with a good k and a sharp shape. <b>Isocratic</b> elution (constant composition) is simpler and fine when the sample is a narrow family of compounds.` },
       { t: 'h', x: 'The other modes' },
       { t: 'tbl', head: ['Mode', 'Separates by', 'Stationary phase', 'Typical analytes'], rows: [
@@ -223,12 +223,12 @@
         ['size-exclusion (gel filtration)', 'molecular size (large molecules exit first)', 'porous beads, no chemical interaction', 'polymers, proteins'],
         ['affinity', 'specific binding (like a lock and key)', 'immobilized ligand or antibody', 'one protein from a mixture'],
         ['gas chromatography', 'volatility and interaction with the phase', 'liquid film in a capillary column', 'volatile organics, solvents, fragrances']] },
-      { t: 'p', x: `<b>Ion-exchange</b> columns bind ions of opposite charge and release them as the mobile-phase ionic strength or pH increases. <b>Size-exclusion</b> is unusual: there is no attraction at all; small molecules enter the pores and take a longer path, so large molecules elute <i>first</i>, and everything elutes within one column volume (it cannot exceed t<sub>M</sub> plus the pore volume).${c(3)}` },
-      { t: 'call', k: 'Watch out', x: 'In reversed-phase, "stronger" mobile phase means <i>more organic solvent</i>, which is the opposite of what the words suggest if you think of normal-phase, where strength means more polar solvent. Always ask which phase is polar.' },
+      { t: 'p', x: `<b>Ion-exchange</b> columns bind ions of opposite charge and release them as the ionic strength increases, or as the pH shifts to neutralize the analyte or the resin. <b>Size-exclusion</b> is unusual: there is no attraction at all; small molecules enter the pores and take a longer path, so large molecules elute <i>first</i>, and every solute elutes between the void volume (fully excluded, the largest) and the void volume plus the pore volume (smallest), so the k scale used in other modes does not apply.${c(3)}` },
+      { t: 'call', k: 'Watch out', x: 'In reversed-phase, a stronger mobile phase means less polar (more organic solvent). In normal-phase, stronger means more polar. Always ask which phase is polar.' },
       { t: 'call', k: 'Key idea', x: 'Pick the mode by what makes your analytes different: volatility (GC), hydrophobicity (RP-HPLC), charge (ion-exchange), size (SEC), or a specific binding site (affinity). Tune k with solvent strength.' }
     ],
     ex: [
-      { q: 'A sample contains benzoic acid, toluene and phenol. In reversed-phase HPLC with 50% methanol, predict a likely elution order.', steps: ['Toluene is the most nonpolar (no polar group), so it is retained longest.', 'Phenol and benzoic acid are more polar; at neutral pH benzoic acid is ionized and elutes first.'], a: 'Benzoic acid (ionized), phenol, toluene.' },
+      { q: 'A sample contains benzoic acid, toluene and phenol. In reversed-phase HPLC with 50% methanol buffered at pH 7, predict a likely elution order.', steps: ['Toluene is the most nonpolar (no polar group), so it is retained longest.', 'At pH 7 benzoic acid is ionized, so it is the most polar and elutes first; phenol (neutral) is next.'], a: 'Benzoic acid (ionized), phenol, toluene. (At pH 2.5 benzoic acid is neutral and would elute after phenol.)' },
       { q: 'Retention of an analyte at 40% methanol is k = 12. Using log k falling by 0.3 per 10% added methanol, what is k at 60%?', steps: ['A change of +20% is 2 \u00d7 0.3 = 0.6 in log k.', 'k = 12 \u00d7 10<sup>\u22120.6</sup> = 12 \u00d7 0.251.'], a: 'k \u2248 3.0' },
       { q: 'Which technique would you choose to separate a mixture of proteins by their sizes?', steps: ['Size is the property of interest.'], a: 'Size-exclusion chromatography (largest elute first).' }
     ],
@@ -250,15 +250,15 @@
     s += F.R(460, 86, 14, 60, { f: 'none', c: F.INK, w: 1.6, r: 2 }) + F.T(467, 78, 'detector', { s: 12, w: 700 });
     s += F.L(90, 116, 550, 116, { c: F.MUT, w: 1.4, d: '2 5' });
     const arrow = (x1, x2, y, col, t) => F.L(x1, y, x2, y, { c: col, w: 3 }) + `<path d="M${x2} ${y} l-9 -6 v12 z" fill="${col}"/>` + F.T(x2 + 12, y + 4, t, { s: 12, w: 700, f: col, a: 'start' });
-    s += arrow(100, 240, 170, F.INK, 'EOF: carries everything to the cathode');
-    s += arrow(100, 330, 202, F.ACC, 'cation: EOF + migration, fastest');
-    s += arrow(100, 160, 234, F.ACC2, 'anion: migration opposes EOF, slowest');
+    s += arrow(100, 240, 170, F.INK, 'EOF (and neutral molecules): to the cathode');
+    s += arrow(100, 296, 202, F.ACC, 'cation: EOF + migration, fastest');
+    s += arrow(100, 184, 234, F.ACC2, 'anion: migration opposes EOF, slowest');
     s += F.T(320, 18, 'high voltage across a fused-silica capillary (25 to 30 kV)', { s: 12, f: F.MUT });
     return F.svg(w, h, s, 'Capillary electrophoresis setup: a fused silica capillary connects an inlet vial at the anode and an outlet vial at the cathode with a detector near the outlet; the electroosmotic flow carries everything toward the cathode, cations migrate fastest, neutral species move with the flow, and anions are slowest');
   })();
   const figEph = F.plot(Object.assign({ w: 640, h: 250, x: [0, 8, 1], y: [0, 1.2, 0.5], xl: 'migration time (min)', yl: 'detector signal' }, noY, {
     curves: [{ f: t => 1.0 * gs(t, 2.86, 0.07) + 0.8 * gs(t, 4.0, 0.09) + 0.9 * gs(t, 6.67, 0.14), c: F.ACC, w: 2.8 }],
-    extra: (X, Y) => F.T(X(2.86), Y(1.0) - 8, 'cation', { s: 12, w: 700 }) + F.T(X(4.0), Y(0.8) - 8, 'neutral', { s: 12, w: 700 }) + F.T(X(6.67), Y(0.9) - 8, 'anion', { s: 12, w: 700 }) + F.T(X(0.2), Y(0.55), 'neutrals cannot be separated', { s: 11.5, f: F.MUT, a: 'start' }),
+    extra: (X, Y) => F.T(X(2.86), Y(1.0) - 8, 'cation', { s: 12, w: 700 }) + F.T(X(4.0), Y(0.8) - 8, 'neutral', { s: 12, w: 700 }) + F.T(X(6.67), Y(0.9) - 8, 'anion', { s: 12, w: 700 }),
     label: 'Electropherogram showing three peaks in order of migration: the cation at 2.86 minutes, a neutral marker at 4.0 minutes and the anion at 6.67 minutes'
   }));
   LT['a4.ce'] = {
@@ -274,11 +274,11 @@
       { t: 'h', x: 'Migration order and time' },
       { t: 'eq', x: '\u03bcapp = \u03bcep + \u03bceof        t = Ld Lt / (\u03bcapp V)' },
       { t: 'p', x: `Here L<sub>d</sub> is the length from the inlet to the detector and L<sub>t</sub> the total length. Cations have \u03bc<sub>ep</sub> &gt; 0 (toward the cathode, adding to the EOF) and arrive first. Neutral species move at exactly the EOF and arrive next as one unseparated band. Anions have \u03bc<sub>ep</sub> &lt; 0 (toward the anode, against the EOF) and arrive last, provided the EOF is stronger than their own migration.` },
-      { t: 'fig', svg: figEph, cap: '<b>Figure 2.</b> An electropherogram in migration order: cation, neutral, anion. A neutral marker is often added to measure the EOF.' },
+      { t: 'fig', svg: figEph, cap: '<b>Figure 2.</b> A schematic electropherogram (not to scale) in migration order: cation, neutral, anion. A neutral marker is often added to measure the EOF.' },
       { t: 'p', x: `<b>Numbers:</b> L<sub>t</sub> = 60.0 cm, L<sub>d</sub> = 50.0 cm, V = 25.0 kV, \u03bc<sub>eof</sub> = 5.0 \u00d7 10<sup>\u22124</sup> cm<sup>2</sup>/(V\u00b7s). Neutral: t = (50)(60)/(5.0 \u00d7 10<sup>\u22124</sup> \u00d7 25,000) = 240 s = 4.00 min. A cation with \u03bc<sub>ep</sub> = +2.0 \u00d7 10<sup>\u22124</sup> has \u03bc<sub>app</sub> = 7.0 \u00d7 10<sup>\u22124</sup>, t = 171 s (2.86 min). An anion with \u03bc<sub>ep</sub> = \u22122.0 \u00d7 10<sup>\u22124</sup> has \u03bc<sub>app</sub> = 3.0 \u00d7 10<sup>\u22124</sup>, t = 400 s (6.67 min).` },
       { t: 'h', x: 'Why so many plates?' },
-      { t: 'p', x: `In CE there is no stationary phase and no packing, so there is no A term and no mass-transfer term; the flat EOF profile also avoids the parabolic broadening of pressure-driven flow. The only major source of broadening is longitudinal diffusion, giving N = \u03bc<sub>app</sub>VL<sub>d</sub>/(2DL<sub>t</sub>). For the anion above with D = 1.0 \u00d7 10<sup>\u22125</sup> cm<sup>2</sup>/s: N = (3.0 \u00d7 10<sup>\u22124</sup>)(25,000)(50.0)/(2 \u00d7 1.0 \u00d7 10<sup>\u22125</sup> \u00d7 60.0) = 3.1 \u00d7 10<sup>5</sup> plates. A higher voltage gives more plates (the analyte has less time to diffuse), until Joule heating becomes a problem.${c(3)}` },
-      { t: 'call', k: 'Watch out', x: 'The migration order depends on the EOF. In a capillary with a coated wall or at low pH where the EOF is weak, anions would not reach the detector at the cathode at all. Always check the direction of the EOF.' },
+      { t: 'p', x: `In CE there is no stationary phase and no packing, so there is no A term and no mass-transfer term; the flat EOF profile also avoids the parabolic broadening of pressure-driven flow. In the ideal limit the only source of broadening is longitudinal diffusion (injection-plug length, Joule heating and wall adsorption add to it in practice), giving N = \u03bc<sub>app</sub>VL<sub>d</sub>/(2DL<sub>t</sub>). For the anion above with D = 1.0 \u00d7 10<sup>\u22125</sup> cm<sup>2</sup>/s: N = (3.0 \u00d7 10<sup>\u22124</sup>)(25,000)(50.0)/(2 \u00d7 1.0 \u00d7 10<sup>\u22125</sup> \u00d7 60.0) = 3.1 \u00d7 10<sup>5</sup> plates. A higher voltage gives more plates (the analyte has less time to diffuse), until Joule heating becomes a problem.${c(3)}` },
+      { t: 'call', k: 'Watch out', x: 'The migration order depends on the EOF. In a capillary with a coated wall or at low pH where the EOF is weak, anions may not reach the detector at the cathode at all (if their migration is faster than the EOF). Always check the direction of the EOF.' },
       { t: 'call', k: 'Key idea', x: 'Observed mobility is the sum of electrophoretic mobility and EOF. With normal EOF the order is cations, neutrals, anions. Narrow peaks come from the absence of a stationary phase and the flat flow profile.' }
     ],
     ex: [
