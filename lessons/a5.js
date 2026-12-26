@@ -48,13 +48,13 @@
       { t: 'h', x: 'Where the law fails' },
       { t: 'ul', items: [
         '<b>Stray light.</b> A little light of the wrong wavelength reaches the detector. At high A, where little true light passes, stray light becomes a large fraction of what is measured, and A plateaus.',
-        '<b>Polychromatic light.</b> If the bandwidth spans a region where \u03b5 changes rapidly, the effective \u03b5 depends on concentration. Work at an absorption maximum, where \u03b5 is flat.',
+        '<b>Polychromatic light.</b> If the bandwidth spans a region where \u03b5 changes rapidly, the effective \u03b5 depends on concentration. Work at an absorption maximum, where \u03b5 changes least across the band (so a finite bandwidth averages over a nearly constant \u03b5).',
         '<b>Chemistry.</b> If the absorber associates, dissociates or reacts with the solvent (for example an indicator whose form depends on pH), the species absorbing is not proportional to the total concentration.',
         '<b>High concentration.</b> Above about 10 mM, molecules interact and the refractive index changes.'] },
       { t: 'fig', svg: figStray, cap: '<b>Figure 1.</b> Effect of 1% stray light. At true A = 1 the instrument reads 0.96, but at A = 2 it reads only 1.70, and it can never exceed about 2. A calibration curve bends over and the sensitivity falls.' },
       { t: 'h', x: 'The best absorbance range' },
       { t: 'p', x: `A spectrophotometer has an essentially constant uncertainty in T (electronic noise, here \u00b10.005). A fixed error in T translates into a relative concentration error |\u0394c/c| = 0.434 \u0394T/(T \u00b7 A), which is large when A is very small (the signal is almost P<sub>0</sub>) and large when A is very large (almost no light reaches the detector). The error is smallest at A = 0.434 (T = 36.8%).${c(2)}` },
-      { t: 'fig', svg: figErr, cap: '<b>Figure 2.</b> Dilute or concentrate samples so that A falls between about 0.1 and 1 (some analysts use 0.2 to 0.8). Outside it, either noise or stray light degrades the result.' },
+      { t: 'fig', svg: figErr, cap: '<b>Figure 2.</b> Dilute or concentrate samples so that A falls between about 0.1 and 1 (some analysts use 0.2 to 0.8). Outside it, noise (and at high A, stray light, Figure 1 above) degrades the result.' },
       { t: 'call', k: 'Watch out', x: 'The spectrophotometer measures T. Always convert: %T = 25 means A = 2 \u2212 log 25 = 0.602, not 0.25. Also, A = \u03b5bc holds for a single wavelength and a single absorbing species.' },
       { t: 'call', k: 'Key idea', x: 'A = \u2212log T = \u03b5bc. It is linear in concentration at low to moderate A; aim for 0.1 < A < 1.' }
     ],
@@ -87,10 +87,10 @@
   const figInstr = (() => {
     const w = 640, h = 140; let s = F.defs;
     const box = (x, wd, t1, t2) => F.R(x, 40, wd, 56, { f: F.CARD, c: F.INK, w: 1.5, r: 8 }) + F.T(x + wd / 2, 66, t1, { s: 13, w: 700 }) + F.T(x + wd / 2, 84, t2, { s: 11, f: F.MUT });
-    s += box(14, 96, 'source', 'W lamp, D\u2082 lamp') + box(160, 110, 'monochromator', 'picks one \u03bb') + box(320, 96, 'sample', 'cuvette, b = 1 cm') + box(466, 96, 'detector', 'photodiode or PMT');
+    s += box(10, 100, 'source', 'lamp') + box(160, 114, 'monochromator', 'picks one \u03bb') + box(320, 100, 'sample', 'cuvette') + box(466, 110, 'detector', 'PMT or diode');
     const arr = (x1, x2) => F.L(x1, 68, x2, 68, { c: F.ACC, w: 3 }) + `<path d="M${x2} 68 l-9 -6 v12 z" fill="${F.ACC}"/>`;
     s += arr(112, 158) + arr(272, 318) + arr(418, 464);
-    s += F.T(135, 30, 'P\u2080', { s: 12, w: 700, f: F.ACC }) + F.T(441, 30, 'P', { s: 12, w: 700, f: F.ACC }) + F.T(320, 124, 'the instrument records P/P\u2080 = T for the sample compared with a blank', { s: 12, f: F.MUT, a: 'middle' });
+    s += F.T(295, 30, 'P\u2080', { s: 12, w: 700, f: F.ACC }) + F.T(441, 30, 'P', { s: 12, w: 700, f: F.ACC }) + F.T(320, 124, 'the instrument records P/P\u2080 = T for the sample compared with a blank', { s: 12, f: F.MUT, a: 'middle' });
     return F.svg(w, h, s, 'Block diagram of a spectrophotometer: lamp, monochromator, sample cuvette and detector in a line');
   })();
   LT['a5.ph'] = {
@@ -108,7 +108,7 @@
         ['infrared', '2.5 \u2013 25 \u00b5m (4000 \u2013 400 cm<sup>\u22121</sup>)', 'bonds stretch and bend', 'IR, Raman'],
         ['microwave', 'mm \u2013 cm', 'molecules rotate', 'rotational spectroscopy'],
         ['radio', 'm', 'nuclear spins flip in a magnetic field', 'NMR'],
-        ['X-ray', '0.01 \u2013 10 nm', 'inner-shell electrons are ejected', 'XRF, XRD']] },
+        ['X-ray', '0.01 \u2013 10 nm', 'inner-shell electrons are ejected', 'X-ray fluorescence (XRF)']] },
       { t: 'h', x: 'Color' },
       { t: 'p', x: `A solution that absorbs light of one color looks like its <b>complementary</b> color: a solution that absorbs blue-green around 500 nm looks red; one that absorbs yellow (580 nm) looks violet-blue. A complex whose color is strong has a large \u03b5 at the wavelength absorbed, which is why color-forming reactions are used to make colorless metals measurable (iron with 1,10-phenanthroline, for example, gives an orange-red complex at 510 nm).` },
       { t: 'h', x: 'The spectrophotometer' },
@@ -147,8 +147,8 @@
       t += F.T(x0 + 150, 172, note, { s: 12, f: F.MUT });
       return t;
     };
-    s += panel(10, 'residuals scatter randomly', [0.4, -0.6, 0.9, -0.3, 0.5, -0.7].map(v => v), 'linear model is fine');
-    s += panel(330, 'residuals follow a curve', [0.9, 0.3, -0.5, -0.6, 0.2, 0.9], 'linear model is wrong (curvature)');
+    s += panel(10, 'residuals scatter randomly', [0.4, -0.6, 0.9, -0.4, 0.5, -0.8], 'linear model is fine (residuals vs. concentration)');
+    s += panel(330, 'residuals follow a curve', [0.7, 0.0, -0.7, -0.7, 0.0, 0.7], 'linear model is wrong (curvature)');
     return F.svg(w, h, s, 'Two residual plots: random scatter around zero means a straight line fits, while a U-shaped pattern means the data are curved and a straight line is not appropriate');
   })();
   LT['a5.cc'] = {
@@ -165,7 +165,7 @@
       { t: 'p', x: `which here is 0.0025 AU (n \u2212 2 = 4 degrees of freedom). Uncertainties in slope and intercept follow from it: s<sub>m</sub> = s<sub>y</sub>/\u221aS<sub>xx</sub> = 0.0025/\u221a70.0 = 0.00030, and s<sub>b</sub> = s<sub>y</sub>\u221a(1/n + x\u0304\u00b2/S<sub>xx</sub>) = 0.0018, where S<sub>xx</sub> = \u03a3(x<sub>i</sub> \u2212 x\u0304)\u00b2.${c(3)}` },
       { t: 'h', x: 'Uncertainty in the unknown' },
       { t: 'eq', x: 'sx = (sy / |m|) \u221a[ 1/k + 1/n + (y \u2212 \u0233)\u00b2 / (m\u00b2 S\u2093\u2093) ]' },
-      { t: 'p', x: `With k replicate readings of the unknown, n standards and the mean signal \u0233 of the standards. Here: s<sub>x</sub> = (0.0025/0.0747)\u221a(1/1 + 1/6 + 0.0021) \u2248 0.036 \u00b5M, so c = 4.93 \u00b1 0.04 \u00b5M (1 standard deviation). The uncertainty is smallest when the unknown lies near the center of the standards (the third term is zero at \u0233) and when you average several readings of the unknown (k large). Extrapolating outside the standards is dangerous.` },
+      { t: 'p', x: `With k replicate readings of the unknown, n standards and the mean signal \u0233 of the standards. Here: s<sub>x</sub> = (0.0025/0.0747)\u221a(1/1 + 1/6 + 0.00007) \u2248 0.036 \u00b5M, so c = 4.93 \u00b1 0.04 \u00b5M (1 standard deviation). The uncertainty is smallest when the unknown lies near the center of the standards (the third term is zero at \u0233) and when you average several readings of the unknown (k large). Extrapolating outside the standards is dangerous.` },
       { t: 'h', x: 'Is a line the right model?' },
       { t: 'p', x: `A high correlation coefficient (r<sup>2</sup> &gt; 0.999) can still hide curvature. Plot the residuals: random scatter around zero says the line is fine; a systematic pattern means the model is wrong (for example, absorbance bending over at high concentration).` },
       { t: 'fig', svg: figRes, cap: '<b>Figure 2.</b> Residual plots. The left shows random scatter; the right shows a U-shape, which is the signature of curvature that a straight line cannot describe.' },
@@ -194,7 +194,7 @@
   const figSA = F.plot({
     w: 640, h: 290, x: [-1, 1.5, 0.5], y: [0, 0.7, 0.1], xf: v => v.toFixed(1), yf: v => v.toFixed(1), xl: 'concentration of analyte added to the solution (mg/L)', yl: 'signal',
     curves: [{ f: saf, c: F.ACC, w: 2.4 }],
-    extra: (X, Y) => sam.map((x, i) => `<circle cx="${X(x)}" cy="${Y(say[i])}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>`).join('') + F.L(X(0), Y(0), X(0), Y(0.7), { c: F.INK, w: 1.2 }) + `<circle cx="${X(-0.6203)}" cy="${Y(0)}" r="6" fill="none" stroke="${F.INK}" stroke-width="2"/>` + F.T(X(-0.6203), Y(0) - 14, 'x-intercept = \u22120.620', { s: 12, w: 700 }) + F.T(X(-0.95), Y(0.55), 'the unknown\u2019s concentration', { s: 12, a: 'start', f: F.MUT }) + F.T(X(-0.95), Y(0.5), 'in the cell = 0.620 mg/L', { s: 12, a: 'start', f: F.MUT }) + F.T(X(0.9), Y(0.30), 'y = 0.3245x + 0.2013', { s: 12, a: 'start', w: 700, f: F.ACC }),
+    extra: (X, Y) => sam.map((x, i) => `<circle cx="${X(x)}" cy="${Y(say[i])}" r="5" fill="${F.ACC2}" stroke="${F.INK}"/>`).join('') + F.L(X(0), Y(0), X(0), Y(0.7), { c: F.INK, w: 1.2 }) + `<circle cx="${X(-0.6203)}" cy="${Y(0)}" r="6" fill="none" stroke="${F.INK}" stroke-width="2"/>` + F.T(X(-0.6203), Y(0) - 14, 'x-intercept = \u22120.620', { s: 12, w: 700 }) + F.T(X(-0.95), Y(0.56), 'diluted solution: 0.620 mg/L', { s: 12, a: 'start', f: F.MUT }) + F.T(X(-0.95), Y(0.51), '(\u00d75 = 3.10 mg/L in the sample)', { s: 12, a: 'start', f: F.MUT }) + F.T(X(0.9), Y(0.28), 'y = 0.3245x + 0.2013', { s: 12, a: 'start', w: 700, f: F.ACC }),
     label: 'Standard additions plot of signal against added analyte concentration with four points from 0 to 1.2 mg/L and a line that extrapolates back to an x-intercept of minus 0.620 mg/L'
   });
   const figMat = F.plot({
@@ -210,7 +210,7 @@
     body: [
       { t: 'h', x: 'The problem: matrix effects' },
       { t: 'p', x: `The <b>matrix</b> is everything in the sample except the analyte. It can enhance or suppress the signal (a viscous or salty solution changes nebulization in atomic spectroscopy, an organic component may absorb or quench in fluorescence, ion-suppression in mass spectrometry), so the slope of the calibration in the real sample differs from the slope in clean standards.${c(1)}` },
-      { t: 'fig', svg: figMat, cap: '<b>Figure 1.</b> The same analyte gives a smaller response in the sample matrix (slope 0.3245) than in clean water (slope 0.50). Reading the sample signal off the water curve understates the concentration by about one third.' },
+      { t: 'fig', svg: figMat, cap: '<b>Figure 1.</b> The same analyte gives a smaller response in the sample matrix (slope 0.3245) than in clean water (slope 0.50). Reading the sample signal off the water curve gives 0.40 mg/L instead of the true 0.62 mg/L, an error of about \u221235%.' },
       { t: 'h', x: 'The procedure' },
       { t: 'ol', items: [
         'Take several equal aliquots of the sample.',
@@ -219,7 +219,7 @@
         'Measure the signal of each.',
         'Plot signal against the <b>added</b> concentration (in the final solution) and fit a straight line y = mx + b.',
         'Extrapolate to y = 0: the x-intercept is \u2212b/m, so the analyte concentration in the diluted sample is b/m. Correct for the dilution.'] },
-      { t: 'p', x: `<b>Why it works.</b> The sample solution has signal y = k(c<sub>x</sub> + c<sub>added</sub>), with k the same sensitivity in this matrix. At zero added analyte the signal is kc<sub>x</sub>, i.e. the intercept b = kc<sub>x</sub>; the slope is k. So c<sub>x</sub> = b/m.` },
+      { t: 'p', x: `<b>Why it works.</b> The sample solution has signal y = k(c<sub>x</sub> + c<sub>added</sub>), with k the same sensitivity in this matrix. At zero added analyte the signal is kc<sub>x</sub>, i.e. the intercept b = kc<sub>x</sub>; the slope is k. So c<sub>x</sub>\u2032 = b/m for the diluted solution, and the original sample is c<sub>x</sub> = (dilution factor) \u00d7 c<sub>x</sub>\u2032.` },
       { t: 'p', x: `<b>Worked example.</b> Four 10.00 mL aliquots of a sample are spiked with 0, 1.00, 2.00 and 3.00 mL of a 20.0 mg/L standard and each is diluted to 50.00 mL. The added concentrations in the flasks are 0, 0.400, 0.800, 1.20 mg/L and the signals 0.201, 0.331, 0.462, 0.590. Regression gives y = 0.3245x + 0.2013. The x-intercept is \u22120.2013/0.3245 = \u22120.620, so the diluted sample is 0.620 mg/L and the original sample is 0.620 \u00d7 (50.00/10.00) = 3.10 mg/L (uncertainty about \u00b10.02 mg/L from the regression).${c(2)}` },
       { t: 'fig', svg: figSA, cap: '<b>Figure 2.</b> The standard-additions plot. The line is extrapolated backward to the x-axis; the distance from the origin to the intercept is the analyte already present.' },
       { t: 'h', x: 'Limits of the method' },
@@ -233,10 +233,10 @@
     ],
     ex: [
       { q: 'A standard-additions line is y = 0.520x + 0.130 (x in mg/L added in the final solution). What is the analyte concentration in the diluted sample?', steps: ['c = b/m = 0.130/0.520 = 0.250 mg/L.'], a: '0.250 mg/L in the final solution.' },
-      { q: 'The sample was diluted 10.00 mL to 50.00 mL in the analysis above. What is its concentration in the original sample?', steps: ['Multiply by 50.00/10.00 = 5.'], a: '1.25 mg/L' },
+      { q: 'The sample in the previous question was diluted 10.00 mL to 50.00 mL. What is its concentration in the original sample?', steps: ['Multiply by 50.00/10.00 = 5.'], a: '1.25 mg/L' },
       { q: 'An external calibration with standards in water gives 0.40 mg/L for a sample whose true concentration is 0.62 mg/L. What is the percent error and what is the likely cause?', steps: ['(0.40 \u2212 0.62)/0.62 \u00d7 100 = \u221235%.', 'The matrix suppresses the sensitivity.'], a: '\u221235%; a multiplicative matrix effect' }
     ],
-    mistakes: ['Plotting signal against the volume of standard instead of its concentration in the flask.', 'Forgetting the dilution factor.', 'Not keeping the final volume identical for all aliquots.', 'Reading the intercept at x = 0 (the y-intercept) instead of the x-intercept.', 'Using it to correct for an additive interference.'],
+    mistakes: ['Mixing up volume and concentration units (if you plot against the volume of standard, convert the intercept to concentration).', 'Forgetting the dilution factor.', 'Not keeping the final volume identical for all aliquots.', 'Reading the intercept at x = 0 (the y-intercept) instead of the x-intercept.', 'Using it to correct for an additive interference.'],
     check: [
       { q: 'What does the x-intercept represent?', a: 'The (negative of the) concentration of analyte already in the diluted sample.' },
       { q: 'Why must all solutions have the same final volume?', a: 'So the matrix and its effect on the signal are the same in every solution.' },
@@ -269,7 +269,7 @@
         ['precision', 'how well do repeats agree?', 'RSD of replicates: <b>repeatability</b> (same analyst, same day), <b>intermediate precision</b> (different days or analysts), <b>reproducibility</b> (different labs)'],
         ['selectivity / specificity', 'is the signal due to the analyte alone?', 'analyze blanks and samples with likely interferents added'],
         ['linearity and range', 'over what concentrations is the response proportional?', 'at least 5 standards; residual plot; r<sup>2</sup>'],
-        ['LOD / LOQ', 'what is the smallest amount detected / quantified?', '3s/m and 10s/m from blank or low-level data'],
+        ['LOD / LOQ', 'what is the smallest amount detected / quantified?', '3s/m and 10s/m from blank or low-level data (ICH uses 3.3\u03c3/S and 10\u03c3/S)'],
         ['robustness', 'does a small change in conditions matter?', 'vary pH, temperature, flow rate or reagent slightly']] },
       { t: 'p', x: `Regulatory guidance (for pharmaceuticals, ICH Q2) lists these same parameters and says which are needed for each type of method.${c(1)}` },
       { t: 'h', x: 'Accuracy by spike recovery' },
@@ -277,8 +277,8 @@
       { t: 'eq', x: '% recovery = (found in spiked sample \u2212 found in unspiked sample) / amount added \u00d7 100' },
       { t: 'p', x: `A sample measured 5.20 mg/L; after adding 2.00 mg/L it measured 7.12 mg/L. Recovery = (7.12 \u2212 5.20)/2.00 = 96.0%. Typical acceptance limits are 90 to 110% for trace levels, and tighter at high levels. Low recoveries signal analyte losses or suppression; high ones, contamination or interference.${c(2)}` },
       { t: 'h', x: 'Precision depends on concentration' },
-      { t: 'p', x: `It is harder to be precise at trace level. The empirical <b>Horwitz equation</b> predicts the between-laboratory RSD as RSD<sub>R</sub>(%) = 2<sup>(1 \u2212 0.5 log C)</sup>, with C the concentration as a mass fraction.${c(3)} It gives about 4% at 1%, 16% at 1 ppm, and 45% at 1 ppb. A method whose reproducibility is much worse than this trend should be looked at; one that is much better is probably only measuring within one laboratory.` },
-      { t: 'fig', svg: figHor, cap: '<b>Figure 1.</b> The Horwitz curve. Relative uncertainty rises as the concentration falls, independent of the analyte or method.' },
+      { t: 'p', x: `It is harder to be precise at trace level. The empirical <b>Horwitz equation</b> predicts the between-laboratory RSD as RSD<sub>R</sub>(%) = 2<sup>(1 \u2212 0.5 log C)</sup>, with C the concentration as a mass fraction.${c(3)} It gives about 4% at 1%, 16% at 1 ppm, and 45% at 1 ppb. A method whose reproducibility is much worse than this trend should be looked at.` },
+      { t: 'fig', svg: figHor, cap: '<b>Figure 1.</b> The Horwitz curve. An empirical trend: relative uncertainty rises as the concentration falls. A HorRat (observed/predicted RSD) between about 0.5 and 2 is normally acceptable.' },
       { t: 'h', x: 'Detection limit: what the 3\u03c3 means' },
       { t: 'p', x: `The detection limit is defined from the variation of the blank. A signal 3\u03c3 above the blank mean is rarely produced by a blank alone (about 0.1% of blanks), so such a signal is declared a detection. However, a sample whose true mean sits exactly at the LOD gives a signal above the threshold only about half of the time. The quantification limit, 10\u03c3, is where the relative standard deviation of the measurement is about 10%.${c(4)}` },
       { t: 'fig', svg: figLOD, cap: '<b>Figure 2.</b> Blank, LOD and LOQ. At the LOD the distribution straddles the decision threshold; at the LOQ it is far above it.' },
@@ -288,7 +288,7 @@
     ex: [
       { q: 'A blank sample measures 0.0, and a 5.00 mg/L spike is recovered as 4.62 mg/L. What is the recovery?', steps: ['(4.62 \u2212 0)/5.00 \u00d7 100.'], a: '92.4%' },
       { q: 'Six replicate analyses give a mean of 25.0 mg/L with s = 0.60 mg/L. What is the RSD and does it fit the Horwitz expectation for 25 ppm?', steps: ['RSD = 0.60/25.0 \u00d7 100 = 2.4%.', 'At 25 ppm (C = 2.5 \u00d7 10<sup>\u22125</sup>), 2<sup>(1+2.30)</sup> = 9.9%. The lab value is repeatability, which is normally about half or less of Horwitz.'], a: 'RSD 2.4%, well within the Horwitz value of about 10% (a within-lab figure should be lower).' },
-      { q: 'A method has a blank standard deviation of 0.5 ng/mL-equivalent. What are the LOD and LOQ?', steps: ['LOD = 3 \u00d7 0.5 = 1.5 ng/mL.', 'LOQ = 10 \u00d7 0.5 = 5 ng/mL.'], a: 'LOD 1.5 ng/mL; LOQ 5 ng/mL' }
+      { q: 'A method has a blank standard deviation of 0.5 ng/mL (already converted to concentration units through the slope). What are the LOD and LOQ?', steps: ['LOD = 3 \u00d7 0.5 = 1.5 ng/mL.', 'LOQ = 10 \u00d7 0.5 = 5 ng/mL.'], a: 'LOD 1.5 ng/mL; LOQ 5 ng/mL' }
     ],
     mistakes: ['Calling a precise method accurate (or the reverse).', 'Computing recovery without subtracting the amount in the unspiked sample.', 'Reporting an instrument detection limit as the method detection limit.', 'Validating with pure standards only, not real samples.', 'Skipping robustness checks.'],
     check: [
@@ -348,7 +348,7 @@
       { t: 'p', x: `<b>Quenching</b> is any process that lowers fluorescence: dissolved oxygen, heavy atoms (iodide), or heavy-metal ions that provide an additional route back to the ground state. When a quencher Q collides with the excited fluorophore (dynamic quenching) the Stern-Volmer equation holds:${c(3)}` },
       { t: 'eq', x: 'F\u2080 / F = 1 + KSV [Q]' },
       { t: 'p', x: `F<sub>0</sub> is the intensity without quencher. A plot of F<sub>0</sub>/F against [Q] is a straight line with intercept 1 and slope K<sub>SV</sub>. In practice, the effect is also used for analysis (oxygen sensors) and it explains why samples should often be deoxygenated before fluorescence measurements.` },
-      { t: 'fig', svg: figSV, cap: '<b>Figure 3.</b> A Stern-Volmer plot. The linear form tells you quenching is simple and dynamic.' },
+      { t: 'fig', svg: figSV, cap: '<b>Figure 3.</b> A Stern-Volmer plot. A straight line is consistent with a single quenching mechanism; lifetime or temperature studies tell you whether it is dynamic or static.' },
       { t: 'call', k: 'Watch out', x: 'Temperature, solvent, pH and dissolved oxygen all change \u03a6. Standards and samples must be treated the same way, and the dependence on source power means calibration must be checked regularly.' },
       { t: 'call', k: 'Key idea', x: 'Fluorescence = emission at longer wavelength from S<sub>1</sub>. F \u221d c only at low absorbance. Quenching follows F<sub>0</sub>/F = 1 + K<sub>SV</sub>[Q].' }
     ],
@@ -361,7 +361,7 @@
     check: [
       { q: 'Why is fluorescence more sensitive than absorption?', a: 'Emission is measured against a dark background, and the signal scales with source intensity.' },
       { q: 'What is quantum yield?', a: 'The fraction of absorbed photons that are emitted as fluorescence.' },
-      { q: 'What does a straight Stern-Volmer plot mean?', a: 'A single (dynamic) quenching mechanism is operating.' }
+      { q: 'What does a straight Stern-Volmer plot mean?', a: 'It is consistent with a single quenching mechanism (lifetime or temperature data show whether it is dynamic or static).' }
     ],
     src: [LK, SK, HA]
   };
@@ -386,7 +386,7 @@
       { t: 'p', x: `A molecule has electronic, vibrational and rotational levels all at once, so one electronic transition becomes a broad band in solution (tens of nm wide) rather than a line. UV-Vis bands are used for quantitative work (Beer\u2019s law). In the <b>infrared</b>, the absorbed photons match the frequency at which a bond vibrates, which gives a fingerprint of functional groups.${c(1)}` },
       { t: 'p', x: `A bond behaves like a spring joining two masses. The vibrational frequency, written as a wavenumber, is:` },
       { t: 'eq', x: '\u03bd\u0303 = (1 / 2\u03c0c) \u221a(k / \u03bc)          \u03bc = m\u2081m\u2082 / (m\u2081 + m\u2082)' },
-      { t: 'p', x: `A stiffer bond (large force constant k) and a lighter reduced mass \u03bc both raise \u03bd\u0303. For C=O with k \u2248 1200 N/m and \u03bc = (12 \u00d7 16)/(12 + 16) = 6.86 amu: \u03bd\u0303 = 1720 cm<sup>\u22121</sup>, close to the observed 1715 cm<sup>\u22121</sup>.` },
+      { t: 'p', x: `A stiffer bond (large force constant k) and a lighter reduced mass \u03bc both raise \u03bd\u0303. For C=O with k \u2248 1200 N/m and \u03bc = (12 \u00d7 16)/(12 + 16) = 6.86 amu: \u03bd\u0303 = 1720 cm<sup>\u22121</sup> (using \u03bc in kg, 1 amu = 1.66 \u00d7 10<sup>\u221227</sup> kg, and c = 3.00 \u00d7 10<sup>10</sup> cm/s), close to the observed 1715 cm<sup>\u22121</sup>.` },
       { t: 'fig', svg: figIR, cap: '<b>Figure 1.</b> Typical IR stretching bands. Triple bonds are stiffest, double bonds next, singles weakest; bonds to hydrogen vibrate fastest because of the small mass.' },
       { t: 'p', x: `Only vibrations that change the dipole moment absorb in the IR (C=O strongly; symmetric C\u2261C hardly at all). IR is more often used for <i>identification</i> (what functional groups?) than for trace quantification, though Beer\u2019s law works for it too.` },
       { t: 'h', x: 'Atomic spectroscopy: lines' },
@@ -406,7 +406,7 @@
       { t: 'call', k: 'Key idea', x: 'Molecules give broad bands (UV-Vis for concentration, IR for functional groups); atoms give narrow lines (AAS, ICP-OES, ICP-MS for elements). A narrow line source makes Beer\u2019s law work in AAS.' }
     ],
     ex: [
-      { q: 'Which has the higher IR stretching wavenumber: C\u2013H or C\u2013D (deuterium), with the same force constant?', steps: ['\u03bd\u0303 \u221d 1/\u221a\u03bc.', '\u03bc(C\u2013H) \u2248 0.92 amu and \u03bc(C\u2013D) \u2248 1.71 amu, so C\u2013H has a higher frequency.'], a: 'C\u2013H (by a factor of about \u221a2 = 1.36; 2900 versus about 2100 cm<sup>\u22121</sup>).' },
+      { q: 'Which has the higher IR stretching wavenumber: C\u2013H or C\u2013D (deuterium), with the same force constant?', steps: ['\u03bd\u0303 \u221d 1/\u221a\u03bc.', '\u03bc(C\u2013H) \u2248 0.92 amu and \u03bc(C\u2013D) \u2248 1.71 amu, so C\u2013H has a higher frequency.'], a: 'C\u2013H (by a factor of \u221a(1.71/0.92) = 1.36; 2900 versus about 2130 cm<sup>\u22121</sup>).' },
       { q: 'Why do atomic spectra show lines but molecular spectra show bands?', steps: ['Atoms have only electronic levels.', 'Molecules add many vibrational and rotational sublevels, merging into bands.'], a: 'Molecules have vibrational and rotational levels that broaden each electronic transition.' },
       { q: 'You analyze calcium in blood serum by flame AAS and find that the signal is lower than expected for a phosphate-rich sample. What is the interference and a remedy?', steps: ['Phosphate forms a thermally stable compound with calcium, so fewer free atoms.', 'Add lanthanum as a releasing agent (or use a hotter flame).'], a: 'A chemical interference; add La<sup>3+</sup> or use the N<sub>2</sub>O\u2013acetylene flame.' }
     ],
