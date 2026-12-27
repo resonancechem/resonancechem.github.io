@@ -1,0 +1,25 @@
+Copyright (c) 2026 Resonance. All rights reserved.
+
+This notice covers the original parts of Resonance (https://resonancechem.github.io),
+such as its code, questions, explanations, lessons and original artwork.
+
+This repository is public so the site can be hosted, not as an open source release.
+No permission is given to copy, modify, republish or redistribute the original parts
+without written permission from the owner, except where the law or GitHub's Terms of
+Service allow it (for example, viewing and forking on GitHub).
+
+You are welcome to use the live site to study and to share links to it.
+
+What this notice does not cover
+-------------------------------
+Resonance does not claim to own work that belongs to others. That work stays with its
+owners, under their own terms. It includes:
+
+- Software libraries, such as PeerJS (lib/peerjs.min.js) and OpenChemLib
+- Fonts, such as IM Fell English, Alegreya, Marcellus and Josefin Sans
+- Textbook material that is quoted, adapted or linked, such as OpenStax
+- Characters, names and trademarks owned by other people or companies, and any
+  artwork to the extent it depicts them
+
+To ask for permission or report a problem, open an issue:
+https://github.com/resonancechem/resonancechem.github.io/issues
