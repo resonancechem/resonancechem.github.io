@@ -7,7 +7,7 @@
 <p>Resonance is a free practice-problem website for chemistry students. This page explains what information it uses and where it goes.</p>
 
 <h2>What stays on your device</h2>
-<p>Your answers, scores, streaks, XP, notebook, settings and exam dates are saved in your own browser (local storage). They are not sent to a Resonance server, because Resonance does not have one. Clearing your browser data removes them unless you have made a backup.</p>
+<p>Your answers, scores, streaks, XP, notebook, settings and exam dates are saved in your own browser (local storage). They are not sent to a Resonance server. Clearing your browser data removes them unless you have made a backup.</p>
 
 <h2>Signing in with Google</h2>
 <p>If you choose "Continue with Google", Google tells Resonance your name, profile picture and a Google account identifier. Resonance uses these only to show your name and keep your progress under your account. They are stored in your browser and are not sent anywhere else.</p>
@@ -21,6 +21,9 @@
 
 <h2>Friend battles</h2>
 <p>Friend battle is optional. When you open it, your browser gets a random friend code and registers it with a free public connection service (PeerJS) so a friend can find you. That service sees your friend code and your IP address while you are on the page. Battles then connect your browser directly to your friend's browser (peer to peer). Your friend can see your IP address, your display name and the creature you chose, and the moves and results of the battle. Nothing about a battle is sent to Resonance or stored on a server by this site. Your friend list and your win and loss record are saved with your other progress on your device (and in your Google Drive sync file if you turned that on). The connection setup may also contact a public STUN server run by Google to work out how your browser can be reached. If you do not want any of this, do not open Friend battle.</p>
+<h2 id="reminders">Review reminders</h2>
+<p>Reminders are off until you turn them on in Settings, and each device is separate. When you turn them on, your browser creates a push address for that device through its maker's notification service (for example Apple, Google, Mozilla or Microsoft). A small server run by the site owner on Cloudflare stores that address, the time of your next reminder, how many reminders have been sent since you last opened the site, and when the site last checked in. It does not store your name, your account, or anything about what you are studying. Notifications are sent empty, and your own device fills in the words.</p>
+<p>Turning reminders off in Settings deletes that record. If you block notifications or remove the app instead, it is deleted when a reminder can no longer be delivered, or after about six months without opening the site. The notification service can see that Resonance sent your device a notification, and when.</p>
 <h2>Feedback and class materials</h2>
 <p>The Feedback page is optional and requires signing in with Google. When you send a message, the text, the kind you chose (problem, idea or class materials), an optional screenshot you attach, your Google account ID and your first name are saved in a small database run by the site owner on Cloudflare (a free hosting service). Only you and the site owner can read your messages and the owner's replies; your email address is not stored. They are used only to fix problems, answer you and tailor the site to more courses, and are never published or sold. Class materials sent as text or links are treated the same way. Please do not send graded work or anything with your name, grades or student ID. You can ask for your messages to be deleted at any time through the contact link below.</p>
 
