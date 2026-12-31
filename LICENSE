@@ -15,7 +15,11 @@ What this notice does not cover
 Resonance does not claim to own work that belongs to others. That work stays with its
 owners, under their own terms. It includes:
 
-- Software libraries, such as PeerJS (lib/peerjs.min.js) and OpenChemLib
+- Software libraries, such as PeerJS (lib/peerjs.min.js), OpenChemLib and
+  QR Code Generator for JavaScript by Kazuhiko Arase (lib/qrcode.min.js, MIT license)
+- The handwriting reader's weights (lib/pad-model.bin), trained on the MathWriting 2024
+  dataset by Google (https://github.com/google-research/google-research/tree/master/mathwriting),
+  licensed CC BY-NC-SA 4.0 for noncommercial use. The weights are offered under the same terms.
 - Fonts, such as IM Fell English, Alegreya, Marcellus and Josefin Sans
 - Textbook material that is quoted, adapted or linked, such as OpenStax
 - Characters, names and trademarks owned by other people or companies, and any
